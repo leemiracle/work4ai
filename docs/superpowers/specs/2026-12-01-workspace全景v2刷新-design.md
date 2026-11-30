@@ -54,7 +54,7 @@
 - **project-doc.md 幽灵清单**：`linux/ llvm/ rust-work/ leemiracle/ Machine-Learning-Interviews/ trending-repos/ learning/ SatellinkALG/ fastisslow/ 彭于斌/` 10 项各一行去向（已知：trending-repos → `code-projects/GitHub热门仓分析/`；其余 `[不确定]`），进全景附录「历史目录去向」，了结 2026-06 旧档的悬空引用
 - `status` 判定：末次提交/修改 ≤ 30 天→活跃；> 30 天且无未提交变更→冻结；有未提交变更→「冻结(有未提交)」并进风险表
 
-完成证据：`inventory.tsv` 恰 67 行（68 − work4ai）；每行 `layer` / `depth_tier` / `status` 取值合法。
+完成证据：`inventory.tsv` 恰 78 行 = 67 磁盘条目（68 − work4ai）+ 11 墓碑；每行 `layer` / `depth_tier` / `status` 取值合法，无 `[待查]` 残留。
 
 ## 5. P1：流水线定义升 v2 + 重建验证器
 
@@ -105,7 +105,7 @@
 
 ## 10. 验证门
 
-1. **覆盖门**：`inventory.tsv` 67 行 = `ls -1A /c/workspace \| grep -v '^work4ai$' \| wc -l`；每个 `full` / `tombstone` 条目有且仅有一个 JSON；`appendix` 零 JSON
+1. **覆盖门**：`inventory.tsv` 78 行 = `ls -1A /c/workspace \| grep -v '^work4ai$' \| wc -l`（67）+ 11 墓碑；每个 `full` / `tombstone` 条目有且仅有一个 JSON；`appendix` 零 JSON
 2. **结构门**：`validate_cards.py` exit 0；对 v1 20 卡的回归 dry-run 亦 exit 0
 3. **链接门**：全景 + 根 README linkcheck 0 死链；全仓基线 B₀ 不升
 4. **诚实门**：5 个去向不明若查无实据，`status` 标 `[不确定]`；Top10 执行状态逐条如实；深度档位与 inventory 一致；不得为凑「活跃」改判冻结项
