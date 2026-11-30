@@ -14,15 +14,16 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import classify  # noqa: E402
-from gh_common import DATA, iter_repos, read_json, setup_stdout  # noqa: E402
+from gh_common import DATA, iter_repos, read_json, read_json_gz, setup_stdout  # noqa: E402
 
 
 def load():
-    return (read_json(DATA / "index_summary.json"), read_json(DATA / "topics.json"), read_json(DATA / "fetch_manifest.json"))
+    return (read_json(DATA / "index_summary.json"), read_json_gz(DATA / "topics.json.gz"), read_json(DATA / "fetch_manifest.json"))
 
 
 def _find_track(S, key):
@@ -34,14 +35,16 @@ def cmd_topic(a, S, T, M):
         return {"error": f"什么错: --top 必须 ≥ 1 为什么: 传入 {a.top} 怎么修: 使用正整数"}
     t = next((x for x in T["topics"] if x["topic"] == a.name), None)
     if not t:
-        return {"error": f"什么错: topic 不存在 为什么: {a.name} 不在 topics.json 怎么修: 从 suggestions 选一个",
+        return {"error": f"什么错: topic 不存在 为什么: {a.name} 不在 topics.json.gz 怎么修: 从 suggestions 选一个",
                 "suggestions": [x["topic"] for x in T["topics"] if a.name in x["topic"]][:10]}
     rules = classify.load_rules()
     recs = sorted((r for r in iter_repos() if a.name in (r.get("topics") or [])), key=lambda r: -r["stars"])
-    tid = classify.resolve_track(recs[0], rules) if recs else None
+    votes = Counter(classify.resolve_track(r, rules) for r in recs)   # 多数票决定所属赛道（不再只看星最高的 1 仓）；平票按 priority
+    tid = min(votes, key=lambda x: (-votes[x], rules.priority.index(x))) if votes else None
     st = S["tracks"].get(tid) if tid else None
     return {**t, "github_total": (M["seeds"].get(a.name) or {}).get("github_total"),
             "track": {"id": tid, "name": st["name"], "status": st["status"], "targets": [x["path"] for x in st["targets"]]} if st else None,
+            "track_votes": dict(votes.most_common()),
             "top_repos": [{"full_name": r["full_name"], "stars": r["stars"], "description": r.get("description"), "html_url": r["html_url"]}
                           for r in recs[: a.top]]}
 
@@ -83,9 +86,9 @@ def cmd_map(a, S, T, M):
 
 
 def cmd_stats(a, S, T, M):
-    keys = ("snapshot", "mode", "A_declared", "B_harvested", "C_unique", "drift_ratio", "api_calls", "elapsed_s", "gates_ok",
-            "gate_reasons", "incomplete", "oversize")          # 门未过时带出为什么；incomplete = 漂移 ≥1% 的切片
-    return {k: M[k] for k in keys} | {"stats": S["stats"], "seeds": M["seeds"]}
+    keys = ("snapshot", "built_at", "mode", "A_declared", "B_harvested", "C_unique", "drift_ratio", "api_calls", "elapsed_s", "gates_ok",
+            "gate_reasons", "incomplete", "drifted", "oversize")   # 门未过时带出为什么；incomplete = 漂移 ≥1% 的切片；drifted = 行数≠total 的清单切片（<1% 容忍）
+    return {k: M.get(k) for k in keys} | {"stats": S["stats"], "seeds": M["seeds"]}
 
 
 def _cell(s) -> str:
@@ -99,10 +102,12 @@ def md(res: dict) -> str:
     L = []
     if "top_repos" in res:                                                                   # topic
         tr = res.get("track") or {}
+        votes = res.get("track_votes") or {}
         L += [f"## topic `{res['topic']}` — {res['repos']:,} 仓入快照 · 总星 {res['stars']:,}"
               + (f" · GitHub 全量 {res['github_total']:,}" if res.get("github_total") else ""),
               (f"策展: {res['display_name']} — {res['description']}" if res.get("curated") else "（非 github/explore 策展 topic）"),
-              f"赛道: {tr.get('name')} `{tr.get('id')}` {tr.get('status')} → {' · '.join(tr.get('targets') or []) or '—'}",
+              f"赛道: {tr.get('name')} `{tr.get('id')}` {tr.get('status')} → {' · '.join(tr.get('targets') or []) or '—'}"
+              + (f"（多数票: {' · '.join(f'{k} {v}' for k, v in votes.items())}）" if votes else ""),
               "", "| # | 仓库 | ★ | 一句话 |", "|---:|---|---:|---|"]
         L += [f"| {i} | [{r['full_name']}]({r['html_url']}) | {r['stars']:,} | {_cell(r.get('description'))} |" for i, r in enumerate(res["top_repos"], 1)]
     elif "rank" in res:                                                                      # track
@@ -127,6 +132,9 @@ def md(res: dict) -> str:
             L.append("- ❌ 门未过: " + "；".join(res["gate_reasons"]))
         if res.get("incomplete"):
             L.append(f"- incomplete 切片 {len(res['incomplete'])} 个: " + ", ".join(res["incomplete"][:10]))
+        if res.get("drifted"):
+            L.append(f"- drifted 切片 {len(res['drifted'])} 个（行数≠total_count，<1% 容忍）: "
+                     + ", ".join(f"{d['slice']} {d['rows']}/{d['total']}" for d in res["drifted"][:10]))
     return "\n".join(L)
 
 

@@ -1,7 +1,8 @@
 # GitHub 生态索引（awesome 全集 + topic 骨架 + 对接讲透宇宙）· 设计
 
 > 日期：2026-12-01 · 分支：`feature/github-eco-index`（自 `feature/math-universe` @ edcc35b91 切出）
-> 状态：设计四节已逐节获批（第 1-2 节用户明确确认；第 3-4 节依"自动继续"纪律按合理默认推进，假设已标注）
+> 状态：已实施 2026-12-01（分支 feature/github-eco-index，提交 e1d17d85e…终审修复提交——即含本状态行的那个提交，`git log -1 --format=%h -- "docs/superpowers/specs/2026-12-01-GitHub生态索引-design.md"` 可查）；合并 origin/main 待用户执行（main 已重组讲透宇宙/，见 R27/R28）
+> 设计四节已逐节获批（第 1-2 节用户明确确认；第 3-4 节依"自动继续"纪律按合理默认推进，假设已标注）；实施与设计的差异见 §11 勘误
 
 ---
 
@@ -193,3 +194,19 @@ default_track: other                         # 目标 other < 10%，否则扩规
 | 对接矩阵路径失效（仓库目录改名） | 反向表程序化解析根 README；linkcheck 门；路径存在性单测 |
 | 4 万行数据拖慢仓库 | `repos.jsonl.gz`；shards 不入库 |
 | 会话上下文超限 | 状态落盘于 spec 状态行 + progress.json + manifest；抓取后台运行 |
+
+## 11. 实施勘误（2026-12-01 终审修复波登记；设计原文保留不改，以本节为准）
+
+| 设计原文 | 实际实施 | 为什么 |
+|---|---|---|
+| §4.2 主题型 Top-K 的 A 声称 | 主题种子 **A = Top-K 实际目标数**（min(total, 150)），topic 全量另存 `seeds[s].github_total` | 否则门 2 必败（topic 总数 2 万 vs 只抓 150）；A/B 口径一致才能比 |
+| §5 "赛道骨架 ~35" | **47 赛道**（AI 侧细、非 AI 侧粗的原则不变；R19/R26 调优两轮后定型） | 对接宇宙需要更细的 AI 侧粒度 |
+| §3/§5 "64 宇宙反向表" | **55 宇宙**（根 README §一 A–D 程序化解析；名字只按括号截断，含空格名如「讲透KV Cache」保留） | README §一 标题写 64 但表格实际 55；数字以实测为准 |
+| §5 "每角色 3–5 赛道" | 8 角色；ai-learner / career-switcher 各 **6 赛道**，其余 4–5 | 两类入门角色需要更宽的入口 |
+| §5 "`universe_map.yaml` 的 `tracks:` 与 `topics:` 两段" | **只有 `tracks:` 与 `roles:`，无 `topics:` 段** | topic 级对接经赛道派生（topic → 赛道 → 目标），单独维护一份会与赛道规则漂移 |
+| §5 解析顺序 "overrides → topics 精确 → 关键词 → other" | **加权评分**：overrides 绝对优先 → 关键词命中仓库名 +5 / 描述 +3 → 每个被赛道拥有的 topic +2（每赛道最多计 3 个）→ 最高分（平分按 priority）→ 无任何得分才看农场签名兜底（farm_track）→ other | 精确匹配优先会被泛标签劫持（审计发现 9+8 例误判）；`other_gate` 阈值在 `tracks.yaml` 顶层可配 |
+| §3 `data/topics.json` | **`data/topics.json.gz`**（R29，<10MB 红线；mtime=0 字节可复现） | 明文 16MB 拖慢 clone；读取用 `gh_common.read_json_gz` |
+| §4.2 "二级限速指数退避 30/60/120s，3 次后" | max_retry=3 时实际退避序列 **30, 60**（末次不睡）；120 需 max_retry=4 | 原文把"重试 3 次"与"退避 3 次"混为一谈；docstring 已如实标注 |
+| §3 "build_index.py 由 data/ 确定性生成 01–04" | `build_index.py` 只算数据（L1–L4 JSON/CSV），**渲染由 `render_docs.py` 单独完成** | 渲染纯函数可单测；只读 data/ 不网络 |
+| 对接路径只认本分支布局 | **双布局解析（R28）**：原路径不存在时到 `讲透宇宙/*/<末段>` 与 `*/<末段>` 找；并核对 origin/main 树，`targets_missing_on_main` 仅提示不拦 | main 已把根级 `讲透*` 收进 `讲透宇宙/0X-*/`，合并后不得断链 |
+| manifest `snapshot = now_iso()` | `snapshot` = 各分片 `fetched_at` 最早值（UTC）；另记 `built_at`；`drifted` 列出 rows≠total 的清单切片（<1% 容忍） | 重跑不应改写数据快照日期；漂移切片要可见 |

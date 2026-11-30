@@ -1,5 +1,7 @@
 # GitHub生态索引 · 对接真值源（spec D11）。level: deep = 专属讲透/课程/实验目录；topic = 单份前沿专题或透视文件。
 # 覆盖状态由 build_index.py 实测：✅ 有 deep 目标且路径存在 / 🟡 仅 topic 级 / ❌ 无目标或全部缺失。
+# 路径按双布局解析（R28）：写本分支（旧布局）路径即可；合并 origin/main 后 build_index 会到 讲透宇宙/0X-*/<末段> 下找同名目录。
+# 只写已入库（origin/main 树中存在）的目标——未跟踪/被 gitignore 的目录（remote/ omega-guard/ 已看完/）不作目标。
 tracks:
   ai-llm:
     - {path: 讲透模型, level: deep}
@@ -64,8 +66,7 @@ tracks:
     - {path: 前沿与媒体/40-AI算力市场与集群调度专题.md, level: topic}
     - {path: 前沿与媒体/50-AI模型压缩与加速专题.md, level: topic}
   security:
-    - {path: 前沿与媒体/19-AI网络安全与对抗专题.md, level: topic}
-    - {path: omega-guard, level: deep}
+    - {path: 前沿与媒体/19-AI网络安全与对抗专题.md, level: topic}   # 🟡 仅专题级：omega-guard/ 未入库（gitignored），不作目标
   privacy:
     - {path: 前沿与媒体/25-AI隐私与生物特征专题.md, level: topic}
   pl-theory-formal:
@@ -112,8 +113,8 @@ tracks:
     - {path: 故事化学习法, level: deep}
     - {path: 前沿与媒体/23-AI教育与学习路径专题.md, level: topic}
   books-docs:
-    - {path: 已看完, level: deep}
     - {path: 访谈及其他, level: deep}
+    - {path: 前沿与媒体/22-AI历史与人物传记专题.md, level: topic}   # 已看完/ 未入库（不在 origin/main），替换为入库目标
   media-creative:
     - {path: 前沿与媒体/07-AI创意生成专题.md, level: topic}
     - {path: 前沿与媒体/20-AI艺术与创意社区专题.md, level: topic}
@@ -138,8 +139,7 @@ tracks:
     - {path: 讲透数据, level: deep}
   devops-cloud:
     - {path: 工程化手册库, level: deep}
-    - {path: remote, level: deep}
-    - {path: 前沿与媒体/37-AI MLOps与工程化专题.md, level: topic}
+    - {path: 前沿与媒体/37-AI MLOps与工程化专题.md, level: topic}   # remote/ 未入库（gitignored），已移除
   backend:
     - {path: 讲透计算机科学技术, level: deep}
     - {path: network-systems, level: deep}
@@ -152,8 +152,8 @@ tracks:
   desktop:
     - {path: 端侧AI架构参考.md, level: topic}
   selfhosted-homelab:
-    - {path: remote, level: deep}
     - {path: 工程化手册库, level: deep}
+    - {path: 前沿与媒体/34-AI开源生态（HF与ModelScope）专题.md, level: topic}   # remote/ 未入库，替换为入库专题（自托管模型/开源生态）
   productivity-tools:
     - {path: 工程化手册库, level: deep}
     - {path: 讲透Context, level: deep}

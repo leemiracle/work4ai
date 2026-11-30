@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import gzip
 import http.client
+import io
 import json
 import os
 import sys
@@ -56,9 +57,32 @@ def read_json(path: Path) -> Any:
 
 
 def write_json(obj: Any, path: Path) -> None:
+    """原子写：先写 `<path>.tmp` 再 os.replace——中断/崩溃不会留下半截 JSON（progress.json/manifest 被截断会让续传与门禁一起失效）。"""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def write_json_gz(obj: Any, path: Path) -> None:
+    """JSON → gzip（mtime=0，字节级可复现：同一输入两次产出的 blob 一致，git diff 不被时间戳污染）。原子写同 write_json。
+
+    注意 GzipFile 的 filename 在 fileobj=None 时会直接打开该路径——必须传 fileobj（tmp 句柄），filename 只作头部内嵌名。
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with open(tmp, "wb") as fh:
+        with gzip.GzipFile(filename=path.name, mode="wb", fileobj=fh, mtime=0) as gz:
+            with io.TextIOWrapper(gz, encoding="utf-8") as f:
+                f.write(json.dumps(obj, ensure_ascii=False, indent=1))
+    os.replace(tmp, path)
+
+
+def read_json_gz(path: Path) -> Any:
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return json.load(f)
 
 
 def token() -> str | None:
@@ -85,6 +109,7 @@ def interval() -> float:
 def api_get(path_or_url: str, params: dict | None = None, max_retry: int = 3) -> dict:
     """GET JSON。一级限速睡到 Reset；429 尊重 Retry-After；二级限速指数退避；422 快速失败；超时/5xx 重试。
 
+    指数退避 30 → 60 → 120 …s，最多退避 max_retry-1 次（末次尝试不再空睡）：默认 max_retry=3 时实际序列是 30, 60。
     每条异常消息按「什么错 / 为什么 / 怎么修」三要素组织；非限速 403 与其余 4xx 不重试、立即三要素报错。
     """
     url = path_or_url if path_or_url.startswith("http") else API + path_or_url
@@ -137,9 +162,10 @@ def api_get(path_or_url: str, params: dict | None = None, max_retry: int = 3) ->
                         wait = max(int(reset) - int(time.time()), 1) + 1
                     except ValueError:
                         log(f"X-RateLimit-Reset 头非整数: {reset!r} → 改用指数退避")
+                from_backoff = False
                 if wait is None:
                     wait = backoff
-                    backoff *= 2
+                    from_backoff = True
                 last = attempt == max_retry
                 log(f"限速(HTTP {e.code}): remaining={remaining} reset={reset} (第{attempt}次)"
                     + ("" if last else f" → 等待 {wait}s 后重试"))
@@ -149,6 +175,8 @@ def api_get(path_or_url: str, params: dict | None = None, max_retry: int = 3) ->
                     )
                 if last:
                     break  # 末次不再空睡，出循环交由末尾统一报错
+                if from_backoff:
+                    backoff *= 2       # 只有真的要重试才翻倍：末次不再消费序列，30/60 对 max_retry=3 可达（120 需 max_retry=4）
                 time.sleep(wait)
                 continue
             if e.code == 403:
@@ -194,11 +222,17 @@ def iter_repos(path: Path | None = None) -> Iterator[dict]:
 
 
 def write_repos(repos: Iterable[dict], path: Path | None = None) -> int:
+    """写 repos.jsonl.gz 并返回行数。mtime=0：gzip 头不嵌当前时间，同一输入字节级可复现（重跑 build 不会产生纯时间戳 diff）。
+    先写 .tmp 再 os.replace（原子）：中断不会留下半截文件。"""
     p = Path(path) if path else DATA / "repos.jsonl.gz"
     p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(p.suffix + ".tmp")
     n = 0
-    with gzip.open(p, "wt", encoding="utf-8") as f:
-        for r in repos:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
-            n += 1
+    with open(tmp, "wb") as fh:
+        with gzip.GzipFile(filename=p.name, mode="wb", fileobj=fh, mtime=0) as gz:
+            with io.TextIOWrapper(gz, encoding="utf-8") as f:
+                for r in repos:
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+                    n += 1
+    os.replace(tmp, p)
     return n

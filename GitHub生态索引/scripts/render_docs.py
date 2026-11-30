@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gh_common import BASE, DATA, log, read_json, setup_stdout  # noqa: E402
+from gh_common import BASE, DATA, log, read_json, read_json_gz, setup_stdout  # noqa: E402
 
 NAV = "[README](README.md) · [01 赛道](01-awesome赛道全景.md) · [02 topic](02-topic全景与共现.md) · [03 对接](03-对接矩阵.md) · [04 角色](04-角色学习路径.md)"
 FENCE = "`" * 3                                              # mermaid 围栏（不用字面量，避免闭合本文件代码块）
@@ -40,11 +40,20 @@ def ordered_tracks(S: dict) -> list[str]:
 
 def head(title: str, S: dict) -> str:
     st = S["stats"]
+    gates_ok = S.get("gates_ok", True)                          # 旧 summary 无此键 → 视为通过（渲染层不猜门）
+    banner = "" if gates_ok else f"> ⚠️ 门未过: {'; '.join(S.get('gate_reasons') or ['gates_ok=False'])}\n"
     return (f"# {title}\n\n"
             f"> 数据快照：{S['snapshot'][:10]} · 来源：GitHub Search API（13 种子：8 清单型全量 + 5 主题型 Top-150）· 模式：{S['mode']}\n"
-            f"> 三重校验：A 声称 {fmt(S['A'])} = B 抓取 {fmt(S['B'])}（漂移 {S['drift_ratio']:.3%}）· C 去重唯一 {fmt(S['C'])} · API 调用 {fmt(S['api_calls'])} 次\n"
+            f"> 三重校验：A 声称 {fmt(S['A'])} · B 抓取 {fmt(S['B'])} · 漂移 {S['B'] - S['A']:+d}（{S['drift_ratio']:.3%}，门 2 <1% {'通过' if gates_ok else '未过'}）· "
+            f"C 去重唯一 {fmt(S['C'])} · API 调用 {fmt(S['api_calls'])} 次\n"
+            f"{banner}"
             f"> 规模：{fmt(st['repos'])} 仓（清单 {fmt(st['lists'])} · 仅主题 {fmt(st['subject_only'])}）· {fmt(st['topics'])} 个 topic（策展 {fmt(st['curated_topics'])} / explore 骨架 {fmt(st['explore_topics'])}）· 共现对 {fmt(st['cooccur_pairs'])}\n"
             f"> 导航：{NAV}\n")
+
+
+def farm_tag(st: dict) -> str:
+    """赛道标题后缀：仅当该赛道含农场签名仓（farm > 0）时标注，不影响计数。"""
+    return f"（含农场签名 {fmt(st['farm'])}）" if st.get("farm", 0) > 0 else ""
 
 
 def repo_table(rows: list[dict]) -> str:
@@ -67,7 +76,7 @@ def render_01(S: dict) -> str:
              f"按 {len(S['tracks'])} 个赛道归类（规则见 [`tracks.yaml`](tracks.yaml)：加权评分——仓库名关键词 +5 / 描述关键词 +3 / 每个被赛道拥有的 topic +2；overrides 绝对优先；平分按 priority；无信号 → other）。\n"]
     for tid in ordered_tracks(S):
         st = S["tracks"][tid]
-        parts.append(f"## {st['name']} `{tid}` —— {fmt(st['count'])} 仓（清单 {fmt(st['lists'])}）· 总星 {fmt(st['stars_total'])} · "
+        parts.append(f"## {st['name']} `{tid}` —— {fmt(st['count'])} 仓（清单 {fmt(st['lists'])}）{farm_tag(st)} · 总星 {fmt(st['stars_total'])} · "
                      f"近一年活跃 {fmt(st['active_1y'])} · 对接 {st['status']}\n")
         parts.append(targets_line(st["targets"]))
         parts.append(repo_table(st["top"]))
@@ -107,12 +116,13 @@ def render_02(S: dict, T: dict, pairs: list[dict]) -> str:
 
 def render_03(S: dict) -> str:
     parts = [head("03 · 对接矩阵：赛道 → 讲透宇宙 / 前沿专题", S),
-             "覆盖状态由 `build_index.py` 实测（[`universe_map.yaml`](universe_map.yaml) 为唯一真值源）：✅ 有专属讲透/课程/实验目录 · 🟡 仅前沿专题或透视文件 · ❌ 仓库无去处。\n",
+             "覆盖状态由 `build_index.py` 实测（[`universe_map.yaml`](universe_map.yaml) 为唯一真值源）：✅ 有专属讲透/课程/实验目录 · 🟡 仅前沿专题或透视文件 · ❌ 仓库无去处 · —（兜底）other 赛道按定义不对接、不计缺口。\n",
              "## 一、赛道覆盖热力表\n", "| 赛道 | 仓数 | 总星 | 状态 | 对接目标 |\n|---|---:|---:|:-:|---|"]
     for tid in ordered_tracks(S):
         st = S["tracks"][tid]
         tg = target_links(st["targets"]) or "—"
-        parts.append(f"| {st['name']} `{tid}` | {fmt(st['count'])} | {fmt(st['stars_total'])} | {st['status']} | {tg} |")
+        status = "—（兜底）" if tid == "other" else st["status"]   # other 是兜底赛道，"无对接"是定义而非缺口
+        parts.append(f"| {st['name']} `{tid}`{farm_tag(st)} | {fmt(st['count'])} | {fmt(st['stars_total'])} | {status} | {tg} |")
     parts.append("\n## 二、缺口清单 Top 30（❌ 赛道，按仓数 × 总星）\n")
     gaps = [t for t in S["gaps"] if t != "other"][:30]
     parts += [f"- {S['tracks'][t]['name']} `{t}` —— {fmt(S['tracks'][t]['count'])} 仓 · 总星 {fmt(S['tracks'][t]['stars_total'])} · "
@@ -142,13 +152,14 @@ def readme_block(S: dict) -> str:
     st = S["stats"]
     cnt = Counter(t["status"] for t in S["tracks"].values())
     gaps_n = sum(1 for tid, t in S["tracks"].items() if tid != "other" and t["status"] == "❌")   # ❌ 不含 other 兜底（与 03 缺口清单同口径）
+    gate = "" if S.get("gates_ok", True) else f" ⚠️ 门未过: {'; '.join(S.get('gate_reasons') or ['gates_ok=False'])}"
     return (f"<!-- STATS:START -->\n"
             f"> **数据快照 {S['snapshot'][:10]}**（{S['mode']} · API {fmt(S['api_calls'])} 次）：{fmt(st['repos'])} 仓去重入库——"
             f"清单型 8 种子全量 + 主题型 5 种子 Top-150；{fmt(st['topics'])} 个 topic（策展 {fmt(st['curated_topics'])}）；"
-            f"**三重校验** A 声称 {fmt(S['A'])} = B 抓取 {fmt(S['B'])}（漂移 {S['drift_ratio']:.3%}）· C 唯一 {fmt(S['C'])}（跨种子重叠为预期，见 02 §四）。"
+            f"**三重校验** A 声称 {fmt(S['A'])} ≈ B 抓取 {fmt(S['B'])}（漂移 {S['drift_ratio']:.3%}，<1% 门{'通过' if S.get('gates_ok', True) else '未过'}）· C 唯一 {fmt(S['C'])}（跨种子重叠为预期，见 02 §四）。"
             f"对接 {cnt['✅']} ✅ / "
             f"{cnt['🟡']} 🟡 / {gaps_n} ❌（不含 other 兜底），"
-            f"缺口清单见 [03](03-对接矩阵.md)。\n<!-- STATS:END -->")
+            f"缺口清单见 [03](03-对接矩阵.md)。{gate}\n<!-- STATS:END -->")
 
 
 def load_pairs() -> list[dict]:
@@ -160,9 +171,10 @@ def load_pairs() -> list[dict]:
 def main() -> int:
     setup_stdout()
     S = read_json(DATA / "index_summary.json")
-    T = read_json(DATA / "topics.json")
+    T = read_json_gz(DATA / "topics.json.gz")
     for name, text in [("01-awesome赛道全景.md", render_01(S)), ("02-topic全景与共现.md", render_02(S, T, load_pairs())),
                        ("03-对接矩阵.md", render_03(S)), ("04-角色学习路径.md", render_04(S))]:
+        text = text.rstrip("\n") + "\n"                             # 统一恰一个结尾换行（与 03 的 parts 拼接方式无关）
         (BASE / name).write_text(text, encoding="utf-8", newline="\n")     # 显式 LF：工作树与提交 blob 一致（Windows 默认会写 CRLF）
         log(f"写入 {name} ({len(text):,} chars)")
     readme = BASE / "README.md"

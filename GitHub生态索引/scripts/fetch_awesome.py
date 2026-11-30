@@ -2,11 +2,17 @@
 
 搜索 API 单查询最多 1,000 条（第 10 页后拒绝）：total_count > 1000 的切片先按 star 桶切，桶内仍 >1000 再按 created 日期二分。
 切片 key 确定性（seed|lo-hi|d1-d2），完成即落盘 shard 并登记 progress.json；重启跳过已完成切片。磁盘为唯一真值源。
+progress.json 丢失/损坏时由 data/raw/shards/*.json 重建账本（清单种子的根探针 A 声称不可恢复 → 重新探针）。
+`--fresh`：把 progress.json 与 shards/ 归档到 data/raw/archive-<时间戳>/ 后从零抓取。
+
+用法：python scripts/fetch_awesome.py [--fresh]
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import math
+import shutil
 import sys
 import time
 import urllib.parse
@@ -117,13 +123,80 @@ def merge(existing: dict, rec: dict) -> dict:
     return existing
 
 
+def empty_ledger() -> dict:
+    return {"snapshot": now_iso(), "declared": {}, "completed": {}, "oversize": []}
+
+
+def recover_ledger_from_shards() -> tuple[dict, int, int]:
+    """progress.json 不可用 → 由 data/raw/shards/*.json 重建 completed（每个分片自带 slice/kind/total/items/fetched_at）。
+
+    可恢复：rows/total/kind/oversize/github_total，以及主题型的 declared（= Top-K 实际目标数，与分片 total 相同）。
+    不可恢复：清单型的 declared（根探针 total_count）→ 留空，由 run_list_seed 的 setdefault 在本次运行重新探针。
+    返回 (ledger, 恢复分片数, 需重探针的清单种子数)。
+    """
+    led = empty_ledger()
+    n = 0
+    list_seeds: set[str] = set()
+    for sp in sorted(SHARDS.glob("*.json")) if SHARDS.exists() else []:
+        try:
+            shard = read_json(sp)
+            items = shard["items"]
+            key = shard.get("slice") or urllib.parse.unquote(sp.stem)
+            total = int(shard.get("total", len(items)))
+            kind = shard.get("kind", "list")
+        except (ValueError, OSError, KeyError, TypeError) as e:
+            log(f"什么错: 分片 {sp.name} 不可读 为什么: {e.__class__.__name__}: {e} 怎么修: 删除该分片后重跑续传（该切片将重抓）")
+            continue
+        m: dict = {"rows": len(items), "total": total, "kind": kind}
+        if shard.get("oversize"):
+            m["oversize"] = True
+            led["oversize"].append(key)
+        if "github_total" in shard:
+            m["github_total"] = shard["github_total"]
+        if kind == "subject":
+            led["declared"].setdefault(shard.get("seed", key.split("|")[0]), total)
+        else:
+            list_seeds.add(shard.get("seed", key.split("|")[0]))
+        led["completed"][key] = m
+        n += 1
+    return led, n, len(list_seeds)
+
+
 def load_ledger() -> dict:
+    """读 progress.json；缺失或解析失败 → 从分片重建并三要素记日志。磁盘为唯一真值源。"""
     p = DATA / "progress.json"
-    return read_json(p) if p.exists() else {"snapshot": now_iso(), "declared": {}, "completed": {}, "oversize": []}
+    if p.exists():
+        try:
+            led = read_json(p)
+            if isinstance(led, dict) and isinstance(led.get("completed"), dict) and isinstance(led.get("declared"), dict):
+                return led
+            why = "结构不合法（需 declared/completed 两个映射）"
+        except (ValueError, OSError) as e:
+            why = f"解析失败 {e.__class__.__name__}: {e}"
+    else:
+        why = "文件不存在"
+    led, n, n_probe = recover_ledger_from_shards()
+    log(f"什么错: progress.json 不可用（{why}） 为什么: 账本被删/损坏/首次运行 怎么修: 已从 {n} 个分片重建 completed；"
+        f"{n_probe} 个清单种子的根探针（A 声称）不可恢复，本次运行重新探针；主题型 declared 已由分片恢复")
+    return led
 
 
 def save_ledger(led: dict) -> None:
     write_json(led, DATA / "progress.json")
+
+
+def archive_state() -> str:
+    """--fresh：progress.json 与 shards/ 整体挪到 data/raw/archive-<UTC 时间戳>/（不删，便于回溯/对比），返回归档目录名。"""
+    name = f"archive-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}"
+    dest = DATA / "raw" / name
+    dest.mkdir(parents=True, exist_ok=True)
+    moved = []
+    for src in (DATA / "progress.json", SHARDS):
+        if src.exists():
+            shutil.move(str(src), str(dest / src.name))
+            moved.append(src.name)
+    log(f"--fresh: 已归档 {', '.join(moved) or '（无旧状态）'} → data/raw/{name}/")
+    return name
 
 
 def shard_path(key: str) -> Path:
@@ -131,8 +204,9 @@ def shard_path(key: str) -> Path:
     return SHARDS / f"{urllib.parse.quote(key, safe='')}.json"
 
 
-def write_shard(s_key: str, seed: str, kind: str, total: int, items: list[dict]) -> None:
-    write_json({"slice": s_key, "seed": seed, "kind": kind, "total": total, "fetched_at": now_iso(), "items": items},
+def write_shard(s_key: str, seed: str, kind: str, total: int, items: list[dict], **extra) -> None:
+    """分片自带 slice/seed/kind/total/fetched_at/items；extra（oversize / github_total）一并落盘，供账本恢复时原样读回。"""
+    write_json({"slice": s_key, "seed": seed, "kind": kind, "total": total, "fetched_at": now_iso(), "items": items} | extra,
                shard_path(s_key))
 
 
@@ -161,7 +235,7 @@ def run_list_seed(seed: str, led: dict, today: dt.date | None = None) -> None:
         else:
             subs = next_split(s, today)
             if subs is None:                                   # 单日窗口仍 >1000：R10 后只拿到首页（≤100 条），标 oversize 如实记录
-                write_shard(s.key, seed, "list", total, items)
+                write_shard(s.key, seed, "list", total, items, oversize=True)
                 led["completed"][s.key] = {"rows": len(items), "total": total, "oversize": True}
                 led["oversize"].append(s.key)
                 log(f"OVERSIZE {s.key} total={total} 仅取前 {len(items)}")
@@ -179,7 +253,7 @@ def run_subject_seed(topic: str, top_k: int, led: dict) -> None:
         return
     items, total = harvest_slice(Slice(topic, None, None, None, None), max_pages=math.ceil(top_k / PER_PAGE))
     items = items[:top_k]
-    write_shard(key, topic, "subject", len(items), items)
+    write_shard(key, topic, "subject", len(items), items, github_total=total)
     led["declared"][topic] = len(items)
     led["completed"][key] = {"rows": len(items), "total": len(items), "github_total": total, "kind": "subject"}
     log(f"完成 {key} rows={len(items)} (topic 总数 {total})")
@@ -247,13 +321,20 @@ def build_outputs(cfg: dict, elapsed_s: int) -> int:
     repos: dict[int, dict] = {}
     B = 0
     overlap: dict[str, int] = {}
+    fetched_at: list[str] = []
+    drifted: list[dict] = []
     for key in led["completed"]:
         p = shard_path(key)
         if not p.exists():                                    # 登记 completed 却无分片 → 三要素报错，不让 FileNotFoundError 裸栈
             raise RuntimeError(f"什么错: 切片 {key} 已登记 completed 但分片缺失 {p.name} 为什么: data/raw/shards 被删/移动而 progress.json 未同步 怎么修: 删除 progress.json 中该键后重跑续传")
         shard = read_json(p)
-        B += len(shard["items"])
+        rows = len(shard["items"])
+        B += rows
         kind = shard["kind"]                                  # 整片同 kind，提到行循环外
+        if shard.get("fetched_at"):
+            fetched_at.append(shard["fetched_at"])
+        if kind == "list" and not shard.get("oversize") and rows != shard["total"]:
+            drifted.append({"slice": key, "rows": rows, "total": shard["total"]})   # 翻页期间仓被删/改名：<1% 容忍（≥1% 另进 incomplete）
         for i, raw in enumerate(shard["items"]):
             rec = to_record(raw, shard["seed"], kind, rank=(i + 1 if kind == "subject" else None))
             repos[raw["id"]] = merge(repos[raw["id"]], rec) if raw["id"] in repos else rec
@@ -278,13 +359,15 @@ def build_outputs(cfg: dict, elapsed_s: int) -> int:
             continue
         if m["rows"] != m["total"] and m["total"] and abs(m["rows"] - m["total"]) / m["total"] >= 0.01:
             incomplete.append(k)
+    # snapshot = 最早分片的抓取时刻（数据真实起点；UTC）；built_at = 本文件生成时刻。续传重跑只改 built_at，snapshot 随数据走
+    snapshot = min(fetched_at) if fetched_at else now_iso()
     manifest = {
-        "snapshot": now_iso(), "mode": mode(), "cap": CAP,
+        "snapshot": snapshot, "built_at": now_iso(), "mode": mode(), "cap": CAP,
         "A_declared": A, "B_harvested": B, "C_unique": C, "drift_B_minus_A": B - A,
         "drift_ratio": (abs(B - A) / A) if A else 1.0,
         "seeds": per_seed,
         "overlap": dict(sorted(overlap.items(), key=lambda kv: -kv[1])),
-        "incomplete": incomplete,
+        "incomplete": incomplete, "drifted": drifted,
         "oversize": led.get("oversize", []), "api_calls": CALLS["n"], "elapsed_s": elapsed_s,
     }
     manifest["gates_ok"], manifest["gate_reasons"] = check_gates(manifest, file_rows)
@@ -293,8 +376,8 @@ def build_outputs(cfg: dict, elapsed_s: int) -> int:
         manifest["gate_reasons"].append(f"门2: 切片范围重叠 {len(overlapped)} 对: {overlapped[:3]}")
         manifest["gates_ok"] = False
     write_json(manifest, DATA / "fetch_manifest.json")
-    log(f"manifest: A={A} B={B} C={C} drift={manifest['drift_ratio']:.3%} incomplete={len(manifest['incomplete'])} "
-        f"oversize={len(manifest['oversize'])} calls={CALLS['n']} elapsed={elapsed_s}s gates_ok={manifest['gates_ok']}")
+    log(f"manifest: snapshot={snapshot} A={A} B={B} C={C} drift={manifest['drift_ratio']:.3%} incomplete={len(manifest['incomplete'])} "
+        f"drifted={len(drifted)} oversize={len(manifest['oversize'])} calls={CALLS['n']} elapsed={elapsed_s}s gates_ok={manifest['gates_ok']}")
     if not manifest["gates_ok"]:
         log(f"什么错: 三重校验未通过 为什么: {'; '.join(manifest['gate_reasons'])} 怎么修: 重跑 fetch_awesome.py 续传；oversize 见 manifest.oversize")
         return 1
@@ -303,11 +386,20 @@ def build_outputs(cfg: dict, elapsed_s: int) -> int:
 
 def main() -> int:
     setup_stdout()
+    ap = argparse.ArgumentParser(prog="fetch_awesome.py", description="种子抓取（递归切片 · 断点续传 · 三重校验）")
+    ap.add_argument("--fresh", action="store_true",
+                    help="从零抓取：先把 data/progress.json 与 data/raw/shards/ 归档到 data/raw/archive-<时间戳>/（不删，可回溯）")
+    args = ap.parse_args()
     t0 = time.time()
     cfg = load_yaml(gh_common.BASE / "seeds.yaml")
     SHARDS.mkdir(parents=True, exist_ok=True)
-    log(f"模式: {mode()} 间隔 {interval()}s 已完成切片: {len(load_ledger()['completed'])}")
+    if args.fresh:
+        archive_state()
     led = load_ledger()
+    n_done = len(led["completed"])
+    log(f"模式: {mode()} 间隔 {interval()}s 已完成切片: {n_done}")
+    if n_done:
+        log(f"RESUME: 复用 {n_done} 个已完成切片（磁盘为唯一真值源）")
     today = dt.date.today()
     led.setdefault("today", today.isoformat())                  # R18-1：today 固化进 ledger——日期二分中点随 today 变，跨午夜重启会重切出不同 key
     today = dt.date.fromisoformat(led["today"])
