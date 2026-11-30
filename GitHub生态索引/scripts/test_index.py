@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gh_common  # noqa: E402
 import fetch_explore  # noqa: E402
 import fetch_awesome  # noqa: E402
+import classify  # noqa: E402
 
 
 def test_seeds_yaml_shape():
@@ -222,6 +223,43 @@ def test_harvest_slice_oversized_is_probe_only(monkeypatch):
     monkeypatch.setattr(fetch_awesome, "search_repositories", fake_search_small)
     items, total = fetch_awesome.harvest_slice(fetch_awesome.Slice("topics", 100, None, None, None))              # ≤ CAP → 正常翻页
     assert calls == [1, 2] and len(items) == 150
+
+
+def test_tracks_yaml_invariants():
+    rules = classify.load_rules()
+    assert set(rules.priority) == set(rules.tracks), "priority 与 tracks 必须一一对应"
+    assert rules.default == "other" and rules.default in rules.tracks
+    seeds = gh_common.load_yaml(gh_common.BASE / "seeds.yaml")
+    banned = set(seeds["list_seeds"]) | {"awesome-list"}
+    offenders = {t["id"]: sorted(banned & set(t.get("topics") or [])) for t in rules.tracks.values()}
+    offenders = {k: v for k, v in offenders.items() if v}
+    assert not offenders, f"这些赛道的 topics 含种子标签（会吸走全部清单）: {offenders}"
+
+
+def test_resolve_priority_order():
+    rules = classify.load_rules()
+    assert classify.resolve_track({"full_name": "sindresorhus/awesome", "topics": []}, rules) == "meta"      # 1 overrides
+    r = {"full_name": "x/awesome-foo", "topics": ["pytorch", "agent"], "description": ""}
+    assert classify.resolve_track(r, rules) == "agent"                                                       # 2 topics 按 priority（agent 先于 dl-framework）
+    r = {"full_name": "x/y", "topics": [], "description": "A curated list of CUDA kernels"}
+    assert classify.resolve_track(r, rules) == "dl-framework"                                                # 3 关键词
+    assert classify.resolve_track({"full_name": "x/z", "topics": [], "description": "zzz qqq"}, rules) == "other"  # 4 兜底
+
+
+def test_topic_match_is_case_insensitive():
+    rules = classify.load_rules()
+    assert classify.resolve_track({"full_name": "x/y", "topics": ["PyTorch"], "description": ""}, rules) == "dl-framework"
+
+
+def test_universe_map_targets_exist():
+    umap = gh_common.load_yaml(gh_common.BASE / "universe_map.yaml")
+    rules = classify.load_rules()
+    missing = [t["path"] for tid, ts in umap["tracks"].items() for t in ts if not (gh_common.BASE.parent / t["path"]).exists()]
+    assert not missing, f"universe_map 路径不存在（目录改名或写错）: {missing}"
+    unknown = set(umap["tracks"]) - set(rules.tracks)
+    assert not unknown, f"universe_map 引用了 tracks.yaml 没有的赛道: {unknown}"
+    for role in umap["roles"]:
+        assert set(role["tracks"]) <= set(rules.tracks) and len(role["checkpoints"]) == 3
 
 
 if __name__ == "__main__":
