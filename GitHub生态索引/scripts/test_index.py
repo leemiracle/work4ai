@@ -413,6 +413,68 @@ def test_query_md_renders_error_and_track():
     assert "全站第 1" in out and "a/b" in out and "`p`" not in out and "对接: p" in out
 
 
+def _run_cli(monkeypatch, argv, S, T, M):
+    """stub load() 后跑 query.main()，返回 (exit code, stdout 文本)；全程零 data/ 访问。"""
+    import io
+    out = io.StringIO()
+    monkeypatch.setattr(query, "load", lambda: (S, T, M))
+    monkeypatch.setattr(query, "iter_repos", lambda: iter([]))
+    monkeypatch.setattr(query, "setup_stdout", lambda: None)
+    monkeypatch.setattr(query.sys, "argv", argv)
+    monkeypatch.setattr(query.sys, "stdout", out)
+    return query.main(), out.getvalue()
+
+
+def test_query_exit_codes_empty_and_error(monkeypatch):
+    S = dict(S_MINI); S["universes"] = {"讲透Agent": ["agent"]}
+    T = {"topics": [{"topic": "agent", "repos": 2, "stars": 9, "curated": False, "display_name": None, "description": None, "top": ["a/b"]}]}
+    M = {"snapshot": "2026-12-01T00:00:00Z", "mode": "unauthenticated", "A_declared": 1, "B_harvested": 1, "C_unique": 1,
+         "drift_ratio": 0.0, "api_calls": 1, "elapsed_s": 1, "gates_ok": True, "gate_reasons": [], "incomplete": [], "oversize": [],
+         "seeds": {"awesome": {"declared": 1, "slices": 1, "github_total": 1}}}
+    monkeypatch.setattr(query, "load", lambda: (S, T, M))
+    monkeypatch.setattr(query, "iter_repos", lambda: iter([]))
+    monkeypatch.setattr(query.sys, "argv", ["query.py", "find", "zzz"])
+    monkeypatch.setattr(query.sys, "stdout", __import__("io").StringIO())
+    monkeypatch.setattr(query, "setup_stdout", lambda: None)                 # StringIO 无 reconfigure → 跳过 UTF-8 重配置
+    assert query.main() == 1                                   # 空结果 → 1
+    monkeypatch.setattr(query.sys, "argv", ["query.py", "map", "zzz"]);  assert query.main() == 1
+    monkeypatch.setattr(query.sys, "argv", ["query.py", "track", "nope"]); assert query.main() == 1
+    monkeypatch.setattr(query.sys, "argv", ["query.py", "track", "agent"]); assert query.main() == 0
+    monkeypatch.setattr(query.sys, "argv", ["query.py", "--json", "track", "agent"]); assert query.main() == 0   # 前置 --json
+    monkeypatch.setattr(query.sys, "argv", ["query.py", "track", "agent", "--top", "0"]); assert query.main() == 1  # --top 守卫
+
+
+def test_query_stats_carries_gate_reasons_and_json_both_positions(monkeypatch):
+    """stats 带 gate_reasons/incomplete（门未过时默认 Markdown 也给出为什么）；--json 放子命令前后都输出同一份合法 JSON。"""
+    import json
+    S, T = dict(S_MINI), {"topics": []}
+    M = {"snapshot": "2026-12-01T00:00:00Z", "mode": "unauthenticated", "A_declared": 2, "B_harvested": 1, "C_unique": 1,
+         "drift_ratio": 0.5, "api_calls": 1, "elapsed_s": 1, "gates_ok": False, "gate_reasons": ["门2: A 2 ≠ B 1"], "incomplete": ["awesome|0-0|x"],
+         "oversize": [], "seeds": {"awesome": {"declared": 1, "slices": 1, "github_total": 1}}}
+    rc, text = _run_cli(monkeypatch, ["query.py", "--json", "stats"], S, T, M)
+    res = json.loads(text)
+    assert rc == 0 and res["gates_ok"] is False and res["gate_reasons"] == ["门2: A 2 ≠ B 1"] and res["incomplete"] == ["awesome|0-0|x"]
+    rc, text2 = _run_cli(monkeypatch, ["query.py", "stats", "--json"], S, T, M)
+    assert rc == 0 and json.loads(text2) == res                           # 后置 --json 与前置等价
+    rc, md_text = _run_cli(monkeypatch, ["query.py", "stats"], S, T, M)
+    assert rc == 0 and "门2: A 2 ≠ B 1" in md_text and "awesome|0-0|x" in md_text
+
+
+def test_query_not_found_errors_are_three_part(monkeypatch):
+    """topic/track 未找到 → 三要素错误消息且保留 suggestions/ids；--top < 1 在 topic/find 同样被守卫。"""
+    import json
+    S, T, M = dict(S_MINI), {"topics": [{"topic": "agent", "repos": 2, "stars": 9, "curated": False, "display_name": None, "description": None, "top": ["a/b"]}]}, {"seeds": {}}
+    rc, text = _run_cli(monkeypatch, ["query.py", "track", "nope", "--json"], S, T, M)
+    res = json.loads(text)
+    assert rc == 1 and all(k in res["error"] for k in ("什么错", "为什么", "怎么修")) and res["ids"] == ["agent", "other"]
+    rc, text = _run_cli(monkeypatch, ["query.py", "topic", "agen", "--json"], S, T, M)
+    res = json.loads(text)
+    assert rc == 1 and "不在 topics.json" in res["error"] and res["suggestions"] == ["agent"]
+    for argv in (["query.py", "topic", "agent", "--top", "0"], ["query.py", "find", "x", "--top", "-1"]):
+        rc, text = _run_cli(monkeypatch, argv + ["--json"], S, T, M)
+        assert rc == 1 and json.loads(text)["error"].startswith("什么错: --top 必须 ≥ 1")
+
+
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-q"]))

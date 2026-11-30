@@ -5,7 +5,8 @@
   python scripts/query.py find "cuda kernel" --top 30 # 名称+描述 正则搜索，按星降序
   python scripts/query.py map 讲透Agent               # 反向：哪些赛道对接该宇宙/路径
   python scripts/query.py stats                       # manifest 三重校验与规模
-exit 0 = 有结果；1 = 无结果/参数错。
+  python scripts/query.py --json stats                # --json 子命令前后均可（根解析器与各子解析器都注册）
+exit 0 = 有结果；1 = 无结果（含 find 零命中 / map 零对接）/参数错。
 """
 from __future__ import annotations
 
@@ -29,9 +30,12 @@ def _find_track(S, key):
 
 
 def cmd_topic(a, S, T, M):
+    if a.top < 1:
+        return {"error": f"什么错: --top 必须 ≥ 1 为什么: 传入 {a.top} 怎么修: 使用正整数"}
     t = next((x for x in T["topics"] if x["topic"] == a.name), None)
     if not t:
-        return {"error": f"topic 不存在: {a.name}", "suggestions": [x["topic"] for x in T["topics"] if a.name in x["topic"]][:10]}
+        return {"error": f"什么错: topic 不存在 为什么: {a.name} 不在 topics.json 怎么修: 从 suggestions 选一个",
+                "suggestions": [x["topic"] for x in T["topics"] if a.name in x["topic"]][:10]}
     rules = classify.load_rules()
     recs = sorted((r for r in iter_repos() if a.name in (r.get("topics") or [])), key=lambda r: -r["stars"])
     tid = classify.resolve_track(recs[0], rules) if recs else None
@@ -43,14 +47,18 @@ def cmd_topic(a, S, T, M):
 
 
 def cmd_track(a, S, T, M):
+    if a.top < 1:
+        return {"error": f"什么错: --top 必须 ≥ 1 为什么: 传入 {a.top} 怎么修: 使用正整数"}
     tid = _find_track(S, a.id)
     if not tid:
-        return {"error": f"赛道不存在: {a.id}", "ids": list(S["tracks"])}
+        return {"error": f"什么错: 赛道不存在 为什么: {a.id} 既不是赛道 id 也不是中文名 怎么修: 从 ids 选一个", "ids": list(S["tracks"])}
     st = S["tracks"][tid]
     return {**st, "top": st["top"][: a.top], "rank": S["track_order"].index(tid) + 1}
 
 
 def cmd_find(a, S, T, M):
+    if a.top < 1:
+        return {"error": f"什么错: --top 必须 ≥ 1 为什么: 传入 {a.top} 怎么修: 使用正整数"}
     try:
         rx = re.compile(a.pattern, re.I)
     except re.error as e:
@@ -75,7 +83,8 @@ def cmd_map(a, S, T, M):
 
 
 def cmd_stats(a, S, T, M):
-    keys = ("snapshot", "mode", "A_declared", "B_harvested", "C_unique", "drift_ratio", "api_calls", "elapsed_s", "gates_ok", "oversize")
+    keys = ("snapshot", "mode", "A_declared", "B_harvested", "C_unique", "drift_ratio", "api_calls", "elapsed_s", "gates_ok",
+            "gate_reasons", "incomplete", "oversize")          # 门未过时带出为什么；incomplete = 漂移 ≥1% 的切片
     return {k: M[k] for k in keys} | {"stats": S["stats"], "seeds": M["seeds"]}
 
 
@@ -114,14 +123,19 @@ def md(res: dict) -> str:
              f"- API {res['api_calls']:,} 次 · {res['elapsed_s']:,}s · oversize {len(res['oversize'])}"]
         L += [f"- 种子 {k}: declared {(v['declared'] or 0):,} · {v['slices']} 片" for k, v in res["seeds"].items()]
         L += [f"- 规模: {res['stats']}"]
+        if res.get("gate_reasons"):
+            L.append("- ❌ 门未过: " + "；".join(res["gate_reasons"]))
+        if res.get("incomplete"):
+            L.append(f"- incomplete 切片 {len(res['incomplete'])} 个: " + ", ".join(res["incomplete"][:10]))
     return "\n".join(L)
 
 
 def main() -> int:
     setup_stdout()
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--json", action="store_true", help="输出 JSON（默认 Markdown）")
+    common.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="输出 JSON（默认 Markdown）")   # SUPPRESS：子解析器否则会以默认值 False 覆盖根解析器已解析的前置 --json（Python 3.14.2 实测）
     ap = argparse.ArgumentParser(prog="query.py", description="GitHub生态索引 查询（只读 data/，零网络）")
+    ap.add_argument("--json", action="store_true", help="输出 JSON（默认 Markdown）；子命令前后均可")   # 根解析器也注册 → `--json stats` 与 `stats --json` 等价
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("topic", parents=[common]); p.add_argument("name"); p.add_argument("--top", type=int, default=10); p.set_defaults(fn=cmd_topic)
     p = sub.add_parser("track", parents=[common]); p.add_argument("id"); p.add_argument("--top", type=int, default=15); p.set_defaults(fn=cmd_track)
@@ -132,7 +146,8 @@ def main() -> int:
     S, T, M = load()
     res = a.fn(a, S, T, M)
     print(json.dumps(res, ensure_ascii=False, indent=1) if a.json else md(res))
-    return 1 if isinstance(res, dict) and "error" in res else 0
+    empty = (res.get("count") == 0) or (res.get("hits") == [])        # find 零命中 / map 零对接 → 按「无结果」exit 1（grep 惯例）
+    return 1 if (isinstance(res, dict) and ("error" in res or empty)) else 0
 
 
 if __name__ == "__main__":
