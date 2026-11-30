@@ -1702,3 +1702,90 @@ EOF
 **1. Spec 覆盖**：§3 分层→Task 2 meta + Task 4 outline；§4 P0→Task 1–2；§5 P1→Task 3–4；§6 P2→Task 5–7；§7 P3→Task 8；§8 P4→Task 9；§9 提交序列→每 Task 末步；§10 六门→Task 2 Step 5（覆盖）、Task 3/7（结构）、Task 8 Step 8 / Task 9 Step 1（链接）、Task 8 6e 诚实填法、Task 8 Step 1（顺序）、Task 8 Step 7–8（幂等）；§11 风险→Task 2 Step 4（超时）、Task 8 Step 1（并行）、Task 6/7 失败处理、Task 7 熔断段、Task 2 `inventory.tsv` 唯一真值。
 **2. 占位扫描**：`[待核]`/`[待查]` 是 Task 2 的工作流标记（Step 5 的 `--check` 会因残留而 exit 1），非设计占位；`<…>` 仅出现在 Task 8 数据派生处且均附取数命令。
 **3. 名称一致**：`build()`/`check()`/`write_tsv()`/`human_size()`（T1）、`validate()`（T3）、`make_outline()`/`chunk_greedy()`/`read_tsv()`（T4）、`render()`（T5）、`build_tables()`/`build_ghosts()`/`splice()`/`read_tsv()`（T8）。`read_tsv` 在 T4 与 T8 各定义一次，语义相同、分属两脚本，不共享。
+
+---
+
+## 延期项登记（终审裁定，2026-12-01）
+
+> 本节是 SDD 账本 `.superpowers/sdd/2026-12-01-workspace全景v2刷新/progress.md` 的 tracked 载体：该目录被 `.superpowers/sdd/.gitignore` 整体忽略（`*`），账本里的裁定与延期 minor 此前只存在于工作树。终审 Important #2 裁定原样迁入本计划文件：H1/H2 为逐字复制（仅去掉行首列表符 `- `，保留「Task N:」标签与原编号）。账本实有 `minor (deferred)` 21 行、`Ruling:` 27 行——终审派发单写 26 条 Ruling，差 1 条为账本 L130 终审自身的「单一修复波」裁定，一并收录。
+
+### H1. 延期 minor（21 条，逐字）
+
+1. Task 1: minor (deferred): #4 write_tsv 不剥 \n\r；check() 空 TSV IndexError / 字段数≠13 不报
+2. Task 1: minor (deferred): #5 meta status 构建时不校验枚举（仅 --check 兜底）
+3. Task 1: minor (deferred): #6 git() 吞掉所有非零退出（safe.directory/坏仓）→ 建议标 kind=git-repo 且 last_commit=-
+4. Task 1: minor (deferred): #7 --check 不拦 [待分类]（T2 派发加 grep 门作控制器级缓解）
+5. Task 1: minor (deferred): #8 --init-meta 键未加引号（当前 74 名无 YAML 不安全项，预防性）
+6. Task 1: minor (deferred): #9 write_text 无 newline= → Windows CRLF
+7. Task 1: minor (deferred): #10 无测试覆盖 墓碑非法/缺fate 中止、冻结派生、dirty、FILE_CAP、init_meta、main()
+8. Task 1: minor (deferred): #11 夹具 commit 未加 -c commit.gpgsign=false（本机干净）
+9. Task 1: minor (deferred): re-review 指出 --check expected 对"名在磁盘且 depth=tombstone"的条目双重计数（范围外，pre-existing）
+10. Task 1: minor (deferred): 测试 decoy 目录 mtime 仍读墙钟（2027-12-26 一天假阴性窗口；可改 datetime(2025,10,27).timestamp()）
+11. Task 2: minor (deferred): meta 节标题与 layer 不符（codegen 在 A 节、analytics/collaboration 在 B 节、9 个空目录在 D 节，均 layer E）
+12. Task 2: minor (deferred): ghosts 对账数 vs 现文件数差异（87→86 等）未在 evidence 列加括注说明
+13. Task 2: minor (deferred): ProgramData note「0 字节 0 文件」实含 1 空子目录
+14. Task 2: minor (deferred): script-tools C→D（已裁定成立）
+15. Task 3: minor (deferred): outline depth_tier 值不校验（"Full" 绕过 strict-missing）；墓碑无卡在 --strict 下不报；key_files 元素不校验（[null] 通过）；测试用 vc.GROUPS 构造卡未钉字面量；空 outline/缺文件 traceback；v1-compat 不校验 tier 枚举（确认正确）
+16. Task 3: minor (deferred): 修复报告引文写 'gbk' 实为 'utf-8'（报告文字，代码正确）；docstring 未提 --only 未知名错误；程序化 validate(only=set()) 仍空洞（无此调用者，CLI 已归一）
+17. Task 4: minor (deferred): D 批未受大仓≤2 约束（chunk_plain；当前 D3 恰 2 大仓合规，可用 chunk_greedy 零成本加固）；无测试断言 tombstone/appendix 命中 v1_cards 不加 refresh；KIND 为恒等映射、未知 kind 裸 KeyError；fields.yaml tier.desc 仍只列 A/B/C（v2 有 D/E）
+18. Task 5: minor (deferred): csdiy.json uncertain 注记"8 篇"实为 7；cache.json 的 code领域 命中用相对路径风格不一致；tombstone.md「状态」vs 账本状态 标签；csdiy.json uncertain 误记分支为 math-universe（haiku 沿用会话起始快照；实际 github-eco-index，reflog 无 checkout）
+19. Task 6+7: minor (deferred): FoLL 卡 2e643ae 标"波6"实为波7 / "三载体"实为 2；rl-v2 日分桶 5/8 写成 6/7、learning/ 标 ? 实为 M、INDEX 7.6KB 实 7054B；essence "13 root 100%" 实 12；fresh 卡 key_files 用绝对路径而 diff 卡用相对路径（风格不一致）
+20. Task 8: minor (deferred): #4 newline="\n" 写路径无测试；#5 §3b 66KB/274 行占全文 58%（可考虑 <details> 折叠或同级文件）；§3a #4 回链数 33 vs 记录 32（工作树又增 1 md，结论不变）
+21. Task 8: minor (deferred): §3b 由简报一次性命令生成而非 build_panorama.py——下次刷新照原命令会再丢 19 格；控制器已把计划里的命令修为 a.get('目标') or a.get('去向','')；根治需把 §3b 迁入脚本（终审裁定）
+
+### H2. 裁定 Ruling（27 条，逐字）
+
+1. Ruling: 不另建 worktree，留在 feature/math-universe 当前工作区 — spec/plan 明确指定该分支，用户多会话协议以该分支为共享车道；每次提交前检查 .git/MERGE_HEAD 与 index.lock — 代价若错：与并行实例的 index.lock 竞争（可重试，非破坏）。
+2. Ruling: 验证器加 --only a,b,c 批内门；T4 预期红灯改为"7 墓碑 + 13 refresh×3"；T5 后预期"仅 13 refresh×3=39 行"；T6/T7 批内用 --only，批组末全量 — 原计划 T4 Step 6 断言"不得出现 refresh 条目"与 T3 验证器 v2 口径矛盾（refresh 卡在刷新前必缺 status/depth_tier）— 代价若错：多一个 CLI 参数，可忽略。
+3. Ruling: 留在 feature/github-eco-index 继续 T2–T9 — 共享工作区被并行会话 checkout 到该分支，4 个会话均已在此提交；它含 main(b77bb377a) + math-universe 超集，spec D5 前置已满足；切分支会掀翻他人未提交改动 — 代价若错：用户日后需一次 ff 合并到 math-universe。
+4. Ruling: 接受实现者的测试夹具修正（7 行，仅夹具位置）— 计划缺陷：夹具把 meta.yaml/out.tsv 放进被盘点根目录，disk_entries() 必报 [meta 缺项]；脚本不动 — 代价若错：无（夹具私有）。
+5. Ruling: 修 Important #1（meta 有、磁盘无 且 depth≠tombstone 被静默丢弃）→ 改为中止并提示改 tombstone；同处加 OBSERVER 守卫与墓碑 layer 校验（Minor #3 顺带，同一行） — spec「死的立碑」为约束权威 — 代价若错：无（更严）。
+6. Ruling: 修 Important #2（非 git 条目用目录自身 mtime，NTFS 下嵌套编辑不更新）→ measure() 顺带返回最新文件 mtime — 约 40 个非 git 条目将被系统性误判冻结，污染 §2 活跃计数 — 代价若错：无（已在 stat）。
+7. Ruling: 确认实现对「冻结(有未提交)」的读法：age>30 且 dirty → 冻结(有未提交)；age≤30 且 dirty → 活跃 + note「⚠有未提交变更」 — 枚举名内嵌"冻结"，spec §4 第三款是其子态 — 代价若错：注记仍进风险表，可接受。
+8. Ruling: 顶层条目数以实时 `ls -1A` 为准——控制器复核：68 含 work4ai / 67 磁盘条目，审查者的 74 为误计；T2 期望 67 + 11 = 78 成立；若执行时磁盘有增减，按 T2 Step 3 规则补 meta 并在提交消息记录差值 — 代价若错：spec 的 67 是快照值，账本如实。
+9. Ruling: 轮 2 同时折入 Minor「--check 期望计数同步 OBSERVER 守卫」（:194 一个 token，同文件同行区）— 修复轮 1 使 build/--check 在该构造配置下不一致，属修复自身引入 — 代价若错：无。
+10. Ruling: essence 从 refresh 改 fresh — 现仓为 2026-10-25 新建（ai/DECISIONS D14），v1 卡描述的是已收编删源的旧仓；T4 将 results/essence.json 移入 results/_v1-archive/（不被 *.json glob、不算孤儿、git 有历史）— 代价若错：少一张 diff 刷新卡，多一张 full 卡（可接受）。
+11. Ruling: script-tools 判 D 成立 — 脚本属工具、产物是外部博客文章汇编非自产笔记，规则「工具→D」— 代价若错：一行 layer。
+12. Ruling: 磁盘漂移立即对账而非延后 — 13 条 E 层转墓碑（9 删→已删除 / 4 移→已迁移 _archive-2026-12/）+ 新增 _archive-2026-12 appendix；账本 55 磁盘 + 24 墓碑 = 79 行；墓碑而非删除以保留"cache/conda.html 去哪了" — 漂移已稳定（最后变动 01:50）— 代价若错：若该车道再动，需再对账一次（脚本会响亮报错）。
+13. Ruling: 修 Important #1（顶层非对象 JSON AttributeError 崩溃→报错行）— 验证器是 T4–T7 的门，崩溃会打断控制器循环；违反硬规则 13 — 代价若错：无。
+14. Ruling: 修 Important #2（非 UTF-8 卡 UnicodeDecodeError 崩溃→并入 JSON 解析失败）— Windows 下 open() 无 encoding 常见 — 代价若错：无。
+15. Ruling: 折入 Minor「--only 未知名报错 + strip」— T6/T7 批内门完整性，一行代码优于流程约束 — 代价若错：无。
+16. Ruling: 接受 F 批 = 12（非预估 10）— 37 新 full 含 19 个 >100MB 大仓，TSV 按层内 −size 排序使大仓连续出现，≤2/批 + 保序 ⇒ F1/F2/F5/F10 为 2 项 LL 批；重排属 spec 变更非 bug — 代价若错：T7 多 2 批。
+17. Ruling: 接受 fields.yaml 两处字面量修正（fate desc 单引号包裹含 [不确定]；末条 rule 双引号包裹含 refresh: true）— 计划 Step 5 文本缺陷，解析后字串与意图字节一致 — 代价若错：无；计划补勘误。
+18. Ruling: T5 墓碑模板 step 2 细化——fate 提示非空且不以 [待查] 开头 ⇒ 直接照抄账本 status/fate（T2 已查实 11 个去向），find 仅作证据补充；提示为空或 [待查] 才由 find 决定 — 否则 agent 会以"find 无命中→去向不明"覆盖已查实的收编去向 — 代价若错：无。
+19. Ruling: T1 墓碑批 24 项分两组派发——11 个原墓碑各 1 agent（含 find 取证 + 读 v1 卡）；13 个 E 层墓碑 1 个 agent 批量从 outline 照抄（无需 find）— 省 12 次派发 — 代价若错：E 层卡无 find 证据（其 fate 本就来自账本）。
+20. Ruling: 修 Important（full.md 加 status 写 "{status}"、depth_tier 写 "full"，同行折入 Minor #3）+ 折入 Minor #4（模板占位符白名单测试，保护 24+ 派发）— 代价若错：无。
+21. Ruling: 墓碑批不等修复（tombstone.md 无该缺陷；文件零交集；提交顺序修复先/批后）— "不并行派发"规则的边界是文件冲突而非并发 — 代价若错：无。
+22. Ruling: T6/T7 卡片 agent 用 sonnet 而非 haiku — diff/full 均为散文驱动判断（"过去 3.5 月什么变了"/"这个仓是什么"），卡片直接进全景；每批一提交为熔断断点 — 代价若错：额度消耗高于 haiku（R10/R11，可断点续跑）。
+23. Ruling: T6/T7 卡片内容抽查合并为 T7 后一次抽样审查（结构门已逐批过；内容质量由抽样而非全量审）— 代价若错：个别卡质量缺陷留待终审。
+24. Ruling: 批内门改为 `validate_cards.py --strict --only <names>`，缺卡即红；F1 待 ai-os 卡落盘后用严格门重验再提交 — 代价若错：无。
+25. Ruling: k8s 卡 scale 勘误（git 跟踪 ≈3.1GB 而非 <10MB；paper2agent agents/ 3.0GB 已提交）交原代理修两行 — 不违约但误导 — 代价若错：无。
+26. Ruling: 修 Important #1（§3b 丢 19 格：4 张 v1 刷新卡用 去向 键而非 目标，简报命令 a.get('目标') 漏掉）+ 折入 Minor #2（§1 墓碑行 4 格/5 列 GFM 错位——主表 24 行）/#3（ghost 表头 名字）/#6（§7 披露 agent-map 层切分差异）/#7（rl 非 git 措辞）— 同文件同区域，一次重生成 — 代价若错：无。
+27. Ruling: 单一修复波（SDD 规则）覆盖：Important #1 android-os 漂移回退 / #2 延期登记入 tracked 计划 / #3 验证器 status 枚举+卡↔outline 交叉校验 / #4 build_panorama 坏卡响亮失败 / #5 D 批 chunk_greedy / #6 仅改 tombstone.md 的 code领域 路径（其余日期旋钮延后）；MUST-FIX 延期项：L120 五处卡勘误、L78 --strict 要求墓碑卡、L46 --check 拦 [待分类]、§3b 标记、根 README 挂链 — 代价若错：README 一行与几处一行 JSON 编辑，均可逆。
+
+### H3. 终审 triage（final-review-findings.md 原表；MUST-FIX 本波全做，CAN-WAIT 转下轮积压）
+
+| 终审项 | 级别 | 处置 | 状态 |
+|---|---|---|---|
+| #1 `results/android-os.json` 工作树漂移（提交后 28 s 有 agent 删了 2 条有效 key_files） | Important | A：`git checkout --` 回退到提交版（10 条 key_files） | ✅ 本波已做 |
+| #2 SDD 账本被 `.superpowers/sdd/.gitignore` 忽略，26 裁定 + 21 延期 minor 无 tracked 载体 | Important | H：本节（H1/H2 逐字迁入） | ✅ 本波已做 |
+| #3 `validate_cards.py` full 卡 status 枚举从不校验；无卡↔outline tier/status 交叉校验 | Important | C.1：`STATUSES` 枚举 + `check_full(card, name, v2, it)` 交叉校验（v1-compat 跳过）+ 2 测 | ✅ 本波已做 |
+| #4 `build_panorama.py:31-34` 坏卡静默吞成 `{}` | Important | E：`[卡损坏] {file}: {e}；修复后重跑或先跑 validate_cards.py` → stderr，`SystemExit`（exit 1）+ 子进程端到端测 | ✅ 本波已做 |
+| #5 D 批用 `chunk_plain` 无 ≤2 大仓上限；refresh 取自运行时 results/ | Important | F：D 批改 `chunk_greedy`（1 token）+ 测；「冻结 v1 卡集合」属设计项 → 下轮 | ✅ 本波已做（代码）/ ⏭ 下轮（冻结 v1 集合） |
+| #6 日期常量无旋钮（`inventory-2026-12.tsv` 硬编码、`created`、`diff.md` 今日/since、tombstone.md 搜 worktree 路径） | Important | J：仅把 tombstone.md 的 find 根改 `{work4ai_root}/code领域`；其余日期旋钮 → 下轮刷新 PR | ✅ 本波已做（J）/ ⏭ 下轮（日期旋钮） |
+| MUST-FIX L120 | MUST | B：五处卡勘误（FoLL 波6→波7、三载体→2 载体；rl-v2 日分桶 6/7→5/8、learning/ `? `→` M`、INDEX 7.6KB→7,054 B；essence 13→12 两处；csdiy 8 篇→7 + 分支误注）；G：§8 待补如实更新 | ✅ 本波已做 |
+| MUST-FIX L78 | MUST | C.2：`--strict` 对 tombstone 缺卡亦报（`if strict:`）+ 测 | ✅ 本波已做 |
+| MUST-FIX L46 | MUST | D：`--check` 拦 `[待分类]`（与 `[待查]` 同条件）+ 测 | ✅ 本波已做 |
+| MUST-FIX §3b 标记 | MUST | G：`<!-- assets:start/end -->` 包住 §3b 表（序言在外）；`build_panorama.S_START/S_END` 常量就位 | ✅ 本波已做（标记）/ ⏭ 下轮（生成器） |
+| MUST-FIX 根 README | MUST | I：根 README 加一行挂全景链接 | ✅ 本波已做 |
+
+**CAN-WAIT → 下轮刷新 PR 积压（原文照录）**
+- §3b 迁入 `build_panorama.py`，含 `{源, 目标|去向}` 归一化；在 `fields.yaml` 定义 `可合并资产` 条目 schema（「目标/去向」与 string-vs-dict 漂移的根因）并校验。
+- `diff.md` 增 `{today}`/`{since}` 占位符；单一 `--month` 旋钮统一日期文件名；`created` 从 TSV 派生。
+- `git()` 区分「无提交」与「git 失败」；`check()` 空 TSV 守卫；`--init-meta` 键加引号；`write_text(newline=)` 用于 TSV/outline；`render_prompt` 未知名 / 缺 outline / 未知 kind 的 rule-13 消息；`fields.yaml` tier.desc 列 A–E；`key_files` 相对路径强制；§3b `<details>` 折叠；dirty→冻结(有未提交)、newline 写路径、`build_ghosts` 的测试；ghosts evidence 「对账时 N」措辞。
+- csdiy.json `8 篇`→`7` 与 `math-universe` 分支误注：原列「若动 csdiy.json 顺带」——**本波已顺带修完**（见 B）。
+- 已解决 / 非问题：meta 节标题（对账时已重分节）；script-tools C→D（已裁定）。
+
+**审查者对 spec 的反馈（存照）**
+- Spec §5「status 枚举合法」曾被一个只查存在性的验证器视为已满足——T3 审查本应把 spec 句子与 `check_full` 对读。（本波 C.1 已补齐枚举校验。）
+- Spec §8 的链接门以一条从未存在的 README 链接为条件；全景的挂载点必须在 spec 里写明。（本波 I 已补挂载。）
