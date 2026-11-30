@@ -1,9 +1,10 @@
-"""由 data/ 确定性渲染 01–04 四份 MD 与 README 统计块。只读 data/，不网络、不计算指标。"""
+"""由 data/ 确定性渲染 01–04 四份 MD 与 README 统计块。只读 data/，不网络、不计算指标；渲染函数均为纯函数，文件 I/O 仅 load_pairs()/main()。"""
 from __future__ import annotations
 
 import csv
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -26,6 +27,11 @@ def nid(name: str) -> str:
     return re.sub(r"\W", "_", name, flags=re.ASCII)
 
 
+def rel(p: str) -> str:
+    """仓库相对路径 → Markdown 链接目标：空格编码为 %20（与仓库 linkcheck 的解码规则一致）。"""
+    return p.replace(" ", "%20")
+
+
 def head(title: str, S: dict) -> str:
     st = S["stats"]
     return (f"# {title}\n\n"
@@ -42,8 +48,12 @@ def repo_table(rows: list[dict]) -> str:
     return "\n".join(out) + "\n"
 
 
+def target_links(targets: list[dict]) -> str:
+    return " · ".join(f"[`{t['path']}`](../{rel(t['path'])})" for t in targets)
+
+
 def targets_line(targets: list[dict]) -> str:
-    return "对接：" + " · ".join(f"[`{t['path']}`](../{t['path']})" for t in targets) + "\n" if targets else ""
+    return ("对接：" + target_links(targets) + "\n") if targets else ""
 
 
 def render_01(S: dict) -> str:
@@ -58,30 +68,30 @@ def render_01(S: dict) -> str:
     return "\n".join(parts)
 
 
-def render_02(S: dict, T: dict) -> str:
+def render_02(S: dict, T: dict, pairs: list[dict]) -> str:
     parts = [head("02 · topic 全景与共现", S)]
     flag = "（不完整：走了 contents API 降级，仅目录名）" if T.get("explore_incomplete") else ""
-    parts.append(f"## 一、策展骨架（github/explore `topics/*/index.md`）：{fmt(T['explore_total'])} 条{flag}；下方为命中本快照的策展 topic\n")
+    curated = [t for t in T["topics"] if t["curated"]][:60]
+    parts.append(f"## 一、策展骨架（github/explore `topics/*/index.md`）：{fmt(T['explore_total'])} 条{flag}；下方为命中本快照的策展 topic（显示 {len(curated)} 条）\n")
     parts.append("| topic | 显示名 | 仓数 | 策展描述 |\n|---|---|---:|---|")
-    parts += [f"| `{t['topic']}` | {esc(t['display_name'])} | {fmt(t['repos'])} | {esc(t['description'])[:80]} |"
-              for t in [t for t in T["topics"] if t["curated"]][:60]]
+    parts += [f"| `{t['topic']}` | {esc(t['display_name'])} | {fmt(t['repos'])} | {esc(t['description'])[:80]} |" for t in curated]
     top = T["topics"][:200]
     parts.append(f"\n## 二、长尾 topic Top {len(top)}（按仓数；✅ = github/explore 策展）\n")
     parts.append("| # | topic | 仓数 | 总星 | 策展 | Top1 仓 |\n|---:|---|---:|---:|:-:|---|")
     parts += [f"| {i} | `{t['topic']}` | {fmt(t['repos'])} | {fmt(t['stars'])} | {'✅' if t['curated'] else ''} | {t['top'][0] if t['top'] else ''} |"
               for i, t in enumerate(top, 1)]
-    with open(DATA / "topic_cooccur.csv", encoding="utf-8") as f:
-        pairs = list(csv.DictReader(f))
     nb: dict[str, list[str]] = {}
     for p in pairs:
-        nb.setdefault(p["topic_a"], []).append(f"`{p['topic_b']}`({p['count']}, J={p['jaccard']})")
-        nb.setdefault(p["topic_b"], []).append(f"`{p['topic_a']}`({p['count']}, J={p['jaccard']})")
-    parts.append(f"\n## 三、共现簇（仓数 ≥20 的 topic 两两共现；每 topic 前 5 邻居，按 count·Jaccard）\n")
+        nb.setdefault(p["topic_a"], []).append(f"`{p['topic_b']}`({fmt(int(p['count']))}, J={p['jaccard']})")
+        nb.setdefault(p["topic_b"], []).append(f"`{p['topic_a']}`({fmt(int(p['count']))}, J={p['jaccard']})")
+    clusters = sorted(nb.items(), key=lambda kv: -len(kv[1]))[:80]
+    parts.append(f"\n## 三、共现簇（仓数 ≥20 的 topic 两两共现；每 topic 前 5 邻居，按 count·Jaccard）（显示 {len(clusters)} 个 topic）\n")
     parts.append("| topic | 前 5 共现邻居 |\n|---|---|")
-    parts += [f"| `{t}` | {' · '.join(v[:5])} |" for t, v in sorted(nb.items(), key=lambda kv: -len(kv[1]))[:80]]
-    parts.append("\n## 四、13 种子交叉表（同时命中两种子的仓数）\n")
+    parts += [f"| `{t}` | {' · '.join(v[:5])} |" for t, v in clusters]
+    overlap = list(S["overlap"].items())[:40]
+    parts.append(f"\n## 四、13 种子交叉表（同时命中两种子的仓数）（显示 {len(overlap)} 对）\n")
     parts.append("| 种子对 | 共同仓数 |\n|---|---:|")
-    parts += [f"| `{k.replace('&', ' ∩ ')}` | {fmt(v)} |" for k, v in list(S["overlap"].items())[:40]]
+    parts += [f"| `{k.replace('&', ' ∩ ')}` | {fmt(v)} |" for k, v in overlap]
     top40 = {t["topic"] for t in top[:40]}
     edges = [p for p in pairs if float(p["jaccard"]) >= 0.25 and p["topic_a"] in top40 and p["topic_b"] in top40]
     parts.append(f"\n## 五、Top 40 topic 共现图（mermaid，边 Jaccard ≥ 0.25，{len(edges)} 条）\n")
@@ -95,7 +105,7 @@ def render_03(S: dict) -> str:
              "## 一、赛道覆盖热力表\n", "| 赛道 | 仓数 | 总星 | 状态 | 对接目标 |\n|---|---:|---:|:-:|---|"]
     for tid in S["track_order"]:
         st = S["tracks"][tid]
-        tg = " · ".join(f"[`{t['path']}`](../{t['path']})" for t in st["targets"]) or "—"
+        tg = target_links(st["targets"]) or "—"
         parts.append(f"| {st['name']} `{tid}` | {fmt(st['count'])} | {fmt(st['stars_total'])} | {st['status']} | {tg} |")
     parts.append("\n## 二、缺口清单 Top 30（❌ 赛道，按仓数 × 总星）\n")
     gaps = [t for t in S["gaps"] if t != "other"][:30]
@@ -111,7 +121,7 @@ def render_03(S: dict) -> str:
 def render_04(S: dict) -> str:
     parts = [head("04 · 角色学习路径", S),
              "按角色分流：每角色 3–5 个赛道 × 每赛道 Top 5 列表 + 对接篇目 + 3 条能力检查点（角色定义见 `universe_map.yaml` 的 `roles:`）。",
-             f"回写 [`前沿与媒体/00-角色 × 专题推荐矩阵`](../前沿与媒体/00-角色%20×%20专题推荐矩阵.md)。\n"]
+             f"回写 [`前沿与媒体/00-角色 × 专题推荐矩阵`](../{rel('前沿与媒体/00-角色 × 专题推荐矩阵.md')})。\n"]
     for role in S["roles"]:
         parts.append(f"## {role['name']} `{role['id']}`\n")
         parts.append("**能力检查点**：" + "；".join(role["checkpoints"]) + "\n")
@@ -124,25 +134,35 @@ def render_04(S: dict) -> str:
 
 def readme_block(S: dict) -> str:
     st = S["stats"]
+    cnt = Counter(t["status"] for t in S["tracks"].values())
     return (f"<!-- STATS:START -->\n"
             f"> **数据快照 {S['snapshot'][:10]}**（{S['mode']} · API {fmt(S['api_calls'])} 次）：{fmt(st['repos'])} 仓去重入库——"
             f"清单型 8 种子全量 + 主题型 5 种子 Top-150；{fmt(st['topics'])} 个 topic（策展 {fmt(st['curated_topics'])}）；"
             f"**三重校验** A 声称 {fmt(S['A'])} = B 抓取 {fmt(S['B'])}（漂移 {S['drift_ratio']:.3%}）· C 唯一 {fmt(S['C'])}（跨种子重叠为预期，见 02 §四）。"
-            f"对接 {sum(1 for t in S['tracks'].values() if t['status'] == '✅')} ✅ / "
-            f"{sum(1 for t in S['tracks'].values() if t['status'] == '🟡')} 🟡 / {sum(1 for t in S['tracks'].values() if t['status'] == '❌')} ❌，"
+            f"对接 {cnt['✅']} ✅ / "
+            f"{cnt['🟡']} 🟡 / {cnt['❌']} ❌，"
             f"缺口清单见 [03](03-对接矩阵.md)。\n<!-- STATS:END -->")
+
+
+def load_pairs() -> list[dict]:
+    """唯一的 data/ 读取点（仅 main 调用）：共现对 CSV → list[dict]，供 render_02 以纯函数消费。"""
+    with open(DATA / "topic_cooccur.csv", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
 
 
 def main() -> int:
     setup_stdout()
     S = read_json(DATA / "index_summary.json")
     T = read_json(DATA / "topics.json")
-    for name, text in [("01-awesome赛道全景.md", render_01(S)), ("02-topic全景与共现.md", render_02(S, T)),
+    for name, text in [("01-awesome赛道全景.md", render_01(S)), ("02-topic全景与共现.md", render_02(S, T, load_pairs())),
                        ("03-对接矩阵.md", render_03(S)), ("04-角色学习路径.md", render_04(S))]:
         (BASE / name).write_text(text, encoding="utf-8")
         log(f"写入 {name} ({len(text):,} chars)")
     readme = BASE / "README.md"
     txt = readme.read_text(encoding="utf-8")
+    if "<!-- STATS:START -->" not in txt or "<!-- STATS:END -->" not in txt:    # 直接查标记，而不是比较替换前后（幂等重跑会误报）
+        log("什么错: README 缺少 STATS 标记 为什么: <!-- STATS:START/END --> 不存在 怎么修: 恢复标记后重跑")
+        return 1
     new = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->", lambda m: readme_block(S), txt, count=1, flags=re.S)
     readme.write_text(new, encoding="utf-8")
     log("README 统计块已回填")

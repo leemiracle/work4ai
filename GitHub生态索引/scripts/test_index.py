@@ -348,6 +348,14 @@ S_MINI = {"snapshot": "2026-12-01T00:00:00Z", "mode": "unauthenticated", "A": 10
                                  "top5": [{"full_name": "a/b", "stars": 5, "html_url": "https://github.com/a/b", "pushed_at": "2026-01-01", "description": "d"}]}]}]}
 
 
+T_MINI = {"explore_total": 1200, "topics": [
+    {"topic": "agent", "curated": True, "display_name": "Agent", "description": "d", "repos": 50, "stars": 999, "top": ["a/b"]},
+    {"topic": "pytorch", "curated": False, "display_name": None, "description": None, "repos": 30, "stars": 500, "top": ["a/c"]},
+    {"topic": "llm", "curated": False, "display_name": None, "description": None, "repos": 20, "stars": 100, "top": []}]}
+PAIRS_MINI = [{"topic_a": "agent", "topic_b": "pytorch", "count": "1200", "jaccard": "0.3100"},
+              {"topic_a": "agent", "topic_b": "llm", "count": "900", "jaccard": "0.1000"}]    # 仅第 1 对 J≥0.25 → mermaid 边
+
+
 def test_render_head_has_triple_check_and_escapes_pipes():
     h = render_docs.head("01 · x", S_MINI)
     assert "A 声称 100 = B 抓取 100" in h and "C 去重唯一 80" in h
@@ -358,8 +366,36 @@ def test_render_head_has_triple_check_and_escapes_pipes():
 def test_render_all_docs_nonempty_and_links_relative():
     for text in (render_docs.render_01(S_MINI), render_docs.render_03(S_MINI), render_docs.render_04(S_MINI)):
         assert text.startswith("# 0") and "../讲透Agent)" in text
+    assert "d\\|e" in render_docs.render_01(S_MINI)                       # 渲染结果里竖线必须已转义（不只是 esc 纯函数）
     assert "缺口清单" in render_docs.render_03(S_MINI) and "—（尚无 awesome 赛道对接）" in render_docs.render_03(S_MINI)
+    assert "（无缺口）" in render_docs.render_03(S_MINI)                   # gaps=["other"] 被排除 → 显示"无缺口"
     assert "## 角色 `r`" in render_docs.render_04(S_MINI) and "c1；c2；c3" in render_docs.render_04(S_MINI)
+
+
+def test_target_links_percent_encode_spaces_so_links_are_not_dead():
+    """对接目标含空格（universe_map 的 前沿与媒体/15-AI for Science 专题.md 等）→ 链接目标必须 %20，否则 CommonMark 当纯文本。"""
+    assert render_docs.rel("前沿与媒体/15-AI for Science 专题.md") == "前沿与媒体/15-AI%20for%20Science%20专题.md"
+    S_SP = {**S_MINI, "tracks": {**S_MINI["tracks"], "agent": {**S_MINI["tracks"]["agent"],
+                                "targets": [{"path": "前沿与媒体/15-AI for Science 专题.md", "level": "topic"}]}}}
+    assert "(../前沿与媒体/15-AI%20for%20Science%20专题.md)" in render_docs.render_01(S_SP)   # targets_line
+    assert "(../前沿与媒体/15-AI%20for%20Science%20专题.md)" in render_docs.render_03(S_SP)   # 热力表单元格
+    assert "(../前沿与媒体/00-角色%20×%20专题推荐矩阵.md)" in render_docs.render_04(S_MINI)  # 静态链接也走 rel()
+
+
+def test_render_02_is_pure_with_pairs_param_and_mermaid_edges_filtered_by_jaccard():
+    text = render_docs.render_02(S_MINI, T_MINI, PAIRS_MINI)            # 纯函数：pairs 由调用方注入，函数内无文件 I/O
+    assert text.startswith("# 02") and "| `agent` | Agent | 50 | d |" in text and "（显示 1 条）" in text
+    assert "## 三、共现簇" in text and "| `agent` | `pytorch`(1,200, J=0.3100) · `llm`(900, J=0.1000) |" in text   # 共现簇表 + fmt 计数
+    assert "（显示 3 个 topic）" in text and "（显示 1 对）" in text       # 截断计数标注
+    assert "## 五、Top 40 topic 共现图" in text and render_docs.FENCE + "mermaid\ngraph LR" in text
+    assert "agent[agent] --- pytorch[pytorch]" in text and "llm[llm]" not in text   # 仅 J≥0.25 的对成为 mermaid 边
+
+
+def test_readme_block_has_triple_check_and_status_counts():
+    blk = render_docs.readme_block(S_MINI)
+    assert blk.startswith("<!-- STATS:START -->\n") and blk.endswith("<!-- STATS:END -->")
+    assert "三重校验" in blk and "A 声称 100 = B 抓取 100" in blk
+    assert "对接 1 ✅ / 0 🟡 / 1 ❌" in blk                                    # Counter 计数：agent ✅ / other ❌
 
 
 def test_query_find_track_by_id_or_name():
