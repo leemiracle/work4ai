@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import gzip
+import http.client
 import json
 import os
 import sys
@@ -84,7 +85,7 @@ def interval() -> float:
 def api_get(path_or_url: str, params: dict | None = None, max_retry: int = 3) -> dict:
     """GET JSON。一级限速睡到 Reset；429 尊重 Retry-After；二级限速指数退避；422 快速失败；超时/5xx 重试。
 
-    每条异常消息按「什么错 / 为什么 / 怎么修」三要素组织。
+    每条异常消息按「什么错 / 为什么 / 怎么修」三要素组织；非限速 403 与其余 4xx 不重试、立即三要素报错。
     """
     url = path_or_url if path_or_url.startswith("http") else API + path_or_url
     if params:
@@ -95,37 +96,84 @@ def api_get(path_or_url: str, params: dict | None = None, max_retry: int = 3) ->
         try:
             CALLS["n"] += 1
             with urllib.request.urlopen(req, timeout=40) as r:
-                return json.loads(r.read().decode("utf-8"))
+                raw = r.read()
+            try:
+                return json.loads(raw.decode("utf-8"))
+            except ValueError as e:  # JSONDecodeError / UnicodeDecodeError：2xx 但非 JSON
+                raise RuntimeError(
+                    f"什么错: 响应非 JSON 为什么: 服务端返回异常页/截断 url={url} ({e}) 怎么修: 重试"
+                ) from e
         except urllib.error.HTTPError as e:
+            # 错误体只能读一次：先取出 GitHub 的 message（非 JSON 则取原始片段），各分支复用
+            try:
+                body = e.read().decode("utf-8", errors="replace").strip()
+            except Exception:
+                body = ""
+            try:
+                parsed = json.loads(body)
+            except ValueError:
+                parsed = None
+            gh_msg = parsed["message"] if isinstance(parsed, dict) and isinstance(parsed.get("message"), str) else body[:160]
+            why = gh_msg or e.reason
             if e.code == 422:
                 raise QueryInvalid(
-                    f"什么错: 查询被拒绝(422) 为什么: 语法或范围非法 url={url} 怎么修: 检查切片生成逻辑"
+                    f"什么错: 查询被拒绝(422) 为什么: 语法或范围非法 ({body[:160] or e.reason}) url={url} 怎么修: 检查切片生成逻辑"
                 ) from None
-            if e.code in (403, 429):
-                remaining = e.headers.get("X-RateLimit-Remaining")
-                reset = e.headers.get("X-RateLimit-Reset")
-                retry_after = e.headers.get("Retry-After")
+            remaining = e.headers.get("X-RateLimit-Remaining")
+            reset = e.headers.get("X-RateLimit-Reset")
+            retry_after = e.headers.get("Retry-After")
+            # 429 恒为限速；403 仅当 GitHub 明说 rate limit（含 secondary）或带 Retry-After 才按限速处理，
+            # 其余 403（token 权限/SAML/资源禁访）立即报错，不再误判为配额耗尽
+            rate_limited = e.code == 429 or "rate limit" in gh_msg.lower() or retry_after is not None
+            if e.code in (403, 429) and rate_limited:
+                wait: int | None = None
                 if retry_after:
-                    wait = int(retry_after)
-                elif remaining == "0" and reset:
-                    wait = max(int(reset) - int(time.time()), 1) + 1
-                else:
+                    try:
+                        wait = int(retry_after)
+                    except ValueError:
+                        log(f"Retry-After 头非整数: {retry_after!r} → 改用指数退避")
+                if wait is None and remaining == "0" and reset:
+                    try:
+                        wait = max(int(reset) - int(time.time()), 1) + 1
+                    except ValueError:
+                        log(f"X-RateLimit-Reset 头非整数: {reset!r} → 改用指数退避")
+                if wait is None:
                     wait = backoff
                     backoff *= 2
-                log(f"限速(HTTP {e.code}): remaining={remaining} reset={reset} → 等待 {wait}s 后重试 (第{attempt}次)")
+                last = attempt == max_retry
+                log(f"限速(HTTP {e.code}): remaining={remaining} reset={reset} (第{attempt}次)"
+                    + ("" if last else f" → 等待 {wait}s 后重试"))
                 if wait > 900:
                     raise RateLimited(
                         f"什么错: 限速耗尽 为什么: 需 {wait}s 才重置, 超过单次等待上限 怎么修: 稍后重跑(断点续传)或设置 GITHUB_TOKEN"
                     )
+                if last:
+                    break  # 末次不再空睡，出循环交由末尾统一报错
                 time.sleep(wait)
                 continue
+            if e.code == 403:
+                raise RuntimeError(
+                    f"什么错: 访问被拒(403) 为什么: {why} url={url} "
+                    f"怎么修: 非配额问题——检查 GITHUB_TOKEN/GH_TOKEN 权限范围/SAML 授权或对目标的访问权"
+                ) from e
             if 500 <= e.code < 600:
-                log(f"服务端错误 {e.code} (第{attempt}次), 30s 后重试")
+                log(f"服务端错误 {e.code} (第{attempt}次): {why}" + ("" if attempt == max_retry else ", 30s 后重试"))
+                if attempt == max_retry:
+                    break
                 time.sleep(30)
                 continue
-            raise
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
-            log(f"网络错误: {e} (第{attempt}次), 退避后重试")
+            hint = {
+                401: "检查 GITHUB_TOKEN/GH_TOKEN 是否过期或无权限，或 unset 后以未认证模式重跑",
+                404: "目标不存在（仓库已删/改名或路径写错），核对 seeds.yaml/查询路径",
+                451: "仓库因 DMCA 被封，跳过该目标",
+            }.get(e.code, "查看 message 后重试或调整查询")
+            raise RuntimeError(
+                f"什么错: HTTP {e.code} 为什么: {why} url={url} 怎么修: {hint}"
+            ) from e
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
+            log(f"网络错误: {e} (第{attempt}次)" + ("" if attempt == max_retry else ", 退避后重试"))
+            if attempt == max_retry:
+                break
             time.sleep(10 * attempt)
     raise RuntimeError(
         f"什么错: 请求失败 {max_retry} 次 为什么: 网络/限速持续异常 url={url} 怎么修: 稍后续传或设置 GITHUB_TOKEN"
