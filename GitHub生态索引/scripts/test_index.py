@@ -12,6 +12,7 @@ import fetch_explore  # noqa: E402
 import fetch_awesome  # noqa: E402
 import classify  # noqa: E402
 import build_index  # noqa: E402
+import render_docs  # noqa: E402
 
 
 def test_seeds_yaml_shape():
@@ -327,6 +328,37 @@ def test_reverse_table_matches_path_segment():
              "agent": {"count": 2, "targets": [{"path": "讲透Agent", "level": "deep"}, {"path": "前沿与媒体/08-x.md", "level": "topic"}]}}
     rev = build_index.reverse_table(stats, ["讲透PyTorch", "讲透Agent", "讲透法学"])
     assert rev == {"讲透PyTorch": ["dl-framework"], "讲透Agent": ["agent"], "讲透法学": []}
+
+
+S_MINI = {"snapshot": "2026-12-01T00:00:00Z", "mode": "unauthenticated", "A": 100, "B": 100, "C": 80,
+          "drift_ratio": 0.0, "api_calls": 12, "overlap": {"awesome&awesome-list": 60},
+          "stats": {"repos": 80, "lists": 70, "subject_only": 10, "topics": 9, "curated_topics": 3,
+                    "cooccur_pairs": 2, "explore_topics": 1200},
+          "track_order": ["agent", "other"], "gaps": ["other"],
+          "tracks": {"agent": {"id": "agent", "name": "AI Agent 与编排", "count": 50, "lists": 45, "stars_total": 999,
+                               "active_1y": 40, "status": "✅", "targets": [{"path": "讲透Agent", "level": "deep"}],
+                               "top": [{"full_name": "a/b", "stars": 5, "html_url": "https://github.com/a/b", "pushed_at": "2026-01-01", "description": "d|e"}]},
+                     "other": {"id": "other", "name": "其他/待归类", "count": 30, "lists": 25, "stars_total": 1, "active_1y": 1,
+                               "status": "❌", "targets": [], "top": []}},
+          "universes": {"讲透Agent": ["agent"], "讲透法学": []},
+          "roles": [{"id": "r", "name": "角色", "checkpoints": ["c1", "c2", "c3"],
+                     "tracks": [{"id": "agent", "name": "AI Agent 与编排", "count": 50, "status": "✅",
+                                 "targets": [{"path": "讲透Agent", "level": "deep"}],
+                                 "top5": [{"full_name": "a/b", "stars": 5, "html_url": "https://github.com/a/b", "pushed_at": "2026-01-01", "description": "d"}]}]}]}
+
+
+def test_render_head_has_triple_check_and_escapes_pipes():
+    h = render_docs.head("01 · x", S_MINI)
+    assert "A 声称 100 = B 抓取 100" in h and "C 去重唯一 80" in h
+    assert render_docs.esc("d|e") == "d\\|e"                       # 表格单元格里的竖线必须转义
+    assert render_docs.nid("c++") == "c__" and render_docs.nid("machine-learning") == "machine_learning"
+
+
+def test_render_all_docs_nonempty_and_links_relative():
+    for text in (render_docs.render_01(S_MINI), render_docs.render_03(S_MINI), render_docs.render_04(S_MINI)):
+        assert text.startswith("# 0") and "../讲透Agent)" in text
+    assert "缺口清单" in render_docs.render_03(S_MINI) and "—（尚无 awesome 赛道对接）" in render_docs.render_03(S_MINI)
+    assert "## 角色 `r`" in render_docs.render_04(S_MINI) and "c1；c2；c3" in render_docs.render_04(S_MINI)
 
 
 if __name__ == "__main__":
