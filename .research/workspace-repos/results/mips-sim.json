@@ -3,8 +3,11 @@
     "name": "mips-sim",
     "tier": "C",
     "kind": "git-repo",
-    "scale": "工作树约 5.7MB / 约 560 个文件（不含 MARS jar）；git 仅跟踪 101 个文件——Perspectives、Capstone、GPU_MODE_* 等 v1.0 核心增量全部未提交；7 个 commit 全部集中在 2026-07-04 单日，最后提交 2026-07-04（工作树存在 2026-07-05/06 的未入库产物，如 AUDIT_REPORT.md 标注 2026-07-06）",
-    "一句话本质": "以 MIPS 为线索横跨 MARS→qemu-user→TCG→gem5→qemu-system→KVM→Unicorn→Renode 八级工具栈的自建学习宇宙——表面是实验仓，实质是『63 章自著 CPU 教材 + 100 结构化视角 + 可跑工程』三位一体的体系结构知识工厂，且其方法论模板已被复制到 ai-llm-lab 姊妹项目。"
+    "scale": "工作树（不含 .git）4.5MB / 379 文件（含 00-mars/lib/Mars4_5.jar 1.74MB，剔 jar 约 2.9MB）；含 .git 为 7.0MB / 560 文件——v1/inventory 的『5.7MB / 约 560 文件（不含 MARS jar）』实为含 .git 181 文件的计数且含 jar，今日更正。git 仅跟踪 101 文件、7 个 commit 全在 2026-07-04 单日（末次 21a9539b），无 remote（分支 main）；今日 git status --porcelain 53 行 = 7 个已跟踪文件有修改（.gitignore/AGENTS.md/Makefile/README.md + cpu-book ch25/ch31/ch32）+ 46 条未跟踪条目（展开目录为 277 文件），即 378 个非忽略文件中 284 个（约 3/4，v1 估『约 2/3』）未提交——Perspectives(114 md)/Capstone/GPU_MODE_*/Part V-VIII/项目宪法.md/战略锚点.md 等 v1.0-v2.5 核心增量全部未入库；工作树最新 mtime 2026-07-06（scripts/verify_concepts/、AUDIT_REPORT.md），此后至 2026-12-01 零改动",
+    "一句话本质": "以 MIPS 为线索横跨 MARS→qemu-user→TCG→gem5→qemu-system→KVM→Unicorn→Renode 八级工具栈的自建学习宇宙——表面是实验仓，实质是『63 章自著 CPU 教材 + 100 结构化视角 + 可跑工程』三位一体的体系结构知识工厂，且其方法论模板已被复制到 ai-llm-lab 姊妹项目。",
+    "status": "冻结(有未提交)",
+    "depth_tier": "full",
+    "fate": ""
   },
   "目录结构与知识形态": {
     "顶层组织": [
@@ -21,11 +24,26 @@
   },
   "核心资产": {
     "资产Top5": [
-      { "路径": "docs/cpu-book/", "价值": "63 章《多周期CPU全栈解析》自著教材：Part I-IV 完整版（每章 300-1000 行），Part V-VIII 深度大纲版，共 22,297 行（AUDIT_REPORT.md:19），ch32『CPU=FSM+Datapath』皇冠章达 1051 行含可综合 Verilog" },
-      { "路径": "Perspectives/", "价值": "100 视角 × 13 类思维库：单篇即源码级深写（如 A02 QEMU/TCG 架构师 359 行），带『MIPS 栈特异性测试』护城河标准（Views.md:13）" },
-      { "路径": "02-tcg/notes/01-04 四篇", "价值": "TCG 源码阅读笔记（decode/TB/IR/JIT）：带真实 qemu -d op trace、memop 编码、helper 机制、与 LLVM IR/MLIR 三方对比——DBT 原理的中文最佳实践笔记" },
-      { "路径": "GPU_MODE_INDEX.md + GPU_MODE_CROSSWALK.md", "价值": "把 gpu-mode/lectures（6.3k stars、50+ 讲座）逐讲映射到本项目视角/章节/W 模块——现成的『CPU 视角看 GPU』交叉索引表" },
-      { "路径": "06-unicorn/examples/（8 个示例 + mips_asm.py）", "价值": "可立即运行的 DBI 实验：syscall 仿真/shellcode 解码/crackme 暴力破解/fuzz harness，仅需 Python" }
+      {
+        "路径": "docs/cpu-book/",
+        "价值": "63 章《多周期CPU全栈解析》自著教材：Part I-IV 完整版（每章 300-1000 行），Part V-VIII 深度大纲版，共 22,297 行（AUDIT_REPORT.md:19），ch32『CPU=FSM+Datapath』皇冠章达 1051 行含可综合 Verilog"
+      },
+      {
+        "路径": "Perspectives/",
+        "价值": "100 视角 × 13 类思维库：单篇即源码级深写（如 A02 QEMU/TCG 架构师 359 行），带『MIPS 栈特异性测试』护城河标准（Views.md:13）"
+      },
+      {
+        "路径": "02-tcg/notes/01-04 四篇",
+        "价值": "TCG 源码阅读笔记（decode/TB/IR/JIT）：带真实 qemu -d op trace、memop 编码、helper 机制、与 LLVM IR/MLIR 三方对比——DBT 原理的中文最佳实践笔记"
+      },
+      {
+        "路径": "GPU_MODE_INDEX.md + GPU_MODE_CROSSWALK.md",
+        "价值": "把 gpu-mode/lectures（6.3k stars、50+ 讲座）逐讲映射到本项目视角/章节/W 模块——现成的『CPU 视角看 GPU』交叉索引表"
+      },
+      {
+        "路径": "06-unicorn/examples/（8 个示例 + mips_asm.py）",
+        "价值": "可立即运行的 DBI 实验：syscall 仿真/shellcode 解码/crackme 暴力破解/fuzz harness，仅需 Python"
+      }
     ],
     "亮点发现": [
       "KNOWLEDGE_COVERAGE.md：57 子维度覆盖度矩阵，诚实标注 B6 FPU/B7 SIMD MSA『❌ 0% 完全缺失』等缺口——自建知识库的自我审计范式",
@@ -39,16 +57,28 @@
     "语言栈": "MIPS 汇编（9 个 .asm）/C 与 ASM（qemu-user 示例）/Python（Unicorn 8 示例、gem5 配置 mips_simple.py、Capstone 3 项目、cpu-book 配套演示）/Bash+Make（顶层自动化）；无重框架，全轻量可跑",
     "架构模式": "三层架构：工具层（W0-W7 按解释器→DBT→时序仿真→硬件虚拟化→DBI→SoC 仿真的抽象层级递进，模块依赖图见 README.md:94-113）／知识层（cpu-book 教材 × Perspectives 视角正交矩阵）／元层（KNOWLEDGE_COVERAGE 覆盖矩阵 + AUDIT_REPORT 自审 + GPU_MODE 交叉索引）；每个 W 模块自含 README+Makefile+示例",
     "关键机制": [
-      { "机制": "TCG 五件套讲解落到真实源码", "证据": "Perspectives/A_Technical/02_QEMU_TCG_Architect.md:48-50 给出 TB Cache→decoder→TCG IR→JIT→Chaining 全流水线及源码入口（accel/tcg/cpu-exec.c 的 cpu_exec()、target/mips/translate.c）" },
-      { "机制": "TCG IR vs LLVM IR vs MLIR 三方对比", "证据": "02-tcg/notes/03_ir.md:75-80 抽象层级/寿命/寄存器模型对比表；:44-57 memop 位编码与 qemu_ld 映射" },
-      { "机制": "『CPU = FSM + Datapath』控制论章节", "证据": "docs/cpu-book/part4-multi-cycle/ch32-cpu-is-fsm.md（1051 行）：从 Ch31 黑盒悬念推导到完整 FSM 控制器 Verilog，五问法结构" },
-      { "机制": "gem5 Cache 敏感性实验闭环", "证据": "03-gem5/configs/mips_simple.py + cache_sweep.sh + plot.py + benchmarks/matmul.c：配置→扫描→可视化的最小完整实验管线" }
+      {
+        "机制": "TCG 五件套讲解落到真实源码",
+        "证据": "Perspectives/A_Technical/02_QEMU_TCG_Architect.md:48-50 给出 TB Cache→decoder→TCG IR→JIT→Chaining 全流水线及源码入口（accel/tcg/cpu-exec.c 的 cpu_exec()、target/mips/translate.c）"
+      },
+      {
+        "机制": "TCG IR vs LLVM IR vs MLIR 三方对比",
+        "证据": "02-tcg/notes/03_ir.md:75-80 抽象层级/寿命/寄存器模型对比表；:44-57 memop 位编码与 qemu_ld 映射"
+      },
+      {
+        "机制": "『CPU = FSM + Datapath』控制论章节",
+        "证据": "docs/cpu-book/part4-multi-cycle/ch32-cpu-is-fsm.md（1051 行）：从 Ch31 黑盒悬念推导到完整 FSM 控制器 Verilog，五问法结构"
+      },
+      {
+        "机制": "gem5 Cache 敏感性实验闭环",
+        "证据": "03-gem5/configs/mips_simple.py + cache_sweep.sh + plot.py + benchmarks/matmul.c：配置→扫描→可视化的最小完整实验管线"
+      }
     ],
     "工程质量": "无 CI；但 AUDIT_REPORT.md 记录自动化审计（断链检查、15/15 实测脚本跑通、4/4 Capstone 跑通）并全部修复；Makefile 顶层自动化（verify/book/perspectives 等 target）；文档密度极高（19 个顶层横切 md）。瑕疵：根目录存在 GBK 乱码文件名 md 与 3 个 0 字节疑似 shell 误建文件；git 版本管理半途——约 2/3 高价值内容（Perspectives/Capstone/GPU_MODE_*）未提交"
   },
   "活跃度与质量": {
-    "迭代节奏": "7 个 commit 全部在 2026-07-04 单日（initial import + cpu-book 六连击）；但工作树存在 07-05（GPU_MODE_INDEX 更新日期）、07-06（AUDIT_REPORT）产物，说明此后的演进完全游离在 git 之外；当前无 remote",
-    "完成度": "内容完成度高：自称 v1.0→v2.5，cpu-book 63 章齐、视角扩到 100、审计三场景（教材/工程师/研究员）全过；但工程管理未收尾（未提交+无远端+宣传口径滞后），处于『内容完成、版本静止』状态"
+    "迭代节奏": "7 个 commit 全部在 2026-07-04 单日（initial import + cpu-book 六连击，末次 21a9539b）；工作树最新产物 2026-07-06（AUDIT_REPORT.md、scripts/verify_concepts/、Part VI-VIII 章节），此后至今 2026-12-01 近 5 个月零 commit、零文件改动——git log --since=2026-08-15 为空，确认自 v1 调研（2026-08-15）以来完全静止；未提交量今日核实为 porcelain 53 行（7 M + 46 ??，展开 277 文件），.gitignore 的修改仅为追加忽略 14 个『v1.0 误创建的空目录』（这些目录现已不存在）；当前无 remote、分支 main",
+    "完成度": "内容完成度高：自称 v1.0→v2.5，cpu-book 63 章齐（今日复核 ch01-58 + ch15_5/15_6/42_5/55_5/55_7 五个子章 = 63，与 AUDIT_REPORT §1 口径一致）、Perspectives 114 md/13 类目录、审计三场景（教材/工程师/研究员）全过；但工程管理仍未收尾（今日核实 277 文件未跟踪 + 7 文件修改、无远端、README/Makefile 宣传口径滞后），处于『内容完成、版本静止』状态，且自 v1 调研以来无任何推进。v1 存疑项已解决：根目录『GBK 乱码 md』实为两份正常中文命名文档——战略锚点.md（10,267B，『MIPS 仿真栈核心事实权威定义区』，收敛 61 视角反复铺陈的核心事实）与 项目宪法.md（12,398B，2026-07-05 制定的『最高决策文档 / 多视角改造与写作规范 v1.0』），乱码系 v1 调研时控制台编码显示问题而非文件损坏；3 个 0 字节文件的文件名为 Perspectives 导语片段（『**核心命题**：同一套』『每个视角都是一种**可复用的思维工具**——有』『用**不同的眼睛**看，会看到完全不同的东西。本目录收集』），确认为含 > 的散文被 shell 当作命令执行的误建产物，无内容、可弃"
   },
   "与work4ai关系": {
     "重叠度": "中。与『讲透GPU与系统级』高度互补：GPU_MODE_INDEX/CROSSWALK 已预制 gpu-mode 讲座↔cpu-book Ch49-52↔B06 视角的 CPU→GPU 交叉表；与 top-cs-projects 重叠（W0-W7 全部是讲透级学习项目）；与视角库系列同构（100 视角的『专家+异质透镜』打法与 work4ai 视角方法论一致，且护城河测试标准更严格）；ai-llm-lab 子项目与讲透LLM/讲透AI系统 部分重叠",
@@ -70,14 +100,19 @@
       "C:\\workspace\\mips-sim\\GPU_MODE_INDEX.md",
       "C:\\workspace\\mips-sim\\AUDIT_REPORT.md",
       "C:\\workspace\\mips-sim\\KNOWLEDGE_COVERAGE.md",
-      "C:\\workspace\\mips-sim\\Views.md"
+      "C:\\workspace\\mips-sim\\Views.md",
+      "C:\\workspace\\mips-sim\\项目宪法.md",
+      "C:\\workspace\\mips-sim\\战略锚点.md",
+      "C:\\workspace\\mips-sim\\Makefile",
+      "C:\\workspace\\mips-sim\\docs\\cpu-book\\part5-pipeline\\ch33-pipeline-idea.md",
+      "C:\\workspace\\mips-sim\\.gitignore"
     ]
   },
   "uncertain": [
-    "视角数量口径不一：README/Makefile help 称 61 视角 7 类（v1.0），Perspectives 实测 100 视角 13 类（A-M），AUDIT_REPORT 提及 perspectives target 更新为 100 视角——项目内多处宣传文案未同步",
-    "根目录 GBK 乱码命名 md（约 10KB/12KB 两个）与 3 个 0 字节乱码文件的确切原名与用途（疑似视角相关草稿与 shell 重定向误建）[不确定]",
-    "ai-llm-lab/ 是有意收纳的子模块还是误放（无 git 记录、无说明文档佐证）[不确定]",
-    "AUDIT_REPORT 自称『15/15 脚本跑通、4/4 Capstone 跑通』为自报告，本次调研未复跑验证 [不确定]",
-    "大量 v1.0 增量未 git 提交的原因（刻意搁置还是遗忘）未知 [不确定]"
+    "视角数量口径不一：README.md:7/:62 与 Makefile:7 称 61 视角 7 类（v1.0），而 Makefile:18/:103 与 AUDIT_REPORT 称 100 视角，Perspectives 实测 100 视角 13 类（A-M，114 md）；战略锚点.md（2026-07-05）仍写『收敛 61 个视角』——项目内多处宣传文案未同步，今日复核仍成立",
+    "ai-llm-lab/ 是有意收纳的子模块还是误放：今日复核 README/AGENTS.md/项目宪法.md/战略锚点.md/AUDIT_REPORT.md/RESOURCE_INDEX.md 均未提及 ai-llm-lab，且无 git 记录；但该目录自带 README.md 与自己的 项目宪法.md（『book+labs+Perspectives+Capstone』同模板），暗示有意复制却无父级说明 [不确定]",
+    "AUDIT_REPORT 自称『15/15 脚本跑通、4/4 Capstone 跑通』为自报告，v1 与本次调研均未复跑验证 [不确定]",
+    "大量 v1.0 增量未 git 提交的原因未知（刻意搁置还是遗忘）：.gitignore 已追加『v1.0 误创建的空目录』忽略项显示有清理意图，但自 2026-07-04 起 5 个月仍未 commit [不确定]",
+    "KNOWLEDGE_COVERAGE.md 自相矛盾：:31-32 覆盖矩阵仍标 B6 FPU / B7 SIMD MSA『❌ 0% 完全缺失』，而 :220-221 已记『✅ 新增 ch15_5-fpu / ch15_6-msa』（2026-07-05，各仅 2.3-2.8KB，远小于常规章 10-40KB）——以矩阵还是以新增清单为准、极简子章是否算『补齐缺口』[不确定]"
   ]
 }

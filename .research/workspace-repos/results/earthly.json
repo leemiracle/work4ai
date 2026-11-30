@@ -3,8 +3,11 @@
     "name": "earthly",
     "tier": "C",
     "kind": "git-repo",
-    "scale": "51.5MB / 2886 commits / 首 commit 2020-03-12 → 末 commit 2024-09-05（本地快照，末 commit 为 'Remove CLI-based account creation (#4283)'；上游此后历史未包含在本地）/ 峰值 2020-12-14 单日 21 commits",
-    "一句话本质": "'像 Dockerfile 和 Makefile 生了个孩子'（README 自述）——把 Make 的 target 复用模型嫁接到 BuildKit 的 LLB 层缓存执行引擎上，用 Earthfile 一份声明同时跑通本机与任意 CI 的可重复构建，是构建工具谱系中 Make/Bazel/Docker 之后的集大成实验"
+    "scale": "51.5MB（盘点口径 53,967,830 字节/1601 文件，含 .git；2026-12-01 复核与 inventory 一致）= .git 39MB（约 76%，本地 162 个 tag 的对象库）+ 工作区 12.8MB/1575 文件；工作区按文件数 examples/ 413 + tests/ 412 占 52%，util/ 145、docs/ 124（3.6MB）、ast/ 86 次之；2886 commits（rev-list 复核一致；按年 2020:600/2021:607/2022:634/2023:688/2024:357）/ 首 commit 2020-03-12 → 末 commit 0b28ef807 2024-09-05 'Remove CLI-based account creation (#4283)'（上游此后历史未包含在本地）/ 峰值 2020-12-14 单日 21 commits；自 v1 2026-08-15 起字节数/文件数/commit 数均零变化",
+    "一句话本质": "'像 Dockerfile 和 Makefile 生了个孩子'（README 自述）——把 Make 的 target 复用模型嫁接到 BuildKit 的 LLB 层缓存执行引擎上，用 Earthfile 一份声明同时跑通本机与任意 CI 的可重复构建，是构建工具谱系中 Make/Bazel/Docker 之后的集大成实验",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
   },
   "目录结构与知识形态": {
     "顶层组织": [
@@ -17,16 +20,31 @@
       "examples/（413 文件，14 种语言 + monorepo/multirepo/multiplatform/integration-test）+ tests/（412 文件）；util/（145 文件，含 llbutil LLB 工具集）",
       "根目录：Earthfile（42KB/1012 行，earthly 用自身构建自己的自举样本）+ CHANGELOG.md（147KB 全量演化史）+ earthly-entrypoint.sh"
     ],
-    "知识形态": "约 80% Go 源码与测试，约 10% docs/ 结构化文档（GitBook md，质量高），约 10% examples 与 CI 配置；工程仓为主但文档子树可直接当教材用",
+    "知识形态": "按 2026-12-01 全量文件统计（工作区 1575 文件，不含 .git）：Go 源码 394 文件（25.0%，含 96 个 _test.go；按体积约 2.1MB/16%）+ Earthfile 语法文件 418（26.5%：186 个无扩展名 Earthfile，集中于 examples/ 133、tests/ 107；232 个 .earth 测试夹具，tests/ 226、ast/ 6）+ md 文档 144（9.1%：docs/ 83 + examples/ 43 + docs-internals/ 4 + 根级 4，按体积约 0.9MB/7%）+ sh 76/json 76/yml 72/png 44（文档配图）/rb/py/js 等多语言示例合计约 39%；工程仓为主，examples/+tests/ 合计占文件数 52%（可运行的 Earthfile 样本与回归夹具即本仓知识主体），docs/ 子树质量高可直接当教材用；注：v1 '约 80% Go / 10% docs / 10% examples' 为抽样误估，已按全量统计订正",
     "组织约定": "Go 标准包布局，按编译管线分层（ast → inputgraph → earthfile2llb → states → buildkitd）；docs 用 GitBook SUMMARY.md 目录树（.gitbook.yaml）；命令名即概念名（SAVE ARTIFACT/SAVE IMAGE/FROM DOCKERFILE/GIT CLONE）；VERSION 头声明语法版本（根 Earthfile:1 'VERSION 0.8'），features/ 包做特性开关；MPL-2.0 许可"
   },
   "核心资产": {
     "资产Top5": [
-      {"资产": "earthfile2llb/converter.go（2960 行）+ interpreter.go（2239 行）", "价值": "全仓心脏：Earthfile 命令 → BuildKit LLB 的完整编译器。converter.go:68-98 枚举 27 种命令类型，:100-120 Converter 结构体注释直言设计意图；earthfile2llb 整个目录就是'如何把一门 DSL 编译到工业级中间表示'的活教材"},
-      {"资产": "Earthfile（根，1012 行）", "价值": "顶级 dogfooding 样本：earthly 团队用 Earthly 构建 earthly 自己——deps→code→lint 分层缓存链（:29-70）、IF 条件分支（:49-53）、跨仓 COPY 引用（:79）、update-buildkit 自动化 target（:72-84），Earthfile 语法全部特性在真实工程中的用法一览"},
-      {"资产": "docs/caching/（caching.md + caching-in-earthfiles.md + caching-via-registry.md + caching-via-remote-runners.md + managing-cache.md）", "价值": "缓存模型成体系文档：caching-in-earthlies.md:5-9 定义三层缓存（层缓存/CACHE 挂载/auto-skip），:23-50 给出 COPY 粒度 Avoid/Better/Best 三段式最佳实践——构建缓存教学的现成教材"},
-      {"资产": "ast/（含 ANTLR 语法与 spec/）+ docs/earthfile/earthfile.md 规范", "价值": "一门小语言的完整前世今生：ANTLR4 grammar → 生成 parser → spec.Earthfile AST（ast/ast.go:18-100 带 sourcemap 与错误 hint），配套正式语法规范文档——DSL 设计参考的端到端样板"},
-      {"资产": "examples/（413 文件）", "价值": "14 种语言（Go/JS/Python/Java/Rust/C++/COBOL...）+ monorepo/multirepo/multiplatform/integration-test 场景的现成 Earthfile 集合，每种都是可直接抄的最小工作示例"}
+      {
+        "资产": "earthfile2llb/converter.go（2960 行）+ interpreter.go（2239 行）",
+        "价值": "全仓心脏：Earthfile 命令 → BuildKit LLB 的完整编译器。converter.go:68-98 枚举 27 种命令类型，:100-120 Converter 结构体注释直言设计意图；earthfile2llb 整个目录就是'如何把一门 DSL 编译到工业级中间表示'的活教材"
+      },
+      {
+        "资产": "Earthfile（根，1012 行）",
+        "价值": "顶级 dogfooding 样本：earthly 团队用 Earthly 构建 earthly 自己——deps→code→lint 分层缓存链（:29-70）、IF 条件分支（:49-53）、跨仓 COPY 引用（:79）、update-buildkit 自动化 target（:72-84），Earthfile 语法全部特性在真实工程中的用法一览"
+      },
+      {
+        "资产": "docs/caching/（caching.md + caching-in-earthfiles.md + caching-via-registry.md + caching-via-remote-runners.md + managing-cache.md）",
+        "价值": "缓存模型成体系文档：caching-in-earthlies.md:5-9 定义三层缓存（层缓存/CACHE 挂载/auto-skip），:23-50 给出 COPY 粒度 Avoid/Better/Best 三段式最佳实践——构建缓存教学的现成教材"
+      },
+      {
+        "资产": "ast/（含 ANTLR 语法与 spec/）+ docs/earthfile/earthfile.md 规范",
+        "价值": "一门小语言的完整前世今生：ANTLR4 grammar → 生成 parser → spec.Earthfile AST（ast/ast.go:18-100 带 sourcemap 与错误 hint），配套正式语法规范文档——DSL 设计参考的端到端样板"
+      },
+      {
+        "资产": "examples/（413 文件）",
+        "价值": "14 种语言（Go/JS/Python/Java/Rust/C++/COBOL...）+ monorepo/multirepo/multiplatform/integration-test 场景的现成 Earthfile 集合，每种都是可直接抄的最小工作示例"
+      }
     ],
     "亮点发现": "docs-internals/ 有 4 篇架构内幕文档（外部仓库少见的自我解剖）；not-a-unit-test.sh（根目录）名字自嘲但承载端到端测试入口；earthfile2llb/with_docker_run_*.go 四个文件展示'容器里跑 Docker'的四种策略（registry/tar/local 变体）——WITH DOCKER 命令的实现细节比大多数博客讲得清楚；.vale/ 目录连文档 prose 都上了 lint（19 文件规则）"
   },
@@ -43,17 +61,32 @@
     "工程质量": "tests/ 412 文件 + not-a-unit-test.sh 端到端脚本 + converter/interpreter/ast 各带单测；.buildkite/.circleci/.github 三套 CI 配置并存；.golangci.yaml 代码 lint + .vale/ 文档 prose lint + shellcheck（根 Earthfile:86-99 按架构分支装 shellcheck）；CONTRIBUTING.md 12.7KB + CHANGELOG.md 147KB 全量演化记录；docs-internals/ 架构内幕文档——商业公司开源工程化的高标准样本"
   },
   "活跃度与质量": {
-    "迭代节奏": "2020-03-12 首 commit → 2020-12 峰值（单日 21 commits，v0.5-0.6 语法成型期）→ 2021-2024 稳定高产（2886 commits 均摊约 2.4 commits/天）→ 本地快照截止 2024-09-05；上游此后历史未含（本地为 2024 快照）",
-    "完成度": "成熟产品期快照：VERSION 0.8 语法（根 Earthfile:1）+ PROJECT/org 概念 + Cloud/Satellite 集成齐备；功能面完整（本机/CI/云三态、14 语言示例、调试器、自动补全 autocomplete/ 包），不是半途之作而是仍在演化的活跃开源产品的时间切片"
+    "迭代节奏": "git log 取证（2026-12-01 复核：自 v1 2026-08-15 起 0 新增 commit、status --porcelain 为空、无 stash、HEAD 仍为 0b28ef807）：2020-03-12 首 commit 'Initial commit' → 2020-12 峰值（2020-12-14 单日 21 commits，次峰 2020-10-14 19 commits，v0.5-0.6 语法成型期）→ 2021-2024 稳定高产（按年 2020:600 / 2021:607 / 2022:634 / 2023:688 / 2024:357，合计 2886 commits，均摊约 2.4 commits/天）→ 本地快照截止 2024-09-05；上游此后历史未含（本地为 2024 快照，2024-09-05 至今本地无任何新增）",
+    "完成度": "成熟产品期快照：VERSION 0.8 语法（根 Earthfile:1）+ PROJECT/org 概念 + Cloud/Satellite 集成齐备；功能面完整（本机/CI/云三态、14 语言示例、调试器、自动补全 autocomplete/ 包），不是半途之作而是仍在演化的活跃开源产品的时间切片；2026-12-01 复核：工作树干净、HEAD 仍为 0b28ef807（2024-09-05），自 v1 起零变化，'成熟产品期快照'判定不变——'仍在演化'指快照时点（2024-09）的上游状态，本地快照本身已冻结。v1 存疑项复核：①'Go 约 80% 为抽样估计'已解决——全量统计工作区 1575 文件（不含 .git），.go 仅 394 个（25.0%，含 96 个 _test.go），Earthfile 语法文件 418 个（26.5%）、md 144 个（9.1%），v1 知识形态的 80% 系抽样误估，已订正；②其余存疑项（上游 2024-09 后演化/buildkitd 与 moby/buildkit 差异深度/Bazel 对照未实测/2026 年市场份额）仍成立，保留于 uncertain"
   },
   "与work4ai关系": {
     "重叠度": "内容重叠低、工程参考价值中高，具体对接单元：①工程化手册库/（主对接）：构建工具谱系（Make→Bazel→Docker multi-stage→Earthly）的现役实现样本，Earthfile 语法/缓存模型/BuildKit 集成三个专题的取证地；②讲透软件工程/ 或构建系统相关单元：DSL→中间表示编译器模式、自举构建案例；③讲透分布式AI系统/ 边缘相关：构建缓存与内容寻址（file hash→layer 复用）与 AI 工程的制品缓存/镜像缓存同构",
     "可合并资产": [
-      {"源": "docs/caching/caching-in-earthfiles.md（220 行，三层缓存模型 + COPY 粒度最佳实践）", "去向": "工程化手册库/构建与缓存专题（可直搬或深度桥接）"},
-      {"源": "docs/earthfile/earthfile.md（Earthfile 语法规范）+ docs/basics/（入门）", "去向": "工程化手册库/构建工具横评（Make/Bazel/Nx/Earthly 对照卡的基础材料）"},
-      {"源": "Earthfile（根，1012 行自举样本，重点 :29-84 deps→code 缓存分层与跨 target 引用）", "去向": "工程化手册库/最佳实践案例卡（'一个真实工程的 Earthfile 长什么样'）"},
-      {"源": "earthfile2llb/converter.go:68-120（命令枚举与 Converter 结构）+ ast/ast.go（ANTLR 解析入口）", "去向": "工程化手册库/'DSL 编译到中间表示'模式卡（代码证据）"},
-      {"源": "examples/monorepo + examples/multirepo + examples/multiplatform", "去向": "工程化手册库（仅索引，按需查阅）"}
+      {
+        "源": "docs/caching/caching-in-earthfiles.md（220 行，三层缓存模型 + COPY 粒度最佳实践）",
+        "去向": "工程化手册库/构建与缓存专题（可直搬或深度桥接）"
+      },
+      {
+        "源": "docs/earthfile/earthfile.md（Earthfile 语法规范）+ docs/basics/（入门）",
+        "去向": "工程化手册库/构建工具横评（Make/Bazel/Nx/Earthly 对照卡的基础材料）"
+      },
+      {
+        "源": "Earthfile（根，1012 行自举样本，重点 :29-84 deps→code 缓存分层与跨 target 引用）",
+        "去向": "工程化手册库/最佳实践案例卡（'一个真实工程的 Earthfile 长什么样'）"
+      },
+      {
+        "源": "earthfile2llb/converter.go:68-120（命令枚举与 Converter 结构）+ ast/ast.go（ANTLR 解析入口）",
+        "去向": "工程化手册库/'DSL 编译到中间表示'模式卡（代码证据）"
+      },
+      {
+        "源": "examples/monorepo + examples/multirepo + examples/multiplatform",
+        "去向": "工程化手册库（仅索引，按需查阅）"
+      }
     ],
     "建议动作": "仅索引 + 考古参考（C 层不合并）。2026 年去留评估：51.5MB 磁盘成本极低（约为 CNTK 的 1/10），docs/ 教材质量高且 examples 即查即用，'留在本地'的性价比结论明确为值得；建议动作上不搬正文入 work4ai，而是在工程化手册库建'构建工具考古'桥接页引用本仓五处资产（caching 文档/earthfile 规范/自举 Earthfile/converter 架构/examples），讲透单元如涉及'为什么 Bazel 学不会'话题时来此取证；若上游有重大版本（v1？）再考虑更新本地快照"
   },
@@ -71,7 +104,6 @@
   },
   "uncertain": [
     "本地为 2024-09-05 快照，上游 earthly 此后的演化（含 2024 年后公司战略调整、开源社区版现状）未追踪，'成熟产品期'判断仅基于快照前历史",
-    "Go 源码约 80% 的占比为按目录文件数的抽样估计，未做全量统计",
     "buildkitd/ 与上游 moby/buildkit fork 的具体差异深度未逐文件比对（仅确认 earthly 维护 buildkit 分支分支 earthly-main，根 Earthfile:76）",
     "'与 Bazel 定位差异'的论述基于 README 与 docs 推断，未实测 Bazel 对照场景",
     "earthly 在 2026 年的实际市场份额与社区活跃度未做外部调研，建议动作中的'值得保留'基于仓内价值而非生态现状"
