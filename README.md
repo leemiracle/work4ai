@@ -519,7 +519,7 @@ work4ai 的治理升级到**四视角合一**：还原论（细节）+ 动力学
 
 ### 18. GitHub 生态索引：[`GitHub生态索引/`](GitHub生态索引/README.md) ⭐ 2026-12-01 新增
 
-> 13 个 GitHub topic 种子（8 清单型**全量**递归切片 + 5 主题型 Top-150）+ `github/explore` 策展 topic 骨架，按 47 赛道归类，对接 55 个讲透宇宙做覆盖实测与缺口清单，并给后续 agent 会话一个零网络的查询 CLI。数字见 [`data/fetch_manifest.json`](GitHub生态索引/data/fetch_manifest.json)（三重校验 A=B · C 唯一）。
+> 13 个 GitHub topic 种子（8 清单型**全量**递归切片 + 5 主题型 Top-150）+ `github/explore` 策展 topic 骨架，按 47 赛道归类，对接 55 个讲透宇宙做覆盖实测与缺口清单，并给后续 agent 会话一个零网络的查询 CLI。数字见 [`data/fetch_manifest.json`](GitHub生态索引/data/fetch_manifest.json)（三重校验 A≈B（<1%）· C 唯一）。
 
 | 文件 | 定位 |
 |---|---|
@@ -527,7 +527,7 @@ work4ai 的治理升级到**四视角合一**：还原论（细节）+ 动力学
 | [`02-topic全景与共现.md`](GitHub生态索引/02-topic全景与共现.md) | 策展骨架 + 长尾 Top200 + 共现簇 + 种子交叉表 |
 | [`03-对接矩阵.md`](GitHub生态索引/03-对接矩阵.md) | 赛道 → 讲透宇宙 ✅🟡❌ 实测覆盖 + 缺口 Top30 + 宇宙反向表 |
 | [`04-角色学习路径.md`](GitHub生态索引/04-角色学习路径.md) | 8 角色 × 赛道 × Top5 列表 + 仓库篇目 + 能力检查点 |
-| `scripts/query.py` | agent CLI：`topic / track / find / map / stats`（只读 data/，零网络） |
+| [`scripts/query.py`](GitHub生态索引/scripts/query.py) | agent CLI：`topic / track / find / map / stats`（只读 data/，零网络） |
 
 ---
 

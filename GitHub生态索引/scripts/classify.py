@@ -31,6 +31,8 @@ class Rules:
                 self.topic_index.setdefault(tp.lower(), []).append(tid)
         self.farm_sigs: list[re.Pattern] = [re.compile(p, re.I) for p in (cfg.get("farm_signatures") or [])]
         self.farm_track: str = cfg.get("farm_track") or self.default
+        self.tracks_cfg: dict = cfg
+        self.other_gate: float = float(cfg.get("other_gate", 0.10))     # other 占比门（build_index exit 1 阈值），tracks.yaml 顶层可调
 
 
 def load_rules(path: Path | None = None) -> Rules:

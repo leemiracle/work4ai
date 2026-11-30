@@ -35,6 +35,77 @@ def test_write_and_iter_repos_roundtrip(tmp_path):
     assert [r["id"] for r in gh_common.iter_repos(p)] == [1, 2]
 
 
+def test_gz_reproducible_atomic_and_json_gz_roundtrip(tmp_path):
+    """终审：gz 头 mtime=0（两次写字节一致）；.tmp 原子替换后无残留、不污染 CWD；write_json_gz/read_json_gz 对称。"""
+    import hashlib, time
+    rows = [{"id": 1, "full_name": "a/b", "stars": 5, "topics": ["x"], "seed_kind": ["list"]}]
+    p = tmp_path / "repos.jsonl.gz"
+    gh_common.write_repos(rows, p); h1 = hashlib.sha256(p.read_bytes()).hexdigest()
+    time.sleep(1.1)
+    gh_common.write_repos(rows, p); h2 = hashlib.sha256(p.read_bytes()).hexdigest()
+    assert h1 == h2 and p.read_bytes()[4:8] == b"\x00\x00\x00\x00"       # 可复现 + 头内 mtime 为 0
+    j = tmp_path / "topics.json.gz"
+    gh_common.write_json_gz({"a": 1, "t": "中文"}, j)
+    assert gh_common.read_json_gz(j) == {"a": 1, "t": "中文"} and j.read_bytes()[4:8] == b"\x00\x00\x00\x00"
+    jp = tmp_path / "x.json"; gh_common.write_json({"z": 1}, jp); assert jp.exists()
+    assert sorted(x.name for x in tmp_path.iterdir()) == ["repos.jsonl.gz", "topics.json.gz", "x.json"]   # 无 .tmp 残留
+
+
+def test_api_get_backoff_sequence_30_60(monkeypatch):
+    """终审：二级限速无 Retry-After/Reset 头时指数退避 30 → 60（max_retry=3 最多退避 2 次，末次不睡）；120 需 max_retry=4。"""
+    import io, json, urllib.error
+    sleeps = []
+
+    def mk(status, headers):
+        return urllib.error.HTTPError("https://api.github.com/x", status, "x", headers,
+                                      io.BytesIO(json.dumps({"message": "rate limit"}).encode()))
+    monkeypatch.setattr(gh_common, "token", lambda: None)
+    monkeypatch.setattr(gh_common.time, "sleep", lambda s: sleeps.append(s))
+    monkeypatch.setattr(gh_common.urllib.request, "urlopen", lambda req, timeout=None: (_ for _ in ()).throw(mk(403, {})))
+    with pytest.raises(RuntimeError, match="请求失败 3 次"):
+        gh_common.api_get("/x", max_retry=3)
+    assert sleeps == [30, 60]
+    sleeps.clear()
+    with pytest.raises(RuntimeError, match="请求失败 4 次"):
+        gh_common.api_get("/x", max_retry=4)
+    assert sleeps == [30, 60, 120]
+
+
+def test_ledger_recovery_from_shards(tmp_path, monkeypatch):
+    """终审：progress.json 缺失/损坏 → 由 shards 重建 completed（rows/total/kind/oversize/github_total），主题型 declared 可恢复，清单型留空待重探。"""
+    import json as _json
+    monkeypatch.setattr(fetch_awesome, "DATA", tmp_path)
+    monkeypatch.setattr(fetch_awesome, "SHARDS", tmp_path / "shards")
+    (tmp_path / "shards").mkdir()
+    fetch_awesome.write_shard("awesome|100-199|*-*", "awesome", "list", 100, [{"id": 1}] * 100)
+    fetch_awesome.write_shard("awesome|0-0|2020-01-01-2020-01-01", "awesome", "list", 5000, [{"id": 2}] * 100, oversize=True)
+    fetch_awesome.write_shard("agent|subject|top150", "agent", "subject", 150, [{"id": 3}] * 150, github_total=24407)
+    led = fetch_awesome.load_ledger()                                   # progress.json 不存在 → 恢复路径
+    assert led["completed"]["awesome|100-199|*-*"] == {"rows": 100, "total": 100, "kind": "list"}
+    assert led["completed"]["awesome|0-0|2020-01-01-2020-01-01"]["oversize"] is True and led["oversize"] == ["awesome|0-0|2020-01-01-2020-01-01"]
+    assert led["completed"]["agent|subject|top150"] == {"rows": 150, "total": 150, "kind": "subject", "github_total": 24407}
+    assert led["declared"] == {"agent": 150} and "awesome" not in led["declared"]   # 清单型 A 声称不可恢复 → 留空重探
+    (tmp_path / "progress.json").write_text("{broken", encoding="utf-8")
+    assert len(fetch_awesome.load_ledger()["completed"]) == 3          # 损坏 → 同样恢复
+    (tmp_path / "progress.json").write_text(_json.dumps({"nope": 1}), encoding="utf-8")
+    assert len(fetch_awesome.load_ledger()["completed"]) == 3          # 结构不合法 → 同样恢复
+    (tmp_path / "progress.json").write_text(_json.dumps({"declared": {"awesome": 9}, "completed": {"k": {"rows": 1, "total": 1}}, "oversize": []}), encoding="utf-8")
+    assert fetch_awesome.load_ledger()["declared"] == {"awesome": 9}  # 合法账本原样返回，不走恢复
+
+
+def test_archive_state_moves_ledger_and_shards(tmp_path, monkeypatch):
+    """终审：--fresh 归档 progress.json 与 shards/ 到 data/raw/archive-*/（不删），之后 load_ledger 得到空账本。"""
+    monkeypatch.setattr(fetch_awesome, "DATA", tmp_path)
+    monkeypatch.setattr(fetch_awesome, "SHARDS", tmp_path / "raw" / "shards")
+    fetch_awesome.SHARDS.mkdir(parents=True)
+    fetch_awesome.write_shard("awesome|100-199|*-*", "awesome", "list", 1, [{"id": 1}])
+    fetch_awesome.save_ledger({"snapshot": "s", "declared": {}, "completed": {"awesome|100-199|*-*": {"rows": 1, "total": 1}}, "oversize": []})
+    name = fetch_awesome.archive_state()
+    assert name.startswith("archive-") and not fetch_awesome.SHARDS.exists() and not (tmp_path / "progress.json").exists()
+    assert (tmp_path / "raw" / name / "progress.json").exists() and len(list((tmp_path / "raw" / name / "shards").glob("*.json"))) == 1
+    assert fetch_awesome.load_ledger()["completed"] == {} and fetch_awesome.load_ledger()["declared"] == {}
+
+
 def test_api_get_offline_403_classification(monkeypatch):
     """R6：api_get 离线行为——限速 403 睡后重试；非限速 403 立即三要素报错；末次尝试后不空睡。"""
     import io, json, urllib.error
@@ -270,6 +341,24 @@ def test_tracks_yaml_invariants():
     offenders = {t["id"]: sorted(banned & set(t.get("topics") or [])) for t in rules.tracks.values()}
     offenders = {k: v for k, v in offenders.items() if v}
     assert not offenders, f"这些赛道的 topics 含种子标签（会吸走全部清单）: {offenders}"
+    assert rules.other_gate == 0.10 and "other_gate" in rules.tracks_cfg, "tracks.yaml 顶层 other_gate=0.10（build_index 门阈值可配）"
+    assert classify.Rules({"tracks": [], "priority": [], "default_track": "other", "other_gate": 0.25}).other_gate == 0.25
+    assert classify.Rules({"tracks": [], "priority": [], "default_track": "other"}).other_gate == 0.10   # 缺省 10%
+
+
+def test_build_index_refuses_when_gates_not_ok(monkeypatch):
+    """终审：manifest gates_ok=False → build_index 三要素记日志并 exit 1，不写任何下游产物。"""
+    real = build_index.read_json
+    msgs = []
+    monkeypatch.setattr(build_index, "setup_stdout", lambda: None)
+    monkeypatch.setattr(build_index, "log", lambda m: msgs.append(m))
+    monkeypatch.setattr(build_index, "read_json",
+                        lambda p: {"snapshot": "2026-11-30T21:00:43Z", "gates_ok": False, "gate_reasons": ["门2: 漂移 2%"]}
+                        if Path(p).name == "fetch_manifest.json" else real(p))
+    monkeypatch.setattr(build_index, "write_json", lambda *a, **k: (_ for _ in ()).throw(AssertionError("门未过不得写产物")))
+    monkeypatch.setattr(build_index, "write_json_gz", lambda *a, **k: (_ for _ in ()).throw(AssertionError("门未过不得写产物")))
+    assert build_index.main() == 1
+    assert any("gates_ok=False" in m and "门2: 漂移 2%" in m and "怎么修" in m for m in msgs)
 
 
 def test_resolve_keyword_hijacks_fixed():
@@ -448,9 +537,24 @@ def test_track_stats_lists_subject_and_activity():
     assert stats["agent"]["active_1y"] == 1                  # a/awesome-agent pushed 2020 → 不活跃
 
 
+def test_track_stats_farm_count_and_snapshot_day():
+    """R20：farm = 赛道内命中农场签名的仓数（名+描述），不改归类；active_1y 相对传入的快照日而非运行日。"""
+    farm = {"id": 9, "full_name": "x/Awesome-POS", "stars": 1, "description": "Top Restaurant POS (Opensource)  Star if you like it! ",
+            "topics": [], "seed_kind": ["list"], "pushed_at": RECENT, "html_url": "u9"}
+    stats = build_index.track_stats(FIX + [farm], classify.load_rules())
+    assert stats["business-product"]["farm"] == 1 and stats["business-product"]["count"] == 1   # 无 topic → 农场签名兜底进 farm_track
+    assert stats["agent"]["farm"] == 0 and stats["agent"]["count"] == 2
+    assert stats["business-product"]["top"][0]["full_name"] == "x/Awesome-POS"
+    snap_day = dt.date.fromisoformat(RECENT[:10]) + dt.timedelta(days=400)   # 快照日比 push 晚 400 天 → 相对快照不活跃
+    stats2 = build_index.track_stats(FIX + [farm], classify.load_rules(), today=snap_day)
+    assert stats2["business-product"]["active_1y"] == 0 and stats2["agent"]["active_1y"] == 0
+
+
 def test_universes_from_readme_bold_and_link():
     us = build_index.universes_from_readme(build_index.REPO_ROOT / "README.md")
     assert len(us) >= 45 and "讲透PyTorch" in us and "讲透法学" in us   # 粗体(A/B 节)与链接(C/D 节)两种格式都要收到
+    assert "讲透KV Cache" in us and "讲透KV" not in us and "讲透AI for 职业" in us   # 终审：只按括号截断，不按空白截断
+    assert not any(u.endswith(".md") for u in us)                                   # 链接到 .md 文件不算宇宙
 
 
 def test_reverse_table_matches_path_segment():
@@ -458,6 +562,36 @@ def test_reverse_table_matches_path_segment():
              "agent": {"count": 2, "targets": [{"path": "讲透Agent", "level": "deep"}, {"path": "前沿与媒体/08-x.md", "level": "topic"}]}}
     rev = build_index.reverse_table(stats, ["讲透PyTorch", "讲透Agent", "讲透法学"])
     assert rev == {"讲透PyTorch": ["dl-framework"], "讲透Agent": ["agent"], "讲透法学": []}
+    rev2 = build_index.reverse_table({"agent": {"count": 2, "targets": [{"path": "讲透宇宙/01-学/讲透Agent", "level": "deep"}]}},
+                                     ["讲透PyTorch", "讲透Agent"])
+    assert rev2["讲透Agent"] == ["agent"]                      # 合并后的 讲透宇宙/0X-*/ 路径段同样匹配
+
+
+def test_resolve_target_dual_layout(tmp_path):
+    """R28：原路径存在 → 原样；不存在 → 到 讲透宇宙/*/<末段> 与 */<末段> 找；main_path 按 origin/main 树核对（None = 不在 main，仅提示）。"""
+    root = tmp_path / "repo"
+    (root / "讲透宇宙" / "01-学" / "讲透Agent").mkdir(parents=True)
+    (root / "前沿与媒体").mkdir()
+    (root / "前沿与媒体" / "37-x.md").write_text("x", encoding="utf-8")
+    (root / "工程化手册库").mkdir()
+    assert build_index.resolve_target(root, "工程化手册库") == ("工程化手册库", None)       # 无 main 树 → main_path=None
+    assert build_index.resolve_target(root, "讲透Agent") == ("讲透宇宙/01-学/讲透Agent", None)   # 旧路径不在此布局 → 讲透宇宙/* 下找到
+    assert build_index.resolve_target(root, "前沿与媒体/37-x.md") == ("前沿与媒体/37-x.md", None)
+    assert build_index.resolve_target(root, "nope/zzz") == (None, None)
+    tree = build_index.MainTree({"讲透宇宙/01-学/讲透Agent/README.md", "前沿与媒体/37-x.md", "工程化手册库/a.md",
+                                 "code领域/x/README.md", "讲透宇宙/01-学/讲透模型/讲透PyTorch/README.md"})
+    assert build_index.resolve_target(root, "讲透Agent", tree) == ("讲透宇宙/01-学/讲透Agent", "讲透宇宙/01-学/讲透Agent")
+    assert build_index.resolve_target(root, "讲透模型/讲透PyTorch", tree) == (None, "讲透宇宙/01-学/讲透模型/讲透PyTorch")   # 本布局无、main 有
+    assert tree.lookup("前沿与媒体/37-x.md") == "前沿与媒体/37-x.md" and tree.lookup("工程化手册库") == "工程化手册库"
+    assert tree.lookup("code-projects/体系结构实验室") is None                               # 未入库目标 → missing_on_main
+    # coverage：resolved 用于渲染（path 被改写为 resolved），declared 保留原文，targets_missing/_on_main 分开
+    umap = {"tracks": {"agent": [{"path": "讲透Agent", "level": "deep"}, {"path": "nope/zzz", "level": "topic"},
+                                 {"path": "讲透模型/讲透PyTorch", "level": "deep"}]}}
+    stats = {"agent": {"count": 1, "name": "A"}}
+    per, missing, missing_main = build_index.coverage(umap, stats, root, tree)
+    assert per["agent"]["status"] == "✅" and [t["path"] for t in per["agent"]["targets"]] == ["讲透宇宙/01-学/讲透Agent"]
+    assert per["agent"]["targets"][0]["declared"] == "讲透Agent" and per["agent"]["targets"][0]["main_path"] == "讲透宇宙/01-学/讲透Agent"
+    assert missing == ["agent -> nope/zzz", "agent -> 讲透模型/讲透PyTorch"] and missing_main == ["agent -> nope/zzz"]   # 独立核对：PyTorch 本布局缺失但在 main（只进 missing）；zzz 两处皆无（两表都进）
 
 
 S_MINI = {"snapshot": "2026-12-01T00:00:00Z", "mode": "unauthenticated", "A": 100, "B": 100, "C": 80,
@@ -487,7 +621,10 @@ PAIRS_MINI = [{"topic_a": "agent", "topic_b": "pytorch", "count": "1200", "jacca
 
 def test_render_head_has_triple_check_and_escapes_pipes():
     h = render_docs.head("01 · x", S_MINI)
-    assert "A 声称 100 = B 抓取 100" in h and "C 去重唯一 80" in h
+    assert "A 声称 100 · B 抓取 100" in h and "C 去重唯一 80" in h and "= B 抓取" not in h   # 终审：A≈B 不写 "="
+    assert "门 2 <1% 通过" in h and "门未过" not in h
+    h_bad = render_docs.head("01 · x", {**S_MINI, "gates_ok": False, "gate_reasons": ["门2: 漂移 2%"]})
+    assert "门 2 <1% 未过" in h_bad and "⚠️ 门未过: 门2: 漂移 2%" in h_bad                    # 门未过 → 横幅
     assert render_docs.esc("d|e") == "d\\|e"                       # 表格单元格里的竖线必须转义
     assert render_docs.nid("c++") == "c__" and render_docs.nid("machine-learning") == "machine_learning"
 
@@ -499,6 +636,16 @@ def test_render_all_docs_nonempty_and_links_relative():
     assert "缺口清单" in render_docs.render_03(S_MINI) and "—（尚无 awesome 赛道对接）" in render_docs.render_03(S_MINI)
     assert "（无缺口）" in render_docs.render_03(S_MINI)                   # gaps=["other"] 被排除 → 显示"无缺口"
     assert "## 角色 `r`" in render_docs.render_04(S_MINI) and "c1；c2；c3" in render_docs.render_04(S_MINI)
+    other_row = next(l for l in render_docs.render_03(S_MINI).splitlines() if "`other`" in l and l.startswith("|"))
+    assert "—（兜底）" in other_row and "❌" not in other_row              # 终审：other 是兜底赛道，热力表不标 ❌
+
+
+def test_render_farm_tag_only_when_positive():
+    """R20：赛道标题/热力表仅当 farm>0 时附「（含农场签名 N）」；farm=0 或缺键不加。"""
+    S_F = {**S_MINI, "tracks": {**S_MINI["tracks"], "agent": {**S_MINI["tracks"]["agent"], "farm": 7}}}
+    assert "（含农场签名 7）" in render_docs.render_01(S_F) and "（含农场签名 7）" in render_docs.render_03(S_F)
+    assert "含农场签名" not in render_docs.render_01(S_MINI) and "含农场签名" not in render_docs.render_03(S_MINI)
+    assert render_docs.farm_tag({"farm": 0}) == "" and render_docs.farm_tag({}) == ""
 
 
 def test_target_links_percent_encode_spaces_so_links_are_not_dead():
@@ -523,8 +670,10 @@ def test_render_02_is_pure_with_pairs_param_and_mermaid_edges_filtered_by_jaccar
 def test_readme_block_has_triple_check_and_status_counts():
     blk = render_docs.readme_block(S_MINI)
     assert blk.startswith("<!-- STATS:START -->\n") and blk.endswith("<!-- STATS:END -->")
-    assert "三重校验" in blk and "A 声称 100 = B 抓取 100" in blk
+    assert "三重校验" in blk and "A 声称 100 ≈ B 抓取 100（漂移 0.000%，<1% 门通过）" in blk and "= B 抓取" not in blk
     assert "对接 1 ✅ / 0 🟡 / 0 ❌（不含 other 兜底）" in blk                    # Counter 计数：agent ✅；S_MINI 唯一 ❌ 是 other → 不计
+    blk_bad = render_docs.readme_block({**S_MINI, "gates_ok": False, "gate_reasons": ["门2: A≠B"]})
+    assert "⚠️ 门未过: 门2: A≠B" in blk_bad and "<1% 门未过" in blk_bad
 
 
 def test_ordered_tracks_puts_other_last_and_readme_gap_count_excludes_other():
@@ -534,6 +683,47 @@ def test_ordered_tracks_puts_other_last_and_readme_gap_count_excludes_other():
     S_O = {**S_MINI, "track_order": ["other", "agent"]}                                           # 数据里 other 排前也要置末
     assert render_docs.render_01(S_O).index("`agent`") < render_docs.render_01(S_O).index("`other`")
     assert render_docs.render_03(S_O).index("`agent`") < render_docs.render_03(S_O).index("`other`")
+
+
+def test_build_outputs_snapshot_from_shards_and_drifted(tmp_path, monkeypatch):
+    """终审：manifest.snapshot = 各分片 fetched_at 最早值（非 now）；built_at 另记；drifted 收集 rows≠total 的清单切片（<1% 容忍）。"""
+    import json as _json
+    monkeypatch.setattr(fetch_awesome, "DATA", tmp_path)
+    monkeypatch.setattr(fetch_awesome, "SHARDS", tmp_path / "shards")
+    monkeypatch.setattr(gh_common, "DATA", tmp_path)
+    (tmp_path / "shards").mkdir()
+    rows = [{"id": i, "full_name": f"o/r{i}", "stargazers_count": 1, "topics": []} for i in range(1000)]
+    led = {"declared": {"awesome": 2000}, "completed": {}}
+    for key, n, t, at in (("awesome|100-199|*-*", 998, 1000, "2026-11-30T12:00:00Z"), ("awesome|200-499|*-*", 1000, 1000, "2026-11-30T10:00:00Z")):
+        _json.dump({"slice": key, "seed": "awesome", "kind": "list", "total": t, "fetched_at": at, "items": rows[:n]},
+                   open(fetch_awesome.shard_path(key), "w", encoding="utf-8"))
+        led["completed"][key] = {"rows": n, "total": 1000}
+    monkeypatch.setattr(fetch_awesome, "load_ledger", lambda: led)
+    rc = fetch_awesome.build_outputs({"list_seeds": ["awesome"], "subject_seeds": []}, 5)
+    m = _json.load(open(tmp_path / "fetch_manifest.json", encoding="utf-8"))
+    assert rc == 0 and m["gates_ok"] is True and m["snapshot"] == "2026-11-30T10:00:00Z" and m["built_at"] >= m["snapshot"]
+    assert m["drifted"] == [{"slice": "awesome|100-199|*-*", "rows": 998, "total": 1000}] and m["incomplete"] == []
+    assert m["A_declared"] == 2000 and m["B_harvested"] == 1998 and m["C_unique"] == 1000    # 根探针 A=2000；同 id 去重 → C=1000，门3 过
+
+
+def test_real_data_topics_gz_under_10mb_and_no_json():
+    """R29：data/ 只保留 topics.json.gz（<10MB 红线），旧 topics.json 必须不存在。读真实 data/（只读）。"""
+    assert not (gh_common.DATA / "topics.json").exists(), "旧 topics.json 仍在 data/，应 git rm 并删除"
+    gz = gh_common.DATA / "topics.json.gz"
+    assert gz.exists() and gz.stat().st_size < 10 * 2**20, f"topics.json.gz {gz.stat().st_size} B ≥ 10MB"
+    T = gh_common.read_json_gz(gz)
+    assert T["count"] == len(T["topics"]) and len(T["topics"]) > 1000
+
+
+def test_real_query_topic_agent_majority_track():
+    """终审：cmd_topic 所属赛道 = 多数票（平票按 priority），track_votes 入结果；真实数据 topic agent → agent。"""
+    S, T, M = query.load()
+    a = query.argparse.Namespace(name="agent", top=3)
+    res = query.cmd_topic(a, S, T, M)
+    assert res["track"]["id"] == "agent" and res["track_votes"]["agent"] == max(res["track_votes"].values())
+    assert res["track"]["id"] in S["tracks"] and len(res["top_repos"]) == 3 and res["repos"] >= 100
+    missing = query.cmd_topic(query.argparse.Namespace(name="zzz-no-such-topic", top=3), S, T, M)
+    assert "error" in missing and "topics.json.gz" in missing["error"]
 
 
 def test_query_find_track_by_id_or_name():

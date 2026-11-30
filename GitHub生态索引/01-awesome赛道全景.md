@@ -1,13 +1,13 @@
 # 01 · awesome 赛道全景
 
 > 数据快照：2026-11-30 · 来源：GitHub Search API（13 种子：8 清单型全量 + 5 主题型 Top-150）· 模式：unauthenticated
-> 三重校验：A 声称 50,712 = B 抓取 50,708（漂移 0.008%）· C 去重唯一 39,075 · API 调用 727 次
+> 三重校验：A 声称 50,712 · B 抓取 50,708 · 漂移 -4（0.008%，门 2 <1% 通过）· C 去重唯一 39,075 · API 调用 80 次
 > 规模：39,075 仓（清单 38,379 · 仅主题 696）· 53,139 个 topic（策展 975 / explore 骨架 1,279）· 共现对 3,000
 > 导航：[README](README.md) · [01 赛道](01-awesome赛道全景.md) · [02 topic](02-topic全景与共现.md) · [03 对接](03-对接矩阵.md) · [04 角色](04-角色学习路径.md)
 
 按 47 个赛道归类（规则见 [`tracks.yaml`](tracks.yaml)：加权评分——仓库名关键词 +5 / 描述关键词 +3 / 每个被赛道拥有的 topic +2；overrides 绝对优先；平分按 priority；无信号 → other）。
 
-## AI Agent 与编排 `agent` —— 2,864 仓（清单 2,639）· 总星 5,565,266 · 近一年活跃 2,746 · 对接 ✅
+## AI Agent 与编排 `agent` —— 2,864 仓（清单 2,639）（含农场签名 165） · 总星 5,565,266 · 近一年活跃 2,746 · 对接 ✅
 
 对接：[`讲透Agent`](../讲透Agent) · [`讲透Agent/Agent框架案例`](../讲透Agent/Agent框架案例) · [`讲透Agent/讲透RAG`](../讲透Agent/讲透RAG) · [`讲透Agent/讲透Harness`](../讲透Agent/讲透Harness) · [`前沿与媒体/08-AIAgent框架与工具调用专题.md`](../前沿与媒体/08-AIAgent框架与工具调用专题.md) · [`前沿与媒体/103-AgentSkills开放标准深度解析.md`](../前沿与媒体/103-AgentSkills开放标准深度解析.md) · [`透视GitHub-AI高星仓库全景.md`](../透视GitHub-AI高星仓库全景.md) · [`透视GitHub-Harness高星仓库全景.md`](../透视GitHub-Harness高星仓库全景.md)
 
@@ -29,7 +29,7 @@
 | 14 | [mem0ai/mem0](https://github.com/mem0ai/mem0) | 69,735 | 2026-11-27 | The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Con |
 | 15 | [vectorize-io/hindsight](https://github.com/vectorize-io/hindsight) | 64,269 | 2026-11-30 | Hindsight: Agent Memory That Learns |
 
-## 开源替代/独立开发/产品与行业应用 `business-product` —— 2,442 仓（清单 2,441）· 总星 377,520 · 近一年活跃 2,253 · 对接 ✅
+## 开源替代/独立开发/产品与行业应用 `business-product` —— 2,442 仓（清单 2,441）（含农场签名 1,644） · 总星 377,520 · 近一年活跃 2,253 · 对接 ✅
 
 对接：[`前沿与媒体/09-AI商业产品与ToC应用专题.md`](../前沿与媒体/09-AI商业产品与ToC应用专题.md) · [`前沿与媒体/35-AI创业投资生态专题.md`](../前沿与媒体/35-AI创业投资生态专题.md) · [`讲透管理学`](../讲透管理学)
 
@@ -51,7 +51,7 @@
 | 14 | [Anil-matcha/awesome-open-source-saas-alternatives](https://github.com/Anil-matcha/awesome-open-source-saas-alternatives) | 3,509 | 2026-11-30 | Open source alternatives to paid SaaS apps: Notion, Slack, Auth0, Vercel and more. Curated |
 | 15 | [gdcmarinho/awesome-project](https://github.com/gdcmarinho/awesome-project) | 3,327 | 2024-06-10 | A curated list of awesome project development links |
 
-## 前端与 Web UI `frontend` —— 2,159 仓（清单 2,141）· 总星 852,069 · 近一年活跃 667 · 对接 ✅
+## 前端与 Web UI `frontend` —— 2,159 仓（清单 2,141）（含农场签名 45） · 总星 852,069 · 近一年活跃 667 · 对接 ✅
 
 对接：[`讲透AI应用全景`](../讲透AI应用全景)
 
@@ -73,7 +73,7 @@
 | 14 | [vitejs/awesome-vite](https://github.com/vitejs/awesome-vite) | 17,299 | 2026-02-04 | ⚡️ A curated list of awesome things related to Vite.js |
 | 15 | [aniftyco/awesome-tailwindcss](https://github.com/aniftyco/awesome-tailwindcss) | 15,240 | 2026-10-27 | 😎 Awesome things related to Tailwind CSS |
 
-## LLM 与生成式 AI `ai-llm` —— 1,946 仓（清单 1,808）· 总星 2,605,590 · 近一年活跃 1,635 · 对接 ✅
+## LLM 与生成式 AI `ai-llm` —— 1,946 仓（清单 1,808）（含农场签名 194） · 总星 2,605,590 · 近一年活跃 1,636 · 对接 ✅
 
 对接：[`讲透模型`](../讲透模型) · [`讲透模型/讲透PyTorch`](../讲透模型/讲透PyTorch) · [`讲透模型/讲透微调`](../讲透模型/讲透微调) · [`Karpathy经典代码精读`](../Karpathy经典代码精读) · [`前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md`](../前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md) · [`前沿与媒体/102-HuggingFace生态全景.md`](../前沿与媒体/102-HuggingFace生态全景.md) · [`透视GitHub-LLM高星仓库全景.md`](../透视GitHub-LLM高星仓库全景.md)
 
@@ -95,7 +95,7 @@
 | 14 | [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex) | 40,847 | 2026-11-30 | 📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG |
 | 15 | [Tencent/WeKnora](https://github.com/Tencent/WeKnora) | 38,514 | 2026-11-30 | Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous |
 
-## 工具与效率 `productivity-tools` —— 1,729 仓（清单 1,701）· 总星 853,149 · 近一年活跃 956 · 对接 ✅
+## 工具与效率 `productivity-tools` —— 1,729 仓（清单 1,701）（含农场签名 119） · 总星 853,149 · 近一年活跃 957 · 对接 ✅
 
 对接：[`工程化手册库`](../工程化手册库) · [`讲透Context`](../讲透Context)
 
@@ -117,7 +117,7 @@
 | 14 | [unixorn/awesome-zsh-plugins](https://github.com/unixorn/awesome-zsh-plugins) | 18,160 | 2026-11-27 | A collection of ZSH frameworks, plugins, themes and tutorials. |
 | 15 | [mhinz/vim-galore](https://github.com/mhinz/vim-galore) | 18,072 | 2023-12-22 | :mortar_board: All things Vim! |
 
-## 算法与数据结构/面试题库 `algorithms` —— 1,508 仓（清单 1,504）· 总星 617,471 · 近一年活跃 377 · 对接 ✅
+## 算法与数据结构/面试题库 `algorithms` —— 1,508 仓（清单 1,504）（含农场签名 16） · 总星 617,471 · 近一年活跃 377 · 对接 ✅
 
 对接：[`algorithms`](../algorithms) · [`top-cs-projects`](../top-cs-projects)
 
@@ -139,9 +139,9 @@
 | 14 | [mehdihadeli/awesome-software-architecture](https://github.com/mehdihadeli/awesome-software-architecture) | 11,853 | 2026-11-25 | 📚 A curated list of awesome articles, videos, and other resources to learn and practice so |
 | 15 | [mhadidg/software-architecture-books](https://github.com/mhadidg/software-architecture-books) | 11,455 | 2023-03-15 | A comprehensive list of books on Software Architecture. |
 
-## DevOps 与云原生 `devops-cloud` —— 1,440 仓（清单 1,418）· 总星 452,459 · 近一年活跃 946 · 对接 ✅
+## DevOps 与云原生 `devops-cloud` —— 1,440 仓（清单 1,418）（含农场签名 494） · 总星 452,459 · 近一年活跃 946 · 对接 ✅
 
-对接：[`工程化手册库`](../工程化手册库) · [`remote`](../remote) · [`前沿与媒体/37-AI MLOps与工程化专题.md`](../前沿与媒体/37-AI%20MLOps与工程化专题.md)
+对接：[`工程化手册库`](../工程化手册库) · [`前沿与媒体/37-AI MLOps与工程化专题.md`](../前沿与媒体/37-AI%20MLOps与工程化专题.md)
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
 |---:|---|---:|---|---|
@@ -161,7 +161,7 @@
 | 14 | [atinfo/awesome-test-automation](https://github.com/atinfo/awesome-test-automation) | 7,236 | 2025-11-28 | A curated list of awesome test automation frameworks, tools, libraries, and software for d |
 | 15 | [dastergon/awesome-chaos-engineering](https://github.com/dastergon/awesome-chaos-engineering) | 6,707 | 2023-12-28 | A curated list of Chaos Engineering resources. |
 
-## API 与开放接口 `api` —— 1,331 仓（清单 1,320）· 总星 863,053 · 近一年活跃 691 · 对接 ✅
+## API 与开放接口 `api` —— 1,331 仓（清单 1,320）（含农场签名 133） · 总星 863,053 · 近一年活跃 692 · 对接 ✅
 
 对接：[`讲透计算机科学技术`](../讲透计算机科学技术) · [`network-systems`](../network-systems)
 
@@ -183,7 +183,7 @@
 | 14 | [cporter202/API-mega-list](https://github.com/cporter202/API-mega-list) | 8,471 | 2026-11-27 | This GitHub repo is a powerhouse collection of APIs you can start using immediately to bui |
 | 15 | [grpc-ecosystem/awesome-grpc](https://github.com/grpc-ecosystem/awesome-grpc) | 8,382 | 2025-10-28 | A curated list of useful resources for gRPC |
 
-## 教育与学习资源 `edu-learning` —— 1,278 仓（清单 1,274）· 总星 1,519,930 · 近一年活跃 580 · 对接 ✅
+## 教育与学习资源 `edu-learning` —— 1,278 仓（清单 1,274）（含农场签名 36） · 总星 1,519,930 · 近一年活跃 580 · 对接 ✅
 
 对接：[`top-education-courses`](../top-education-courses) · [`费曼学习法`](../费曼学习法) · [`故事化学习法`](../故事化学习法) · [`前沿与媒体/23-AI教育与学习路径专题.md`](../前沿与媒体/23-AI教育与学习路径专题.md)
 
@@ -205,7 +205,7 @@
 | 14 | [PanXProject/awesome-certificates](https://github.com/PanXProject/awesome-certificates) | 6,036 | 2026-11-25 | Curated list of 20,000+ hours and 200+ free courses with certificates in IT, CS, Design an |
 | 15 | [lauragift21/awesome-learning-resources](https://github.com/lauragift21/awesome-learning-resources) | 5,791 | 2025-07-16 | 🔥 Awesome list of resources on Web Development. |
 
-## 媒体与创意生成 `media-creative` —— 1,215 仓（清单 1,209）· 总星 395,377 · 近一年活跃 685 · 对接 ✅
+## 媒体与创意生成 `media-creative` —— 1,215 仓（清单 1,209）（含农场签名 144） · 总星 395,377 · 近一年活跃 685 · 对接 ✅
 
 对接：[`前沿与媒体/07-AI创意生成专题.md`](../前沿与媒体/07-AI创意生成专题.md) · [`前沿与媒体/20-AI艺术与创意社区专题.md`](../前沿与媒体/20-AI艺术与创意社区专题.md) · [`讲透视频`](../讲透视频)
 
@@ -227,9 +227,9 @@
 | 14 | [agmmnn/awesome-blender](https://github.com/agmmnn/awesome-blender) | 7,797 | 2026-11-30 | 🪐 A curated list of awesome Blender add-ons, AI/MCP tools, tutorials, and 3D resources. |
 | 15 | [souzatharsis/podcastfy](https://github.com/souzatharsis/podcastfy) | 6,872 | 2026-05-04 | An Open Source Python alternative to NotebookLM's podcast feature: Transforming Multimodal |
 
-## 安全与对抗 `security` —— 1,201 仓（清单 1,192）· 总星 804,219 · 近一年活跃 870 · 对接 ✅
+## 安全与对抗 `security` —— 1,201 仓（清单 1,192）（含农场签名 258） · 总星 804,219 · 近一年活跃 870 · 对接 🟡
 
-对接：[`前沿与媒体/19-AI网络安全与对抗专题.md`](../前沿与媒体/19-AI网络安全与对抗专题.md) · [`omega-guard`](../omega-guard)
+对接：[`前沿与媒体/19-AI网络安全与对抗专题.md`](../前沿与媒体/19-AI网络安全与对抗专题.md)
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
 |---:|---|---:|---|---|
@@ -249,7 +249,7 @@
 | 14 | [paralax/awesome-honeypots](https://github.com/paralax/awesome-honeypots) | 10,697 | 2026-06-01 | an awesome list of honeypot resources |
 | 15 | [A-poc/RedTeam-Tools](https://github.com/A-poc/RedTeam-Tools) | 10,621 | 2026-04-18 | Tools and Techniques for Red Team / Penetration Testing |
 
-## 数据与数据集 `data-dataset` —— 1,145 仓（清单 1,085）· 总星 391,786 · 近一年活跃 761 · 对接 ✅
+## 数据与数据集 `data-dataset` —— 1,145 仓（清单 1,085）（含农场签名 174） · 总星 391,786 · 近一年活跃 761 · 对接 ✅
 
 对接：[`讲透数据`](../讲透数据) · [`前沿与媒体/36-AI数据标注与RLHF数据专题.md`](../前沿与媒体/36-AI数据标注与RLHF数据专题.md) · [`前沿与媒体/52-AI数据可视化与BI专题.md`](../前沿与媒体/52-AI数据可视化与BI专题.md)
 
@@ -271,7 +271,7 @@
 | 14 | [mlabonne/llm-datasets](https://github.com/mlabonne/llm-datasets) | 4,843 | 2026-04-29 | Curated list of datasets and tools for post-training. |
 | 15 | [nikolaydubina/go-recipes](https://github.com/nikolaydubina/go-recipes) | 4,811 | 2026-11-26 | 🦩 Tools for Go projects |
 
-## 移动开发 `mobile` —— 1,130 仓（清单 1,120）· 总星 588,142 · 近一年活跃 376 · 对接 ✅
+## 移动开发 `mobile` —— 1,130 仓（清单 1,120）（含农场签名 56） · 总星 588,142 · 近一年活跃 377 · 对接 ✅
 
 对接：[`端侧AI压缩技术`](../端侧AI压缩技术) · [`端侧AI架构参考.md`](../端侧AI架构参考.md) · [`前沿与媒体/51-AI端侧智能与移动设备专题.md`](../前沿与媒体/51-AI端侧智能与移动设备专题.md)
 
@@ -293,7 +293,7 @@
 | 14 | [amitshekhariitbhu/Android-Debug-Database](https://github.com/amitshekhariitbhu/Android-Debug-Database) | 8,717 | 2026-02-05 | A library for debugging android databases and shared preferences - Make Debugging Great Ag |
 | 15 | [Axorax/awesome-free-apps](https://github.com/Axorax/awesome-free-apps) | 8,128 | 2026-11-11 | Curated list of the best free apps for PC and mobile |
 
-## 机器学习（通用/经典） `ml` —— 1,111 仓（清单 1,089）· 总星 424,008 · 近一年活跃 624 · 对接 ✅
+## 机器学习（通用/经典） `ml` —— 1,111 仓（清单 1,089）（含农场签名 91） · 总星 424,008 · 近一年活跃 624 · 对接 ✅
 
 对接：[`讲透模型`](../讲透模型) · [`讲透统计学`](../讲透统计学) · [`讲透数学`](../讲透数学) · [`讲透模型/讲透可解释性`](../讲透模型/讲透可解释性) · [`高效AI前沿-2025-2026顶会精选.md`](../高效AI前沿-2025-2026顶会精选.md) · [`前沿与媒体/53-AI因果推断与统计学习理论专题.md`](../前沿与媒体/53-AI因果推断与统计学习理论专题.md) · [`前沿与媒体/49-AI神经网络可解释性深化专题.md`](../前沿与媒体/49-AI神经网络可解释性深化专题.md)
 
@@ -315,7 +315,7 @@
 | 14 | [r0f1/datascience](https://github.com/r0f1/datascience) | 4,699 | 2026-11-25 | Curated list of Python resources for data science. |
 | 15 | [instillai/deep-learning-roadmap](https://github.com/instillai/deep-learning-roadmap) | 4,635 | 2022-12-22 | :satellite: All You Need to Know About Deep Learning - A kick-starter |
 
-## Python 生态 `lang-python` —— 1,089 仓（清单 1,081）· 总星 469,983 · 近一年活跃 271 · 对接 ✅
+## Python 生态 `lang-python` —— 1,089 仓（清单 1,081）（含农场签名 5） · 总星 469,983 · 近一年活跃 271 · 对接 ✅
 
 对接：[`top-cs-projects`](../top-cs-projects) · [`讲透模型/讲透PyTorch`](../讲透模型/讲透PyTorch)
 
@@ -337,9 +337,9 @@
 | 14 | [florimondmanca/awesome-asgi](https://github.com/florimondmanca/awesome-asgi) | 1,850 | 2026-05-02 | A curated list of awesome ASGI servers, frameworks, apps, libraries, and other resources |
 | 15 | [garimasingh128/awesome-python-projects](https://github.com/garimasingh128/awesome-python-projects) | 1,535 | 2024-07-31 | 📱 ✅ Some awesome projects in python! 📱 ✅ |
 
-## 书籍与文档 `books-docs` —— 1,030 仓（清单 1,026）· 总星 1,128,247 · 近一年活跃 449 · 对接 ✅
+## 书籍与文档 `books-docs` —— 1,030 仓（清单 1,026）（含农场签名 34） · 总星 1,128,247 · 近一年活跃 449 · 对接 ✅
 
-对接：[`已看完`](../已看完) · [`访谈及其他`](../访谈及其他)
+对接：[`访谈及其他`](../访谈及其他) · [`前沿与媒体/22-AI历史与人物传记专题.md`](../前沿与媒体/22-AI历史与人物传记专题.md)
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
 |---:|---|---:|---|---|
@@ -359,7 +359,7 @@
 | 14 | [gendotnew/books](https://github.com/gendotnew/books) | 7,812 | 2026-03-04 | Awesome Books |
 | 15 | [dylanaraps/pure-sh-bible](https://github.com/dylanaraps/pure-sh-bible) | 7,730 | 2023-12-31 | 📖 A collection of pure POSIX sh alternatives to external processes. |
 
-## Java/Scala/Clojure/JVM 生态 `lang-jvm` —— 858 仓（清单 852）· 总星 305,047 · 近一年活跃 276 · 对接 ✅
+## Java/Scala/Clojure/JVM 生态 `lang-jvm` —— 858 仓（清单 852）（含农场签名 2） · 总星 305,047 · 近一年活跃 276 · 对接 ✅
 
 对接：[`讲透工程与技术科学基础`](../讲透工程与技术科学基础)
 
@@ -381,7 +381,7 @@
 | 14 | [shekhargulati/30-seconds-of-java](https://github.com/shekhargulati/30-seconds-of-java) | 1,057 | 2022-09-26 | Curated collection of useful little Java functions that you can understand quickly |
 | 15 | [leventov/Koloboke](https://github.com/leventov/Koloboke) | 1,015 | 2017-02-01 | Java Collections till the last breadcrumb of memory and performance |
 
-## 游戏开发 `game-dev` —— 820 仓（清单 817）· 总星 177,092 · 近一年活跃 442 · 对接 🟡
+## 游戏开发 `game-dev` —— 820 仓（清单 817）（含农场签名 50） · 总星 177,092 · 近一年活跃 442 · 对接 🟡
 
 对接：[`前沿与媒体/26-AI游戏与互动娱乐专题.md`](../前沿与媒体/26-AI游戏与互动娱乐专题.md)
 
@@ -403,7 +403,7 @@
 | 14 | [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games) | 3,256 | 2026-11-30 | Rated, auto-refreshed list of decompiled, recompiled & reverse-engineered games: decomps,  |
 | 15 | [Calinou/awesome-gamedev](https://github.com/Calinou/awesome-gamedev) | 3,241 | 2026-08-25 | A collection of free software and free culture resources for making amazing games. (mirror |
 
-## 函数式编程（Haskell/OCaml/Lisp/Erlang…） `lang-functional` —— 769 仓（清单 762）· 总星 231,061 · 近一年活跃 292 · 对接 ✅
+## 函数式编程（Haskell/OCaml/Lisp/Erlang…） `lang-functional` —— 769 仓（清单 762）（含农场签名 2） · 总星 231,061 · 近一年活跃 292 · 对接 ✅
 
 对接：[`讲透形式化验证`](../讲透形式化验证)
 
@@ -425,7 +425,7 @@
 | 14 | [jsuarezruiz/awesome-dotnet-maui](https://github.com/jsuarezruiz/awesome-dotnet-maui) | 2,671 | 2025-10-20 | A curated list of awesome .NET MAUI libraries and resources. |
 | 15 | [phptodayorg/php-must-watch](https://github.com/phptodayorg/php-must-watch) | 2,606 | 2018-10-18 | list of interesting conference talks and videos on PHP - |
 
-## 后端与 Web 框架 `backend` —— 646 仓（清单 641）· 总星 137,456 · 近一年活跃 248 · 对接 ✅
+## 后端与 Web 框架 `backend` —— 646 仓（清单 641）（含农场签名 31） · 总星 137,456 · 近一年活跃 248 · 对接 ✅
 
 对接：[`讲透计算机科学技术`](../讲透计算机科学技术) · [`network-systems`](../network-systems)
 
@@ -447,7 +447,7 @@
 | 14 | [wagtail/awesome-wagtail](https://github.com/wagtail/awesome-wagtail) | 2,193 | 2026-11-27 | A curated list of awesome packages, articles, and other cool resources from the Wagtail co |
 | 15 | [shahraizali/awesome-django](https://github.com/shahraizali/awesome-django) | 1,921 | 2026-03-22 | The Best Django Resource, Awesome Django for mature packages. |
 
-## JavaScript/TypeScript/Node 生态 `lang-js-ts` —— 605 仓（清单 603）· 总星 184,592 · 近一年活跃 175 · 对接 ✅
+## JavaScript/TypeScript/Node 生态 `lang-js-ts` —— 605 仓（清单 603）（含农场签名 7） · 总星 184,592 · 近一年活跃 175 · 对接 ✅
 
 对接：[`top-cs-projects`](../top-cs-projects)
 
@@ -469,7 +469,7 @@
 | 14 | [bnb/awesome-awesome-nodejs](https://github.com/bnb/awesome-awesome-nodejs) | 1,638 | 2023-02-07 | 🐢🚀 An Awesome list of Awesome lists related to Node.js. |
 | 15 | [jest-community/awesome-jest](https://github.com/jest-community/awesome-jest) | 1,549 | 2026-09-22 | 🕶 Awesome Jest packages and resources |
 
-## 机器人与嵌入式 `robotics-embedded` —— 550 仓（清单 548）· 总星 172,963 · 近一年活跃 371 · 对接 ✅
+## 机器人与嵌入式 `robotics-embedded` —— 550 仓（清单 548）（含农场签名 81） · 总星 172,963 · 近一年活跃 371 · 对接 ✅
 
 对接：[`讲透机器人`](../讲透机器人) · [`前沿与媒体/18-AI自动驾驶与具身机器人专题.md`](../前沿与媒体/18-AI自动驾驶与具身机器人专题.md) · [`前沿与媒体/17-AI芯片设计与电子研发专题.md`](../前沿与媒体/17-AI芯片设计与电子研发专题.md)
 
@@ -491,7 +491,7 @@
 | 14 | [agucova/awesome-esp](https://github.com/agucova/awesome-esp) | 2,839 | 2026-05-09 | 📶 A curated list of awesome ESP8266/32 projects and code |
 | 15 | [fkie-cad/awesome-embedded-and-iot-security](https://github.com/fkie-cad/awesome-embedded-and-iot-security) | 2,544 | 2023-10-17 | A curated list of awesome embedded and IoT security resources. |
 
-## 元清单（awesome 的 awesome / 索引的索引） `meta` —— 528 仓（清单 528）· 总星 607,849 · 近一年活跃 325 · 对接 ✅
+## 元清单（awesome 的 awesome / 索引的索引） `meta` —— 528 仓（清单 528）（含农场签名 8） · 总星 607,849 · 近一年活跃 325 · 对接 ✅
 
 对接：[`实例`](../实例) · [`透视GitHub-AI高星仓库全景.md`](../透视GitHub-AI高星仓库全景.md) · [`code-projects/GitHub热门仓分析`](../code-projects/GitHub热门仓分析)
 
@@ -513,7 +513,7 @@
 | 14 | [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 1,116 | 2026-11-12 | A verified, community-maintained catalog of 997 open-source projects built with Jev. |
 | 15 | [appwrite/awesome-appwrite](https://github.com/appwrite/awesome-appwrite) | 1,091 | 2024-10-15 | Carefully curated list of awesome Appwrite resources 💪 |
 
-## Web3 与区块链 `web3` —— 500 仓（清单 497）· 总星 82,259 · 近一年活跃 213 · 对接 🟡
+## Web3 与区块链 `web3` —— 500 仓（清单 497）（含农场签名 18） · 总星 82,259 · 近一年活跃 213 · 对接 🟡
 
 对接：[`前沿与媒体/31-AI与Web3区块链专题.md`](../前沿与媒体/31-AI与Web3区块链专题.md)
 
@@ -535,7 +535,7 @@
 | 14 | [BytomDAO/bytom](https://github.com/BytomDAO/bytom) | 1,266 | 2024-01-02 | Official Go implementation of the Bytom protocol |
 | 15 | [0xisk/awesome-solidity-gas-optimization](https://github.com/0xisk/awesome-solidity-gas-optimization) | 1,188 | 2023-05-12 | Best resources for Solidity gas optimizations ⛽ |
 
-## 网络与协议 `networking` —— 487 仓（清单 481）· 总星 153,414 · 近一年活跃 326 · 对接 ✅
+## 网络与协议 `networking` —— 487 仓（清单 481）（含农场签名 103） · 总星 153,414 · 近一年活跃 326 · 对接 ✅
 
 对接：[`network-systems`](../network-systems) · [`讲透分布式AI系统`](../讲透分布式AI系统)
 
@@ -557,7 +557,7 @@
 | 14 | [awesome-mqtt/awesome-mqtt](https://github.com/awesome-mqtt/awesome-mqtt) | 2,416 | 2026-11-29 | Curated list of MQTT brokers, clients, tools, resources and more. |
 | 15 | [blanboom/awesome-home-networking-cn](https://github.com/blanboom/awesome-home-networking-cn) | 1,860 | 2025-10-28 | 家庭网络知识整理 |
 
-## 数据库与存储 `database` —— 391 仓（清单 385）· 总星 139,783 · 近一年活跃 198 · 对接 ✅
+## 数据库与存储 `database` —— 391 仓（清单 385）（含农场签名 72） · 总星 139,783 · 近一年活跃 198 · 对接 ✅
 
 对接：[`database-systems`](../database-systems) · [`讲透数据`](../讲透数据)
 
@@ -579,7 +579,7 @@
 | 14 | [huachaohuang/awesome-dbdev](https://github.com/huachaohuang/awesome-dbdev) | 1,646 | 2026-11-08 | Awesome materials about database development. |
 | 15 | [rShetty/awesome-distributed-systems](https://github.com/rShetty/awesome-distributed-systems) | 1,642 | 2025-07-23 | Awesome list of distributed systems resources |
 
-## 生物医学与健康 `bio-med` —— 374 仓（清单 366）· 总星 39,274 · 近一年活跃 230 · 对接 🟡
+## 生物医学与健康 `bio-med` —— 374 仓（清单 366）（含农场签名 91） · 总星 39,274 · 近一年活跃 230 · 对接 🟡
 
 对接：[`前沿与媒体/43-AI神经科学与脑机接口专题.md`](../前沿与媒体/43-AI神经科学与脑机接口专题.md) · [`前沿与媒体/15-AI for Science 专题.md`](../前沿与媒体/15-AI%20for%20Science%20专题.md)
 
@@ -601,7 +601,7 @@
 | 14 | [aqlaboratory/proteinnet](https://github.com/aqlaboratory/proteinnet) | 922 | 2020-11-18 | Standardized data set for machine learning of protein structure |
 | 15 | [songlab-cal/tape](https://github.com/songlab-cal/tape) | 746 | 2022-12-11 | Tasks Assessing Protein Embeddings (TAPE), a set of five biologically relevant semi-superv |
 
-## 金融科技与量化 `fintech` —— 369 仓（清单 365）· 总星 248,195 · 近一年活跃 327 · 对接 ✅
+## 金融科技与量化 `fintech` —— 369 仓（清单 365）（含农场签名 135） · 总星 248,195 · 近一年活跃 327 · 对接 ✅
 
 对接：[`讲透经济学`](../讲透经济学) · [`top-economics-finance-courses`](../top-economics-finance-courses) · [`前沿与媒体/30-AI金融科技深化专题.md`](../前沿与媒体/30-AI金融科技深化专题.md)
 
@@ -623,7 +623,7 @@
 | 14 | [kdeldycke/awesome-billing](https://github.com/kdeldycke/awesome-billing) | 1,388 | 2026-11-30 | 💰 Billing & Payments knowledge for cloud platforms |
 | 15 | [bwjoke/BTC-Trading-Since-2020](https://github.com/bwjoke/BTC-Trading-Since-2020) | 1,225 | 2026-09-11 | Public BTC trading context since 2020. |
 
-## 数学与科学计算 `math-sci-comp` —— 337 仓（清单 333）· 总星 52,705 · 近一年活跃 200 · 对接 ✅
+## 数学与科学计算 `math-sci-comp` —— 337 仓（清单 333）（含农场签名 52） · 总星 52,705 · 近一年活跃 200 · 对接 ✅
 
 对接：[`讲透数学`](../讲透数学) · [`讲透物理学`](../讲透物理学) · [`讲透统计学`](../讲透统计学) · [`top-math-courses`](../top-math-courses) · [`top-physics-courses`](../top-physics-courses) · [`前沿与媒体/54-AI优化理论深化专题.md`](../前沿与媒体/54-AI优化理论深化专题.md)
 
@@ -645,7 +645,7 @@
 | 14 | [amitshekhariitbhu/GlideBitmapPool](https://github.com/amitshekhariitbhu/GlideBitmapPool) | 601 | 2024-08-18 | Glide Bitmap Pool is a memory management library for reusing the bitmap memory |
 | 15 | [ai4co/awesome-fm4co](https://github.com/ai4co/awesome-fm4co) | 599 | 2026-11-17 | Recent research papers about Foundation Models for Combinatorial Optimization |
 
-## 系统与体系结构 `systems-arch` —— 336 仓（清单 336）· 总星 104,803 · 近一年活跃 171 · 对接 ✅
+## 系统与体系结构 `systems-arch` —— 336 仓（清单 336）（含农场签名 36） · 总星 104,803 · 近一年活跃 171 · 对接 ✅
 
 对接：[`讲透计算机科学技术`](../讲透计算机科学技术) · [`讲透工程与技术科学基础`](../讲透工程与技术科学基础) · [`code-projects/体系结构实验室`](../code-projects/体系结构实验室) · [`top-cs-projects`](../top-cs-projects)
 
@@ -667,7 +667,7 @@
 | 14 | [rcalixte/awesome-wayland](https://github.com/rcalixte/awesome-wayland) | 1,652 | 2026-11-29 | A curated list of Wayland resources |
 | 15 | [Kazhnuz/awesome-gnome](https://github.com/Kazhnuz/awesome-gnome) | 1,645 | 2025-12-27 | A curated list of awesome apps, extensions, modules, themes and tools for the Gnome Deskto |
 
-## 语音与多模态 `speech-multimodal` —— 292 仓（清单 286）· 总星 70,317 · 近一年活跃 219 · 对接 ✅
+## 语音与多模态 `speech-multimodal` —— 292 仓（清单 286）（含农场签名 55） · 总星 70,317 · 近一年活跃 219 · 对接 ✅
 
 对接：[`讲透模型/讲透多模态`](../讲透模型/讲透多模态) · [`讲透视频`](../讲透视频) · [`前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md`](../前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md)
 
@@ -689,7 +689,7 @@
 | 14 | [thorstenMueller/Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice) | 749 | 2026-08-04 | Thorsten-Voice: A free to use, offline working, high quality german TTS voice should be av |
 | 15 | [rtzr/Awesome-Korean-Speech-Recognition](https://github.com/rtzr/Awesome-Korean-Speech-Recognition) | 558 | 2025-08-15 | 한국어 음성인식 STT API 리스트. 각 성능 벤치마크. |
 
-## C/C++ 生态 `lang-cpp` —— 283 仓（清单 283）· 总星 166,561 · 近一年活跃 70 · 对接 ✅
+## C/C++ 生态 `lang-cpp` —— 283 仓（清单 283）（含农场签名 2） · 总星 166,561 · 近一年活跃 70 · 对接 ✅
 
 对接：[`讲透高性能计算`](../讲透高性能计算) · [`code-projects/体系结构实验室`](../code-projects/体系结构实验室)
 
@@ -711,7 +711,7 @@
 | 14 | [karansaxena/STL_Cheat_Sheets](https://github.com/karansaxena/STL_Cheat_Sheets) | 594 | 2020-10-01 | C++ STL Cheat Sheets. |
 | 15 | [Bfgeshka/awesome-c](https://github.com/Bfgeshka/awesome-c) | 345 | 2020-11-28 | New changes are here: https://notabug.org/bfgeshka/awesome-c |
 
-## 地理/气候/遥感 `geo-climate` —— 277 仓（清单 276）· 总星 74,466 · 近一年活跃 168 · 对接 ✅
+## 地理/气候/遥感 `geo-climate` —— 277 仓（清单 276）（含农场签名 52） · 总星 74,466 · 近一年活跃 168 · 对接 ✅
 
 对接：[`ecology`](../ecology) · [`前沿与媒体/59-AI与可持续发展SDG气候专题.md`](../前沿与媒体/59-AI与可持续发展SDG气候专题.md)
 
@@ -733,7 +733,7 @@
 | 14 | [ElaWorkshop/awesome-cn-cafe](https://github.com/ElaWorkshop/awesome-cn-cafe) | 859 | 2022-09-17 | A curated list of awesome coffee places for work in China. |
 | 15 | [Green-Software-Foundation/awesome-green-software](https://github.com/Green-Software-Foundation/awesome-green-software) | 700 | 2026-11-01 |  |
 
-## 职业与面试 `career-interview` —— 270 仓（清单 270）· 总星 33,674 · 近一年活跃 191 · 对接 🟡
+## 职业与面试 `career-interview` —— 270 仓（清单 270）（含农场签名 25） · 总星 33,674 · 近一年活跃 191 · 对接 🟡
 
 对接：[`顶级专家之路-GAP_ANALYSIS.md`](../顶级专家之路-GAP_ANALYSIS.md) · [`横向打通-能力获取决策框架.md`](../横向打通-能力获取决策框架.md) · [`前沿与媒体/13-AI学术圈与PhD招聘专题.md`](../前沿与媒体/13-AI学术圈与PhD招聘专题.md)
 
@@ -755,7 +755,7 @@
 | 14 | [SansGuidon/bookmarks](https://github.com/SansGuidon/bookmarks) | 568 | 2026-06-14 | :warning: Mirrored from https://gitea.zoemp.be/sansguidon/bookmarks ! :bookmark: +5K aweso |
 | 15 | [Sjamilla/awesome-recruitment](https://github.com/Sjamilla/awesome-recruitment) | 546 | 2024-01-01 | List of my favourite recruitment things 💫 |
 
-## 桌面与跨平台应用 `desktop` —— 248 仓（清单 246）· 总星 230,555 · 近一年活跃 119 · 对接 🟡
+## 桌面与跨平台应用 `desktop` —— 248 仓（清单 246）（含农场签名 9） · 总星 230,555 · 近一年活跃 119 · 对接 🟡
 
 对接：[`端侧AI架构参考.md`](../端侧AI架构参考.md)
 
@@ -777,7 +777,7 @@
 | 14 | [JesseTG/awesome-qt](https://github.com/JesseTG/awesome-qt) | 1,635 | 2024-08-12 | A curated list of awesome tools, libraries, and resources for the Qt framework. |
 | 15 | [haokaiyang/Mac-QuickLook](https://github.com/haokaiyang/Mac-QuickLook) | 1,478 | 2026-04-01 | QuickLook plugins and packages |
 
-## 计算机视觉 `cv` —— 237 仓（清单 230）· 总星 109,987 · 近一年活跃 147 · 对接 ✅
+## 计算机视觉 `cv` —— 237 仓（清单 230）（含农场签名 54） · 总星 109,987 · 近一年活跃 147 · 对接 ✅
 
 对接：[`讲透模型/讲透CV`](../讲透模型/讲透CV) · [`前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md`](../前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md)
 
@@ -799,7 +799,7 @@
 | 14 | [weihaox/awesome-image-translation](https://github.com/weihaox/awesome-image-translation) | 1,242 | 2025-09-20 | Collection of awesome resources on image-to-image translation. |
 | 15 | [weihaox/GAN-Inversion](https://github.com/weihaox/GAN-Inversion) | 1,124 | 2026-07-14 | [TPAMI 2022] GAN Inversion: A Survey |
 
-## NLP 与文本 `nlp` —— 210 仓（清单 194）· 总星 82,044 · 近一年活跃 82 · 对接 ✅
+## NLP 与文本 `nlp` —— 210 仓（清单 194）（含农场签名 19） · 总星 82,044 · 近一年活跃 82 · 对接 ✅
 
 对接：[`讲透模型/讲透NLP`](../讲透模型/讲透NLP) · [`讲透模型/讲透Transformer`](../讲透模型/讲透Transformer) · [`前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md`](../前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md) · [`前沿与媒体/33-AI翻译与多语言专题.md`](../前沿与媒体/33-AI翻译与多语言专题.md)
 
@@ -821,7 +821,7 @@
 | 14 | [sindresorhus/amas](https://github.com/sindresorhus/amas) | 1,483 | 2024-12-01 | Awesome & Marvelous Amas |
 | 15 | [gunthercox/chatterbot-corpus](https://github.com/gunthercox/chatterbot-corpus) | 1,414 | 2026-03-24 | A multilingual dialog corpus |
 
-## 隐私与合规 `privacy` —— 205 仓（清单 205）· 总星 48,125 · 近一年活跃 137 · 对接 🟡
+## 隐私与合规 `privacy` —— 205 仓（清单 205）（含农场签名 37） · 总星 48,125 · 近一年活跃 137 · 对接 🟡
 
 对接：[`前沿与媒体/25-AI隐私与生物特征专题.md`](../前沿与媒体/25-AI隐私与生物特征专题.md)
 
@@ -843,7 +843,7 @@
 | 14 | [howardwu/awesome-aleo](https://github.com/howardwu/awesome-aleo) | 393 | 2025-09-06 | 🏎️ A curated list of Aleo & Leo code and resources 🏎️ |
 | 15 | [Guyanqi/Awesome-Privacy](https://github.com/Guyanqi/Awesome-Privacy) | 343 | 2024-07-19 | Repository for collection of research papers on privacy. |
 
-## Go 生态 `lang-go` —— 186 仓（清单 186）· 总星 257,741 · 近一年活跃 64 · 对接 ✅
+## Go 生态 `lang-go` —— 186 仓（清单 186） · 总星 257,741 · 近一年活跃 64 · 对接 ✅
 
 对接：[`讲透分布式AI系统`](../讲透分布式AI系统)
 
@@ -865,9 +865,9 @@
 | 14 | [benallfree/awesome-pocketbase](https://github.com/benallfree/awesome-pocketbase) | 1,214 | 2026-11-26 | A collection of PocketBase community resources. |
 | 15 | [golangci/awesome-go-linters](https://github.com/golangci/awesome-go-linters) | 1,089 | 2021-09-11 | A curated list of awesome Go linters. More than 60 linters and tools! |
 
-## 自托管与 Homelab `selfhosted-homelab` —— 178 仓（清单 177）· 总星 425,354 · 近一年活跃 144 · 对接 ✅
+## 自托管与 Homelab `selfhosted-homelab` —— 178 仓（清单 177）（含农场签名 33） · 总星 425,354 · 近一年活跃 144 · 对接 ✅
 
-对接：[`remote`](../remote) · [`工程化手册库`](../工程化手册库)
+对接：[`工程化手册库`](../工程化手册库) · [`前沿与媒体/34-AI开源生态（HF与ModelScope）专题.md`](../前沿与媒体/34-AI开源生态（HF与ModelScope）专题.md)
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
 |---:|---|---:|---|---|
@@ -887,7 +887,7 @@
 | 14 | [fishiatee/awesome-privateserver](https://github.com/fishiatee/awesome-privateserver) | 290 | 2026-11-09 | A non-exhaustive list of free custom server backend implementations for various games |
 | 15 | [homematic-community/awesome-homematic](https://github.com/homematic-community/awesome-homematic) | 213 | 2026-10-27 | A curated list of Homematic related links :sparkles: |
 
-## Rust 生态 `lang-rust` —— 154 仓（清单 154）· 总星 86,846 · 近一年活跃 75 · 对接 ✅
+## Rust 生态 `lang-rust` —— 154 仓（清单 154）（含农场签名 3） · 总星 86,846 · 近一年活跃 75 · 对接 ✅
 
 对接：[`讲透工程与技术科学基础`](../讲透工程与技术科学基础)
 
@@ -909,7 +909,7 @@
 | 14 | [mcuking/Awesome-WebAssembly-Applications](https://github.com/mcuking/Awesome-WebAssembly-Applications) | 375 | 2026-11-30 | :star: A Curated List of Awesome WebAssembly Applications |
 | 15 | [theblazehen/awesome-tern](https://github.com/theblazehen/awesome-tern) | 329 | 2026-11-30 | A curated list of plugins, apps, tools and resources for Tern, Stencil's Rust-native neote |
 
-## MLOps 与 AI 工程/部署 `mlops-infra` —— 118 仓（清单 113）· 总星 106,142 · 近一年活跃 98 · 对接 ✅
+## MLOps 与 AI 工程/部署 `mlops-infra` —— 118 仓（清单 113）（含农场签名 65） · 总星 106,142 · 近一年活跃 98 · 对接 ✅
 
 对接：[`讲透分布式AI系统`](../讲透分布式AI系统) · [`工程化手册库`](../工程化手册库) · [`前沿与媒体/37-AI MLOps与工程化专题.md`](../前沿与媒体/37-AI%20MLOps与工程化专题.md) · [`前沿与媒体/10-AI评测与基准大合集.md`](../前沿与媒体/10-AI评测与基准大合集.md)
 
@@ -931,7 +931,7 @@
 | 14 | [awesome-mlops/awesome-mlops-platforms](https://github.com/awesome-mlops/awesome-mlops-platforms) | 39 | 2022-04-20 | A curated list of awesome open source and commercial MLOps platforms 🚀 |
 | 15 | [ashishpatel26/Awesome-MLOps-Course-Outline](https://github.com/ashishpatel26/Awesome-MLOps-Course-Outline) | 37 | 2022-12-27 | Awesome MLOps Course Outline |
 
-## 编程语言理论/形式化验证 `pl-theory-formal` —— 117 仓（清单 117）· 总星 21,465 · 近一年活跃 66 · 对接 ✅
+## 编程语言理论/形式化验证 `pl-theory-formal` —— 117 仓（清单 117）（含农场签名 4） · 总星 21,465 · 近一年活跃 67 · 对接 ✅
 
 对接：[`讲透形式化验证`](../讲透形式化验证) · [`讲透符号主义`](../讲透符号主义) · [`讲透数学`](../讲透数学) · [`讲透计算机科学技术`](../讲透计算机科学技术) · [`前沿与媒体/56-AI编程语言与生态专题.md`](../前沿与媒体/56-AI编程语言与生态专题.md)
 
@@ -953,7 +953,7 @@
 | 14 | [uhub/awesome-coq](https://github.com/uhub/awesome-coq) | 236 | 2026-11-15 | A curated list of awesome Coq frameworks, libraries and software. |
 | 15 | [tajmone/awesome-interactive-fiction](https://github.com/tajmone/awesome-interactive-fiction) | 228 | 2026-09-26 | A list of interactive fiction frameworks, tools, and resources |
 
-## 高性能计算与性能工程 `hpc-perf` —— 113 仓（清单 111）· 总星 17,162 · 近一年活跃 67 · 对接 ✅
+## 高性能计算与性能工程 `hpc-perf` —— 113 仓（清单 111）（含农场签名 21） · 总星 17,162 · 近一年活跃 67 · 对接 ✅
 
 对接：[`讲透高性能计算`](../讲透高性能计算) · [`top-cs-projects`](../top-cs-projects) · [`code-projects/体系结构实验室`](../code-projects/体系结构实验室) · [`端侧AI压缩技术`](../端侧AI压缩技术) · [`前沿与媒体/12-AI硬件与算力专题.md`](../前沿与媒体/12-AI硬件与算力专题.md) · [`前沿与媒体/40-AI算力市场与集群调度专题.md`](../前沿与媒体/40-AI算力市场与集群调度专题.md) · [`前沿与媒体/50-AI模型压缩与加速专题.md`](../前沿与媒体/50-AI模型压缩与加速专题.md)
 
@@ -975,7 +975,7 @@
 | 14 | [andriisoldatenko/awesome-performance-testing](https://github.com/andriisoldatenko/awesome-performance-testing) | 199 | 2024-01-09 | A collection of awesome performance testing resources |
 | 15 | [Wsm2110/Faster.Map](https://github.com/Wsm2110/Faster.Map) | 160 | 2026-07-26 | Faster.Map — A high-performance SIMD-accelerated .NET dictionary and hashmap designed for  |
 
-## 标准与规范 `standards-specs` —— 93 仓（清单 93）· 总星 3,769 · 近一年活跃 55 · 对接 ✅
+## 标准与规范 `standards-specs` —— 93 仓（清单 93）（含农场签名 6） · 总星 3,769 · 近一年活跃 55 · 对接 ✅
 
 对接：[`前沿与媒体/103-AgentSkills开放标准深度解析.md`](../前沿与媒体/103-AgentSkills开放标准深度解析.md) · [`讲透计算机科学技术`](../讲透计算机科学技术)
 
@@ -997,7 +997,7 @@
 | 14 | [StanimirIglev/awesome-xml](https://github.com/StanimirIglev/awesome-xml) | 46 | 2026-10-23 | A curated list of awesome XML standards, libraries and resources. |
 | 15 | [chrvadala/awesome-protocols](https://github.com/chrvadala/awesome-protocols) | 36 | 2022-09-24 | Curated list of awesome technology protocols with a reference to official RFCs |
 
-## 深度学习框架与算子 `dl-framework` —— 83 仓（清单 76）· 总星 51,339 · 近一年活跃 48 · 对接 ✅
+## 深度学习框架与算子 `dl-framework` —— 83 仓（清单 76）（含农场签名 3） · 总星 51,339 · 近一年活跃 48 · 对接 ✅
 
 对接：[`讲透模型/讲透PyTorch`](../讲透模型/讲透PyTorch) · [`Karpathy经典代码精读`](../Karpathy经典代码精读) · [`讲透高性能计算`](../讲透高性能计算) · [`前沿与媒体/12-AI硬件与算力专题.md`](../前沿与媒体/12-AI硬件与算力专题.md)
 
@@ -1019,7 +1019,7 @@
 | 14 | [vahidk/tfrecord](https://github.com/vahidk/tfrecord) | 901 | 2026-11-03 | Standalone TFRecord reader/writer with PyTorch data loaders |
 | 15 | [Zhen-Dong/Awesome-Quantization-Papers](https://github.com/Zhen-Dong/Awesome-Quantization-Papers) | 856 | 2025-03-27 | List of papers related to neural network quantization in recent AI conferences and journal |
 
-## 其他/待归类 `other` —— 3,823 仓（清单 3,800）· 总星 280,874 · 近一年活跃 1,476 · 对接 ❌
+## 其他/待归类 `other` —— 3,823 仓（清单 3,800） · 总星 280,874 · 近一年活跃 1,476 · 对接 ❌
 
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
