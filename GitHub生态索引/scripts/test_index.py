@@ -11,6 +11,7 @@ import gh_common  # noqa: E402
 import fetch_explore  # noqa: E402
 import fetch_awesome  # noqa: E402
 import classify  # noqa: E402
+import build_index  # noqa: E402
 
 
 def test_seeds_yaml_shape():
@@ -284,6 +285,48 @@ def test_universe_map_targets_exist():
     assert not unknown, f"universe_map 引用了 tracks.yaml 没有的赛道: {unknown}"
     for role in umap["roles"]:
         assert set(role["tracks"]) <= set(rules.tracks) and len(role["checkpoints"]) == 3
+
+
+RECENT = f"{(dt.date.today() - dt.timedelta(days=10)).isoformat()}T00:00:00Z"
+FIX = [
+    {"id": 1, "full_name": "a/awesome-pytorch", "stars": 100, "description": "curated list", "topics": ["pytorch", "awesome"], "seed_kind": ["list"], "pushed_at": RECENT, "html_url": "u1"},
+    {"id": 2, "full_name": "a/awesome-agent", "stars": 50, "description": "curated list", "topics": ["agent", "pytorch"], "seed_kind": ["list"], "pushed_at": "2020-01-01T00:00:00Z", "html_url": "u2"},
+    {"id": 3, "full_name": "a/agent-fw", "stars": 10, "description": "an agent framework", "topics": ["agent"], "seed_kind": ["subject"], "pushed_at": RECENT, "html_url": "u3"},
+]
+
+
+def test_aggregate_topics_counts_top_and_curated():
+    agg = build_index.aggregate_topics(FIX, {"agent": {"display_name": "Agent", "description": "d", "aliases": []}})
+    by = {a["topic"]: a for a in agg}
+    assert by["agent"]["repos"] == 2 and by["agent"]["stars"] == 60 and by["agent"]["top"][0] == "a/awesome-agent"
+    assert by["agent"]["curated"] and by["agent"]["display_name"] == "Agent"
+    assert by["pytorch"]["repos"] == 2 and not by["pytorch"]["curated"] and by["pytorch"]["by_kind"] == {"list": 2}
+
+
+def test_cooccur_jaccard():
+    pairs = build_index.cooccur(FIX, {"pytorch": 25, "agent": 30, "awesome": 40}, min_repos=20)
+    assert pairs[0][:3] == ("agent", "pytorch", 1)           # 仅 a/awesome-agent 同时带 agent+pytorch
+    assert abs(pairs[0][3] - 1 / 54) < 1e-9                   # jaccard = 1/(30+25-1)
+    assert pairs[1][:3] == ("awesome", "pytorch", 1)
+
+
+def test_track_stats_lists_subject_and_activity():
+    stats = build_index.track_stats(FIX, classify.load_rules())
+    assert stats["agent"]["count"] == 2 and stats["dl-framework"]["count"] == 1
+    assert stats["agent"]["lists"] == 1 and stats["agent"]["subject_only"] == 1
+    assert stats["agent"]["active_1y"] == 1                  # a/awesome-agent pushed 2020 → 不活跃
+
+
+def test_universes_from_readme_bold_and_link():
+    us = build_index.universes_from_readme(build_index.REPO_ROOT / "README.md")
+    assert len(us) >= 45 and "讲透PyTorch" in us and "讲透法学" in us   # 粗体(A/B 节)与链接(C/D 节)两种格式都要收到
+
+
+def test_reverse_table_matches_path_segment():
+    stats = {"dl-framework": {"count": 1, "targets": [{"path": "讲透模型/讲透PyTorch", "level": "deep"}]},
+             "agent": {"count": 2, "targets": [{"path": "讲透Agent", "level": "deep"}, {"path": "前沿与媒体/08-x.md", "level": "topic"}]}}
+    rev = build_index.reverse_table(stats, ["讲透PyTorch", "讲透Agent", "讲透法学"])
+    assert rev == {"讲透PyTorch": ["dl-framework"], "讲透Agent": ["agent"], "讲透法学": []}
 
 
 if __name__ == "__main__":
