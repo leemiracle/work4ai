@@ -242,11 +242,12 @@ def test_tracks_yaml_invariants():
 
 
 def test_resolve_keyword_hijacks_fixed():
-    """R11：劫持词收紧回归——design/profil/kernel/autonomous/network/maps/unity/electron/react 等不再误吸；覆盖缺口词能命中。"""
+    """R11：劫持词收紧回归——design/profil/kernel/autonomous/network/maps/unity/electron/react 等不再误吸；覆盖缺口词能命中。
+    Step 7 调优后两例期望值随之更新（规则有意为之）：design patterns → algorithms（软件设计桶）；GitHub Profile README → productivity-tools。"""
     rules = classify.load_rules()
     cases = {
-        "x/awesome-design-patterns": ("design patterns for humans", "other"),
-        "x/profile-readme": ("GitHub Profile README", "other"),
+        "x/awesome-design-patterns": ("design patterns for humans", "algorithms"),
+        "x/profile-readme": ("GitHub Profile README", "productivity-tools"),
         "x/awesome-bash": ("bash shell scripting", "productivity-tools"),
         "x/awesome-go": ("A curated list of awesome Go frameworks, libraries and software", "lang-go"),
         "x/neural-net": ("neural network resources", "ml"),
@@ -257,6 +258,7 @@ def test_resolve_keyword_hijacks_fixed():
         "x/react-native-ui": ("react native components", "mobile"),
         "x/awesome-unity": ("unity assets", "game-dev"),
         "x/eval-harness": ("model evaluation benchmark", "mlops-infra"),
+        "x/awesome-js-benchmarks": ("a curated list of JavaScript benchmarks", "lang-js-ts"),
     }
     for fn, (desc, want) in cases.items():
         got = classify.resolve_track({"full_name": fn, "topics": [], "description": desc}, rules)
