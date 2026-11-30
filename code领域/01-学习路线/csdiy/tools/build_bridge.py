@@ -290,7 +290,7 @@ def render_hub(data: dict, m: dict) -> str:
     for i, s in enumerate(secs, 1):
         k = sum(1 for c in s["courses"] if has_landing(c["id"], m))
         n = len(s["courses"])
-        lines.append(f"| {i} | {s['name']} | {n} | {k} | {n - k} | [{s['name']}]({quote(s['name'], safe='/')}.md) |")
+        lines.append(f"| {i} | {s['name']} | {n} | {k} | {n - k} | [{s['name']}]({_rel(OUT, OUT / (s['name'] + '.md'))}) |")
     lines += [
         "", "## 覆盖判定", "",
         f"**{mapped} / {total} 门课有本仓落点，{total - mapped} 门 ⚠️ 待映射 / 真缺口。**",
