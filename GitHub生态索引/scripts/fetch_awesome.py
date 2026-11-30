@@ -83,11 +83,14 @@ def slim(item: dict) -> dict:
 
 
 def harvest_slice(s: Slice, max_pages: int = CAP // PER_PAGE) -> tuple[list[dict], int]:
-    """抓一个切片：探针与首页合一；返回 (items, total_count)。页数 = min(ceil(min(total,CAP)/100), max_pages)。"""
+    """抓一个切片：探针与首页合一；返回 (items, total_count)。页数 = min(ceil(min(total,CAP)/100), max_pages)。
+    满页上限（max_pages >= CAP//PER_PAGE）且 total > CAP → 只探针不翻页：调用方只需 total_count 做切片决策，翻页白费 9 次调用（R10）。"""
     q = s.query()
     page1 = search_repositories(q, page=1, per_page=PER_PAGE)
     total = int(page1.get("total_count", 0))
     items = [slim(it) for it in page1.get("items", [])]
+    if total > CAP and max_pages >= CAP // PER_PAGE:
+        return items, total
     pages = min(math.ceil(min(total, CAP) / PER_PAGE), max_pages)
     for p in range(2, pages + 1):
         time.sleep(interval())
@@ -156,7 +159,7 @@ def run_list_seed(seed: str, led: dict) -> None:
             save_ledger(led)
         else:
             subs = next_split(s)
-            if subs is None:                                   # 单日窗口仍 >1000：取前 1000 并标 oversize
+            if subs is None:                                   # 单日窗口仍 >1000：R10 后只拿到首页（≤100 条），标 oversize 如实记录
                 write_shard(s.key, seed, "list", total, items)
                 led["completed"][s.key] = {"rows": len(items), "total": total, "oversize": True}
                 led["oversize"].append(s.key)
