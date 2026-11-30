@@ -191,7 +191,7 @@ def main() -> int:
         print("\n".join(added) if added else "(无新条目)")
         return 0
     if a.check:
-        tombs = sum(1 for m in load_meta(meta).values() if m.get("depth") == "tombstone")
+        tombs = sum(1 for n, m in load_meta(meta).items() if n != OBSERVER and m.get("depth") == "tombstone")
         expected = a.expect if a.expect is not None else len(disk_entries(a.ws)) + tombs
         errs = check(out, expected)
         print("\n".join(errs) if errs else f"OK {expected} 行，枚举合法，无 [待查]")

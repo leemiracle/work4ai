@@ -96,6 +96,9 @@ def test_dir_status_uses_newest_file_mtime(ws):
     root, meta = ws
     d = root / "plain"
     old = time.time() - 86400 * 400
-    os.utime(d, (old, old))                        # 目录自身 mtime 推到 400 天前，文件 mtime 仍是今天
+    pinned = datetime.datetime(2026, 11, 21).timestamp()      # TODAY − 10 天，固定值，不依赖墙钟
+    os.utime(d, (old, old))                                    # 目录自身 mtime 推到 400 天前
+    for f in d.glob("*.txt"):
+        os.utime(f, (pinned, pinned))                          # 文件 mtime 钉到固定日
     by = {r["name"]: r for r in bi.build(root, meta, TODAY)}
-    assert by["plain"]["mtime"] == TODAY.isoformat() and by["plain"]["status"] == "活跃"
+    assert by["plain"]["mtime"] == "2026-11-21" and by["plain"]["status"] == "活跃"
