@@ -1,0 +1,112 @@
+{
+  "基本信息": {
+    "name": "tools",
+    "tier": "D",
+    "kind": "dir",
+    "scale": "约 3.8 GB / 17503 文件，非 git 目录、无提交史。构成：lean-windows.zip（842,456,015 字节≈803 MiB，18126 个 zip 条目，解压后 3214 MB）+ 解压目录 lean-4.33.1-windows/（du 3.1 GB / 17502 文件：lib 2.7 GB·14918 文件（lib/lean 14917 个编译产物 + lib/clang 1）、bin 382 MB·21 文件、src 34 MB·2488 个 .lean、include 334 KB·39 头文件、share 8 KB·1 文件、LICENSE+LICENSES 96 KB）。时间戳：解压目录内文件保留上游构建时间 2026-08-21 18:29~19:12（zip 条目 2026-06-27~08-21）；顶层目录与 zip 的 mtime 均为 2026-09-06 16:25（下载解压日），此后零修改",
+    "一句话本质": "Lean 4.33.1 官方 Windows 独立发行版（x86_64-w64-windows-gnu）的本机解压副本：lean/lake/leanc 可执行 + 预编译 core 库（Init/Lean/Lake 三包，无 Mathlib）+ 全量 core 源码 2488 个 .lean + 捆绑 clang/LLVM-22 与 mingw-w64 运行时，构成'开箱即编译到原生'的闭环——在 C:\\workspace 中扮演 work4ai 形式化验证/数学卷'纯 core 单文件编译'实验的执行引擎（2026-09-06 下载即用，lean.exe --version / lake.exe --version / Cantor 定理 smoke 编译三项 exit 0），自身不含任何自有知识，zip 与解压目录双份并存冗余 803 MiB。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "lean-windows.zip（803 MiB，mtime 2026-09-06 16:25）— GitHub Releases 原始归档，zip 内唯一根目录 lean-4.33.1-windows/（18126 条目，解压 3214 MB，条目时间 2026-06-27~2026-08-21）；解压后未删除，与解压目录双份并存",
+      "lean-4.33.1-windows/bin/（382 MB，21 文件）— 可执行层：11 个 exe（lean.exe 编译器/REPL/语言服务器同体、lake.exe 构建工具 Lake 5.0.0、leanc.exe C 后端编译驱动、leanchecker.exe 独立检查器、leanir.exe IR 导出、leantar.exe）+ 捆绑原生工具链（clang.exe、ld.lld.exe、lld.exe、llvm-ar.exe、cadical.exe SAT 求解器）+ 脚本 leanmake + 9 个 DLL（libleanshared.dll≈70 MB 与 libleanshared_1/2.dll≈52/58 MB、libLLVM-22.dll≈90 MB、libclang-cpp.dll≈71 MB、libInit_shared.dll≈28 MB、libLake_shared.dll≈11 MB、libc++.dll、zlib1.dll）",
+      "lean-4.33.1-windows/lib/（2.7 GB，14918 文件）— 编译产物层：lib/lean/ 14917 文件，每模块 6 件套（.olean/.olean.server/.olean.private/.ilean/.ir/.ir.sig），覆盖 Init/、Lean/（含 Lean/Server/Test）、Lake/ 三包≈2486 模块，无 Mathlib、无独立 Std 目录；根级约 40 个 mingw-w64 运行时静态库/目标文件（crt2.o、libc++.a、libc++abi.a、libgmp.a、libssl.a、libcrypto.a、libuv.a、libmingw32.a、libmsvcrt.a 等）；lib/clang/ 1 文件",
+      "lean-4.33.1-windows/src/（34 MB，2488 个 .lean）— 源码层：Lean core 全量源码，Init/（Prelude、Core、Data、Control、Tactics、Grind、Omega、WF、While…）、Lean/（Elab、Meta、Parser、ParserCompiler、PrettyPrinter、Compiler、Server、Runtime…）、Lake/（构建工具自身源码 Config/Util…）；模块级 docstring 齐全（Init/Prelude.lean:11 开 linter.missingDocs）",
+      "lean-4.33.1-windows/include/（334 KB，39 文件）— C API 头：lean/lean.h（运行时对象模型权威定义）、lean_gmp.h、lean_libuv.h、mimalloc.h、config.h、version.h（版本/平台三元组/手册根 URL）；clang/ 资源头",
+      "lean-4.33.1-windows/share/lean/lean.mk — 单文件 make 构建模板（.lean→.olean→.c→.o→静态库/可执行）；LICENSE（Apache 2.0）+ LICENSES（84 KB 第三方许可汇总）",
+      "无 README.md：顶层与解压目录均无任何 .md 文档、无安装说明、无 lakefile/lean-toolchain 配置"
+    ],
+    "知识形态": "二进制可执行/DLL ≈382 MB + 编译产物 .olean/.ir ≈2.7 GB（体积主体≈85%）+ Lean 源码 2488 文件 34 MB + C 头文件 39 + 1 个 make 模板 + 2 个许可文件；零 md 文档、零数据、零自有配置。对 work4ai 而言是'工具'而非'知识'，唯 src/lean 与 include/lean/lean.h 是 Lean 内部机制的一手权威源码（教材级 docstring），可作为引用源",
+    "组织约定": "官方 release 的 bin/lib/src/include/share 五目录 CMake 安装布局，非本仓自定；源码路径与产物路径 1:1（src/lean/Init/Prelude.lean ↔ lib/lean/Init/Prelude.olean）；版本信息单点 include/lean/version.h；残留 CI 构建路径 share/lean/lean.mk:15 `LEAN_AR = D:/a/lean4/lean4/build/llvm/bin/llvm-ar.exe`（GitHub Actions runner 路径，本机直接 leanmake 会找不到，需覆盖 LEAN_AR）；文件时间戳保留上游构建时间 2026-08-21（lean.exe 等为 19:12，clang/LLVM 为 18:29），下载目录 mtime 2026-09-06 16:25"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "lean-4.33.1-windows/bin/lean.exe（+ libleanshared*.dll）",
+        "价值": "编译器本体与本机所有'无 Mathlib 小定理编译'的执行引擎：`lean.exe --version` 输出 'Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)' exit 0；纯 core Cantor 定理单文件编译（含 #print axioms）exit 0，输出 \"'cantor_theorem' does not depend on any axioms\"——对应 讲透数学/讲透集合/04-集合论转代码.md:94-105 的实验"
+      },
+      {
+        "路径": "lean-4.33.1-windows/src/lean/Init/Prelude.lean",
+        "价值": "Lean 导入层级第一文件（:17-21 自述'the first file in the Lean import hierarchy'），定义 PUnit/Eq/HEq/Bool 等编译器内置知识的基础类型，每个定义带教学级 docstring（:47-72 Eq 的文档含可运行示例与外链）——讲透依值类型论/类型系统最佳一手教材，优于二手教程"
+      },
+      {
+        "路径": "lean-4.33.1-windows/src/lean/（2488 个 .lean）",
+        "价值": "Lean core 全量可读源码：tactic 框架（Init/Tactics.lean、Init/Grind.lean、Init/Omega.lean、Init/WF.lean）、编译器与元编程（Lean/Elab、Lean/Meta、Lean/Parser、Lean/Compiler、Lean/PrettyPrinter）、Lake 构建工具源码；配合 lib/lean 的 .olean 可直接 `import Lean` 做元编程实验"
+      },
+      {
+        "路径": "lean-4.33.1-windows/include/lean/lean.h",
+        "价值": "C 运行时对象模型权威定义：:92-104 构造标签表（LeanArray=246/LeanString=249/LeanMPZ=250/LeanTask=251/LeanExternal=254…）、:121-150 对象头注释（引用计数单/多线程编码、sticky 区间防溢出、小对象删除链复用字段）——讲透 Lean 运行时/RC 增量式 GC 的第一手材料"
+      },
+      {
+        "路径": "lean-4.33.1-windows/bin/（clang.exe + libLLVM-22.dll + ld.lld.exe + llvm-ar.exe）+ lib/（mingw-w64 静态库）",
+        "价值": "捆绑原生工具链：leanc 把 Lean 编译出的 C 代码编译链接为原生可执行/DLL 的完整闭环，无需另装 MSVC/MinGW；cadical.exe 为 core 内置 SAT 后端——解释了为何 803 MiB 发行版'解压即用'"
+      }
+    ],
+    "亮点发现": [
+      "include/lean/version.h:10-14：版本 4.33.1 Release、平台 x86_64-w64-windows-gnu、手册根 https://lean-lang.org/doc/reference/4.33.1/ ——官方文档域名已从 leanprover.github.io 迁至 lean-lang.org（Lean 4.3x 品牌迁移证据）",
+      "share/lean/lean.mk:15 残留 GitHub Actions runner 路径 `D:/a/lean4/lean4/build/llvm/bin/llvm-ar.exe`；:146-149 注释说明 Windows 下用 thin archive（rcsT）保留路径以区分同名 .o 供拆分 libleanshared_* ——发行版构建流水线的一手痕迹",
+      "bin/ 中 libleanshared.dll + libleanshared_1.dll + libleanshared_2.dll 三份并存（≈70/52/58 MB）：Windows PE 符号数上限触发的官方拆分方案，lean.mk:110-112 注释给出原因",
+      "src/lean/Init/Prelude.lean:8 `prelude -- Don't import Init, because we're in Init itself` 与 :27-33 `unsafe axiom lcErased/lcAny/lcVoid`：编译器擦除标记的原语定义，理解 Prop 擦除/代码生成边界的源头"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Lean 4（源码 2488 个 .lean，经编译器产出 C 再由 clang/LLVM-22 编为原生）；运行时 C/C++（lean.h 对象模型、libc++、mimalloc、libuv、GMP）；构建工具 Lake 5.0.0（lake.exe，`Lake version 5.0.0-src+819816b`）+ 遗留 leanmake/lean.mk；目标三元组 x86_64-w64-windows-gnu（mingw-w64 运行时，非 MSVC）",
+    "架构模式": "四层：①编译器内核 libleanshared*.dll（Parser/Elab 前端 → Kernel 类型检查 → Meta/tactic 执行 → Compiler IR → C 代码输出，源码在 src/lean/Lean/）②C 运行时（lean.h：统一对象头 + 构造标签 + RC 多线程编码 + compact region）③工具层（lake 包管理/构建、leanc C 后端驱动、leanchecker 独立检查器、leanir IR 导出、语言服务器与 lean.exe 同体）④捆绑原生工具链（clang/LLVM/lld/llvm-ar + mingw-w64 库）。源码-产物 1:1 映射（src/lean/X.lean ↔ lib/lean/X.{olean,ilean,ir}），模块 6 件套中 .olean.server/.olean.private 分别服务语言服务器与私有名检查",
+    "关键机制": [
+      "引用计数即 GC：include/lean/lean.h:121-150 注释——m_rc 正值单线程/负值多线程原子/0 不计数；计数溢出进入'sticky'深负区间后对象冻结永不释放（以天文级罕见内存泄漏换取内存安全）；释放时 m_rc+m_cs_sz 共 48 位暂存删除链",
+      "构造标签编码：lean.h:92-104——标签 ≤243 为普通构造子，244-255 保留给 Promise/Closure/Array/StructArray/ScalarArray/String/MPZ/Thunk/Task/Ref/External 运行时盒子；lean.h:109-111 is_big_object_tag 区分需独立分配的数组类",
+      "单文件编译管道：share/lean/lean.mk:67-86——`lean --deps` 生成 .depend，`lean -o X.olean -i X.ilean --c X.c` 一次产出类型检查结果/位置信息/C 代码（临时文件原子 mv），再 leanc -c 编 .o；这正是 work4ai 'lean.exe file.lean 退出码 0 即验证通过'用法的底层",
+      "Windows 符号上限规避：lean.mk:110-127（非 export 对象不带 dllexport 重编）与 :146-149（静态库用 rcsT 薄归档保留路径）——用于拆出 libleanshared_1/2.dll，bin/ 实测三 DLL 并存"
+    ],
+    "工程质量": "官方 Release 构建（version.h:5 LEAN_VERSION_IS_RELEASE 1，commit 819816b），Apache 2.0 + 84 KB LICENSES 第三方许可汇总，源码全量 docstring（Init/Prelude.lean:11 开 missingDocs linter）；本机运行验证三项 exit 0：lean.exe --version、lake.exe --version、纯 core Cantor 编译。缺项：无 Mathlib、无 elan（版本不可切换）、无 README/安装说明、lean.mk:15 LEAN_AR 为 CI 残留路径、未入 PATH"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "非 git，无提交史。上游 Lean 4.33.1 构建于 2026-08-21（bin/ 与 include/ 文件时间戳 18:29~19:12；zip 条目最早 2026-06-27）；本机 2026-09-06 16:25 下载解压（zip 与顶层目录 mtime 一致，与记忆 lean-toolchain-local '2026-09-06 下载、直连 GitHub releases 一次成功'吻合），此后 86 天（至 2026-12-01）零修改；上游月度发版节奏下 4.33.1 已非最新 [不确定具体落后几个版本]",
+    "完成度": "工具本体成熟（官方 Release）且本机可用（三项 exit 0 验证）；作为 D 层工作目录已完成一次使命：支撑 2026-09-06 当日 讲透数学/讲透集合 的 core 版 Cantor 编译（04-集合论转代码.md:94-105、HISTORY.md:19）。但 zip 未删（冗余 803 MiB）、未入 PATH/无 wrapper、无 Mathlib，属'一次性下载即用、未工程化封装'的冻结状态；.research/agent-map/L0-AGENTS.md:106 标 🔥 但 86 天无新使用痕迹"
+  },
+  "与work4ai关系": {
+    "重叠度": "低（工具而非知识，无内容重叠）。关联单元：①讲透形式化验证——01-Lean4作为RL奖励验证器.md 讲'无 Mathlib 单文件 sub-second 编译'，但其速度实测用 Lean 4.21.0 而非本 4.33.1，且 experiments/ 现已无 .lean 文件；②讲透Lean4数学——README.md:90/149 目标 Lean 4.21+ 且依赖 Mathlib + lake build，本工具链无 Mathlib 无法单独满足；③讲透数学/讲透集合——04-集合论转代码.md:94-111 唯一有实证的本工具链使用点（纯 core Cantor）；④.research/agent-map/L0-AGENTS.md:106 已索引为 D 层条目，本地仓库全景 v1 未收录（v2 待生成）",
+    "可合并资产": [
+      {
+        "源": "lean-4.33.1-windows/src/lean/Init/Prelude.lean（+ Init/Tactics.lean、Init/Grind.lean、Init/Omega.lean、Lean/Elab/*）",
+        "目标": "work4ai\\讲透Lean4数学（'读 Lean 源码'章节的一手引用源：引路径+行号，不复制源码）"
+      },
+      {
+        "源": "lean-4.33.1-windows/include/lean/lean.h:92-150（对象模型/RC/标签表）",
+        "目标": "work4ai\\讲透Lean4数学 或 讲透形式化验证（新增'Lean 运行时与 Prop 擦除'卡）"
+      },
+      {
+        "源": "share/lean/lean.mk（单文件构建管道）+ 本卡记录的用法（lean.exe X.lean 退出码 0；#print axioms 输出仅 propext/Quot.sound 或无公理为洁净）",
+        "目标": "work4ai\\CS必学工具箱.md 或 讲透形式化验证\\experiments\\env_check.py 旁（'本机 Lean 4.33.1 工具链速查'小节）"
+      },
+      {
+        "源": "lean-windows.zip",
+        "目标": "无（建议删除以回收 803 MiB，归档与解压目录内容等价冗余）"
+      }
+    ],
+    "建议动作": "仅索引 + 桥接互链（组合）。理由：tools/ 是外部工具发行版，不含自有知识，不可'合并'；其价值是①为 work4ai 的 Lean 实验提供本机执行引擎（已在 讲透集合 Cantor 实验中兑现），②src/lean 与 include/lean/lean.h 是 Lean 内部机制的一手权威源码，讲透Lean4数学/讲透形式化验证 应以'路径+行号'互链引用而非复制（Apache 2.0 允许复制但无必要）。配套两项运维建议（属 inventory 动作，不在本卡执行）：删除冗余 lean-windows.zip 回收 803 MiB；在 CS必学工具箱/本地仓库全景 v2 登记 lean.exe 绝对路径与三条使用提示（无 Mathlib / 版本 4.33.1 / lean.mk LEAN_AR 为 CI 残留）"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\tools\\lean-windows.zip",
+      "C:\\workspace\\tools\\lean-4.33.1-windows\\include\\lean\\version.h",
+      "C:\\workspace\\tools\\lean-4.33.1-windows\\include\\lean\\lean.h",
+      "C:\\workspace\\tools\\lean-4.33.1-windows\\share\\lean\\lean.mk",
+      "C:\\workspace\\tools\\lean-4.33.1-windows\\src\\lean\\Init\\Prelude.lean",
+      "C:\\workspace\\tools\\lean-4.33.1-windows\\bin\\lean.exe",
+      "C:\\workspace\\work4ai\\讲透数学\\讲透集合\\04-集合论转代码.md",
+      "C:\\workspace\\work4ai\\.research\\agent-map\\L0-AGENTS.md"
+    ]
+  },
+  "uncertain": [
+    "zip 条目时间 2026-06-27~2026-08-21 与解压目录文件时间 2026-08-21：推断 08-21 为上游 release 构建日、06-27 为最早捆绑组件构建日；具体发布日期未联网核对 [不确定]",
+    "lib/lean 14917 文件 ÷ 6 件套 ≈ 2486 模块，与 src/lean 2488 个 .lean 基本吻合（差 2 可能为非模块文件或未编译的测试模块）；未逐模块核对 [不确定]",
+    "记忆 lean-toolchain-local.md 称实验文件 讲透形式化验证/experiments/causal_rules.lean 用本工具链编译；2026-12-01 复核：讲透形式化验证/ 与全仓 Glob **/*.lean、**/causal_rules* 均为空，该实验文件去向不明，本工具链的使用证据仅剩 讲透集合/04-集合论转代码.md:94-105 的内嵌代码块 [不确定]",
+    "上游 4.33.1 之后是否已有更新版本未联网核对；本卡不判断是否应升级（版本选择由 Mathlib 兼容矩阵决定，而本机无 Mathlib）[不确定]",
+    "lean.exe 纯 core Cantor 编译 smoke 测试仅确认 exit 0 与公理输出；耗时因 Bash 缺 bc 未记录，无本机 sub-second 实测数据",
+    "[勘误/张力] .research/agent-map/L0-AGENTS.md:106 标注 🔥 热度，但本机最后一次实质使用证据为 2026-09-06（讲透集合 Cantor 编译），86 天无新使用痕迹；按 inventory 维持 status=冻结 不改判，热度标签与冻结状态的张力提请人工复核"
+  ]
+}

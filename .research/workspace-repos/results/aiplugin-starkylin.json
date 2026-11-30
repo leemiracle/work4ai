@@ -1,0 +1,120 @@
+{
+  "基本信息": {
+    "name": "aiplugin-starkylin",
+    "tier": "D",
+    "kind": "git-repo",
+    "scale": "4.1 GB（.git/objects 打包 3.48 GiB 占 85% + inference-engine 585 MB 已跟踪模型权重，磁盘无任何 build/ 目录）/ 磁盘 561 文件、git 跟踪 534 文件 / 248 commits 全部落在 2026-05~07 / 末次提交 2026-07-27（254d634 Merge 'fix-vector-so-load-error'）/ 远程 git@gitlab.kylincloud.org:aios/aiplugin-starkylin.git，main + 20 个远程特性分支",
+    "一句话本质": "麒麟（KylinOS）系统端侧 AI 插件框架 AICore 的工作正本仓：Android 宿主 Service 通过 AIDL 动态加载 ASR/TTS/Vision 插件 APK，自研 .aimodel「模型即包」格式（RSA 验签 + OTA 回滚）跑在 LiteRT/MNN 双后端推理引擎上，sqlite-vector 做图库语义检索——代码属公司资产不可搬，但 7 份高质量中文设计文档 + 1 个已入库的 CodeBuddy 架构 skill 是端侧 AI 系统工程的直接可复用知识。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "源码七模块（Gradle 多模块，settings.gradle.kts:37-46 rootProject.name=\"AICore\"）：AICommon（29 文件，公共层：AiPlugin 接口、TaskRequest/Result Parcelable、4 个 .aidl、InferenceBridge 桥接、VdbStore 向量库接口）/ AICoreService（70 文件，宿主前台 Service：PluginManager+PluginLoader 动态加载 APK、InferenceScheduler 推理调度、ModelPackageManager 模型包生命周期、StorageService 共享 SQLite）/ AICoreSDK（23 文件，客户端 Facade 封装 AIDL 绑定/重连）/ ClientDemo（41 文件，演示 App）/ AudioRecogPlugin（33 文件，ASR）/ TTSPlugin（30 文件，Sherpa-Onnx）/ VisionPlugin（66 文件，图库同步+向量库+OCR+分类+文搜图全栈，自带 8 个 .aimodel）；包名统一 com.kylinos.<module>（AICommon/build.gradle.kts:16、AICoreService/build.gradle.kts:83 等 16 处）",
+      "inference-engine/（includeBuild 复合构建 settings.gradle.kts:48-53，219 跟踪文件、585 MB）：engine-core（LiteRT/MNN 运行时抽象，Kotlin API 自称「3 行代码完成推理」docs/README.md:11；src/main/cpp/cvprocess 11 cpp+8 h 的 JNI：OCR 引擎/文本检测识别/MNN 精度策略）+ inference-task（门面）+ samples + models/（8 个模型源目录，tflite+mnn 双格式权重并存）+ docs/（01-20 编号文档 + README）+ CHANGELOG/CONTRIBUTING + yolov8n.pt/onnx/saved_model 实验产物",
+      "根级设计文档 8 份 md：readme.md（6 KB 总览与安装）、AIMODEL-ARCHITECTURE.md（36 KB 模型包管理体系 v1.3，2026-07-01）、DESIGN-ARCHITECTURE.md（22 KB 分层视图/模块依赖/通信机制）、DESIGN-SCHEDULER.md（13 KB 调度器）、DESIGN-SPOTLIGHT.md（54 KB 聚焦搜索草案 v1.1，2026-07-24）、DESIGN-T2I-SEARCH.md（10 KB 文搜图）、DESIGN-UPGRADE-REFRESH.md（19 KB 模型升级刷新）、IMAGE_CLASSIFICATION_RULES.md（9 KB 多模型协同分类规则）",
+      ".codebuddy/skills/aiplugin-starkylin-arch/（已入库，commit「[Dev]: 增加CodeBuddy skill」2026-07-15）：SKILL.md 94 行 + references/ 4 篇（sync-flow 139 行 / model-upgrade-refresh 92 行 / ocr-pipeline 73 行 / api-reference 48 行）+ 同名 .zip",
+      "15 个空目录（analytics / android-battery / android-logs / android-performance / android-screenshots / cache / codegen / collaboration / custom-templates / learning / memory / predictive / prompt-library / swarm / templates）：2026-07-28 13:56 本地检出时生成，0 文件、未跟踪，与 work4ai 根级同名空目录同源，非仓库内容",
+      "构建配置：build.gradle.kts / settings.gradle.kts（国内镜像优先：腾讯 nexus + 阿里云 :12-16,:26-30）/ gradle.properties / gradle/libs.versions.toml；.gitignore 排除 MMRetrievalDemo、Demo、docs/、scripts/、patches/，但 settings.gradle.kts:46 仍 include(\":MMRetrievalDemo\")（目录不存在，配置漂移）"
+    ],
+    "知识形态": "代码为主：kt 190 / xml 80 / cpp 11 + h 8 / aidl 8 / kts 14；模型权重二进制 tflite 11 + mnn 9 + onnx/pt；文档 md 40（根级 8 + inference-engine/docs 21 + 模块内 md + .codebuddy 6），占跟踪文件约 7.5%；图片资源 webp 50 / jpg 16（UI 图标与示例）。无 frontmatter、无知识卡、无数据集，是典型工程仓而非知识库",
+    "组织约定": "设计文档统一 DESIGN-<主题>.md 全大写 + 文首「版本/最后更新/适用项目/关联文档」头 + ASCII 分层图 + 表格驱动（AIMODEL-ARCHITECTURE.md:1-5、DESIGN-ARCHITECTURE.md:3-5）；inference-engine/docs 按 NN-主题 编号 01-20 并有 README 索引；模型包固定布局 manifest.json + model.tflite + src/.../<ModelId>Plugin.kt + <ModelId>Processor.kt（AIMODEL-ARCHITECTURE.md:27-36）；日志 Tag 统一 AICore.* 前缀（readme.md:83）；提交信息 feat/fix/refactor/chore + GitLab Merge 分支；包名 com.kylinos 但 readme.md:101-107 安装命令与 DESIGN-SCHEDULER.md:52,59 仍写 com.starkylin（4 文件残留，改名前遗留）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "AIMODEL-ARCHITECTURE.md",
+        "价值": "「模型即包」体系完整设计：自包含/处理器随包/热插拔/任务解耦四原则（:21-72）+ 四层架构（:76-98）+ 8 个内置模型清单（CLIP 图文双塔、PaddleOCR det+rec、三头分类、风控、YOLOv5 人脸、ArcFace，:107-116）+ AIMD 二进制格式 + §5 RSA 签名安全机制——端侧模型交付与治理的生产级蓝图"
+      },
+      {
+        "路径": "DESIGN-ARCHITECTURE.md + DESIGN-SCHEDULER.md",
+        "价值": "六层分层视图（ClientDemo→AICoreSDK→AICoreService→AICommon→插件→inference-engine，:13-44）、模块依赖铁律「插件只依赖 AICommon+inference-engine」（:78-81）、AIDL 跨进程 + InferenceBridge 同进程双通道（:87-135，12 个 lambda 注入点）、三级优先级调度器与类型执行器伸缩设计（DESIGN-SCHEDULER.md:103-142）"
+      },
+      {
+        "路径": ".codebuddy/skills/aiplugin-starkylin-arch/SKILL.md",
+        "价值": "已入库的 AI 架构 skill：94 行浓缩 5 条架构原则、核心模块表、关键文件表、同步三模式（Full Rebuild/Incremental/Column Refresh，:65-73）、isUpToDate 决策链（:75-83），references/ 4 篇深挖同步流/模型升级刷新/OCR 流水线/API——既是本仓最佳入口，也是「项目架构 skill」写法范本"
+      },
+      {
+        "路径": "inference-engine/docs/",
+        "价值": "20 篇编号文档的端侧推理引擎完整套件：快速入门/开发指南/API 参考/后端集成/任务开发/性能调优/部署/排障/维护/ML Kit 迁移/人脸检测调用链/模型集成记录/重构计划与记录/技术总结；配 CHANGELOG.md（Keep a Changelog + SemVer，:1-6）"
+      },
+      {
+        "路径": "VisionPlugin/src/main/java/com/kylinos/visionplugin/db/ImageFeatureStore.kt",
+        "价值": "3135 行 sqlite-vector 向量库全栈实现：MediaStore 三模式同步 syncFromMediaStore（:1525）、isUpToDate 判定链（:676）、checkpoint 续传、refreshWithSwap 原子换库（:2915-3036）、FLOAT32 小端 BLOB 编码（:2390-2391）"
+      }
+    ],
+    "亮点发现": [
+      "ModelPackageManager.kt:542-599 的 OTA 闭环「下载→verifySignature→备份当前包→安装→健康检测→失败回滚」，加 :641-652 连续错误达上限即冻结并 rollbackPackage——端侧模型热更新少见的带回滚生产范式",
+      "InferenceScheduler.kt:46-59 「纯调度不绑定任务类型」：typeQueues/executors/typePools 以字符串任务类型为 key 运行时动态注册，submit 时先查 TaskCapabilityRegistry.hasCapability（:84），插件新增任务类型无需改宿主代码",
+      "ResourceMonitor.kt:18,101-109 MEMORY_BUSY_THRESHOLD=0.75，用 ActivityManager.getMemoryInfo 判 usedRatio 让 LOW 任务让路；InferenceScheduler.kt:59 poolSize=cores/2——资源感知调度的端侧落地",
+      "mnn_precision_policy.{h,cpp} + 远程分支 feat_model_f32_to_fp16 + detv6-fp16.mnn/recv6-fp16.mnn：f32→fp16 精度策略从分支到产物的完整实证，可与端侧AI压缩技术/02-数值量化 对读",
+      "用户本人（luowenzhuo）在仓内有 2 个 commit：2026-06-02 22f59cd「apply triple classfiy and RiskControl and faceRecognition」、2026-07-15 00a759b「更名设置页『原生智能』为『智能相册』」——这是用户的工作项目正本而非外部参考",
+      "work4ai/端侧AI架构参考.md 的「完全脱敏声明」（:5）下 11 功能域 + 5 工程模式（私有模型格式+专用加载器/fp16-int8/本地+云端/多供应商 SDK/加密模型，:33-70）与本仓 .aimodel/PaddleOCR/YOLOv5 人脸/ArcFace/CLIP+sqlite-vector/风控/本地-远程切换一一对应，极可能是本仓架构的脱敏提炼"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Kotlin 2.1（主，190 文件；CHANGELOG.md:53 记 2.1.0）+ Android Gradle Plugin/KTS（Version Catalog gradle/libs.versions.toml）；C++/JNI 11 文件（inference-engine/engine-core/src/main/cpp/cvprocess）；8 个 .aidl；Python 3 脚本；推理后端 LiteRT(TFLite) + MNN 双后端（engine/litert/LiteRTBackend.kt、engine/mnn/MnnBackend.kt）；向量库 requery/sqlite-android + sqliteai/sqlite-vector（ImageFeatureStore.kt:36）；TTS Sherpa-Onnx；构建需 OpenJDK 17 + Android SDK 35 + openssl（readme.md:65-67）",
+    "架构模式": "六层插件化（DESIGN-ARCHITECTURE.md:13-44）：ClientDemo → AICoreSDK（Facade 封装 AIDL，BaseAIPlugin 处理绑定/重连）→ AICoreService 宿主（PluginManager/PluginLoader 从 /system/AI/plugins/ 或本地目录扫描安装 APK，InferenceScheduler，ModelPackageManager，StorageService 共享 SQLite，环境监控）→ AICommon（AiPlugin 接口 readme.md:34-39、TaskRequest/Result Parcelable、InferenceBridge、VdbStore）→ 插件 APK（Vision/AudioRecog/TTS，对宿主零编译依赖）→ inference-engine（engine-core 运行时抽象 InferenceBackend/InferenceSession + inference-task 门面 InferenceTaskManager）。核心抽象：AiPlugin 四方法契约、InferenceBridge 单例桥以 12 个 lambda 在运行时注入宿主能力（DESIGN-ARCHITECTURE.md:122-135）、ModelPlugin 处理器随模型包注册到 ModelProcessorRegistry、TaskCapabilityRegistry 建 taskType→modelId 映射实现任务解耦（AIMODEL-ARCHITECTURE.md:66-72）",
+    "关键机制": [
+      "推理调度：InferenceScheduler.kt:26-101 单例 + 三层优先级队列（HIGH 无界 / NORMAL 容量 50 / LOW 容量 200，:32-33,:47-49）+ 单线程 dispatchLoop 分派（:133-141）→ 按字符串类型 typeQueues → ensureExecutor 按需创建 ModelExecutor（模型随执行器生命周期，空闲 30s 释放，:17-19）；cancel 用 AtomicBoolean cancelToken CAS 删除（:103-109）",
+      "模型包安全与原子性：ModelPackageManager.kt:311-348 installPackage「写 .tmp→verifySignature→renameTo」(:336-348)；otaUpgrade :542-599「下载→验签 :556→备份 oldFile→bakFile :574→安装失败回滚 :582-585 / 加载失败回滚 :594-599」；连续错误达上限冻结并 rollbackPackage :641-652；公钥由 Gradle extractPublicKey 从 JKS 导出到 AICoreService/assets/signing/public_key.pem，signAimodels 对 8 个 .aimodel 签名（readme.md:71-77）",
+      "原子换库：ImageFeatureStore.kt:2915-3036 refreshWithSwap「克隆库→只重算陈旧列→close 原库→rename→reopen」，停机 50-100ms（SKILL.md:28）；SyncEngine.kt:668-674 检测到 pending checkpoint 时推迟模型刷新、先完成中断的同步；MediaStore 计数用 _ID 列 + cursor.count 而非 COUNT(*)（SKILL.md:85）",
+      "资源感知：ResourceMonitor.kt:18 MEMORY_BUSY_THRESHOLD=0.75，isMemoryBusy :101-109 用 ActivityManager.getMemoryInfo 判 usedRatio；InferenceScheduler.kt:59 poolSize=maxOf(1, cores/2)，dispatch 用独立守护线程不占线程池槽位（:64-67）"
+    ],
+    "工程质量": "文档密度极高（40 md / 534 跟踪文件，7 份核心设计文档合计约 16 万字节，每份带版本/日期/关联文档头）；提交规范（feat/fix/refactor/chore + Merge 分支），20 个远程特性/修复分支（feat_ocr、feat_engine_mnn_test、feat_model_f32_to_fp16、hotfix-from-v0.0.4-3 等）；工作树干净、无 LFS；inference-engine CHANGELOG.md:12,21-22 声称有 .github/workflows/android-ci.yml 与 60+ 单测 + InstrumentedTest，但顶层 ls 无 .github 目录 [不确定]；宿主/插件模块未见测试目录 [不确定]"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "248 commits 全部落在 2026-05（63）/ 2026-06（97）/ 2026-07（88）三个月，末次 2026-07-27（Jinze Xue）；作者分布 Jinze Xue 156 / Your Name 30 / eddy loong 26 / huangmenglong 15 / longhaoran 14 / linhaitao 5 / luowenzhuo 2；本地目录 2026-07-28 13:50 检出后零改动，至 2026-12-01 已 127 天无提交——三个月冲刺式开发后整体冻结",
+    "完成度": "核心功能成熟、新特性停在设计期。证据：7 月提交集中在修 bug 与稳定性（vector.so 加载拦截、EXIF 旋转、服务竞态、quiescing 优雅关闭与自愈重建、风控 0.6 阈值、leaderDB 刷新）说明已进入联调/稳定阶段；DESIGN-SPOTLIGHT.md:3-6 自标「草案 v1.1，本文档未评审通过前不写业务代码」且 SpotLightPlugin 未在 settings.gradle.kts 注册；settings.gradle.kts:46 include 的 MMRetrievalDemo 目录不存在（.gitignore:14 排除）；readme.md:101-107 安装命令仍用旧包名 com.starkylin——改名后文档未同步的配置漂移"
+  },
+  "与work4ai关系": {
+    "重叠度": "知识层高、代码层低。①work4ai/端侧AI架构参考.md：其脱敏版 11 功能域 + 5 工程模式与本仓架构一一对应（见亮点发现），是本仓架构知识在 work4ai 的既有落点；②端侧AI压缩技术/06-端侧推理引擎对比.md（MNN 24 处、TFLite/LiteRT 11 处）↔ inference-engine 双后端 + mnn_precision_policy fp16 策略；③工程化手册库/Inference工程手册 ↔ 推理调度/模型生命周期/OTA；④讲透GPU与系统级/03-推理引擎.md、04-量化与低精度.md ↔ 弱重叠（服务端 vs 端侧视角互补）；⑤skills工程手册 ↔ .codebuddy 架构 skill 写法；⑥索引层已有条目：.research/agent-map/L0-AGENTS.md:52（🌤 冻结 07-27）、consolidation-ledger.md:25、docs/superpowers/specs/2026-12-01-物理收编-design.md:35",
+    "可合并资产": [
+      {
+        "源": "DESIGN-ARCHITECTURE.md + AIMODEL-ARCHITECTURE.md + DESIGN-SCHEDULER.md（脱敏摘要，不含源码/包名/模型文件名）",
+        "目标": "work4ai\\端侧AI架构参考.md（新增「插件化宿主 + 模型即包 + 优先级调度器」三节，与既有 5 工程模式互链）"
+      },
+      {
+        "源": "ModelPackageManager.kt:542-652 OTA 回滚闭环 + ImageFeatureStore.kt:2915-3036 refreshWithSwap 原子换库（机制摘要卡）",
+        "目标": "work4ai\\工程化手册库\\Inference工程手册\\（「端侧模型热更新与回滚」「向量库原子替换」两张机制卡）"
+      },
+      {
+        "源": "inference-engine/docs/06-performance-tuning.md + mnn_precision_policy.h + feat_model_f32_to_fp16 分支（fp16 精度策略实证）",
+        "目标": "work4ai\\端侧AI压缩技术\\06-端侧推理引擎对比.md 或 02-数值量化.md（补充「双后端 + 按模型选精度」端侧案例）"
+      },
+      {
+        "源": "IMAGE_CLASSIFICATION_RULES.md（三头分类+人脸+OCR 7 阶段协同判定规则）",
+        "目标": "work4ai\\端侧AI架构参考.md 场景分类域案例（脱敏后）"
+      },
+      {
+        "源": ".codebuddy/skills/aiplugin-starkylin-arch/SKILL.md + references/（项目架构 skill 写法）",
+        "目标": "work4ai\\工程化手册库\\skills工程手册（仅索引为范例，不复制）"
+      }
+    ],
+    "建议动作": "桥接互链 + 考古参考（组合），不合并。理由：①本仓是公司 GitLab（gitlab.kylincloud.org:aios）的工作项目正本，含 kylinos.cn.crt、face_identity_db_*.json、风控模型等敏感资产（VisionPlugin/src/main/assets/），源码与模型权重不可搬入 work4ai；②work4ai 已有脱敏落点 端侧AI架构参考.md，正确路径是把 7 份设计文档中的通用机制（插件化/模型即包/调度器/原子换库/OTA 回滚）以脱敏摘要补入该文并互链，而非复制代码；③本仓为冻结工作仓且用户本人有 2 个 commit，应原位保留供后续工作复用与考古；④两份版本关系已在 inventory 注明——ai-os/aiplugin-starkylin 为更旧快照（2026-05-20「initial from startkylin project」，AISDK/AIService/CVPlugin/MMRetrievalPlugin 模块名），顶层为正本，ai-os 版按 ledger 另行处置，不重复建卡"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\aiplugin-starkylin\\readme.md",
+      "C:\\workspace\\aiplugin-starkylin\\AIMODEL-ARCHITECTURE.md",
+      "C:\\workspace\\aiplugin-starkylin\\DESIGN-ARCHITECTURE.md",
+      "C:\\workspace\\aiplugin-starkylin\\DESIGN-SCHEDULER.md",
+      "C:\\workspace\\aiplugin-starkylin\\.codebuddy\\skills\\aiplugin-starkylin-arch\\SKILL.md",
+      "C:\\workspace\\aiplugin-starkylin\\AICoreService\\src\\main\\java\\com\\kylinos\\aicoreservice\\inference\\InferenceScheduler.kt",
+      "C:\\workspace\\aiplugin-starkylin\\AICoreService\\src\\main\\java\\com\\kylinos\\aicoreservice\\model\\ModelPackageManager.kt",
+      "C:\\workspace\\aiplugin-starkylin\\VisionPlugin\\src\\main\\java\\com\\kylinos\\visionplugin\\db\\ImageFeatureStore.kt",
+      "C:\\workspace\\aiplugin-starkylin\\settings.gradle.kts",
+      "C:\\workspace\\work4ai\\端侧AI架构参考.md"
+    ]
+  },
+  "uncertain": [
+    "[勘误] 既有判断「顶层 3.6 GB 为构建产物可 git clean -xdf」（.research/agent-map/consolidation-ledger.md:25、docs/superpowers/specs/2026-12-01-物理收编-design.md:35）与实测不符：.git/objects 打包 3.48 GiB（git count-objects -vH：in-pack 9188、size-pack 3.48 GiB），磁盘上 find -maxdepth 3 -name build 为空、工作树干净、无 LFS；inference-engine 585 MB 为已跟踪的 tflite/mnn 权重。git clean 不会释放空间，瘦身只能靠重写历史（AIMODEL-ARCHITECTURE.md:105 称「其余 demo/实验模型已从仓库移除」，其大对象应仍留在历史中）[不确定 历史中大对象具体为何]",
+    "调度分派顺序文档与代码不一致：DESIGN-SCHEDULER.md:107-111 写 HIGH→NORMAL(50ms)→LOW 且 LOW 任务有「HIGH/NORMAL 非空放回队尾」「内存忙放回 sleep 2s」两步；InferenceScheduler.kt:138-141 实际为 high→low→normal(50ms)→low(1s)，LOW 先于 NORMAL，且前 150 行未见放回逻辑（未读完 207 行全文，可能在 :150 之后）[不确定] 是有意让批量任务优先排空还是文档滞后",
+    "inference-engine/CHANGELOG.md:12,21-22 声称有 .github/workflows/android-ci.yml 与 60+ 单测，但顶层 ls 无 .github 目录、未核对 engine-core/src/test 是否存在 [不确定]",
+    "com.starkylin 残留 4 文件（readme.md:101-107、DESIGN-SCHEDULER.md:52,59 等），推断为项目由 startkylin 改名为 kylinos 后的遗留（ai-os 版首提交「initial from startkylin project」佐证）[不确定 改名时间]",
+    "15 个空目录（analytics/android-*/cache/codegen/collaboration/custom-templates/learning/memory/predictive/prompt-library/swarm/templates）推断为 2026-07-28 13:56 检出时 CodeBuddy 工具自动生成（与 .codebuddy 同源），与 work4ai 根级同名目录同源 [不确定]",
+    "VisionPlugin/src/main/assets/ 下 kylinos.cn.crt、face_identity_db_*.json/.txt、face_db.json 含公司/个人敏感信息，本卡仅记路径不复述内容",
+    "ai-os/aiplugin-starkylin 为另一份不同版本（com.starkylin 包，AISDK/AIService/CVPlugin/MMRetrievalPlugin 模块名，末次 2026-05-20，同远程）；本卡只描述顶层 com.kylinos 版，两份各自保留，ai-os 版去向见 consolidation-ledger.md:25"
+  ]
+}
