@@ -1,0 +1,129 @@
+{
+  "基本信息": {
+    "name": "phytium",
+    "tier": "C",
+    "kind": "dir",
+    "scale": "1.4 GB / 2742 文件（inventory 口径含 .git 对象；去 .git 工作树 2658 文件）；顶层非 git，内嵌 3 个 git 克隆：armnn 3724 commits（末次 2025-09-19，v18.08-3718）、Tool-Solutions 851 commits（末次 2025-09-12）、phytium-embedded-docs 116 commits（末次 2025-07-30）；目录最后修改 2025-09-22，距今（2026-12-01）约 435 天零改动",
+    "一句话本质": "飞腾（Phytium）ARMv8 国产平台的『厂商资料落地包』而非 SDK：主体是 D3000M NPU（FTN300，INT8 3.2TOPS）与嵌入式软件栈的中文厂商手册 PDF（65 份）、NPU 推理 runtime 的 aarch64 闭源二进制（whl/deb/tar.gz）、benchmark 与 demo 脚本，外加两个原样未改的 Arm 官方上游克隆（armnn、Tool-Solutions）作参考；NPU 离线编译器工具链本体（x86 docker 镜像 npu_ftn300_tools.tar.gz）本地缺失，本机 Windows x86 无法运行任何 NPU 代码。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "Tool-Solutions/ — Arm 官方 GitHub 克隆（remote ARM-software/Tool-Solutions，851 commits，Apache-2.0，134MB 含 .git）：ML-Frameworks/pytorch-aarch64 与 tensorflow-aarch64 的 wheel+Docker 构建脚本（build-wheel.sh/dockerize.sh/get-source.sh）+ 3 个 GitHub Actions workflow；README.md:3-9 顶部警告『FOR EVALUATION ONLY / DO NOT USE IN PRODUCTION』；非飞腾专有",
+      "armnn/ — Arm 官方 GitHub 克隆（remote ARM-software/armnn，3724 commits，MIT，493MB 含 .git，2451 文件）：C++17 推理 SDK 全源码，src/backends 下 aclCommon/cl/neon/reference/tosaCommon/tosaReference 六后端，delegate 下 classic+opaque 两代 TFLite delegate，tests/ 118 文件；README.md:19-22 顶部声明『now a legacy project and no longer actively maintained』；git status 仅 ?? .vscode/（内容为通用 clangd 文件关联，无飞腾定制），无本地补丁",
+      "d3000m-npu-docs-0815/docs/ — 5 份 D3000M NPU 中文手册 PDF（V1.0，2025-05-15 首发）：软件栈介绍 / 模型转化编译工具链 NPU_FTN300_Tools / 基于自定义推理引擎部署 / 基于定制 onnxruntime 部署 / benchmark 测试样例；4.4MB",
+      "docs/docs/ — 与上一目录 md5 逐文件完全相同的 5 份 PDF 副本（冗余，无索引说明两者关系）",
+      "npu_ftn300_benchmark/bechmark/ — NPU benchmark 解包（53 文件，82MB；目录名拼写为 bechmark）：classify_multi.py / yolov5_multi.py + coco_eval/ 3 脚本 + 3 个已编译模型（mobilenetv2/resnet50/yolov5s，各为 TVM 四件套 .json/.params/.so/.tar）+ 13 张 ImageNet val + 10 张 COCO 测试图；含入库的 __pycache__",
+      "phytium-embedded-docs/ — 飞腾官方 Gitee 克隆（remote gitee.com/phytium_embedded/phytium-embedded-docs，116 commits，322MB，54 文件）：linux/ 30 份 PDF（Buildroot/Yocto/Debian/Ubuntu/CentOS/OpenEuler/OpenWrt、KVM/Xen/Jailhouse/Xenomai、DPDK/OVS/VPP、K3s/Docker/ROS2/Edgex、PCIE/DDMA/EtherCAT、QT/OpenCV 交叉编译、X100 NPU 部署）+ phytiumpi/ 4 + rtos/ 4（FreeRTOS/LiteOS-A/RT-Thread/裸机 SDK）+ optee/ 7 PDF+README + open-amp/ 1 PDF+3 个 rpmsg C 示例 + mobile_terminal/ 2（OpenHarmony）",
+      "soft/ — 5 个二进制发布包（309MB）：npu_ftn300-1.0.0-py3-none-any.whl（内含 pyphyaiengine.so 607KB）、onnxruntime-1.20.1-cp310-cp310-linux_aarch64.whl（定制版）、npu_ftn300_rt_lib.deb、npu_ftn300_demo.tar.gz（200MB，C++ 图模式 8 个 demo：classify/yolov5s/yunet 各 graph 与 pipe 两版 + ppocrv3）、onnxruntime_npu_ftn300_demo.tar.gz（98MB，Python 在线 ORT 模式 3 个 demo）",
+      "旧资料/ — 7 文件 53MB：FT-1500A/FT-2000A_2 数据手册、FT-2000A_2 软件编程手册（158 页 V1.4）、腾云 S2500 软件编程手册、飞腾平台_perf_性能分析优化工具（2019）、ArmNN-linux-aarch64.tar.gz 预编译包（libarmnn.so.35.0）",
+      "无顶层 README.md（步骤 1 回退读子目录 README：phytium-embedded-docs/README.md 仅 80 字节『飞腾嵌入式软件配套的用户手册』）"
+    ],
+    "知识形态": "体积构成粗估：Arm 上游源码克隆（armnn 493MB + Tool-Solutions 134MB，含 .git）≈45%；二进制发布包与已编译模型（soft 309MB + 旧资料 ArmNN 包 35MB + benchmark 模型 59MB）≈30%；厂商中文 PDF 手册 65 份（phytium-embedded-docs 48 + NPU 10 含重复 + 旧资料 6 + 其他 1）≈25%。按文件数：armnn C/C++ 源 2187 文件占绝对多数；飞腾自有可读代码极少——Python 5 个（benchmark 2 + coco_eval 3）、C 3 个（rpmsg demo）、其余全是 PDF 与闭源 .so/.whl/.deb",
+    "组织约定": "飞腾官方手册统一中文命名『产品线+OS/主题+手册名+v版本号.pdf』（如 飞腾嵌入式Linux Yocto 4.0用户手册v2.5.pdf），版本号嵌文件名而非 frontmatter；Gitee 仓 commit message 固定格式『更新文档: <手册名> <版本>』（phytium-embedded-docs git log）；optee/README.md 是唯一目录级索引，用表格列每份手册的类型/版本日期/验证平台（硬件板型×Phytium-optee 版本）；NPU 发布包按 npu_ftn300_{rt_lib.deb / rt_py.whl / demo.tar.gz / benchmark.tar.gz / tools.tar.gz} 命名（软件栈介绍.pdf 表 2-1/3-1），本地缺 tools 包；benchmark 模型为 TVM 编译产物四件套同名 .json/.params/.so/.tar；d3000m-npu-docs-0815 与 docs 两目录无任何说明文件"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "d3000m-npu-docs-0815/docs/D3000M NPU软件栈介绍.pdf",
+        "价值": "8 页图说清国产 NPU 软件栈双路径：离线（x86 docker 内 NPU_Tools/npu-compiler 把 ONNX/TF/PyTorch/Paddle 编成 NPU 可部署模型 → PhyEngine runtime phyEngine/phyDmn/npusession 执行）与在线（定制 ONNXRuntime 加 npu 运行后端，运行时调 npucompiler）；§1 给出硬指标 INT8 3.2TOPS@800MHz/典型 0.8W，§4 给出硬限制『仅 CNN、不支持动态 shape、定制 ORT 不支持原生全部特性』——国产 NPU 第一手架构资料"
+      },
+      {
+        "路径": "d3000m-npu-docs-0815/docs/D3000M NPU基于定制onnxruntime的模型部署使用手册.pdf + soft/onnxruntime-1.20.1-cp310-cp310-linux_aarch64.whl + soft/onnxruntime_npu_ftn300_demo.tar.gz",
+        "价值": "『厂商如何给 ONNX Runtime 加执行提供器（EP）接自家 NPU』的文档+二进制+demo 三件齐案例；demo 包内 yolov5/yolov5s_phynpu_unspported_nodes.txt 直接列出 NPU 不支持节点，是 NPU 碎片化的实证"
+      },
+      {
+        "路径": "npu_ftn300_benchmark/bechmark/yolov5_multi.py（+ classify_multi.py、models/yolov5s_model/yolov5s.json）",
+        "价值": "飞腾 NPU Python API 的真实调用样本：npu_ftn300.createExecutor(model_path)→execute(inputs[0])→get_res()，配 letterbox/NMS/COCO mAP 完整评测链路；模型 json 显示 'op':'tvm_op'、'Compiler':'npu'、func_name tvmgen_default_npu_main_0——证明 FTN300 编译器是 TVM 定制（BYOC）"
+      },
+      {
+        "路径": "phytium-embedded-docs/",
+        "价值": "飞腾嵌入式官方手册全集（Gitee 持续更新至 2025-07-30）：Linux 30 份覆盖 Buildroot/Yocto/KVM/Xen/Jailhouse/Xenomai/DPDK/OVS/VPP/K3s/ROS2/OpenWrt/OpenEuler，RTOS 4 份、OP-TEE 7 份、OpenAMP（含 rpmsg C 示例）、飞腾派 4 份——国产 ARM 嵌入式全栈文档的唯一完整本地副本"
+      },
+      {
+        "路径": "旧资料/FT-2000A_2_高性能通用微处理器软件编程手册.pdf（158 页 V1.4）+ 旧资料/飞腾平台_perf_性能分析优化工具.pdf",
+        "价值": "ARMv8 国产 CPU 的寄存器级编程手册（Cache/PCIe 2.0/GMAC/DMAC/LBC/SPI/UART/GPIO/DFS 电源管理/PMC）与 ARM PMU（armv8-pmuv3，7 counters）perf 内核配置与使用指南（ft2000+/64，kernel 4.19.1）——性能工程视角稀缺的国产平台底座资料"
+      }
+    ],
+    "亮点发现": [
+      "soft/npu_ftn300_demo.tar.gz!demos/classify_graph/CMakeLists.txt:16-17 显式 LINK_LIBRARIES libphyaiengine.so + libtvm_runtime.so，注释行还留 libPHYDNN/libnpucompiler/libnpusession——与 wheel 内 npu_ftn300/example.py 安装说明（需 libnpusession/libtvm_runtime.so/libphyaiengine.so）互证：飞腾 FTN300 NPU runtime 基于 TVM runtime，是『TVM BYOC 落地国产 NPU』的罕见实物",
+      "soft/npu_ftn300-1.0.0-py3-none-any.whl!npu_ftn300/example.py 注释写明限制『for now, we only support one input and multiple output; multiple input ... in our todo list』——单输入限制直接写在官方示例里",
+      "phytium-embedded-docs/linux/X100_NPU深度学习模型部署实例(以YOLOv5s为例).pdf（V1.1 2023-05）揭示另一代 NPU：D2000+X100，ASIC INT8 1TOPS@300MHz，4~16bit，NCSDK 工具链，PhyNPUEngine 与 PhyAIEngine 双引擎——与 D3000M FTN300（3.2TOPS）是两代不同软件栈，不可混用",
+      "docs/docs/ 与 d3000m-npu-docs-0815/docs/ 的 5 份 PDF md5 逐文件相同（如 4fedb5ef…），4.4MB 纯冗余副本",
+      "armnn/docs/design/EthosN_NPU-GPU_ZeroCopyFallbackDesignDocument.pdf——Arm 官方 NPU-GPU 零拷贝回退设计文档，虽属上游但对『NPU 不支持算子如何回退』这一通用问题有参考价值"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "飞腾自有部分：Python 3（benchmark 脚本、npu_ftn300 wheel、ORT demo）+ C++17/OpenCV 4.1/CMake（图模式 demo，CMakeLists.txt 设 CMAKE_CXX_STANDARD 17）+ C（rpmsg 示例）；runtime 全为 aarch64 闭源 .so（libphyaiengine/libphyDmn/libnpusession/libnpucompiler + libtvm_runtime.so）。上游克隆：armnn 为 C++17/CMake/Python delegate（MIT），Tool-Solutions 为 bash/Dockerfile（Apache-2.0）",
+    "架构模式": "飞腾 NPU 部分三层：①厂商闭源 runtime 层（PhyEngine：phyEngine 引擎 + phyDmn 守护 + npusession 会话 + npucompiler 运行时编译，依赖 libtvm_runtime.so）；②薄绑定层 npu_ftn300 wheel（__init__.py 仅 538 字节，转导出 pyphyaiengine.Executor 与 createExecutor，单一入口）；③应用层 benchmark/demo（Executor 封装为可调用对象）。部署双路径：离线 = x86 docker 内 npu-compiler 预编译成 TVM 图四件套（json 图 + params + 宿主 .so + 权重 tar），在线 = 定制 ONNXRuntime 内置 npu 运行后端运行时调 npucompiler（软件栈介绍.pdf 图 2-1/3-1）。上游 armnn 则是『可插拔 backend』架构：IBackendInternal 纯虚接口 + BackendRegistry 单例 + 每后端 backend.cmake/CMakeLists.txt/backend.mk 三件套自动纳入构建（armnn/src/backends/README.md）",
+    "关键机制": [
+      "NPU 执行器封装：npu_ftn300_benchmark/bechmark/classify_multi.py:9-16 与 yolov5_multi.py:23-34 — Classify/yolov5s_init 类在 __init__ 调 npu_ftn300.createExecutor(model_path)，__call__ 内 executor.execute(inputs[0]) 后 get_res()；模型路径不含后缀，四件套同目录同名",
+      "TVM 图格式证据：npu_ftn300_benchmark/bechmark/models/mobilenetv2_model/mobilenet.json:11-13 — 节点 op 为 'tvm_op'，attrs 含 'Compiler':'npu'、func_name/global_symbol 'tvmgen_default_npu_main_0'、hash '58fd2bc57cdb198b'；.params 仅 32 字节（真实权重在 mobilenet.tar 内的 npu_mbs.Urx2PA 内部格式），说明整图被编译为单个 TVM primfn 交 NPU 执行",
+      "runtime 依赖链：soft/npu_ftn300_demo.tar.gz!demos/classify_graph/CMakeLists.txt:16-17 — LINK_LIBRARIES('/usr/local/lib/libphyaiengine.so') 与 libtvm_runtime.so，注释行保留 libPHYDNN/libnpucompiler/libnpusession；配合 whl!npu_ftn300/example.py 的 LD_LIBRARY_PATH 安装说明，runtime 五库闭环",
+      "可插拔 backend 契约（上游）：armnn/src/backends/README.md:106-122 — IBackendInternal 需实现 CreateMemoryManager/CreateWorkloadFactory/CreateBackendContext/CreateBackendProfilingContext/GetLayerSupport/OptimizeSubgraphView，BackendRegistry 按 BackendId 动态实例化；README.md:132-135 明示 IBackendInternal 不保证比其创建的对象长寿，应为轻量无状态",
+      "Linux rpmsg 用户态标准路径：phytium-embedded-docs/open-amp/rpmsg-demo.c:70-86 — open('/dev/rpmsg_ctrl0') → ioctl(RPMSG_CREATE_EPT_IOCTL) → open('/dev/rpmsg0') → poll(POLLIN)/read_full；write_full/read_full 自处理 EINTR（:22-59），是 OpenAMP 核间通信最小可运行示例"
+    ],
+    "工程质量": "飞腾自有部分：无测试、无 CI、无顶层 README；benchmark 脚本为厂商 demo 水准（print 调试、硬编码相对路径 classify_config/synset_words.txt、__pycache__ 入库、目录名拼写 bechmark）；demo 包内 readme.txt 仅 8 行构建说明。上游 armnn/Tool-Solutions 工程质量高（armnn tests/ 118 文件 + 逐步 .license/SPDX 标注 + SECURITY.md；Tool-Solutions 3 个 GitHub Actions workflow 含 nightlies）但非本地贡献，且 Arm 已标 legacy"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "本地目录无 git，无法看本地改动史；三个内嵌克隆：armnn 2018-03 起至 2025-09 共 3724 commits，2018-10 单月峰值 170，2024 下半年起衰减至每月 5-12，2025-08/09 各仅 2（README 已宣 legacy）；Tool-Solutions 2018-11 起至 2025-09 共 851 commits，2025 年月均约 20 仍活跃；phytium-embedded-docs 2023-01 起至 2025-07 共 116 commits，月均 2-4 次纯文档更新。本地文件时间戳：benchmark 2025-05-08/20、d3000m 文档 2025-05-26～08-13、soft/docs 2025-08-27、embedded-docs 2025-08-28、armnn/Tool-Solutions/旧资料 2025-09-22（一次性拉取），此后零改动",
+    "完成度": "归档型资料包，三重定性：①厂商手册为正式发布版（版权页、版本号、更新记录齐全），NPU 软件栈介绍 V1.0 更新记录仅一行『2025-05-15 第一版』，属首发文档；②作为『可用 SDK』残缺——离线编译工具链 npu_ftn300_tools.tar.gz 本地缺失、runtime 为 aarch64 闭源二进制且依赖 DDK 驱动，本机 Windows x86 无法运行任何 NPU 代码，demo 包 readme.txt 前提『安装 DDK 驱动以及版本运行时库』在本机不满足；③上游 armnn 已被 Arm 官方停止维护（README.md:19），Tool-Solutions 自标『仅评估用』。整体=冻结的参考快照，不可在本机复现"
+  },
+  "与work4ai关系": {
+    "重叠度": "低。work4ai 内无任何飞腾/Arm NN/aarch64 专有单元（find -maxdepth 3 -iname 飞腾/phytium/armnn 0 命中；端侧AI压缩技术 全文 grep 'arm nn|armnn|aarch64|飞腾' 0 命中）。主题最近的单元：①端侧AI压缩技术/06-端侧推理引擎对比.md——覆盖 ONNX Runtime Mobile/TFLite/MNN/NNAPI，00-端侧约束全景.md:86 论述『NPU 碎片化：高通 Hexagon/联发科 APU/ARM Ethos』，但无 Arm NN、无国产 NPU、无 Linux aarch64 嵌入式侧——本库恰是该论述缺失的国产实证；②讲透TVM——FTN300 编译器/runtime 为 TVM 定制（tvm_op 图 + libtvm_runtime.so），是『TVM BYOC 落地真实 NPU』样本，README 未提及；③讲透GPU与系统级/04-量化与低精度——NPU 仅 INT8；④code-projects/体系结构实验室——ARMv8 微架构与 PMU perf 手册可作体系结构参考；⑤讲透高性能计算——FT-2000+/S2500 多核 perf 资料",
+    "可合并资产": [
+      {
+        "源": "d3000m-npu-docs-0815/docs/D3000M NPU软件栈介绍.pdf（8 页）",
+        "目标": "work4ai\\端侧AI压缩技术\\（新增『国产 NPU 软件栈案例：飞腾 D3000M FTN300』一节，蒸馏为 md：双路径图 + 硬指标 + 硬限制四条；PDF 按版权页『未经同意不得复制、翻译、摘抄』仅本地留不入库）"
+      },
+      {
+        "源": "soft/onnxruntime_npu_ftn300_demo.tar.gz!demos/yolov5/yolov5s_phynpu_unspported_nodes.txt + D3000M NPU基于定制onnxruntime的模型部署使用手册.pdf",
+        "目标": "work4ai\\讲透TVM\\ 或 端侧AI压缩技术\\06-端侧推理引擎对比.md（追加『厂商定制 ORT EP 接 NPU』机制卡：支持/不支持节点清单与运行时编译回退路径）"
+      },
+      {
+        "源": "npu_ftn300_benchmark/bechmark/yolov5_multi.py + classify_multi.py（剥离图片/模型二进制，仅留脚本）",
+        "目标": "work4ai\\code-projects\\（新增 phytium-npu-benchmark 小节：TVM 四件套模型格式 + createExecutor/execute/get_res API 用法）或 仅在 code-projects/README 项目一览加索引行"
+      },
+      {
+        "源": "旧资料/飞腾平台_perf_性能分析优化工具.pdf + 旧资料/FT-2000A_2_高性能通用微处理器软件编程手册.pdf",
+        "目标": "work4ai\\讲透高性能计算\\ 或 code-projects\\体系结构实验室\\（蒸馏『ARM PMU armv8-pmuv3 在国产 FT-2000+/64 上的 perf 内核配置与 7 counters 限制』一页卡）"
+      },
+      {
+        "源": "phytium-embedded-docs/optee/README.md（手册版本×验证平台表）+ linux/ 手册清单",
+        "目标": "work4ai\\前沿与媒体\\（新增『飞腾嵌入式软件栈全景』索引条目：手册清单 + Gitee 源链接，不搬 PDF）"
+      },
+      {
+        "源": "armnn/src/backends/README.md（可插拔 backend 开发指南）",
+        "目标": "work4ai\\讲透GPU与系统级\\03-推理引擎.md（追加『Arm NN 可插拔 backend 架构』对照小节）；armnn/ 与 Tool-Solutions/ 其余源码不搬——公开仓可随时 git clone，且已 legacy"
+      }
+    ],
+    "建议动作": "仅索引 + 精选蒸馏（组合），不做源码合并、不搬 PDF、不改原目录。理由：①1.4GB 中约 45% 是 Arm 上游 armnn/Tool-Solutions 源码克隆（公开可重取、Arm 已标 legacy、工作树无本地修改），合并零增量；②飞腾专有价值主体是 65 份中文厂商 PDF（版权页明示不得复制/翻译/摘抄，只能本地保留）与 aarch64 闭源二进制（本机不可运行）；③真正可蒸馏为 md 的只有 4-5 个点（NPU 软件栈双路径、TVM-based 国产 NPU 编译器证据链、定制 ORT EP 不支持节点清单、ARM PMU perf 配置、Arm NN backend 插件机制），每个一页卡即可，总量 <20KB；④在 端侧AI压缩技术/06 与 讲透TVM 各加一条桥接互链指向 C:\\workspace\\phytium，让『NPU 碎片化』与『TVM BYOC』论述有国产实证支撑；⑤原位保留不删（inventory 已判冻结，上游克隆与 PDF 仍是有效参考）"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\phytium\\d3000m-npu-docs-0815\\docs\\D3000M NPU软件栈介绍.pdf",
+      "C:\\workspace\\phytium\\npu_ftn300_benchmark\\bechmark\\yolov5_multi.py",
+      "C:\\workspace\\phytium\\npu_ftn300_benchmark\\bechmark\\classify_multi.py",
+      "C:\\workspace\\phytium\\npu_ftn300_benchmark\\bechmark\\models\\mobilenetv2_model\\mobilenet.json",
+      "C:\\workspace\\phytium\\soft\\npu_ftn300_demo.tar.gz",
+      "C:\\workspace\\phytium\\soft\\npu_ftn300-1.0.0-py3-none-any.whl",
+      "C:\\workspace\\phytium\\phytium-embedded-docs\\optee\\README.md",
+      "C:\\workspace\\phytium\\phytium-embedded-docs\\open-amp\\rpmsg-demo.c",
+      "C:\\workspace\\phytium\\armnn\\README.md",
+      "C:\\workspace\\phytium\\armnn\\src\\backends\\README.md",
+      "C:\\workspace\\phytium\\Tool-Solutions\\README.md",
+      "C:\\workspace\\phytium\\旧资料\\飞腾平台_perf_性能分析优化工具.pdf"
+    ]
+  },
+  "uncertain": [
+    "[核实 project-doc] 原描述『Phytium ARM platform (armnn, NPU docs, embedded docs)』核实结果：NPU docs 与 embedded docs 属实且为飞腾官方（Gitee remote 验证）；『armnn』系 Arm 官方上游克隆而非飞腾专有（remote ARM-software/armnn，git log 全为 COMPMID/CLNTFRAME 上游工单，工作树无本地修改，.vscode/settings.json 仅为通用 clangd 关联）；『SDK』名不副实——离线编译器 npu_ftn300_tools.tar.gz 本地缺失、runtime 为闭源 aarch64 二进制。建议口径改为『飞腾 D3000M NPU 与嵌入式软件栈厂商资料包 + Arm 上游参考克隆（armnn/Tool-Solutions）』。本卡 status 仍照抄 inventory 冻结，不改判",
+    "[口径] inventory 记 2742 文件含 .git 对象；去 .git 工作树 2658 文件（find -not -path '*/.git/*'），差 84 为三个克隆的 .git 元数据",
+    "[不确定] 旧资料/ArmNN-linux-aarch64.tar.gz 对应 Arm NN 具体版本未核（libarmnn.so.35.0 / libarmnnDelegate.so.29.1，README 下载表指向 v25.02，推测为 25.02 邻近版本）",
+    "[推定] soft/npu_ftn300_rt_lib.deb 内容未核（本机无 dpkg-deb/7z）；按软件栈介绍.pdf 表 3-1 应为部署运行时库（C++ 接口 .so）",
+    "[不确定] PDF 中文文本经 pdftotext 大量丢失（字体编码），手册细节仅据目录页文本与软件栈介绍.pdf 的 8 页图像阅读；其余 50+ 份 PDF 未逐份核读，价值判断基于文件名与目录",
+    "[推定] npu_ftn300 wheel 为 py3-none-any 但 pyphyaiengine.so 为 aarch64 ELF，实际需 Linux aarch64 + DDK 驱动 + npu_ftn300_rt_lib 才能运行（据 example.py 注释与 demo readme.txt），本机未验证",
+    "[不确定] d3000m-npu-docs-0815 与 docs 两目录的来源关系无说明（同内容 md5 相同，仅 mtime 差一天：05-26 vs 08-27），推定为不同批次解压遗留"
+  ]
+}

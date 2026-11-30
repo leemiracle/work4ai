@@ -1,0 +1,120 @@
+{
+  "基本信息": {
+    "name": "aima-experiments",
+    "tier": "C",
+    "kind": "git-repo",
+    "scale": "盘点口径 34.2 MB / 1427 文件 / 54 commits / 末次提交 2026-11-29；本次实测：du 工作区约 39 MB（.git 16 MB、experiments 15 MB、inventory 7.4 MB），git 追踪 355 文件，非 .git 文件 423（py 65 / md 110 / png 95），.git 松散对象 980 个（1427 疑为含 .git 的计数，见 uncertain）",
+    "一句话本质": "作者自建的 AIMA 4e《人工智能：现代方法》全书『逐算法逐示例』学习实验工厂：先用两本 PDF 抽取 + 30 个子代理校对出 1090 条目清单（514 算法 + 576 示例）当骨干，再按『DESIGN 十四节 + run.py 七维 + RESULTS 九节』三件套逐条复现书中数字——目前只推进到第 3 章（21/42），但清单、模板、三层验证与子代理派发纪律已完整成型，是一条可复制到任何教材的『书→实验』流水线样板。",
+    "status": "活跃",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md — 项目入口：目录说明、三层验证命令（README.md:22-28）、ID 读法（README.md:32-35）、跑实验/加实验/重新抽取三段操作指南",
+      "DECISIONS.md / PROGRESS.md — 决策账本（D-2026-11-28-01~09，倒序，每条『决策/为什么/替代方案』三要素）与会话纪律账本（当前状态表 / SP1 断点台账 / 账本 / 重要发现 / 失败→层 登记 / 下一步，PROGRESS.md:3 明写『上班先读本文件 → DECISIONS.md → 跑三层验证』）",
+      "inventory/ — 全书清单：ALGORITHMS.md（116 KB）与 EXAMPLES.md（136 KB）为合并产物（勿手改），curated/ch01–ch28 + chA + chB.md 共 30 个真值源（9 列表格：ID / 中文名 / 英文名 / 等级 / 状态 / 中文页 / 英文页 / 目录 / 备注），raw/ 为两本 PDF 抽取的章文本 text/{zh,en}/chNN.txt 与图表候选 candidates/chNN.md（可重生成，tools/_paths.py:6-11）",
+      "aimax/ — 薄核心库（约 660 行）：core/search.py（与伪代码一一对应）、worlds/romania.py（书中世界）、metrics/search.py（SearchMetrics）、complexity.py（fit_growth 变规模拟合）、plotting.py、inventory_text.py（章文本解析，供 tools/extract_inventory.py 与 30 个校对子代理共用，inventory_text.py:1）；入库规则『≥3 章复用』（DECISIONS.md:23-24）",
+      "experiments/ch03_search/<ID>_<slug>/ — 实验目录（目前仅第 3 章 21 个目录）：每条含 DESIGN.md / run.py / test_properties.py / RESULTS.md / out/{results.json, *.png}；C 级示例只有 CARD.md（E3.x1_zeno_zero_cost/）",
+      "docs/ — PLAYBOOK.md（章节流程 A 清单校对 → B 实验实现 → C 退出五检，含两套子代理提示词模板）+ superpowers/specs/2026-11-28-aima-experiments-design.md（设计文档）+ superpowers/plans/2026-11-28-sp0-foundation.md（SP0 计划）",
+      "tools/ — 流水线脚本（约 490 行）：extract_text（PDF 按章切分）/ extract_inventory（图注表注候选）/ merge_inventory（合并）/ check_inventory（静态校验）/ run_all（端到端冒烟），共用 _paths.py 与 _inventory_io.py（节标题常量与校验逻辑）",
+      "tests/ — 核心库与工具单测：core/test_search_romania.py（书中数字断言）、core/test_complexity.py、tools/ 下 4 个、test_skeleton.py；各实验目录自带 test_properties.py",
+      "pyproject.toml / .gitignore — 包名 aimax，Python ≥3.10，依赖 numpy + matplotlib，可选 pymupdf（抽取）/ pytest（开发）；pytest testpaths=[tests, experiments]、--import-mode=importlib；out/ 下 pdf/npy/npz 忽略，png 与 results.json 入库"
+    ],
+    "知识形态": "混合形态、以『可执行实验 + 结构化文档』为主：md 110（2 个合并清单 + 30 章 curated + 每实验 DESIGN/RESULTS/CARD + 流程文档）、py 65（核心库约 660 行 + 工具约 490 行 + 每实验 run.py / test_properties.py）、png 95（实验输出图，experiments 15 MB 的大头）、json（out/results.json、raw/manifest.json、raw/captions.json）；inventory/raw/text/ 为两本教材的全章抽取文本（7.4 MB，版权敏感，见 uncertain）。无 frontmatter；知识以 9 列表格清单 + 固定节标题模板（十四/九/七节）承载，交叉引用靠清单 ID（A3.7 / E3.f2）与书中中英双页码双向锚定",
+    "组织约定": "①ID 按书中位置编码：A<章>.<图号|t{n}> 为算法（P 有伪代码 / D 仅正文描述），E<章>.<f图号|t表号|x{n}> 为示例（X 可实验 / C 概念性思想卡）；状态 planned / done / card / skipped:原因（README.md:32-34，DECISIONS.md:20-21）；②实验目录 experiments/chNN_<slug>/<ID>_<slug>/，slug 为小写下划线英文、整章统一（PLAYBOOK.md:41）；③三件套节标题由校验器硬编码：DESIGN_SECTIONS 十四节 / RESULTS_SECTIONS 九节（前八节须含数字）/ CARD_SECTIONS 七节（tools/_inventory_io.py:10-14, 71-93），done ⇒ 三件套齐全且节标题精确；④每条 run.py 统一接口 build_setup / run / formal_checks / complexity / visualize / check / report / main，argparse --seed --scale --quick --trace，写 out/results.json 含 check / formal / formal_ok / complexity（PLAYBOOK.md:99）；⑤双语页码锚定：中文页 = 中文 PDF 页序号、英文页 = 英文印刷页码，清单条目与 DESIGN『对应书中』节同时给两套（README.md:35）；⑥差异协议：实测与书中不一致时 RESULTS 记录差异与原因并标 [V]/[R]/[W]，禁止调参硬凑、禁止改书中预期值（PLAYBOOK.md:102）；⑦核心抽象命名 = 伪代码原名大写（BEST_FIRST_SEARCH / EXPAND / IS_CYCLE），书中没有的实现细节在模块 docstring 列为『Python 化适配』（aimax/core/search.py:6-10）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "inventory/ALGORITHMS.md + inventory/EXAMPLES.md（真值源 inventory/curated/）",
+        "价值": "全书 1090 条目的合并清单：514 算法（P 伪代码 59 / D 正文描述 455）+ 576 示例（X 可实验 425 / C 思想卡 151），另排除 414 条附原因（PROGRESS.md:29）；每条带中英名、等级、中英页码与目标目录。这份清单本身即独立可复用的『AIMA 4e 全书算法/示例索引』——粒度为『每个被命名的算法 + 每个示例』，D-02 否决的 aima-python 方案做不到（覆盖不全、不与伪代码一一对应）"
+      },
+      {
+        "路径": "docs/PLAYBOOK.md",
+        "价值": "可复用的『教材→实验』流水线操作手册：A 清单校对（每章一个子代理、输出格式硬约束 9 列/2 列、候选全覆盖规则、30 章 slug 表 PLAYBOOK.md:49-82）/ B 实验实现（子代理只写自己目录、importlib 唯一模块名防劫持、每次 ≤200 行分块输出、主线程验收五步 PLAYBOOK.md:92-113）/ C 退出五检——把多子代理协作纪律写成可直接套用的提示词模板"
+      },
+      {
+        "路径": "experiments/ch03_search/A3.7_best_first_search/",
+        "价值": "试点与参考实现：同一 BEST_FIRST_SEARCH 框架换 f 得到 UCS / BFS / 贪心 / A* / 加权 A* / IDS / DFS / RBFS / 双向 UCS（两种终止）10 种策略（run.py:51-69）；formal_checks 10 条断言（可容许 / 一致 / f 单调 / C* 界 / W-界 / 双向 C*/2 界 / 图 3.10 晚目标测试）全部对上书中数字（418 / 450 / 366→393→413→415→417→418 扩展序列 / 310→278，run.py:25-26, 72-99；out/results.json check=passed、formal_ok=True）；6 张图对应书中图 3.10/3.17/3.18/3.20/3.21"
+      },
+      {
+        "路径": "aimax/core/search.py",
+        "价值": "与 AIMA 4e 伪代码逐行对应的核心库（300 行）：Problem / GraphProblem / Node / EXPAND / IS_CYCLE / BEST_FIRST_SEARCH / UCS / 贪心 / A* / BFS / IDS / DLS / DFS / RBFS / BIBF，函数名 = 伪代码原名大写，docstring 标注中英页码与复用章（search.py:1-10）；是『代码不留白、与伪代码一一对应』交付约束的物证"
+      },
+      {
+        "路径": "DECISIONS.md + PROGRESS.md",
+        "价值": "决策与会话纪律范本：D-01~D-09 每条『决策/为什么/替代方案』（含否决 aima-python 的理由、『≥3 章复用』入库规则、双向搜索 TERMINATED 三种规则 sum/max/min 的健全条件待提升进核心库 D-09）；PROGRESS『失败→层 登记』表把 8 次失败按 harness 五层归因并逐条转化为检查（PROGRESS.md:54-65），『重要发现』节产出一条真实的书中勘误"
+      }
+    ],
+    "亮点发现": [
+      "§3.4.5 勘误（PROGRESS.md:50 / A3.7 DESIGN.md:50 / DECISIONS.md:5-6）：书中称『评价函数为路径代价时双向搜索首个解即最优』，对经 reached 检测相遇的实现不成立——最小反例 s–x(2)–g(2) 与 s–g(5)；PROGRESS.md:50 记『50 随机图 9 例次优』，DECISIONS D-09 记『3/50 与 9/300』（两处口径不一，以 test_properties 为准）；已固化为 test_bidirectional_first_collision_is_not_optimal_in_general 与 D-09『书中双向 A* 不保证最优实为终止条件问题而非 f 本身』——学习项目反哺出教材级发现",
+      "D-2026-11-28-08 并发限速一手数据（DECISIONS.md:8-9）：30 章校对时 6 并发子代理稳定触发 429/1302（失败 7 次），降为 2–3 并发后 0 失败；失败代理不重派而用 SendMessage 续跑（保留已读上下文），串行约 6 分钟/章太慢——与用户全局规则 #11/#14 同源的实证",
+      "tools/_paths.py:14-15 记录两本源 PDF 的文件名（含 z-library 后缀；中文版由 mobi 经 ConvertAPI 转换）——解释了 D-05 的『伪代码小型大写标识符被映射到马拉雅拉姆文码位』事故与『伪代码以英文版为准』的决策；PDF 本身不在仓内（find *.pdf = 0），只有抽取文本入库",
+      "E3.x1_zeno_zero_cost/CARD.md 是 C 级『思想实验卡』的模板样本：七节『论点 / 书中怎么说 / 反例或边界 / 形式化与完备性 / 优缺点与适用场景 / 思考题 / 关联实验』（commit 5403120），把『零代价动作 → 芝诺悖论』这种不可做实验的概念性示例处理成可审阅的卡而非硬凑代码",
+      "实验层『调试』节把故障模式写成可复现实验（A3.7 DESIGN.md:74-84）：去掉 reached 表 → 环上不终止；UCS 用早目标测试 → 返回 310 而非 278；--W 1.5 复现不可容许 h 失去最优性；其中第 5 条 JOIN_NODES 步长错误是开发时真踩过的坑（PROGRESS.md:58）"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 3.10+，运行时仅依赖 numpy ≥1.24 与 matplotlib ≥3.7；抽取管线可选 pymupdf ≥1.24；测试 pytest ≥8（pyproject.toml）；无框架、无 Web、无 GPU 依赖（spec §1.1：每实验 CPU、--quick 5 分钟内跑完、默认 --seed 0 可复现）",
+    "架构模式": "清单驱动的单体仓库（DECISIONS.md:26-27 方案 A；否决方案 B『章节自治包』与方案 C『基于 aima-python notebook 风格』），四层：①inventory 清单层——真值源 curated/ → merge_inventory → 合并产物 → check_inventory 校验，清单是骨干、第一个交付物与覆盖率目标；②aimax 薄核心层——≥3 章复用才入库（D-03），core 与伪代码一一对应、worlds 放书中世界、metrics 采集度量、complexity 做变规模拟合、plotting 出图；③experiments 实验层——每条自包含三件套，run.py 只能经 importlib.util.spec_from_file_location 加载（防多实验同进程 sys.modules 劫持），子代理不得碰 aimax/ tools/ tests/ inventory/；④tools 流水线层——抽取 → 合并 → 校验 → 端到端。核心抽象两个：Problem(INITIAL / ACTIONS / RESULT / ACTION-COST / IS-GOAL) 与 Node(STATE / PARENT / ACTION / PATH-COST / DEPTH / f)（aimax/core/search.py:20-56），所有第 3 章策略都是 BEST_FIRST_SEARCH(problem, f, metrics) 换 f 的实例（search.py:83-123）",
+    "关键机制": [
+      "统一框架换 f：BEST_FIRST_SEARCH(problem, f, metrics)（aimax/core/search.py:83-108）一个函数，f=PATH_COST 即 UCS、f=h 即贪心、f=g+W·h 即加权 A*（search.py:111-123）；run.py:51-69 用同一罗马尼亚问题跑 10 种变体并统一经 SearchMetrics 上下文采集 expanded / generated / frontier_peak / reached_peak / time_ms，reached 中被更优路径替换的旧节点出队时跳过（search.py:91-92 适配 (2)）",
+      "形式化断言外部化：formal_checks 把 DESIGN §形式化 的定理/不变量逐条变布尔（run.py:72-99）——T1 可容许 ⇒ 最优用 Dijkstra 真值逐城核对 h_SLD ≤ dist、T2 一致性逐边核对 |h(a)−h(b)| ≤ c、I3 A* 路径上 f 不减、T3 双向不扩展 g > C*/2、T4 加权 A* 代价 ∈ [C*, W·C*]、图 3.10 的 310 先于 278 生成；结果写入 out/results.json 的 formal / formal_ok，被 run_all 当作完成门禁",
+      "完成判定由校验器硬编码：tools/_inventory_io.py:10-14 定义 DESIGN_SECTIONS（14）/ RESULTS_SECTIONS（9）/ CARD_SECTIONS（7），:71-93 对每条 done 条目检查三件套存在 + 节标题精确 + RESULTS 前八节非空含数字，check_inventory.py 任何 issue 即非零退出（本次实跑 PASS，exit 0）——『done』不是自称而是静态可验证状态",
+      "复杂性实证而非抄书：complexity(--scale) 在随机障碍网格（n ∈ {8,16,32,64}·scale）与满二叉树（深度 4/6/8/10）上测扩展数，用 fit_growth 做 log-log 幂律 / 指数拟合（run.py:102-128；aimax/complexity.py 81 行）；RESULTS 以斜率 ≈ 2 验证 O(|V|)、以每深度倍数 ≈ 2 验证 O(b^d)（PROGRESS.md:51：网格 UCS 斜率 1.98–2.00，二叉树 BFS = 2^d−1 精确，A* 曼哈顿在网格上只是常数因子优势 0.65–0.73）",
+      "实验隔离的测试加载：test_properties.py 必须用 importlib.util.spec_from_file_location('<id>_run', 本目录/'run.py') 加载，禁止裸 import run——多个实验目录同进程收集时互相劫持 sys.modules（PLAYBOOK.md:99；commit fef5762『修复测试模块名劫持』）；性质测试在 50 个随机小图上与暴力枚举简单路径对拍（A3.7 DESIGN.md:89）"
+    ],
+    "工程质量": "三层验证全部外部化（README.md:22-28）：静态 check_inventory（本次实跑 PASS，exit 0）/ 单元 pytest（PROGRESS.md:18 自记 108 passed 于 11/42 时点；本次 grep 计 174 个 test 函数，含每实验 test_properties.py 的书中数字断言 + 随机图对拍，未实跑）/ 端到端 run_all --quick（所有 done 实验 check passed + formal_ok）；无 CI（本地仓无 remote）、无 lint 配置；文档密度极高：参考实现 A3.7 的 DESIGN 12 KB / RESULTS 9 KB，最大 A3.12 为 17 KB / 17 KB，run.py 头部 docstring 明写七维落地；工作树干净（git status 空），提交粒度 = 一条目一提交并附三层验证结果；错误消息三要素化（校验器报错格式『[label] ID 缺节 / 模板出处 / 补写该节』，_inventory_io.py:87-93）"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "git 仓但无 remote（git remote -v 为空，master 分支）——不是外部克隆，『活跃』对应的是作者本人的开发节奏而非上游同步：54 个 commit 全部落在 2026-11-28（41 个，15:00–18:xx）与 2026-11-29（13 个，10:00–11:xx 与 21:00–23:xx）两天内，月度分布仅 2026-11 一个月（54）；首提交 2026-11-28 50c6050（SP0 设计 spec + PROGRESS/DECISIONS 初始化），末提交 2026-11-29 23 时 5403120（E3.x1 芝诺悖论思想卡）。节奏为『WIP=1 + 一条目一提交』的多子代理流水线：feat(exp)/feat(card) 提交间以 docs(progress) 断点台账提交分隔（12fad3c、e8fa7d3），每条 feat 提交信息附书中图号、对上的数字与 formal 计数。距 2026-12-01 已 2 天无新提交，但 PROGRESS 断点台账仍列 21 条待派条目，属进行中 [不确定：是否持续]",
+    "完成度": "地基成熟、内容早期。SP0（骨架 / 抽取流水线 / 清单工具 / 核心库 / 试点实验 / run_all / 全书 30 章清单 1090 条目）已收官且三层验证全绿（PROGRESS.md:10）；SP1 第 3 章 42 条中 20 done + 1 card + 21 planned（本次 grep curated/ch03.md 实测；PROGRESS.md:4 自记 11/42 已被后续 9 个提交推进，账本滞后）；全书 done 20 / card 1 / planned 1069（≈1.9%），SP2+ 27 章未开始。『早期』指覆盖进度而非工程质量：已交付 21 条全部通过 check_inventory 的十四/九/七节与三件套校验，P 级 5 条 formal 全过；风险点是 D 级 455 条的可行性要逐条按『不可行协议』判定（D-07，DECISIONS.md:11-12）、PROGRESS『下一步』第 1 条『用户审阅清单（尤其 D 级 455 条是否过宽）』门禁尚未闭环（PROGRESS.md:69）"
+  },
+  "与work4ai关系": {
+    "重叠度": "低–中，形态互补。work4ai 内没有任何 AIMA 逐算法实验库，重叠面在：①讲透计算机科学技术/讲透人工智能/讲透人工智能理论/——README.md:32『教材锚』明列 AIMA 第 3-6 章（搜索）与 17-21 章（规划），README.md:22-23 把『A* 可采纳性一行不等式』列为『这支最美的一个事实』，正是本仓 A3.7 formal_checks 的 T1/T2/T3 断言；同家族 讲透知识工程/README.md:34 列 AIMA 第 7-12 章（对应本仓 ch07–ch12 清单）。讲透 = 五问式学科骨架 md，本仓 = 可运行实验 + 书中数字对照，无内容重复。②top-cs-projects/berkeley-cs-projects/topic5-ai/cs188-sp26-pacman-projects.md:445 以 AIMA 4e 为教材（§3 搜索 / §5 博弈 / §17 MDP）——本仓是这些章节的『书侧』实验对照。③讲透符号主义/（一阶逻辑 / PROLOG / 知识表示，对应 AIMA ch7–10 清单）与 讲透Agent/（规划 ch11）是后续章节的天然落点，目前无重叠。④前沿与媒体/22-AI历史与人物传记专题.md:117,201 仅把 AIMA 列为教材推荐，无内容重叠。⑤本地仓库全景-Cworkspace迭代索引.md 对 aima-experiments 零提及（grep 无命中）——本仓 2026-11-28 创建，晚于该索引 updated 2026-09-09，尚未进入任何 work4ai 索引。⑥实例/用例库/（A–E 类用例 + E01–E26 批深挖）为 GitHub 仓案例库，与本仓形态不同、无重叠；algorithms/ 仅 README + 2 个 py，无重叠",
+    "可合并资产": [
+      {
+        "源": "inventory/ALGORITHMS.md + inventory/EXAMPLES.md（1090 条目清单；或先只收 inventory/curated/ch03.md）",
+        "目标": "work4ai\\讲透计算机科学技术\\讲透人工智能\\讲透人工智能理论\\——新增『AIMA 4e 全书算法与示例索引』桥接页，只收 ID / 名称 / 等级 / 中英页码表，不收 inventory/raw/text/ 教材抽取文本"
+      },
+      {
+        "源": "experiments/ch03_search/A3.7_best_first_search/RESULTS.md + DESIGN.md §形式化（含 §3.4.5 双向搜索勘误）",
+        "目标": "work4ai\\讲透计算机科学技术\\讲透人工智能\\讲透人工智能理论\\——『A* 可采纳性 / 一致性的可执行验证』小节，承接 README.md:22-23 的一行不等式，回链本仓 run.py"
+      },
+      {
+        "源": "docs/PLAYBOOK.md（两套子代理提示词模板 + 主线程验收流程）+ DECISIONS.md D-08（并发 2–3 实证）+ PROGRESS.md『失败→层 登记』表",
+        "目标": "work4ai\\工程化手册库\\ 或 docs/superpowers/——『教材→实验』多子代理流水线手册与 harness 失败归因案例（与 work4ai 自身 brainstorm→spec→plan SDD 流程同源）"
+      },
+      {
+        "源": "aimax/core/search.py + aimax/worlds/romania.py（与伪代码一一对应的参考实现）",
+        "目标": "work4ai\\讲透计算机科学技术\\讲透人工智能\\experiments\\（目前仅 perceptron_xor_demo.py 一个文件，可作书侧参考实现的挂载点）"
+      },
+      {
+        "源": "experiments/ch03_search/E3.x1_zeno_zero_cost/CARD.md（思想实验卡模板）",
+        "目标": "work4ai\\费曼学习法\\ 或 故事化学习法\\——『不可做实验的概念性示例如何写成可审阅的卡』的格式样本"
+      }
+    ],
+    "建议动作": "桥接互链 + 仅索引（组合），不合并。理由：①本仓是进行中的自建学习项目（SP1 21/42，27 章未开始，断点台账列有 21 条待派），此刻合并等于切走一个正在生长的仓，应让其在原位按 PLAYBOOK 继续演进；②对 work4ai 最有价值的两件东西——1090 条目的全书清单与 A3.7 的 A*/双向搜索可执行验证——恰好填 讲透人工智能理论『教材锚』（README.md:32）只有书名没有落地页的空缺，各做一张桥接页互链即可，成本低、不动源仓；③PLAYBOOK/DECISIONS/PROGRESS 的多子代理流水线纪律与 work4ai 的 SDD 流程同源，值得作为工程化手册案例互链；④明确不合并 inventory/raw/text/（两本教材全章抽取文本 7.4 MB，版权敏感；work4ai 先例是『PDF 按版权本地保留不入库』）；⑤后续按章追加桥接：ch07–10（逻辑 / FOL / 归结）→ 讲透符号主义，ch11（规划）→ 讲透Agent，ch22（RL）→ 讲透DeepRL生态，ch05（博弈 / MCTS）→ top-cs-projects 的 cs188 pacman 项目页；⑥另建议把本仓登记进 本地仓库全景-Cworkspace迭代索引.md（目前零提及）并在 讲透计算机科学技术/讲透人工智能/README.md 的挂靠成员表加一行"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\aima-experiments\\README.md",
+      "C:\\workspace\\aima-experiments\\PROGRESS.md",
+      "C:\\workspace\\aima-experiments\\DECISIONS.md",
+      "C:\\workspace\\aima-experiments\\docs\\PLAYBOOK.md",
+      "C:\\workspace\\aima-experiments\\inventory\\ALGORITHMS.md",
+      "C:\\workspace\\aima-experiments\\aimax\\core\\search.py",
+      "C:\\workspace\\aima-experiments\\experiments\\ch03_search\\A3.7_best_first_search\\run.py",
+      "C:\\workspace\\work4ai\\讲透计算机科学技术\\讲透人工智能\\讲透人工智能理论\\README.md"
+    ]
+  },
+  "uncertain": [
+    "tier 判定存疑：盘点记 C 外部参考库，但实证为作者自建项目——git remote -v 为空、master 分支、自带 DECISIONS/PROGRESS（PROGRESS.md:3 会话纪律与用户全局规则同文）、docs/superpowers/specs 设计文档 §1.1 明示『位置 C:\\workspace\\aima-experiments（工作区约定），git 管理』且状态『已与用户逐段确认』、D-02 明确否决『基于 aima-python』方案——与 AIMA 官方 aima-python 无代码继承关系；按硬约束 tier 照抄 C，建议盘点复核时改判 A 层 [不确定]",
+    "status『活跃』的语义：本仓非外部克隆，无『上游同步在更新』的含义；『活跃』对应作者 2026-11-28/29 两天的 54 次提交，末次提交距 2026-12-01 仅 2 天，但无法据此外推是否持续——断点台账列 21 条待派、SP2+ 未开始，也可能是又一个单周冲刺仓 [不确定]",
+    "规模口径：盘点 34.2 MB / 1427 文件，本次 du 工作区约 39 MB（含 .git 16 MB）、git 追踪 355 文件、非 .git 文件 423——1427 疑为含 .git 松散对象（980 个）的计数，差异未逐项对账 [不确定]",
+    "pytest 未实跑（避免生成缓存；.pytest_cache 已存在且 gitignored）：『174 个 test 函数』为 grep '^def test_' 计数，『108 passed』为 PROGRESS.md:18 在 11/42 时点的自记，当前真实通过数未验证；check_inventory 本次实跑 PASS（exit 0）",
+    "版权：inventory/raw/text/{zh,en}/ 为两本教材（中文版 1688 页 + 英文版 4th ed.）的全章抽取文本（7.4 MB，已入 git），源 PDF 文件名含 z-library 后缀（tools/_paths.py:14-15）；PDF 本身不在仓内（find *.pdf = 0）。若合并进 work4ai 建议只收清单 / 设计卡 / 代码，不收 raw/text",
+    "账本滞后：PROGRESS.md:4 自记『SP1 进行中 11/42』，git log 与 curated/ch03.md 实测为 20 done + 1 card = 21/42（ee02166 / f0525ff / 5403120 等 9 个提交未回写断点台账）；PLAYBOOK.md:84 仍写『每批 ≤6 个子代理』，与 DECISIONS D-08『降为 2–3 并发』不一致——流程文档未随决策回写，本卡以实测与 DECISIONS 为准"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "基本信息": {
+    "name": "android-os",
+    "tier": "C",
+    "kind": "dir",
+    "scale": "du 实测 1.6G（inventory 记 1.5G；其中 5 个 .git 合计约 729M，占 45%）/ git 索引合计 20483 个受控文件（inventory 记 20632，差值为 .git 内部与 .vscode 等未跟踪项）/ 顶层非 git，内含 5 个独立 AOSP 克隆共 106592 次提交（interfaces 69589 + NeuralNetworks 14810 + ndk 13338 + ml 8712 + hvxservice 143）/ 上游末次提交 2025-03-28（ndk）、2025-03-26（interfaces origin/main）、2025-03-25（NeuralNetworks）、2025-02-26（ml）、2020-05-02（hvxservice）/ 本地唯一提交 2025-09-30（interfaces 仓，作者 luowenzhuo）/ 目录时间戳 2025-09-29~30 克隆，此后零改动",
+    "一句话本质": "一个『AOSP NNAPI 源码阅读工作区』：并排克隆了 Android 神经网络栈的 5 个上游仓（现行主线模块 packages/modules/NeuralNetworks、旧位置 frameworks/ml、HAL 接口定义 hardware/interfaces、Qualcomm Hexagon HVX 厂商驱动 hvxservice、NDK），所有者仅在旧位置 ml/ 副本上给 9 个核心文件加了 394 行中文 Doxygen 注释（未提交）并写下 2 篇中文架构总结，其余 99% 为可随时重新克隆的上游生产代码——独特价值是那约 1100 行中文导读，且处于未提交/半途状态，2025-09-30 起冻结。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "顶层无任何文件、无 README（仅 5 个目录）；『无 README』，最接近总览的是所有者自写的 ml/PROJECT_SUMMARY.md",
+      "NeuralNetworks/ — 上游 packages/modules/NeuralNetworks（main 分支，14810 提交，2025-03-25 止，644M/2450 受控文件）：NNAPI 现行主线模块（APEX 形态）。runtime/ 1905 文件（Builder 类与执行计划）、common/ 288（CpuExecutor + cpu_operations/）、driver/ 71（sample/ sample_aidl/ sample_hidl/ sample_shim/ 四版示例驱动 + cache/）、shim_and_sl/ 21（NDK 垫片层与支持库）、tools/ 117（test_generator/ nnapi_info/ benchmark 脚本）、apex/ service/ framework/ 各约 10（打包与服务）；上游 README.txt 说明 runtime/common/sample_driver 三大块及『/hardware/interfaces/neuralnetworks 为 HAL 定义』",
+      "interfaces/ — 上游 hardware/interfaces（main，69589 提交，origin/main 2025-03-26，248M/14743 受控文件）：Android 全部 HAL 定义（56 个子系统目录）。与主题相关的只有 neuralnetworks/（559 受控文件：HIDL 1.0/1.1/1.2/1.3 + aidl/ + utils/ + vts/）；本地提交 98c1ab5545『android 注释』于 2025-09-30 新增 neuralnetworks_analysis.md（468 行）；未跟踪 neuralnetworks/1.3/test.cpp（35 行）与 test.md（0 字节）",
+      "ml/ — 上游 frameworks/ml（main，8712 提交，2025-02-26 止，609M/2142 受控文件）：NNAPI 迁入主线模块前的旧位置，nn/ 下 2137 文件为 2020-11 布局的完整副本（实质提交止于 2020-11-24，2025-02 仅 8 次 OWNERS/visibility 清理）；所有者的 9 处中文注释（+394/-10）全部在此且未提交；未跟踪 PROJECT_SUMMARY.md（239 行）",
+      "ndk/ — 上游 platform/ndk（main，13338 提交，2025-03-28 止，65M/1123 受控文件）：NDK 构建脚本与 Python 工具链（poetry/pyproject.toml、ndk-gdb/ndk-stack）；samples/ 仅 NdkGdbSample；受控文件中 0 个 neuralnetworks 相关文件",
+      "hvxservice/ — 上游 hardware/qcom/neuralnetworks/hvxservice（main，143 提交，2020-05-02 止，685K/25 受控文件）：Qualcomm Hexagon HVX DSP 的 NNAPI HAL 1.0 厂商驱动实现（Device/HexagonController/HexagonModel + hexagon_nn_controller/），已停更 5 年半"
+    ],
+    "知识形态": "约 99% 为上游 C++/HIDL(.hal)/AIDL(.aidl) 源码、Android.bp(Soong)/CleanSpec.mk 构建配置与 VTS 测试；知识形态内容合计约 1100 行且全部为所有者自写：①interfaces/neuralnetworks_analysis.md 468 行（中文 HAL 1.0→1.3→AIDL 逐版本解析，已本地提交）；②ml/PROJECT_SUMMARY.md 239 行（中文运行时架构总结，未跟踪）；③ml/nn 9 个源文件内嵌中文 Doxygen 文件头 +394 行（未提交）；④interfaces/neuralnetworks/1.3/test.md 空文件 + test.cpp 35 行第三方 vcap SDK 用法片段（与 NNAPI 无关）；另有 NeuralNetworks/.vscode 与 ml/.vscode 编辑器配置",
+    "组织约定": "上游遵循 AOSP 标准：每仓 Android.bp + CleanSpec.mk + OWNERS（interfaces/neuralnetworks 的 OWNERS 用 include 指向 NeuralNetworks:/NNAPI_OWNERS）+ TEST_MAPPING + PREUPLOAD.cfg + .clang-format/CPPLINT.cfg；HAL 按版本目录 1.0~1.3（HIDL）与 aidl/（AIDL）并列，接口文件以 I 前缀（IDevice/IPreparedModel/IBuffer），每版带 utils/ 与 vts/ 子目录；NNAPI 代码两处布局不同——旧 ml/nn/common/operations/ vs 新 NeuralNetworks/common/cpu_operations/。所有者自加内容约定：源码用 Doxygen 风格 `/** @file … @brief … @details 核心特性/性能优化 */` 中文文件头（见 ml/nn/common/operations/Conv2D.cpp:17-44）；md 用中文 H2/H3 标题 + 带『功能』说明的代码块摘录；两份 md 之间无互链、无 frontmatter、无索引文件"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "interfaces/neuralnetworks_analysis.md",
+        "价值": "所有者自写的 468 行 NNAPI HAL 接口解析：1.0 基础架构→1.1 增量→1.2 批处理→1.3 内存管理增强→AIDL 现代化接口，每版摘录 IDevice/IPreparedModel/types.hal 关键片段并加中文注释，末段给出『版本演进策略/异步执行模型/内存管理演进/扩展性设计』四节架构特点与『实现 HAL 驱动的步骤/版本选择建议/最佳实践』开发指南——全库唯一的成体系知识资产（本地提交 98c1ab5545，未推送）"
+      },
+      {
+        "路径": "ml/PROJECT_SUMMARY.md",
+        "价值": "所有者自写的 239 行运行时架构总结：nn/runtime 八大核心类（NeuralNetworks.cpp/Manager/ModelBuilder/CompilationBuilder/ExecutionBuilder/ExecutionPlan/Memory/Burst）与 nn/common 组件逐一说明，五层分层架构（应用→API→运行时→执行→驱动）、四种设计模式（Builder/策略/观察者/工厂）、扩展指南（新操作 4 步/新设备 4 步），末节『代码文档化』列出已加注释的 9 个文件清单——相当于注释工作的索引"
+      },
+      {
+        "路径": "ml/nn/runtime/Manager.h、ExecutionBuilder.h、ModelBuilder.h、NeuralNetworks.cpp、nn/common/include/CpuExecutor.h、LegacyUtils.h、nn/common/operations/Conv2D.cpp、DepthwiseConv2D.cpp、LSTM.h（9 文件，git diff 合计 +394/-10，未提交）",
+        "价值": "中文 Doxygen 文件头注释：如 Conv2D.cpp:17-44 写明多数据类型/NHWC-NCHW/膨胀-分组卷积/逐通道量化/激活融合变体与 Im2Col-内存池化-SIMD 优化要点；ExecutionBuilder.h +73 行讲同步/异步执行模式；LSTM.h +55 行——散落在源码里的导读，是本仓真正『独有』的部分，但因未提交而脆弱"
+      },
+      {
+        "路径": "NeuralNetworks/（packages/modules/NeuralNetworks 主线模块）",
+        "价值": "NNAPI 现行完整实现（644M/2450 文件/14810 提交）：runtime/include/NeuralNetworks.h 2492 行是随 NDK 发布的 C API 本体（自文档化）；runtime/ExecutionPlan.cpp 是多设备分区器所在；common/CpuExecutor.cpp 为所有算子的 CPU 参考实现；driver/sample* 四版示例驱动；shim_and_sl/ NDK 垫片层；tools/test_generator/ 用 Python 规格生成全部算子的 C++ 测试——读 NNAPI 源码的唯一权威副本"
+      },
+      {
+        "路径": "interfaces/neuralnetworks/ + hvxservice/1.0/",
+        "价值": "HAL 契约与真实厂商实现配对：前者 559 文件含 HIDL 1.0~1.3 全部接口与 VTS 测试、AIDL 版 IDevice.aidl；后者 25 文件是 Qualcomm Hexagon HVX 驱动的完整 IDevice 1.0 实现（Device.cpp:46-128 四个入口方法→HexagonController/HexagonModel→hexagon_nn_controller），可直接对照学习『HAL 定义→厂商驱动』的落地方式"
+      }
+    ],
+    "亮点发现": [
+      "NeuralNetworks/runtime/ExecutionPlan.cpp:2135-2150 partitionTheWork 与 :2152 起 partitionTheWorkInternal：NNAPI 多设备分区的核心启发式——先 findBestDeviceForEachOperation 为每个算子选最优设备（:2171-2173），若全图同设备则 becomeSingleStep 直通（:2183-2194），否则按设备建 perDeviceQueue 切分执行（:2202），并为控制流算子保留『NNAPI 解释执行』槽位 kControlFlowInterpreter（:2178）——这是『编译期图切分 + 运行期跨设备调度』的教科书级实现",
+      "NeuralNetworks/tools/test_generator/test_generator.py + spec_visualizer.py：以 Python 规格驱动生成全部算子的 C++ 测试与可视化 HTML，是『规格即测试』工程范式样本",
+      "NeuralNetworks/shim_and_sl/（NeuralNetworksShim.cpp/ShimDevice.cpp/SupportLibrary.cpp）：主线 APEX 化后 NDK 接口与系统服务之间的垫片层，展示了 Android Mainline 模块如何保持 NDK ABI 稳定",
+      "hvxservice/1.0/HexagonController.cpp + hexagon_nn_controller/：一个仅 25 文件就能跑通 NNAPI HAL 1.0 的最小厂商驱动，适合作为『写一个 NNAPI 驱动』的起点",
+      "interfaces/neuralnetworks/1.3/IDevice.hal:217-235 对 prepareModelFromCache_1_3 的注释：明确要求驱动校验安全敏感缓存未被篡改——HAL 层的安全契约写法值得借鉴"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "C++（gnu++17，见 NeuralNetworks 提交 fdcacdeb0『Comment a gnu++17』）、HIDL .hal 与 AIDL .aidl 接口 DSL、Soong Android.bp + Make CleanSpec.mk 构建、Python 工具链（test_generator/benchmark 解析/ndk 的 poetry+pyproject.toml）、少量 Java（NeuralNetworks/framework/api 与 jarjar-rules.txt）；无 Rust/Go",
+    "架构模式": "五层栈：①NDK C API 层 runtime/include/NeuralNetworks.h（2492 行，纯 C 函数 ANeuralNetworks*）→②运行时 Builder 层（ModelBuilder/CompilationBuilder/ExecutionBuilder/BurstBuilder/Memory，Builder 模式，参数校验后委托）→③设备管理层 Manager.cpp 的 DeviceManager 发现并持有多个 HAL 驱动，ExecutionPlan 负责图切分（见关键机制 1）→④执行层 CpuExecutor 为 CPU 参考实现，其他设备经 HAL 走厂商驱动→⑤驱动层 HIDL 1.0~1.3 与 AIDL 双轨，主线 APEX 通过 shim_and_sl/ 把 NDK 接口桥接到系统服务（apex/ service/ framework/）。代码经历『frameworks/ml → packages/modules/NeuralNetworks』迁移：ml/nn/common/operations/ 为 2020-11 旧布局（Conv2D.cpp 830 行），NeuralNetworks/common/cpu_operations/ 为现行布局（702 行，最后改于 2022-03-28），两者已分叉",
+    "关键机制": [
+      "多设备分区：NeuralNetworks/runtime/ExecutionPlan.cpp:2135 partitionTheWork（添加源模型→partitionTheWorkInternal→plan->finish）→ :2152-2173 为每个算子求 bestDeviceForOperation → :2183-2194 单设备直通 becomeSingleStep → :2202 多设备时按 perDeviceQueue 切分，:2178 kControlFlowInterpreter 槽位承载 IF/WHILE 控制流解释执行；注释自述『heuristic approach to partitioning the graph』（:2157）",
+      "C API 薄壳：ml/nn/runtime/NeuralNetworks.cpp:1044 ANeuralNetworksModel_create、:1172 ANeuralNetworksCompilation_create、:1247 ANeuralNetworksExecution_create、:813 ANeuralNetworksExecution_compute、:763 Compilation_createForDevices（指定设备子集编译）、:1009 Memory_createFromFd（共享内存）——每个函数只做参数校验再 new 对应 Builder；所有者已为此文件加 26 行中文注释",
+      "HAL 契约与版本演进：interfaces/neuralnetworks/1.3/IDevice.hal:74 getSupportedOperations_1_3、:217-235 prepareModelFromCache_1_3 的缓存安全校验要求；1.3/IBuffer.hal:24-56 设备侧内存块 copyFrom/copyTo（1.3 新增）；1.3/IPreparedModel.hal:134 executeSynchronously_1_3 同步执行路径；AIDL 版 aidl/android/hardware/neuralnetworks/IDevice.aidl:349 prepareModel、:432 prepareModelFromCache、:457 prepareModelWithConfig（把 preference/priority/deadline 收进 config 对象）",
+      "厂商驱动最小实现：hvxservice/1.0/Device.cpp:46 getCapabilities、:70 getSupportedOperations、:104 prepareModel、:128 getStatus 四个 HIDL 入口，分别委托 HexagonController/HexagonModel 与 hexagon_nn_controller/ 完成 Hexagon DSP 侧调度",
+      "CPU 参考执行器：NeuralNetworks/common/CpuExecutor.cpp:558 CpuExecutor::run 遍历算子 → :604 逐个 executeOperation 并以 NN_RETURN_IF_ERROR 短路 → :718 操作分发 → :1719 executeSubgraph 处理控制流子图——所有算子正确性的基准实现"
+    ],
+    "工程质量": "上游 Google 生产级：每仓 TEST_MAPPING/PREUPLOAD.cfg/CPPLINT.cfg/.clang-format/OWNERS 齐全；interfaces/neuralnetworks 每版带 vts/（VTS 硬件兼容测试）与 utils/ 测试；NeuralNetworks/tools/test_generator 规格化生成全算子测试；头文件 Doxygen 注释密集（IDevice.hal 单方法注释可达数十行）。所有者自加部分质量参差：注释为概括性中文描述（『内存池』『SIMD 优化』等未逐一对应源码行）、未提交、落在已停更的旧副本上；两份 md 无交叉引用；test.md 为空"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "上游（本地克隆 HEAD=main，未 fetch）：NeuralNetworks 2017-06→2025-03，峰值 2020-03/04 各 1287/1103 次，2024 年后每月个位数；interfaces 2016-04→2025-03，长期每月 250~2000 次（2020-03 峰 2218），近期每月约 120~500；ndk 2008-10→2025-03，每月 10~80；ml 2017-06→2020-11 与 NeuralNetworks 共享历史后实质停止（2020-11 后仅 2025-02 的 8 次清理）；hvxservice 2017-09→2020-05 后归零。本地：2025-09-29/30 克隆，2025-09-30 一天内完成 interfaces 的 1 次提交 + ml 的 9 文件注释 + 两篇 md，此后至 2026-12-01 共 14 个月零改动（git status 仅显示上述未提交项）",
+    "完成度": "上游代码：完整生产快照，可直接阅读。所有者工作：半途冻结——PROJECT_SUMMARY.md:205-223 自述『已为核心文件添加了详细的 Doxygen 风格注释』并列出 9 个文件，实测 git diff --stat 恰为 9 文件 +394/-10，自述属实但覆盖率仅 9/2142；注释未提交（仅存工作区）、目标为 2020 年停更的旧副本、neuralnetworks_analysis.md 已提交未推送、test.md 空白——是『读源码→写导读』的起点状态，与 inventory 判定『冻结』一致"
+  },
+  "与work4ai关系": {
+    "重叠度": "低。work4ai 主树无 讲透Android/NNAPI 单元（find -maxdepth 4 -iname '*android*' 为空；仅旧工作树 .claude/worktrees/csdiy-repoint/讲透宇宙/05-侦/讲透Android/ 内含 ndk/ndk-samples 的 deepwiki，不在主树）。主树提及 NNAPI 的 md 仅 6 个，实质相关 2 个：端侧AI压缩技术/06-端侧推理引擎对比.md:209（TFLite『与 NNAPI 集成好（NPU 加速）』一行）、讲透PyTorch源码/deepwiki/2.2.1-frame-evaluation.md（NNAPI delegate 提及）；另 code领域/07-软件可解释性/neo-os/02-research/LOCAL_ASSETS.md:105 已把 android-os 登记为『AOSP NNAPI/ML 源码，移动端可解释性』。主题相邻但内容零重叠：端侧AI压缩技术（02-数值量化/03-模型权重量化 ↔ NNAPI TENSOR_QUANT8/int8 算子）、讲透MLC-LLM 与 讲透TVM（移动端编译后端 vs NNAPI 运行时）、讲透高性能计算/讲透GPU与系统级（算子实现范式）",
+    "可合并资产": [
+      {
+        "源": "interfaces/neuralnetworks_analysis.md（468 行，已提交未推送）",
+        "目标": "work4ai\\端侧AI压缩技术\\（新增『NNAPI HAL 接口逐版本解析』一篇，与 06-端侧推理引擎对比.md 互链）或未来 讲透NNAPI/讲透Android 单元首篇；合并前需对照原始 .hal 校核（文中代码块为加中文注释的改写摘录）"
+      },
+      {
+        "源": "ml/PROJECT_SUMMARY.md（239 行，未跟踪）",
+        "目标": "同上目录，作为『NNAPI 运行时架构总览』；须加注『描述的是 2020-11 旧布局 frameworks/ml，现行代码在 packages/modules/NeuralNetworks/common/cpu_operations』"
+      },
+      {
+        "源": "ml/nn 9 个文件的中文 Doxygen 文件头（git diff +394 行，未提交）",
+        "目标": "抽取为 work4ai\\端侧AI压缩技术\\『NNAPI 核心文件导读』一篇（Manager/ExecutionBuilder/ModelBuilder/CpuExecutor/Conv2D/DepthwiseConv2D/LSTM 各节），不搬源码"
+      },
+      {
+        "源": "NeuralNetworks/runtime/ExecutionPlan.cpp:2135 分区器、runtime/include/NeuralNetworks.h、tools/test_generator/、hvxservice/1.0/Device.cpp",
+        "目标": "仅作外部指针：在 06-端侧推理引擎对比.md 或 用例库 增一条『NNAPI 源码参考』链接指向 C:\\workspace\\android-os（已由 LOCAL_ASSETS.md:105 索引，可补到 work4ai 侧）"
+      },
+      {
+        "源": "NeuralNetworks/ interfaces/ ndk/ hvxservice/ 上游源码本体（约 1.6G）",
+        "目标": "不合并——可随时从 android.googlesource.com 重新克隆，入 work4ai 只会复制上游"
+      }
+    ],
+    "建议动作": "仅索引 + 桥接互链，外加一次小规模精选合并（组合）。理由：①99% 内容是上游生产代码，不是知识资产，重新克隆即可得，不应并入 work4ai；②真正独有的只有所有者的约 1100 行中文导读（2 篇 md + 9 文件注释头），它们小而有用，且处于『未提交/未推送』的脆弱状态，值得抢救成 端侧AI压缩技术 下的 1~2 篇导读并与 06-端侧推理引擎对比.md 互链；③work4ai 目前对 Android 端侧推理栈零覆盖，NNAPI 是 TFLite/ONNX Runtime/MLC 在 Android 上绕不开的调度层，桥接价值明确；④建议所有者先在 interfaces 推送本地提交、在 ml 提交或导出注释，再做任何清理；⑤不建议为此 1.6G 建 讲透Android 宇宙——若无后续阅读计划，仅保留 LOCAL_ASSETS.md 式指针即可"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\android-os\\interfaces\\neuralnetworks_analysis.md",
+      "C:\\workspace\\android-os\\ml\\PROJECT_SUMMARY.md",
+      "C:\\workspace\\android-os\\NeuralNetworks\\README.txt",
+      "C:\\workspace\\android-os\\NeuralNetworks\\runtime\\ExecutionPlan.cpp",
+      "C:\\workspace\\android-os\\NeuralNetworks\\runtime\\include\\NeuralNetworks.h",
+      "C:\\workspace\\android-os\\ml\\nn\\runtime\\NeuralNetworks.cpp",
+      "C:\\workspace\\android-os\\interfaces\\neuralnetworks\\1.3\\IDevice.hal",
+      "C:\\workspace\\android-os\\hvxservice\\1.0\\Device.cpp",
+      "C:\\workspace\\work4ai\\端侧AI压缩技术\\06-端侧推理引擎对比.md",
+      "C:\\workspace\\work4ai\\code领域\\07-软件可解释性\\neo-os\\02-research\\LOCAL_ASSETS.md"
+    ]
+  },
+  "uncertain": [
+    "kind 判定：顶层无 .git 故记 dir，但内含 5 个独立 git 克隆；inventory 的『末次提交 -』系顶层无 .git 所致，若按子仓计最近本地提交 2025-09-30、最近上游提交 2025-03-28（ndk）",
+    "规模口径：du 1.6G 与 inventory 1.5G、git ls-files 合计 20483 与 inventory 20632 略有出入（差值为 .git 内部与 .vscode 等未跟踪项），均如实并列",
+    "所有者注释与两篇 md 的技术准确性未逐行核对：PROJECT_SUMMARY 的设计模式归类（策略/观察者/工厂）与『内存池/SIMD 和多线程优化』等表述为概括，未与源码行一一验证；neuralnetworks_analysis.md 中代码块含自加中文注释、与原始 .hal 不完全一致（改写摘录）",
+    "注释为何落在 ml/（2020-11 停更的旧位置）而非 NeuralNetworks/（现行主线）[不确定]——是有意选简单旧版还是误选；两处 Conv2D.cpp 已分叉（830 vs 702 行）",
+    "interfaces/neuralnetworks/1.3/test.cpp 为第三方 vcap SDK 用法片段（VcapInstance/NEON/OPENCL/QCOM_DSP/QCOM_NPU），与 NNAPI 无直接关系；test.md 为 0 字节——用途不明，疑为临时粘贴 [不确定]",
+    "ndk/ 克隆目的不明：受控文件中 0 个 neuralnetworks 相关文件、samples/ 仅 NdkGdbSample，[不确定] 是否用于 NNAPI 的 NDK 头文件交叉参考或其他用途",
+    "hvxservice 上游是否已归档/废弃未核实（本地末次提交 2020-05-02）",
+    "月度分布基于本地克隆 HEAD（main），未 fetch，不代表上游当前活跃度；interfaces 的 origin/main 引用停在 2025-03-26",
+    "重叠度按 work4ai 主树判定；旧工作树 .claude/worktrees/csdiy-repoint/ 内曾有『讲透Android』目录（含 ndk deepwiki），说明可能有未落地的相关构想 [不确定]",
+    "『上游』一词在顶层组织条目中按 AOSP googlesource 理解；所有 5 仓 remote 均指向 android.googlesource.com，未见镜像或 fork"
+  ]
+}

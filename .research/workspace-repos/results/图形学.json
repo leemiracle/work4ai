@@ -1,0 +1,128 @@
+{
+  "基本信息": {
+    "name": "图形学",
+    "tier": "C",
+    "kind": "dir",
+    "scale": "79.4 MB / 1814 文件（inventory-2026-12.tsv:43）；顶层非 git，内含两个各自带 .git 的上游镜像子仓：gltut 72 MB·1356 文件·538 commits·末次提交 2024-09-19（.git 31 MB、glsdk 16 MB、Documents 7 MB），stb 12 MB·458 文件·2210 commits·末次提交 2025-05-26（.git 7 MB）；两子仓 origin 均为 gitee.com/leemiracle/ 镜像，工作区干净；全部 1814 文件 mtime 统一为 2025-09-02（一次性克隆落盘），此后零改动",
+    "一句话本质": "两个上游开源仓的 gitee 镜像快照，零自著内容：gltut 是 Jason L. McKesson《Learning Modern 3D Graphics Programming》全书——1.35 MB DocBook XML 教材正文（Tutorial 00–17 + PC 显卡硬件史 + 性能优化两章）配 18 个可构建的 OpenGL 3.3 教程目录，全球唯一'可编程管线优先、拒绝固定功能'的 OpenGL 教材；stb 是 nothings/stb 的 21 个单文件公有领域 C/C++ 库（51114 行）及其'单文件库'方法论原典——一个是图形学教材孤本，一个是 C 生态 header-only 工程范式的原型实现，均只作外部参考。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "（顶层无 README、无任何自述文件，仅两个子目录；project-doc 条目见 work4ai/.research/agent-map/L0-AGENTS.md:90）",
+      "gltut/（1356 文件，72 MB）— McKesson 图形学教材仓。README.md 仅 38 行构建说明（:8 指向在线版 paroj.github.io/gltut，:21-31 文档重建依赖 lua/xsltproc/fop），正文全在 Documents/：350 文件·7 MB，含 33 个 DocBook 5 XML 共 1.35 MB（Tutorials.xml 为 <book> 根，以 xi:include 串联 preface→Building the Tutorials→四大部分→Optimization→Further Study→History of Graphics Hardware→Getting Started）、92 PNG/72 SVG/67 MathML 插图与公式、159 个 Gen*.lua 程序化生成 SVG 图表、Documents/Build/ 11 个 Lua+XSL 构建脚本、sceneFormat.rnc/meshFormat.rnc 两个 RelaxNG 模式；Tut 01 Hello Triangle/ … Tut 18 Bumpy Textures/ 共 18 个教程目录（55 个 .cpp + 118 个 GLSL 着色器：62 frag/55 vert/1 geom + 各自 data/ 场景与网格 XML）；framework/ 22 文件（公共 C++ 教学框架：Scene/Mesh/MousePole/Timer/UniformBlockArray + 内嵌 rapidxml）；glsdk/ 642 文件·16 MB（Unofficial OpenGL SDK 精简副本，commit db01d1c 'add stripped down copy of glsdk'：freeglut/glimg/glload/glloadgen/glm/glmesh/glutil）；data/ 19 个共享着色器、单位几何 XML 与 .dds 纹理；Meshes/（ColladaConv.exe 743 KB Windows 二进制 + ConvCollada.lua 14 KB + stdmap.txt 顶点属性槽位表）；Test/ 4 文件场景图测试；CMakeLists.txt、BuildDistro.lua、CopyWebsite.lua、make_copyright.lua、shell.nix、LICENSE（MIT）、License.txt（各组件许可清单）、CC BY 3.0 legalcode.txt、.github/workflows/ci-build.yml",
+      "stb/（458 文件，12 MB）— nothings/stb 镜像。根目录 21 个单文件库（stb_image.h 7988 行·v2.30、stb_image_resize2.h v2.14、stb_truetype.h 199 KB、stb_vorbis.c、stb_ds.h、stb_sprintf.h、stb_voxel_render.h 等，README.md:23-48 自带版本/类别/LoC 总表）；README.md 由 tools/make_readme.c 从 tools/README.header.md + README.list + README.footer.md 自动生成（README.md:1 'DO NOT CHANGE IT BY HAND'）；docs/ 4 文件（stb_howto.txt 单文件库方法论七章、why_public_domain.md、stb_voxel_render_interview.md、other_libs.md 仅一行跳转 nothings/single_file_libs）；tests/ 345 文件（Makefile 一行 gcc 编出全部库的 C/C++ 兼容测试 + ossfuzz.sh/fuzz_main.c 模糊测试入口 + caveview/ Minecraft 式体素查看器 demo + pngsuite/ 等测试图集）；deprecated/ 7 文件（stb.h 时代遗物、旧 stb_image_resize.h、stretchy_buffer）；tools/ 11 文件（README 生成器、unicode 表、build_matrix.c）；data/ 测试用图；.github/（CONTRIBUTING/issue 模板/ci-fuzz.yml）+ .travis.yml 遗留 + SECURITY.md + LICENSE（MIT）"
+    ],
+    "知识形态": "代码为主、教材为魂的混合体。按文件数：gltut 为 C/C++（189 hpp + 122 h + 92 cpp + 102 inl，多数在 glsdk/）> Lua 图表脚本（159）> DocBook XML（91）> GLSL（118）> 图片/公式（约 230）；stb 为 285 PNG 测试图 + 53 c + 33 h + 14 md。按价值密度：gltut/Documents/ 的 1.35 MB XML 散文是全目录最重资产（Tutorial 00 开篇即声明'本节无源码，只讲向量数学、渲染理论与 OpenGL'，Documents/Basics/Tutorial 00.xml:9-11），代码是教材的附属品；stb 的知识则内嵌在每个 .h 头部注释（stb_image.h:1-127 版本史+贡献者表，:132 起 DOCUMENTATION 段）而非独立文档。无 frontmatter、无自著笔记。",
+    "组织约定": "gltut：教材用 DocBook 5 <book>，四大部分（Basics/Positioning/Illumination/Texturing）各一 part 文件再 xi:include 章文件（Documents/Basics.xml:18-20）；章文件 'Tutorial NN.xml' 两位补零 00–17，与代码目录 'Tut NN 主题/' 一一对应但编号偏移 1（Tut 01 ↔ Tutorial 00；CMakeLists.txt:31 add_tutorial(\"Tut 01 Hello Triangle\" \"Tut01\" \"Tut1.cpp\")），目录名含空格、英文主题命名；公式独立存 .mathml 再 xi:include（Tutorial 00.xml:60-62），插图 SVG 由同名 Gen*.lua 生成；场景/网格用自定义 XML 命名空间 http://www.arcsynthesis.com/gltut/scene 与 /mesh，元素 mesh/texture/prog/node/camera 五类（Documents/sceneFormat.rnc:11-21），node 持 pos/orient/scale 与 mesh/prog 引用（Tut 17 Spotlight on Textures/data/dp_scene.xml:3-45）；每个 Tut 的 data/ 放专属着色器，缺失回退全局 data/（framework/directories.h:1-2 + framework/framework.cpp:64-78）；Framebuffer.xml/Advanced Lighting.xml 为仅有 partintro 的空壳 part（692 B/742 B，无 xi:include）。stb：每库一个自包含文件，'声明永远可见、实现仅在 #define LIBNAME_IMPLEMENTATION 后生成'（stb_image.h:547 '#ifdef STB_IMAGE_IMPLEMENTATION' … :7762 '#endif'）；私有符号双下划线前缀（docs/stb_howto.txt 第 6 条）；版本号写首行并带 RECENT REVISION HISTORY（stb_image.h:1, :49-77）；公有领域+MIT 双许可写在文件尾（docs/stb_howto.txt 第 7 条）；库间几乎零耦合，仅 stb_herringbone_wang_tile.h:89,92 包含 stb_image.h/stb_image_write.h、stb_truetype.h:108 可选搭配 stb_rect_pack.h。目录层：两子仓互不引用，无统一索引。"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "gltut/Documents/（33 个 DocBook XML，1.35 MB；根 Documents/Tutorials.xml）",
+        "价值": "《Learning Modern 3D Graphics Programming》全书正文：preface.xml 阐明'可编程优先、拒绝固定功能教学'立场；Tutorial 00–17 覆盖向量数学→光栅化数据通路→矩阵/透视投影→深度缓冲与裁剪→变换层级→四元数与万向锁→Phong/Blinn/Gaussian 光照→HDR 与 gamma→纹理/mipmap/各向异性→投影纹理与高光→法线贴图；中文世界无可比的'从着色器讲起'的 OpenGL 管线教材"
+      },
+      {
+        "路径": "gltut/Documents/History of Graphics Hardware.xml（47 KB，11 节）",
+        "价值": "PC 显卡硬件史独立章：'Voodoo Magic'（3dfx）→'Dynamite Combiners'→'Tile-Based Rendering'→'Vertices and Registers'→'The GPU Divide'→'Programming at Last'→'API Hell'→'Rise of the Compilers'→'Modern Unification'→'Post-Modern'——以'硬件能力如何迫使 API 与编程模型演进'为线索，是 GPU 管线章与 讲透GPU与系统级 罕见的史料型锚点"
+      },
+      {
+        "路径": "gltut/Documents/Optimization.xml（51 KB）",
+        "价值": "面向 OpenGL 的性能工程章：顶点格式/对齐/交织打包、纹理格式与 mipmap、对象剔除与 LOD、状态切换开销、瓶颈三分法（Fragment/Vertex/CPU）与测量方法、'Unfixable Bottlenecks'——与用户性能工程域直接相关，是讲透GPU与系统级'图形管线=GPU workload 祖师爷'（讲透计算机图形学/README.md:52）的工程侧补充"
+      },
+      {
+        "路径": "gltut/Tut 01 Hello Triangle/Tut1.cpp（177 行）+ framework/（22 文件）+ CMakeLists.txt",
+        "价值": "18 章共 55 个 .cpp、118 个 GLSL 着色器，每章拆 1–6 个递进子程序（CMakeLists.txt:47-53 Tut 05 拆 OverlapNoDepth→BaseVertexOverlap→DepthBuffer→VertexClipping→DepthClamping→DepthFighting 六步）；Tut1.cpp 零封装展示 CreateShader/CreateProgram/VBO/VAO/glDrawArrays 最小通路，framework/ 自 Tut 07 起接管 XML 场景图（framework/Scene.cpp:643 SceneImpl）——'先裸写再框架化、代码与小节 1:1'的课程设计范式本身可迁移"
+      },
+      {
+        "路径": "stb/stb_image.h（7988 行，v2.30）+ stb/docs/stb_howto.txt + stb/docs/why_public_domain.md",
+        "价值": "stb_image 是全球部署最广的图像解码器之一（JPEG/PNG/TGA/BMP/PSD/GIF/HDR/PIC/PNM，stb_image.h:23-33；SSE2/NEON 加速 :40）；stb_howto.txt 是 Sean Barrett 2013 年的 7 条'单文件库设计守则'（IMPLEMENTATION 宏/零依赖/可替换 malloc/可 static/C 可调用/私有前缀/公有领域双许可）——header-only C 库工程范式的原始宣言，llamafile 等至今按此消费（work4ai/讲透Llamafile/deepwiki/15-third-party-dependencies.md:65）"
+      }
+    ],
+    "亮点发现": [
+      "gltut/Documents/preface.xml 'Why Read This Book?' 节：以'固定功能给出知识的幻觉（the illusion of knowledge）……编程变成魔法仪式：把某些代码放在另一些代码前面，一切就能工作'为由拒绝固定管线教学——可直接引入教学法的一手立场宣言",
+      "gltut/Documents/Positioning/Depth Precision.ods（99 KB）+ 'Chart Large Camera Far*.png'/'Chart Increase Camera Near.png' 系列：深度精度随 near/far 变化的实测表格与图，是 Tut 05 'Objects in Depth' 深度冲突一节的实证数据，教材中罕见",
+      "gltut/Tut 13 Impostors/：几何着色器 impostor（data/GeomImpostor.geom）与透视校正 impostor 两种'用四边形伪装球/立方体'的省面技巧，含 GenSphere.lua/GenCube.lua 程序化生成顶点——光栅化管线上'作弊式'优化的完整样本",
+      "gltut/Meshes/ColladaConv.exe（743 KB）+ ConvCollada.lua + stdmap.txt（POSITION=0/NORMAL=2/TEXTANGENT=3/TEXBINORMAL=4/COLOR=1/TEXCOORD=5 槽位表）：上游直接入库的 Collada→自定义 mesh XML 转换工具，Windows 本机可直接复用",
+      "stb/tests/caveview/：基于 stb_voxel_render.h 的 Minecraft 式洞穴查看器完整 demo（cave_main.c/cave_mesher.c/cave_parse.c/cave_render.c），配 docs/stb_voxel_render_interview.md 设计访谈——单文件库'能撑起完整应用'的证据",
+      "stb/docs/why_public_domain.md：对'公有领域 vs 病毒式许可 vs zlib/BSD'的作者第一人称利弊分析，与 work4ai 收编外部代码时的许可判断直接相关",
+      "stb/stb_image.h:120-126 贡献者表末尾的工程注记：'要加名字就挑中间任意空位填上，stb PR 80% 的合并冲突都是因为大家在末尾加名字'——用版式设计消灭合并冲突的小巧思"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "C++14（gltut/CMakeLists.txt:3 set(CMAKE_CXX_STANDARD 14)）+ GLSL 330（Tut 01 Hello Triangle/Tut1.cpp:74 '#version 330'）+ C（stb 全部 21 库，仅 tests/ 含 5 个 .cpp 做编译兼容验证）；构建：gltut 用 CMake ≥3.12（CMakeLists.txt:1，GLVND 偏好 :8）+ 遗留 premake4（Test/premake4.lua）+ Nix（shell.nix）+ Lua 分发脚本（BuildDistro.lua/CopyWebsite.lua）；stb 用纯 make（tests/Makefile）；文档管线 Lua + xsltproc + Apache FOP（gltut/README.md:21-31）；依赖：gltut 的 OpenGL/freeglut/glm/glload/glutil 全部内嵌于 glsdk/，stb 零外部依赖（docs/stb_howto.txt 第 2 条）；CI：gltut GitHub Actions ubuntu-22.04 仅构建（.github/workflows/ci-build.yml），stb ci-fuzz.yml + .travis.yml（ppc64le）",
+    "架构模式": "gltut 三层：①glsdk/ 基础层——Unofficial OpenGL SDK 精简副本（glload 加载 GL 扩展、glutil 封装 Shader/VertexFormat/MousePoles、glm 矩阵、glimg/glmesh 资源加载、freeglut 窗口）；②framework/ 教学框架层——Framework::命名空间提供 LoadShader/CreateProgram/FindFileOrThrow 资源加载（framework/framework.h:12-22），Scene/SceneImpl/NodeRef 声明式场景图与 StateBinder/UniformBinderBase 状态绑定（framework/Scene.h:19-73），MousePole 相机、Timer；③Tut NN/ 每章独立可执行层，经 CMake function add_tutorial(base_dir tgt_name sources…) 批量注册（CMakeLists.txt:15-21），构建时把 data/ 与 Tut*/data/ 全部 copy 到 build 目录（:23-27）。核心抽象是'场景图=声明式 XML'：mesh/prog/texture/node/camera 五类元素（Documents/sceneFormat.rnc），node 持 pos/orient/scale 与 mesh/prog 引用，运行时 Scene::Render(variation, cameraMatrix) 按变体名选程序渲染——让教程正文只改着色器与 XML、不改 C++ 骨架。stb 是'单文件即架构'：每个 .h 自带头部文档 + 声明段 + #ifdef LIB_IMPLEMENTATION 保护的实现段 + 尾部双许可，无目录分层；tests/Makefile 用一行 gcc 把全部库编进同一可执行文件验证 C 兼容，再用 -std=c++0x 验证 C++ 兼容；库间几乎零耦合（仅 stb_herringbone_wang_tile.h:89,92 与 stb_truetype.h:108 两处可选/实际包含）。",
+    "关键机制": [
+      "gltut 声明式场景图加载：framework/Scene.cpp:643 class SceneImpl 持 MeshMap m_meshes（:646），构造时 rapidxml::xml_document 解析（:676-680），随后 first_node(\"mesh\")/first_node(\"prog\")（:827-829, :891-893）分两遍注册网格与着色器程序，uniform block 绑定点（:1016 bindPoint）与 sampler 纹理单元（:1040 textureUnit）从 XML 属性读取——把 OpenGL 状态机中易错的 glBindBufferBase/glActiveTexture 样板集中进 XML，教程代码零状态胶水",
+      "gltut 双目录资源回退：framework/framework.cpp:64-78 FindFileOrThrow 先查 LOCAL_FILE_DIR \"data/\"（framework/directories.h:1）再查 GLOBAL_FILE_DIR \"../data/\"（:2），缺失则 throw std::runtime_error——每个教程只携带自己新写的着色器，通用着色器与 .dds 纹理（data/ 19 文件）全局共享，CMakeLists.txt:23-27 构建时把两层数据都 copy 到 build/",
+      "gltut 教学递进拆分：CMakeLists.txt:31-80 每章用同一 add_tutorial 函数注册多个可执行目标（Tut 05 注册 6 个：OverlapNoDepth/BaseVertexOverlap/DepthBuffer/VertexClipping/DepthClamping/DepthFighting，:47-53），与 XML 正文的多个小节严格 1:1——代码粒度即讲解粒度",
+      "stb 声明/实现分离宏：stb_image.h:547 '#ifdef STB_IMAGE_IMPLEMENTATION' 至 :7762 '#endif' 包住全部实现；:396/:398 STBIDEF 在 STB_IMAGE_STATIC 时展开为 static 否则 extern——同一文件被 include 两次（一次取声明、一次 #define 后取实现）的设计依据见 docs/stb_howto.txt 第 1、4 条",
+      "stb 可替换分配器/断言/IO：stb_image.h:15-16 允许 #define STBI_ASSERT/STBI_MALLOC/STBI_REALLOC/STBI_FREE 替换 stdlib，:370/:426/:448 等 STBI_NO_STDIO 条件编译剔除 FILE* 路径仅留内存/回调解码——嵌入式与宿主自定义内存池的零成本接缝"
+    ],
+    "工程质量": "gltut：无单元测试框架，Test/test.cpp + scenegraph.cpp 为框架级冒烟测试；CI 仅 Linux 构建通过即绿（ci-build.yml 无测试步骤）；文档密度极高（教材正文 1.35 MB 远超教学代码量，单章 35–94 KB XML）；代码为 2010–2012 年教学风格 C++（裸 new[]/delete[]、全局 theProgram/positionBufferObject/vao，Tut1.cpp:25, :37, :71, :109-110），2018–2024 维护性提交（strstream→sstream c94e173、C++ 弃用警告 849521f、premake→CMake 2f38531）仅保证可编译；ColladaConv.exe 二进制入库属工程瑕疵。stb：tests/ 覆盖编译兼容 + 图像读写回归 + OSS-Fuzz 模糊测试入口（tests/ossfuzz.sh、fuzz_main.c）+ ci-fuzz.yml；SECURITY.md 明示'公开讨论安全漏洞、修复可能滞后，若构成不合理风险请勿使用'；文档全内嵌于头文件注释，无独立 API 站；README 自动生成防手工漂移；工业级完成度。"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "gltut：538 commits，2010-03 起步，2010-03～2012-08 为正文与代码密集期（月均约 15 次，峰值 2011-05 达 51 次），2012-08 后基本停更（2013-08 2 次、2015-12 7 次），2016 与 2020–2022 仅零星构建修复，末次 2024-09 共 3 次；本地 origin=gitee.com/leemiracle/gltut.git，master，工作区干净。stb：2210 commits，2014–2021 高峰（2014 年 486 次），2022 骤降至 8 次，2023–2025 每年 7–32 次，末次 2025-05-26 f58f558 'fix typo'，近期集中于 stb_image_resize2 2.11→2.14 迭代与 ASAN 修复；origin=gitee.com/leemiracle/stb.git，master，工作区干净，本地无 tag。目录层：全部 1814 文件 mtime 2025-09-02，此后零改动；inventory 末次修改 2025-09-02，状态冻结。",
+    "完成度": "gltut：成熟归档态。Tutorial 00–17 完整且对应 Tut 01–18 全部可构建，但 <book> 级 Tutorials.xml 仍 xi:include 两个空壳 part——Framebuffer.xml（692 B，仅 partintro 'Render targets and framebuffer blending…'）与 Advanced Lighting.xml（742 B，仅 partintro 'Phong lighting to reflections to HDR and blooming…'），上游原计划两大部分从未写出；README.md:33-37 记录已知 fop 构建问题——定性为'18 章完成、2 部分永久 TODO'的定稿教材。stb：上游持续维护的活跃库（stb_image v2.30 2024-05-31、resize2 v2.14），本地镜像截至 2025-05；deprecated/ 明示 stb.h/旧 resize 等已废弃——工业级。"
+  },
+  "与work4ai关系": {
+    "重叠度": "低（内容零重复，主题强相关）。①gltut 教材 ↔ 讲透计算机科学技术/讲透计算机应用/讲透计算机图形学/：该家族仅 1 个 README（2532 B），五章'光栅化→光线追踪→渲染方程→GPU 管线→神经渲染'全部 📝 待写（README.md:43-45），教材锚只列 Shirley/虎书/PBRT（README.md:33-35），无 OpenGL 管线级教材——gltut 恰是'光栅化'与'GPU 管线'两章的互补锚而非重合；②同家族 04-计算机应用转代码.md:15 已把'OpenGL/Vulkan'列为图形学代码目标、03-可构造与结构.md:25 断言'图形管线阶段划分三十年未变'、00-体系结构.md:28 列'光栅化/光线追踪'，但仓内无任何 OpenGL 代码可引——gltut 填此空位；③gltut History of Graphics Hardware ↔ 讲透GPU与系统级/（讲透计算机图形学/README.md:52 明示'下游 讲透GPU与系统级，图形管线=GPU workload 祖师爷'）与 讲透AI历史/ 的硬件史视角；④stb ↔ 讲透Llamafile/deepwiki/15.2-sqlite-and-media-libraries.md:57-66、15-third-party-dependencies.md:65：llamafile 以 stb_image 解码多模态图像，仓内已有依赖表但无 stb 本体说明；⑤stb_howto.txt 单文件库方法论 ↔ 工程化手册库/（零重叠，新视角）；⑥code领域/01-学习路线/csdiy/paths/graphics.md 与 bridge/计算机图形学.md:8-13 只列 GAMES101/15462/CS148/GAMES202/USTC 课程，无 OpenGL 工程教材；⑦top-cs-projects/stanford-cs-projects/topic11-graphics/ 仅 1 个 ray_tracer.py，无光栅化实现；⑧code-projects/体系结构实验室/kernel-opt-lab/docs/CSDIY-DEEP-DIVE/08-graphics-web-data-science.md:19 把光栅化列为 NEON SIMD 优化目标 workload——gltut Optimization.xml 的顶点格式/对齐讨论可作其图形侧佐证。",
+    "可合并资产": [
+      {
+        "源": "gltut/Documents/Tutorials.xml + Outline.xml + Basics/Positioning/Illumination/Texturing.xml 的逐章 Concepts 清单",
+        "目标": "work4ai\\讲透计算机科学技术\\讲透计算机应用\\讲透计算机图形学\\（README.md '教材锚' 节追加 McKesson《Learning Modern 3D Graphics Programming》：本地路径 C:\\workspace\\图形学\\gltut\\Documents\\ + 在线版 paroj.github.io/gltut；并把 Outline.xml 的逐章 Concepts 蒸馏为'OpenGL 管线概念清单'子文件，供'光栅化'与'GPU 管线'两章取材）"
+      },
+      {
+        "源": "gltut/Documents/History of Graphics Hardware.xml（11 节）",
+        "目标": "work4ai\\讲透GPU与系统级\\（新增'PC 显卡硬件史'索引卡：Voodoo→GPU Divide→Rise of the Compilers→Modern Unification 时间线 + 本地 XML 路径指针）或 讲透AI历史\\ 硬件篇"
+      },
+      {
+        "源": "gltut/Documents/Optimization.xml（顶点格式/状态切换/瓶颈三分法）",
+        "目标": "work4ai\\讲透GPU与系统级\\ 或 讲透高性能计算\\（'图形管线性能工程'参考卡：Fragment/Vertex/CPU 瓶颈定位与测量方法）"
+      },
+      {
+        "源": "stb/docs/stb_howto.txt（7 条单文件库守则）+ docs/why_public_domain.md",
+        "目标": "work4ai\\工程化手册库\\（新增'C 单文件库设计守则'方法论卡：7 条逐条中文转述 + 公有领域/MIT 许可策略讨论）"
+      },
+      {
+        "源": "stb/stb_image.h 头部文档（:1-150 版本史/贡献者/用法）及 stb_image_write.h、stb_image_resize2.h 对应头",
+        "目标": "work4ai\\讲透Llamafile\\deepwiki\\15.2-sqlite-and-media-libraries.md（stb_image 段落追加本地源码路径指针，供 llamafile 依赖深读时跳转）"
+      },
+      {
+        "源": "gltut/Tut 01 Hello Triangle/Tut1.cpp（177 行最小 OpenGL 通路）+ Tut 05 Objects in Depth/ 六步递进",
+        "目标": "work4ai\\讲透计算机科学技术\\讲透计算机应用\\讲透计算机图形学\\（'光栅化'章的可运行参考代码指针；只链路径不复制源码，保留上游 MIT 许可）"
+      }
+    ],
+    "建议动作": "桥接互链 + 仅索引（组合，不做代码合并）。理由：①本目录零自著内容，两子仓均为上游镜像（gltut/LICENSE MIT；stb/LICENSE MIT + 公有领域双许可），所需文件随时可原位引用，把 72 MB 第三方代码搬进 work4ai 既无信息增益又增加链检/体积负担——对照 code-projects '全量/选粹/蒸馏'三档原则，这里连'选粹'都无必要，只需'蒸馏'出路径指针；②work4ai 的真实缺口是'讲透计算机图形学 五章待写且无 OpenGL 管线级教材锚'，gltut 的 Outline.xml Concepts 清单、History of Graphics Hardware 章与 Optimization 章正好补位——应在 讲透计算机图形学/README.md 教材锚节与 讲透GPU与系统级 挂互链；③stb 的独特价值是 stb_howto.txt 的 7 条方法论与 stb_image 作为 llamafile 依赖的本体说明，适合一张蒸馏卡 + 一处指针，不适合搬运 .h 源码；④用户性能工程域下，gltut Optimization.xml 的瓶颈三分法可作 讲透GPU与系统级 的工程侧补充。保留意见：gltut 是 OpenGL 3.3 时代（2010–2012）教材，不含 Vulkan/现代 GPU 架构，挂链时须标注时代背景；Framebuffer/Advanced Lighting 两部分为永久空壳，不计入可引用章节；project-doc（L0-AGENTS.md:90）'gltut + stb 外部代码'的记法属实但低估了 Documents/ 教材正文，建议索引词改为'gltut 图形学教材 + stb 单文件库'。"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\图形学\\gltut\\README.md",
+      "C:\\workspace\\图形学\\gltut\\Documents\\Tutorials.xml",
+      "C:\\workspace\\图形学\\gltut\\Documents\\Outline.xml",
+      "C:\\workspace\\图形学\\gltut\\Documents\\Basics\\Tutorial 00.xml",
+      "C:\\workspace\\图形学\\gltut\\Documents\\History of Graphics Hardware.xml",
+      "C:\\workspace\\图形学\\gltut\\CMakeLists.txt",
+      "C:\\workspace\\图形学\\gltut\\framework\\Scene.cpp",
+      "C:\\workspace\\图形学\\gltut\\Tut 01 Hello Triangle\\Tut1.cpp",
+      "C:\\workspace\\图形学\\stb\\README.md",
+      "C:\\workspace\\图形学\\stb\\stb_image.h",
+      "C:\\workspace\\图形学\\stb\\docs\\stb_howto.txt",
+      "C:\\workspace\\work4ai\\讲透计算机科学技术\\讲透计算机应用\\讲透计算机图形学\\README.md",
+      "C:\\workspace\\work4ai\\.research\\agent-map\\L0-AGENTS.md",
+      "C:\\workspace\\work4ai\\讲透Llamafile\\deepwiki\\15-third-party-dependencies.md"
+    ]
+  },
+  "uncertain": [
+    "project-doc 核实结果：work4ai/.research/agent-map/L0-AGENTS.md:90 记'图形学/ | gltut + stb 外部代码 | 冻结 09-02 | 入口 gltut/'——与实测一致（两子仓、全部文件 2025-09-02、顶层无 README 故入口只能是 gltut/）；但'外部代码'一词低估了 gltut 的教材正文（Documents/ 1.35 MB DocBook XML 才是主体），本卡已补正",
+    "gitee 镜像 leemiracle/gltut 与 leemiracle/stb 是否即用户本人账号、是否定期同步上游 [不确定]；本地 gltut 末次提交 2024-09-19、stb 2025-05-26，上游此后是否另有发布未核（未联网）",
+    "stb 本地无 git tag，无法从本地确认镜像对应的上游发行版本；版本信息只能读各文件首行（stb_image.h:1 v2.30、stb_image_resize2.h:1 v2.14）",
+    "gltut 上游正典仓（README.md:8 指向 paroj.github.io/gltut，即 paroj/gltut 社区维护版）与 gitee 镜像的提交一致性未核；本地 538 commits 含 'add CI build' ff1cf6b、'build tutorials using CMake instead of premake' 2f38531、'add stripped down copy of glsdk' db01d1c 等近年第三方维护提交，说明镜像跟随的是社区维护版而非 McKesson 原 bitbucket 版",
+    "Framebuffer.xml（692 B）与 Advanced Lighting.xml（742 B）是否永久空壳 [不确定]：两者仅含 partintro、无 xi:include，Documents/ 下无 Framebuffer/ 或 Adv Lighting/ 子目录——按现状判'未写出'",
+    "gltut/Meshes/ColladaConv.exe 是否能在当前 Windows 环境运行 [不确定]（未执行）；ConvCollada.lua 依赖的 Lua 版本未核",
+    "gltut 月度 commit 分布由 git log --format=%cs 统计，作者日期可能与上游实际写作时间有出入（镜像同步可能保留原日期）",
+    "本卡未构建任何教程或运行 stb 测试（禁止全量遍历、只读抽样），'可构建'判断依据 CI 配置与 CMakeLists 结构而非本机验证"
+  ]
+}
