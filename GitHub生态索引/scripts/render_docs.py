@@ -32,6 +32,12 @@ def rel(p: str) -> str:
     return p.replace(" ", "%20")
 
 
+def ordered_tracks(S: dict) -> list[str]:
+    """赛道渲染顺序：track_order（仓数降序）原序，兜底 other 置末；计数不变。"""
+    order = [t for t in S["track_order"] if t != "other"]
+    return (order + ["other"]) if "other" in S["track_order"] else order
+
+
 def head(title: str, S: dict) -> str:
     st = S["stats"]
     return (f"# {title}\n\n"
@@ -58,8 +64,8 @@ def targets_line(targets: list[dict]) -> str:
 
 def render_01(S: dict) -> str:
     parts = [head("01 · awesome 赛道全景", S),
-             f"按 {len(S['tracks'])} 个赛道归类（规则见 [`tracks.yaml`](tracks.yaml)：overrides → topics → 关键词 → other）。\n"]
-    for tid in S["track_order"]:
+             f"按 {len(S['tracks'])} 个赛道归类（规则见 [`tracks.yaml`](tracks.yaml)：加权评分——仓库名关键词 +5 / 描述关键词 +3 / 每个被赛道拥有的 topic +2；overrides 绝对优先；平分按 priority；无信号 → other）。\n"]
+    for tid in ordered_tracks(S):
         st = S["tracks"][tid]
         parts.append(f"## {st['name']} `{tid}` —— {fmt(st['count'])} 仓（清单 {fmt(st['lists'])}）· 总星 {fmt(st['stars_total'])} · "
                      f"近一年活跃 {fmt(st['active_1y'])} · 对接 {st['status']}\n")
@@ -103,7 +109,7 @@ def render_03(S: dict) -> str:
     parts = [head("03 · 对接矩阵：赛道 → 讲透宇宙 / 前沿专题", S),
              "覆盖状态由 `build_index.py` 实测（[`universe_map.yaml`](universe_map.yaml) 为唯一真值源）：✅ 有专属讲透/课程/实验目录 · 🟡 仅前沿专题或透视文件 · ❌ 仓库无去处。\n",
              "## 一、赛道覆盖热力表\n", "| 赛道 | 仓数 | 总星 | 状态 | 对接目标 |\n|---|---:|---:|:-:|---|"]
-    for tid in S["track_order"]:
+    for tid in ordered_tracks(S):
         st = S["tracks"][tid]
         tg = target_links(st["targets"]) or "—"
         parts.append(f"| {st['name']} `{tid}` | {fmt(st['count'])} | {fmt(st['stars_total'])} | {st['status']} | {tg} |")
@@ -135,12 +141,13 @@ def render_04(S: dict) -> str:
 def readme_block(S: dict) -> str:
     st = S["stats"]
     cnt = Counter(t["status"] for t in S["tracks"].values())
+    gaps_n = sum(1 for tid, t in S["tracks"].items() if tid != "other" and t["status"] == "❌")   # ❌ 不含 other 兜底（与 03 缺口清单同口径）
     return (f"<!-- STATS:START -->\n"
             f"> **数据快照 {S['snapshot'][:10]}**（{S['mode']} · API {fmt(S['api_calls'])} 次）：{fmt(st['repos'])} 仓去重入库——"
             f"清单型 8 种子全量 + 主题型 5 种子 Top-150；{fmt(st['topics'])} 个 topic（策展 {fmt(st['curated_topics'])}）；"
             f"**三重校验** A 声称 {fmt(S['A'])} = B 抓取 {fmt(S['B'])}（漂移 {S['drift_ratio']:.3%}）· C 唯一 {fmt(S['C'])}（跨种子重叠为预期，见 02 §四）。"
             f"对接 {cnt['✅']} ✅ / "
-            f"{cnt['🟡']} 🟡 / {cnt['❌']} ❌，"
+            f"{cnt['🟡']} 🟡 / {gaps_n} ❌（不含 other 兜底），"
             f"缺口清单见 [03](03-对接矩阵.md)。\n<!-- STATS:END -->")
 
 
@@ -156,7 +163,7 @@ def main() -> int:
     T = read_json(DATA / "topics.json")
     for name, text in [("01-awesome赛道全景.md", render_01(S)), ("02-topic全景与共现.md", render_02(S, T, load_pairs())),
                        ("03-对接矩阵.md", render_03(S)), ("04-角色学习路径.md", render_04(S))]:
-        (BASE / name).write_text(text, encoding="utf-8")
+        (BASE / name).write_text(text, encoding="utf-8", newline="\n")     # 显式 LF：工作树与提交 blob 一致（Windows 默认会写 CRLF）
         log(f"写入 {name} ({len(text):,} chars)")
     readme = BASE / "README.md"
     txt = readme.read_text(encoding="utf-8")
@@ -164,7 +171,7 @@ def main() -> int:
         log("什么错: README 缺少 STATS 标记 为什么: <!-- STATS:START/END --> 不存在 怎么修: 恢复标记后重跑")
         return 1
     new = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->", lambda m: readme_block(S), txt, count=1, flags=re.S)
-    readme.write_text(new, encoding="utf-8")
+    readme.write_text(new, encoding="utf-8", newline="\n")
     log("README 统计块已回填")
     return 0
 
