@@ -1,0 +1,106 @@
+{
+  "基本信息": {
+    "name": "jetbra",
+    "tier": "D",
+    "kind": "dir",
+    "scale": "102.1 KB / 31 文件（字节和 104593，与 inventory 一致）：5 个 jar 共 74.5 KB（71%）+ 17 个 vmoptions 11.8 KB + 6 个脚本 11.4 KB + 3 个 conf 7.0 KB；非 git、无 README、无许可证文件；21 个文件 mtime 停在上游发布时的 2023-03-31，目录创建 2024-10-21 10:48，安装脚本改写 vmoptions 于 2024-10-31，末次修改 2025-09-09（studio.vmoptions）",
+    "一句话本质": "ja-netfilter 的 Windows 安装态副本：一个以 -javaagent 注入 JetBrains IDE 进程、用字节码改写替换 RSA 公钥并拦截授权校验请求的 Java agent 破解工具；它不是参考资料而是本机正在生效的环境依赖——17 个 SYSTEM 级 <产品>_VM_OPTIONS 环境变量与 17 个 vmoptions 文件第 22 行的 -javaagent 都硬编码 C:\\workspace\\jetbra 这一绝对路径，移动或删除即导致本机全部 JetBrains IDE 无法启动。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "ja-netfilter.jar（48.6 KB，48 条目）— 核心 agent。META-INF/MANIFEST.MF 声明 Premain-Class/Agent-Class/Main-Class 均为 com.janetfilter.core.Launcher，Can-Redefine-Classes/Can-Retransform-Classes/Can-Set-Native-Method-Prefix: true，Built-By: neo，Build-Jdk: 1.8.0_261，Created-By: Apache Maven 3.5.3；类分包：core（Dispatcher/Initializer/Environment/Launcher）、core/plugin（PluginManager+PluginClassLoader+MyTransformer）、core/rulers（Equal/Prefix/Suffix/Keyword/RegExp 五种 Ruler 及各自 IC 大小写不敏感变体，共 10 个策略类）、core/attach（VMLauncher/VMSelector/VMDescriptor，运行时 attach 用）、core/commons（ConfigParser/DebugInfo）、core/models（FilterRule）、core/enums（RuleType）、core/utils",
+      "plugins-jetbrains/（4 个 jar，20.9 KB）— 功能插件，每个对应一类 Transformer：power.jar（ArgsTransformer/ResultTransformer+ArgsFilter/ResultFilter，配 power.conf 替换 RSA 公钥）、url.jar（HttpClientTransformer+URLFilter，拦截授权校验 URL）、dns.jar（InetAddressTransformer+DNSFilter，按域名拦截解析）、hideme.jar（VMTransformer/ClassNameTransformer+VMArgumentFilter/ClassNameFilter，对 IDE 隐藏 agent 痕迹）",
+      "config-jetbrains/（3 个 conf，7.0 KB）— 插件外置规则：power.conf（[Result]/[Args] 两节共 3 条 EQUAL 规则，内容为 2048 位 RSA 模数/指数/签名的替换三元组，:2 注释 '; Suit 220801'）、url.conf（[URL] 1 条 PREFIX 规则：https://account.jetbrains.com/lservice/rpc/validateKey.action）、dns.conf（[DNS] 2 条 EQUAL 规则：jetbrains.com / plugin.obroom.com）；hideme 无对应 conf",
+      "vmoptions/（17 个文件，11.8 KB）— 各产品 JVM 参数模板，内容为 20 行标准 IDE 参数（-Xms128m/-Xmx1024m/G1GC/ReservedCodeCacheSize 等）+ 空行 + 2 行 --add-opens + 第 22 行 -javaagent:C:\\workspace\\jetbra\\ja-netfilter.jar=jetbrains（由安装脚本追加）；产品清单与脚本数组一致：idea/clion/phpstorm/goland/pycharm/webstorm/webide/rider/datagrip/rubymine/appcode/dataspell/gateway/jetbrains_client/jetbrainsclient/studio/devecostudio；studio.vmoptions 独为 -Xmx2048m 且 CRLF 行尾",
+      "scripts/（6 个文件，11.4 KB）— 安装/卸载脚本三平台各一对：install.sh / uninstall.sh（POSIX sh；Darwin 写 ~/Library/LaunchAgents/jetbrains.vmoptions.plist 并 launchctl setenv，Linux 写 ~/.config/plasma-workspace/env 软链 + 三个 profile）、install-current-user.vbs / uninstall-current-user.vbs（写 USER 级环境变量，按当前目录定位）、install-all-users.vbs / uninstall-all-users.vbs（自提权 runas，写 SYSTEM 级环境变量，按脚本自身路径定位）"
+    ],
+    "知识形态": "零文档、零源码：71% 为编译后 Java 字节码（5 个 jar，70 个 .class），29% 为纯文本配置与脚本（vmoptions/conf/sh/vbs）；全部'知识'封装在 .class 中，无 README、无 CHANGELOG、无版本文件、无 LICENSE",
+    "组织约定": "沿用 ja-netfilter 上游分发包约定：核心 jar 居根；插件放 plugins-<agent参数>/，规则放 config-<agent参数>/<插件名>.conf 一一对应（本包 agent 参数为 jetbrains，故为 plugins-jetbrains/ 与 config-jetbrains/）；vmoptions/<产品>.vmoptions 按产品名小写命名；产品清单硬编码于脚本的 JB_PRODUCTS / aJBProducts 数组（scripts/install.sh:6、scripts/install-all-users.vbs:22，均 17 项）；安装脚本用正则匹配 ^-javaagent:…ja-netfilter.jar 行先删后追加保证幂等（scripts/install-all-users.vbs:27、:53-71；scripts/install.sh:54-59）；环境变量命名为 <产品大写>_VM_OPTIONS（JetBrains 启动器识别该变量以覆盖默认 vmoptions 位置）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "ja-netfilter.jar",
+        "价值": "核心 agent 与插件框架：本机 17 个 JetBrains 产品的 JVM 启动都经其 Launcher premain 入口进入；内置规则引擎（Ruler 策略族）与独立插件类加载器，是整套机制 的运行基座"
+      },
+      {
+        "路径": "plugins-jetbrains/power.jar + config-jetbrains/power.conf",
+        "价值": "授权绕过主部件：Args/Result 两组 Transformer 配合 conf 中的替换公钥三元组，作用于 IDE 的 RSA 签名校验路径（power.conf:1-7）；也是全包唯一的'大数据'文件（6.9 KB 几乎全是十六进制模数）"
+      },
+      {
+        "路径": "vmoptions/*.vmoptions",
+        "价值": "本机 17 个产品的 JVM 参数真值源（被 SYSTEM 环境变量直接指向）：含堆/G1GC/代码缓存/--add-opens 调优与 -javaagent 注入行；studio.vmoptions 单独把 -Xmx 从 1024m 提到 2048m（diff 实测唯一差异）"
+      },
+      {
+        "路径": "scripts/install-all-users.vbs",
+        "价值": "本机实际执行的安装入口（证据：环境变量在 HKLM 而非 HKCU）：24 行有效代码完成自提权、按脚本位置定位 jar、幂等改写 17 个 vmoptions、写 17 个 SYSTEM 环境变量；其镜像 uninstall-all-users.vbs 是解除本机依赖的正规路径"
+      },
+      {
+        "路径": "plugins-jetbrains/hideme.jar",
+        "价值": "唯一无外置配置的插件：VMTransformer/ClassNameTransformer/VMArgumentFilter/ClassNameFilter 四件套，用于对 IDE 隐藏 javaagent 启动参数与相关类名——四个插件中唯一不依赖 conf 的"
+      }
+    ],
+    "亮点发现": [
+      "SYSTEM 级环境变量绑定仍在生效：reg query HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment 命中 17 个 *_VM_OPTIONS，全部指向 C:\\workspace\\jetbra\\vmoptions\\，与 install-all-users.vbs:22 产品数组逐项一致；HKCU\\Environment 下 0 个——说明当时以管理员身份执行的是 all-users 脚本（它会先 RemoveEnv 清 USER 级再写 SYSTEM 级，:41）",
+      "ja-netfilter.jar 内含 0 字节条目 6c81ec87e55d331c267262e892427a3d93d76683.txt：文件名为 40 位十六进制，形似构建时写入的 git commit SHA 标记，可用于溯源上游版本 [不确定]",
+      "studio.vmoptions 是全包唯一 CRLF 文件（CR 字符计数 22，其余 16 个为 0）且 mtime 2025-09-09 晚于其余 16 个（2024-10-31）：安装之后曾被 Windows 编辑器手工改动，内容仅 -Xmx 1024m→2048m 一处（diff 实测），-javaagent 行保留——说明用户为 Android Studio 单独加过堆内存，这也是 inventory 记录的末次修改来源",
+      "上游元数据可读：MANIFEST 的 Built-By: neo / Build-Jdk: 1.8.0_261 / Created-By: Apache Maven 3.5.3，加上 power.conf:2 的 '; Suit 220801'（规则适配 2022-08-01 构建起的产品）与 2023-03-31 的 zip 内时间戳，可在不联网的情况下粗定发布批次"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Java（仅 .class 字节码，Build-Jdk 1.8.0_261，Maven 3.5.3 构建，无源码与 pom）+ POSIX sh（install.sh/uninstall.sh）+ VBScript（4 个 .vbs）；无第三方依赖外露",
+    "架构模式": "Java agent + 插件式字节码转换，三层结构（基于类名/清单/配置推断，未反编译 [不确定]）：①入口层 com.janetfilter.core.Launcher（同时是 Premain-Class 与 Agent-Class，支持启动注入与运行时 attach 两种方式）→ Initializer/Environment 根据 agent 参数 jetbrains 定位 config-jetbrains/ 与 plugins-jetbrains/；②插件层 PluginManager 用独立 PluginClassLoader 隔离加载每个插件 jar，插件经 PluginConfig 读取同名 .conf，各自注册 ClassFileTransformer（经 MyTransformer 包装）；③规则层 Dispatcher 汇聚所有插件规则，ConfigParser 解析 conf 的 [节]+规则行（EQUAL/PREFIX 等由 RuleType 枚举映射）为 FilterRule，匹配交给 core/rulers 的 Ruler 策略族（Equal/Prefix/Suffix/Keyword/RegExp 五种基本 + 各自 IC 大小写不敏感变体，共 10 个 0.4-0.7 KB 的小类）。core/attach 子包（VMLauncher/VMSelector/VMDescriptor，合计 13.7 KB）提供枚举并附加到已运行 JVM 的能力。整体是'配置驱动 + 策略模式 + 插件类加载器隔离'的小型规则引擎",
+    "关键机制": [
+      "Ruler 策略族与 RuleType 枚举：core/rulers 下 10 个类共享 Ruler 接口（375 B），每个 586-659 B，按'精确/前缀/后缀/关键字/正则 × 大小写敏感与否'正交展开；conf 中的 EQUAL/PREFIX 关键字经 RuleType 映射到策略——配置驱动、零 if-else 链的可扩展规则匹配（ja-netfilter.jar 条目清单）",
+      "配置-插件-转换器三者对齐：plugins-jetbrains/power.jar 的 ArgsTransformer/ResultTransformer 分别对应 config-jetbrains/power.conf 的 [Args]/[Result] 节（power.conf:1、:6）；url.jar 的 HttpClientTransformer 对应 url.conf 的 [URL] 节，且规则极窄——只拦 https://account.jetbrains.com/lservice/rpc/validateKey.action 一条（url.conf:2），体现'最小拦截面'设计",
+      "幂等安装与环境保护：脚本用正则先删旧 -javaagent 行再追加新行（install-all-users.vbs:27、:53-71；install.sh:54-59），重复运行不产生重复注入且自动修正过期路径；all-users 脚本写 SYSTEM 变量前先 RemoveEnv 清掉 USER 级同名变量（install-all-users.vbs:29-41），避免用户级覆盖系统级导致路径不一致",
+      "4 行自提权 VBScript 惯用法：install-all-users.vbs:1-4 检查命名参数 /elevate，缺失则以 ShellExecute … runas 重新启动自身——以最小代码完成 UAC 提权；脚本用 WScript.ScriptFullName 二级取父目录定位 jar（:11），不依赖当前工作目录，故目录整体搬迁后只需重跑脚本即可修正"
+    ],
+    "工程质量": "无测试、无 CI、无文档（上游以二进制形式发布，本包不含源码）；从类划分看模块边界清晰（core 下 rulers/plugin/attach/commons/models/enums/utils 七个子包，职责单一，内部类统一 $ 命名）；无版本号文件，版本溯源只能靠时间戳与 SHA 标记文件；本机安装层面工程质量尚可——幂等、自定位、跨三平台，但零错误处理（脚本失败仅 MsgBox）"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "非 git，无提交史。文件 mtime 时间线：21 个文件停在 2023-03-31（上游发布 zip 内时间戳，解压保留）→ 目录创建 2024-10-21 10:48:27（五个子目录同秒级创建，为一次解压）→ 2024-10-31 安装脚本改写 16 个 vmoptions（追加 -javaagent 行）→ 2025-09-09 手工修改 studio.vmoptions；此后至 2026-12-01 共 448 天零改动。上游 ja-netfilter 项目本身的维护状态未联网核对 [不确定]",
+    "完成度": "成品工具的安装态，不存在'开发中'概念：功能完整（核心 + 4 插件 + 3 规则 + 三平台安装/卸载脚本），且处于生效中——17 个 SYSTEM 环境变量仍指向本目录（reg query 实测），任何 JetBrains IDE 启动都会加载本 jar。inventory 记 冻结 指文件不再变化，不代表失效；是否仍兼容当前最新版 IDE 未验证 [不确定]；若本机已不再使用 JetBrains IDE，则它是一份仍挂着系统级环境变量的休眠依赖"
+  },
+  "与work4ai关系": {
+    "重叠度": "低。work4ai 全库 md 对 'jetbra' / 'ja-netfilter' 零命中（grep -rIl 实测 0 文件），本地仓库全景-Cworkspace迭代索引.md 亦无该条目。性质上属本机环境工具而非知识/参考资产，与 讲透* 系列、前沿与媒体、实例/用例库、code-projects、code领域 均无主题交集；概念上最接近的邻域是 讲透AI系统逆向工程 与 code领域/07-软件可解释性（都关心'理解既有系统的内部机制'），但前者面向 AI 系统、后者面向神经网络可解释性，均不覆盖 JVM 字节码插桩，不构成重叠",
+    "可合并资产": [
+      {
+        "源": "（整体目录）",
+        "目标": "不合并——二进制授权规避工具，与 work4ai 知识库定位无关，且不宜收录或再分发其 jar 与替换公钥"
+      },
+      {
+        "源": "scripts/install-all-users.vbs:1-4（4 行自提权 runas 惯用法）与 :29-41（先清 USER 级再写 SYSTEM 级环境变量）",
+        "目标": "top-cs-projects/CS必学工具箱.md（可选：作为 Windows 环境变量/提权脚本的最小样例，仅给一行路径引用，不搬内容）"
+      },
+      {
+        "源": "本卡'基本信息/亮点发现'中的 SYSTEM 环境变量绑定事实",
+        "目标": "本地仓库全景-Cworkspace迭代索引.md 新增一行 jetbra 条目：'本机 JetBrains IDE 启动依赖（17 个 SYSTEM 级 *_VM_OPTIONS 指向此处），勿移动/改名；解除依赖先跑 scripts/uninstall-all-users.vbs'"
+      }
+    ],
+    "建议动作": "跳过（不合并）+ 仅索引。理由：①零知识重叠、零文档、71% 二进制，没有任何可吸收的内容；②它是活跃的环境依赖而非归档：17 个 SYSTEM 级 *_VM_OPTIONS 与 17 个 vmoptions 的 -javaagent 行均硬编码 C:\\workspace\\jetbra 绝对路径（install-all-users.vbs:11 按脚本位置推导，反推安装后目录未移动过），任何收编/迁移/改名都会让本机所有 JetBrains IDE 启动时因找不到 agent jar 失败——必须原地保留，不得纳入任何'整理 workspace'动作；③工具性质为商业授权校验绕过，work4ai 不应复制或传播其内容，仅在 本地仓库全景 登记一行存在性说明与'勿动'警示即可；④若未来要解除依赖，正规顺序是先运行其自带 scripts/uninstall-all-users.vbs 清掉 SYSTEM 环境变量与 -javaagent 行，再删目录，切勿直接删目录"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\jetbra\\ja-netfilter.jar",
+      "C:\\workspace\\jetbra\\config-jetbrains\\power.conf",
+      "C:\\workspace\\jetbra\\config-jetbrains\\url.conf",
+      "C:\\workspace\\jetbra\\config-jetbrains\\dns.conf",
+      "C:\\workspace\\jetbra\\vmoptions\\idea.vmoptions",
+      "C:\\workspace\\jetbra\\vmoptions\\studio.vmoptions",
+      "C:\\workspace\\jetbra\\scripts\\install-all-users.vbs",
+      "C:\\workspace\\jetbra\\scripts\\install.sh"
+    ]
+  },
+  "uncertain": [
+    "版本号：包内无版本文件，power.conf:2 注释 '; Suit 220801' 与 2023-03-31 时间戳只能粗定上游发布批次，具体版本号 [不确定]；jar 内 0 字节条目 6c81ec87e55d331c267262e892427a3d93d76683.txt 疑为构建 commit SHA，未联网核对",
+    "代码维度的架构描述基于 .class 类名、MANIFEST 与 conf 规则推断，未反编译验证各 Transformer 具体改写了哪些类与方法 [不确定]",
+    "hideme.jar 在 config-jetbrains/ 下无对应 .conf，推断其规则内置或无需外置配置 [不确定]",
+    "install-all-users.vbs 的实际执行日期无直接记录；2024-10-31 的 16 个 vmoptions mtime 是推断依据。install.sh 也能产生同样的 vmoptions 改动，但 17 个变量全在 SYSTEM 级而 USER 级为 0，只有 all-users.vbs 会这样写，故判定为 Windows 脚本而非 sh",
+    "与当前最新版 JetBrains IDE 的兼容性未验证；若 IDE 已升级而 agent 未更新，可能存在启动告警或失效 [不确定]；本机是否仍在使用 JetBrains IDE 亦未核实",
+    "[合规提示] 本工具用于绕过 JetBrains 商业授权校验，属授权规避性质；本卡仅作资产盘点的事实记录，不构成使用建议，work4ai 不收录其内容"
+  ]
+}

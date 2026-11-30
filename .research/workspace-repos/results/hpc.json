@@ -1,0 +1,114 @@
+{
+  "基本信息": {
+    "name": "hpc",
+    "tier": "D",
+    "kind": "dir",
+    "scale": "inventory 记 12.8M / 891 文件（du -sh 实测 15M，其中 hyperscan/.git 2.5M，口径差异见 uncertain）；顶层非 git，仅 3 个条目：2 篇中文 md（合计 741 行 / 57 KB）+ 1 个子目录 hyperscan/（intel/hyperscan 的 depth-1 浅克隆 git 仓，单 commit 809f09b，2026-08-13，源码 .c/.cpp/.h 共 190,646 行）；时间线：源码 2026-09-06 09:07 克隆落盘 → 原理详解 2026-10-28 22:24 → 知识图谱 2026-10-29 01:15，此后零改动",
+    "一句话本质": "名不副实的目录：名为 hpc，实为『Intel Hyperscan（高性能多正则匹配库 v5.4.2）源码浅克隆 + 两篇带精确行号坐标、经三方核查的中文深读（原理详解/知识图谱）』——是 CPU 侧 SIMD 性能工程与『正则编译器』的教科书级案例研究；891 个源码文件只是可重克隆的阅读底本，两篇 md 才是真正资产。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "Hyperscan-原理详解.md（31 KB / 363 行，2026-10-28）— 机制叙事『为什么这样设计、如何运转』：§0 一句话原理 → §1 问题域（PCRE/RE2/朴素 DFA 各缺一角）→ §2 五大设计支柱 → §3 database/scratch/stream 三对象 → §4 编译器（解析/Glushkov NFA/~50 pass/Violet 分解/Rose 程序/引擎选型经济学）→ §5 一次扫描的八步旅程 → §6 七类引擎各论（含手推小例）→ §7 SOM 与流状态压缩 → §8 FAT Runtime → §9 Chimera → §10 性能工程十诫 → §11 边界 → §12 源码阅读路线图 → §13 延伸阅读 → 附 与知识图谱对照表 → 第一性原理/费曼/3b1b 三件套",
+      "Hyperscan-知识图谱.md（26 KB / 378 行，2026-10-29）— 索引型参考『有什么、在哪里、管什么』：§1 全景分层架构（mermaid）→ §2 编译流水线（带源码坐标）→ §3 运行时数据流 + 三不变量 → §4 引擎选型决策树 → §5 引擎总表（全部 24 种 NFAEngineType）→ §6 Rose 程序指令集 → §7 运行时对象速查 → §8 公共 API 速查 → §9 构建与工具生态 → §10 源码目录地图（行数）→ §11 概念依赖图 → §12 事实核查记录（三方交叉验证）→ 三件套",
+      "hyperscan/ — 上游 intel/hyperscan master@809f09b 浅克隆（remote 经 gh-proxy.com 镜像）：src/ 10 个子系统目录（nfa 137 / nfagraph 107 / util 88 / rose 77 / parser 64 / fdr 28 / hwlm 17 / som 11 / compiler 7 / smallwrite 5 文件）+ src 顶层 28 文件（hs.cpp、runtime.c、hs.h 及分头文件、db_protect.c 等）；chimera/（PCRE 确认层 libch，17 文件）；unit/（85 文件：internal 50 / hyperscan 26 / chimera 7 / gtest 2）；tools/（hscollider 86 / hsbench 27 / fuzz 4 / hscheck 2 / hsdump 2）；doc/dev-reference/（13 个 rst，2464 行）；examples/（simplegrep.c / pcapscan.cc / patbench.cc + README）；include/boost-patched/（2 个 BGL 补丁头）；CMakeLists.txt（48 KB）、CHANGELOG.md、LICENSE（BSD）、COPYING、.clang-format、hs.def / hs_runtime.def（Windows 导出符号）、cmake/",
+      "无顶层 README.md（按规则读任意顶层 md，已读两篇）"
+    ],
+    "知识形态": "按文件数：源码约 83%（387 .h + 291 .cpp + 56 .c + 3 .cc + 2 .hpp ≈ 739）、测试约 10%（unit 85）、上游文档 13 rst + 6 md、构建配置约 20（cmake/in/def/pc/sample）。知识卡仅顶层 2 篇 md，但密度极高：对照表、mermaid 流程图、ASCII 架构图、位运算手推算例、决策树、带行号的坐标表；无 frontmatter、无数据文件、无教材",
+    "组织约定": "上游沿用 Intel ue2 风格：模块目录小写；文件名前缀标子系统（ng_*/rose_*/limex_*/mcclellan*/gough*/fdr_*）；词法用 Ragel（src/parser/Parser.rl）；公共 API 头 hs_common.h / hs_compile.h / hs_runtime.h 由 src/hs.h 聚合，内部头以 *_internal.h 与公共头分离；Windows DLL 导出走 hs.def / hs_runtime.def。两篇笔记的约定：姊妹篇互为镜像（原理详解.md:3 ↔ 知识图谱.md:5）并有章节对照表（原理详解.md:331-339）；文中源码路径相对仓库根（原理详解.md:4）；知识图谱用『文件:行号』坐标并附 §12 事实核查表，权威序为 本地源码 > DeepWiki > README/CHANGELOG（知识图谱.md:6, :341）；两篇末尾均附『第一性原理 / 费曼 / 3b1b』三件套（原理详解.md:343-363、知识图谱.md:358-378），与 work4ai essence 富化规范同构"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "Hyperscan-原理详解.md §4.4 Violet 分解（:90-107）",
+        "价值": "全系统最关键一步的透彻解释：NFA 图拆成 literal 锚 / leftfix(prefix|infix) / suffix / outfix 四产物（以 /prefix\\d+literal[0-9]{2,4}suffix/ 为例），并给出『为什么文字是黄金锚』三条理由——SIMD 文字扫描与 NFA 模拟成本差两个数量级、分解后小引擎几十~几百状态免爆炸、文字匹配器零流状态近乎白嫖"
+      },
+      {
+        "路径": "Hyperscan-原理详解.md §6 引擎原理各论（:163-249）",
+        "价值": "一册讲透七类引擎且各带手推小例：PSHUFB 16 路并行查表（nibble 高低两次查表再 AND）→ Noodle/FDR/Teddy 文字三兄弟（Teddy 桶位掩码手推）→ LimEx 位并行 NFA（/abc/ 位移手推，MAX_SHIFT_COUNT=8）→ McClellan 字母重映射 + Sherman 增量 DFA（/(ab|cd)*/ 256→5 项）→ Sheng/McSheng 状态号住进 SIMD lane → Gough 四指令 SSA 精确 SOM（含寄存器分配）→ Castle/LBR/Tamarama/MPV 专项选手"
+      },
+      {
+        "路径": "Hyperscan-知识图谱.md §2 编译流水线 + §5 引擎总表（:55-99, :186-228）",
+        "价值": "带源码坐标的全流程图（hs_compile → addExpression compiler.cpp:336 → buildGraph :713 → NGHolder → ng_* pass → ng_violet → rose_build_* → buildFinalEngine rose_build_bytecode.cpp:3609 → dbCreate compiler.cpp:561）与全部 24 种 NFAEngineType（nfa_internal.h:53-78）的一行一名片：枚举名、编译主文件、解决什么问题、核心结构——查『LimEx 住在哪』不用通读 19 万行"
+      },
+      {
+        "路径": "Hyperscan-原理详解.md §10 性能工程十诫（:272-283）",
+        "价值": "提炼自 doc/dev-reference/performance.rst 的十条可迁移准则：别手优正则写法（编译器比你懂）/ 块模式优于流式 / 拆数据库优于合 / scratch 预分配每线程一个 / 模式含长文字能锚定就锚定 / 流式下有界重复昂贵 / 非必要不开 SOM / 少让 `.` 吃换行 / 扩展约束编译期给足 / 性能随模式数平滑变化——对任何 SIMD/扫描类系统设计都适用"
+      },
+      {
+        "路径": "Hyperscan-原理详解.md §12 源码阅读路线图（:300-317）",
+        "价值": "可直接执行的三遍读法：第一遍运行时约 6k 行（hs_runtime.h → runtime.c → rose/block.c → match.c → program_runtime.c 挑 CHECK/TRIGGER/REPORT → hwlm.c → teddy.c 手推）；第二遍编译主干（compiler.cpp → Component.h → ng_holder.h → ng_violet.cpp → rose_build_compile.cpp）；第三遍引擎专题按兴趣；工具 hsbench 跑基准、hscollider 看差分测试"
+      }
+    ],
+    "亮点发现": [
+      "Hyperscan-知识图谱.md §12 事实核查记录（:341-356）：三方交叉验证表显式记录两处 DeepWiki 纠错（LimEx 尺寸类初稿误写 192 → 以 nfa_internal.h:53 枚举为准；Vermicelli VERM/NVERM 在 DeepWiki 流程图中画反 → 按 castle.c 修正）与两处源码独有发现（db_protect.c + hs_db_hmac_key.h 的 HMAC-SHA256 数据库签名；tools/hscollider 差分测试）。本次抽查其 8 处行号坐标——nfa_internal.h:53 / limex_internal.h:83 / hwlm.c:30 / rose_build_bytecode.cpp:3609 / compiler.cpp:561,713 / runtime.c:329,1019,1145 / program_runtime.c 3530 行——全部精确命中，笔记可信度高",
+      "src/hwlm/hwlm.c:30 『Hamster Wheel Literal Matcher』——文字匹配层的官方全称是 Intel 内部玩笑命名，源码坐实",
+      "Hyperscan-原理详解.md §8 FAT Runtime（:260-262）：每个公共函数编译五遍（avx512vbmi_ / avx512_ / avx2_ / corei7_ / core2_ 五种前缀），GNU ifunc 按 CPUID + XCR0 在加载期绑定最优实现，Windows 无 ifunc 退化单 ISA——跨平台 SIMD 运行时分发的工业范本",
+      "Hyperscan-原理详解.md §9 Chimera（:266-268）：『功能换确定性』的明码标价——HS_FLAG_PREFILTER 承诺超集匹配，chimera/ 替你回放 pcre_exec 确认并填捕获组，代价是 PCRE 最坏复杂度回来；§11 边界表（:287-296）给出不支持反向引用/前后视/捕获组的根因",
+      "doc/dev-reference/compilation.rst 与 performance.rst 原文：设计决策与性能指南一手资料（笔记多处直引）"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "C / C++11（src + chimera 共 190,646 行 .c/.cpp/.h/.hpp）；词法由 Ragel 生成（src/parser/Parser.rl）；构建 CMake（cmake_minimum_required 2.8.11，CMakeLists.txt:1）；硬依赖：Ragel（CMakeLists.txt:80, :100-101 缺则 FATAL_ERROR）+ Python 解释器（:79-85）+ Boost（:76，BGL 两头文件打补丁置于 include/boost-patched/）+ OpenSSL（:73 REQUIRED，供 HMAC）+ PCRE 8（:493-495，Chimera 用）；SIMD 内联覆盖 SSE/AVX2/AVX-512 VBMI；Windows 走 MSVC/ICX 标志（:167-171）与 hs.def 导出",
+    "架构模式": "双子系统 + 三对象。编译子系统（离线、重计算）：hs_compile* → 解析（Parser.rl + ~20 种 Component 节点）→ Glushkov 位置构造得 NGHolder（BGL 有向图 IR）→ ~50 个 ng_* 分析/化简 pass（redundancy/equivalence/depth/width/dominators/region/vacuous）→ ng_calc_components 按连通分量切分 → Violet 分解出 RoseInGraph → Rose 构建器合并为全局角色图（顶点=等待某文字的 role，边=接续，64 位组掩码粗剪枝）→ pickImpl 为每个子图试编译选引擎 → buildFinalEngine 按缓存行对齐拼成 RoseEngine 字节码 → dbCreate 包头（Hyperscan-知识图谱.md:55-99）。运行子系统（在线、固定成本）：runtime.c → rose/block.c|stream.c → hwlm 文字撒网（Noodle/FDR/Teddy）→ program_runtime.c 解释 Rose 程序（CHECK_* 守卫 / TRIGGER_* / REPORT）→ nfa_api_dispatch 按类型分发引擎 → catchup 优先队列保证结束偏移升序 → match_deduper 去重 → 用户回调。三对象：hs_database 只读可序列化跨进程分发、hs_scratch 每线程工作内存、hs_stream 每流压缩状态 + 编译期定长历史缓冲（Hyperscan-原理详解.md:48-67）。核心抽象：『把模式相关的守卫逻辑编译成数据（Rose 程序字节码），换规则库只换字节码不重编 C 代码』（原理详解.md:129）",
+    "关键机制": [
+      "Violet 分解（src/nfagraph/ng_violet.cpp）：从 NFA 图提取覆盖度最高的固定字符串路径作锚，左侧为 prefix/infix、右侧为 suffix、拆不出的整图作 outfix 常驻引擎；产物 RoseInGraph 交 Rose 构建器——文字当哨兵，99% 字节只过 SIMD 撒网（Hyperscan-原理详解.md:90-107）",
+      "引擎选型试编译竞赛（pickImpl，buildNfas rose_build_bytecode.cpp:2044 → buildFinalEngine :3609）：LimEx/McClellan/Gough/Castle/Sheng 各出候选，按流状态大小、加速潜力、可达性行为打分择优；Rose 保留反悔权——Castle 建得不划算就拆掉回退 NFA（rose_build_castle.cpp）（Hyperscan-原理详解.md:131-135；知识图谱.md:150-184 决策树）",
+      "LimEx 位并行 NFA（src/nfa/limex_internal.h:83 MAX_SHIFT_COUNT 8）：每个 NFA 状态占机器字/向量一位（32/64/128/256/384/512 六档，nfa_internal.h:53 枚举），规则转移 = AND 后移位，不齐整转移（自环/跳跃/汇合）编进例外表按 exceptionMask 处理；全活跃可加速时直接跳向下一停止字符（Hyperscan-原理详解.md:199-220）",
+      "FAT Runtime ifunc 分发（src/util/dispatcher.c，文件名据原理详解.md:262 未逐一核验）：Linux 默认 FAT_RUNTIME=ON，五套 ISA 各编一份，加载期按 CPUID + XCR0（AVX-512 还要求 OS 使能 XSAVE）绑定；数据库层另有平台校验 HS_DB_PLATFORM_ERROR（Hyperscan-原理详解.md:260-262）"
+    ],
+    "工程质量": "测试厚实：unit/ 85 文件（internal 50 单元 / hyperscan 26 集成 / chimera 7 / gtest 2 vendored）+ tools/hscollider 86 文件（对 PCRE 的差分测试器）+ tools/fuzz 4 + tools/hscheck 2；基准与诊断工具齐：hsbench 27 文件（pcre/chimera/hyperscan 三引擎后端 + scripts/）、hsdump、examples/patbench.cc（找最贵模式）；文档：doc/dev-reference 13 rst 2464 行（compilation/runtime/serialization/performance/tools/chimera）+ examples/README.md 逐示例讲解概念；树内无 CI 配置（无 .github/travis）；.clang-format 统一风格；BSD 许可；Windows 导出与编译器标志齐备。工作树干净（git status 无改动）"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "上游 intel/hyperscan：浅克隆仅 1 个 commit（809f09b 2026-08-13 『security fixes (#478)』），月度分布 2026-08 × 1；CHANGELOG 最新条目 5.4.2（2023-04-19），CMake 版本号 5.4.2（CMakeLists.txt:4-7）。本地：源码树 2026-09-06 09:07 克隆落盘 → 2026-10-28 22:24 写成原理详解 → 2026-10-29 01:15 写成知识图谱（姊妹篇相隔约 3 小时），此后至 2026-12-01 共 33 天零修改；inventory 记『冻结 10-29』与实测一致",
+    "完成度": "完成态（阅读底本 + 已完成深读）：两篇笔记章节齐整（13 + 12 章）、三件套齐、姊妹篇互链与对照表齐、源码坐标经抽查 8/8 精确、知识图谱 §12 留有『以源码为准』的校对痕迹；笔记自称 v5.4.2@809f09b 与源码 CMake/HEAD 一致；源码为上游快照非本地开发，无本地补丁。不足：仅覆盖 v5.4.2 单快照；无本地构建产物或实验数据（未见 build/ 目录），原理详解为纯文献+源码阅读所得"
+  },
+  "与work4ai关系": {
+    "重叠度": "低。work4ai 全库 md 中 Hyperscan 仅在 .research/agent-map/L0-AGENTS.md:81 出现一次（即本目录的索引行），无任何 Hyperscan 正文。主题邻接单元：①讲透高性能计算——README 篇目表把『04 SIMD 与向量化』列为 ✅，但该文件在 HEAD、main 及所有本地分支均不存在（git ls-tree 计数 HEAD 1 / main 0），本目录正是现成的 SIMD 工业级案例；②讲透计算机科学技术/讲透计算机基础/讲透自动机理论——NFA/DFA 理论（DFA↔NFA↔正则等价、Myhill-Nerode、子集构造指数代价）↔ Hyperscan 的 Glushkov NFA、字母重映射 DFA、Sherman 增量 DFA、LimEx 位并行等工业实践，理论-实践互补；③讲透XGrammar/explain/xgrammar-fsm.md——正则→FSM 编译器（SimplifyEpsilon / MergeEquivalentStates / ToDFA 子集构造 / MinimizeDFA，max_num_states 防爆炸），与 Hyperscan 编译管线同族算法，一在 LLM 约束解码一在网络 DPI；④code领域/04-数学基础/math-expert-pro/15-applications/代码库/从csdiy迁移的数学项目/tinyregex-README.md——参照 RE2 的 Thompson NFA 玩具引擎，而原理详解 §1/§13 以 RE2 为对照组；⑤code领域/01-学习路线/csdiy/bridge/编译原理.md——Hyperscan 是『正则编译器就是普通编译器（前端/IR/中端 pass/后端）』的范例（原理详解.md:88）",
+    "可合并资产": [
+      {
+        "源": "Hyperscan-原理详解.md",
+        "目标": "work4ai\\讲透高性能计算\\11-Hyperscan原理详解.md（或 讲透高性能计算\\案例\\Hyperscan\\原理详解.md），作为 04-SIMD 章的工业案例延伸；合并时须把 :4 的绝对路径 C:\\workspace\\hpc\\hyperscan 改为源码指针（上游 intel/hyperscan@809f09b，经 gh-proxy 可重克隆）"
+      },
+      {
+        "源": "Hyperscan-知识图谱.md",
+        "目标": "同目录姊妹篇（保留互链，相对路径随落点更新；其 §10 源码目录地图与 §12 核查记录是索引型参考的范式样本）"
+      },
+      {
+        "源": "Hyperscan-原理详解.md §10 性能工程十诫 + §12 源码阅读路线图",
+        "目标": "work4ai\\讲透高性能计算\\README.md 篇目表追加一行索引（指向合并后的两篇）"
+      },
+      {
+        "源": "hyperscan/（15 MB / 891 文件上游浅克隆）",
+        "目标": "不入库——上游公开可重克隆（remote 已是 gh-proxy 镜像），仅在入库说明记 commit 809f09b 与构建依赖（Ragel/Boost/Python/OpenSSL/PCRE 8）"
+      },
+      {
+        "源": "原理详解 §4.2/§6.3/§6.4 ↔ 讲透自动机理论 README；原理详解 §4.3 ↔ 讲透XGrammar\\explain\\xgrammar-fsm.md；原理详解 §1 ↔ tinyregex-README.md",
+        "目标": "双向互链（理论侧 自动机理论 → 工业实践 Hyperscan → LLM 约束解码 XGrammar → 玩具引擎 tinyregex 四级对照）"
+      }
+    ],
+    "建议动作": "合并（选粹档：仅 2 篇 md）+ 桥接互链（自动机理论 / XGrammar / tinyregex / 编译原理 bridge）；源码克隆跳过入库、仅索引。理由：①两篇笔记质量经本次抽查验证（8 处行号坐标全部精确、核查表留有纠错痕迹、三件套齐），是 work4ai 唯一的 Hyperscan 内容，而 讲透高性能计算 的 SIMD 章节在仓库里实际缺席，正好补位；②符合 code-projects 三档原则的『选粹/蒸馏』判据——891 文件中只需 2 篇提取物，源码随时可重克隆，入库反而增加 15 MB 死重；③与 自动机理论（理论）/ XGrammar（LLM 侧 FSM 编译器）/ tinyregex（RE2 式玩具）构成『理论→网络 DPI→LLM 约束解码→教学实现』的多级对照，互链价值高于单篇。保留意见：目录名 hpc 与内容不符；合并后 C:\\workspace\\hpc 可整体删除或仅留作源码阅读底本（若保留，L0-AGENTS.md:81 索引行需同步改述）"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\hpc\\Hyperscan-原理详解.md",
+      "C:\\workspace\\hpc\\Hyperscan-知识图谱.md",
+      "C:\\workspace\\hpc\\hyperscan\\README.md",
+      "C:\\workspace\\hpc\\hyperscan\\CMakeLists.txt",
+      "C:\\workspace\\hpc\\hyperscan\\CHANGELOG.md",
+      "C:\\workspace\\hpc\\hyperscan\\src\\nfa\\nfa_internal.h",
+      "C:\\workspace\\hpc\\hyperscan\\src\\nfagraph\\ng_violet.cpp",
+      "C:\\workspace\\work4ai\\讲透高性能计算\\README.md"
+    ]
+  },
+  "uncertain": [
+    "目录名 hpc 与内容（Hyperscan 正则引擎深读）的对应关系：推测取『高性能计算 / 高性能 CPU 工程』的宽泛义而非集群 HPC，命名意图无文档证据 [不确定]",
+    "上游维护状态：CHANGELOG 最新 5.4.2（2023-04-19），但 HEAD 提交 2026-08-13 『security fixes (#478)』无对应 CHANGELOG 条目；intel/hyperscan 当前是否活跃或已归档未查证（浅克隆无历史） [不确定]",
+    "规模口径：inventory 记 12.8M，du -sh 实测 15M（含 .git 2.5M），差异疑为是否含 .git 或块大小口径 [不确定]",
+    "讲透高性能计算 README 篇目表列出的 00-10 正文、mlsys-papers/、resources/、blogs/ 在本分支 HEAD 与 main 均不存在（git ls-tree 计数 1 / 0），README 内引用远程路径 /data/usershare/ai/hpc-agent/docs/——疑为远程机生成后仅同步 README；若合并目标在其他分支已有正文，建议落点需相应调整 [不确定]",
+    "两处坐标未逐一回源核验：src/util/dispatcher.c 文件名（原理详解.md:262）与 hs.cpp:168 hs_compile_multi_int（知识图谱.md:59）；其余 8 处已核验精确 [不确定]",
+    "两篇笔记的生成方式：知识图谱.md:6 自述『本地源码 + DeepWiki（29 页）+ README/CHANGELOG 三方交叉验证』、§12 提及『扫描智能体初稿』，可判定为 AI 辅助深读并经源码校对；无人工署名与作者信息 [不确定]"
+  ]
+}

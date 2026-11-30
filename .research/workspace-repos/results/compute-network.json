@@ -1,0 +1,115 @@
+{
+  "基本信息": {
+    "name": "compute-network",
+    "tier": "D",
+    "kind": "dir",
+    "scale": "容器目录 1.9G / 8776 文件（inventory 口径）/ 本身非 git、末次提交 -；内含两个 upstream clone：wireshark/ 1.9G、7900 个跟踪文件、100,469 commits（1998-09-16 起，upstream master@79c9341105 于 2026-10-10）+1 个本地 docs 提交（2026-10-11）；bpf-developer-tutorial/ 61M、723 个跟踪文件、335 commits（2022-12-02 起，upstream 110b91f + 12 个本地 'lab:' 账本提交，均 2026-10-11）。全部文件时间戳集中于 2026-10-11 09:23~12:17，此后 51 天（至 2026-12-01）零改动",
+    "一句话本质": "一个『网络与内核可观测性』的工作目录，实质是两个上游仓的 clone（eunomia-bpf/bpf-developer-tutorial 与 wireshark/wireshark）外加 2026-10-11 一天内两次 harness 会话留下的薄薄一层高密度中文产物：①eBPF 实验——22 个实验在 WSL ~/ebpf-lab/ 跑完，Windows 侧只留教程参考+账本（PROGRESS/DECISIONS，12 次提交仅改这两文件 137 行）；②Wireshark 深读——DeepWiki 40 页镜像 + Understand-Anything 式四文档理解 + 19,452 边 include 图（1 次 docs 提交）。价值全在这约 10 个自写文件（~150KB），99% 体积是可随时重新 clone 的上游代码。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      ".vscode/settings.json — 仅 75 字节：cmake.sourceDirectory 指向 wireshark/（VS Code CMake 插件把 wireshark 当工作区工程）",
+      "wireshark/ — upstream clone（origin=https://github.com/wireshark/wireshark.git），当前分支 docs/deepwiki-understanding（自 master@79c9341105 切出，领先 origin/master 1 个提交 328463d04e；master 保持与 upstream 一致）。上游结构：epan/（libwireshark 分析引擎 3732 文件，含 dissectors/ 1706 个 packet-*.c）、ui/（987，Qt6 GUI + Stratoshark）、wiretap/（194，libwiretap 文件层）、wsutil/（214，wmem/wslog/filesystem 基础库）、capture/+dumpcap.c（特权抓取与 sync pipe IPC）、extcap/（26，17 个外部抓取工具）、plugins/（256，14 个 EPAN 插件）、test/（608，pytest 套件）、tools/（205，make-regs.py/check_*.py）、fuzz/、doc/、cmake/、resources/、packaging/；仓库根散落 tshark.c/sharkd.c/strato.c/rawshark.c/editcap.c 等 CLI 入口源文件。本地新增：deepwiki-docs/（README.md 中文索引 + manifest.json 2806 行 + raw/ 40 页 wiki 原文）、understanding/（README/KNOWLEDGE/ARCHITECTURE/TOUR/VERIFICATION/GRAPH 六 md + knowledge-graph.json + graph.html）、DECISIONS.md、PROGRESS.md",
+      "bpf-developer-tutorial/ — upstream clone（origin=https://github.com/eunomia-bpf/bpf-developer-tutorial），分支 main，领先 origin/main 12 个提交（全部为 'lab:' 前缀账本提交，diff 仅 DECISIONS.md +23 / PROGRESS.md +114）。上游结构：src/ 60 个目录（55 个编号课程 0-introduce…54-exec-image-inspector + bpftrace-tutorial/cgroup/features/xpu/third_party），每课 README.md + README.zh.md + *.bpf.c + 用户态 loader + Makefile 自成一体；scripts/（README/SUMMARY 模板、generate_toc.py、generate_compatibility.py、check_internal_links.py 及对应 pytest）；.agents/skills/（bpf-tutorial-writing-style / find-bpf-tutorial-topic / test-bpf-tutorial-kvm / write-bpf-production-tutorial 四个 SKILL）；.github/（test-libbpf.yml、trigger-sync.yml）；README.md/README.zh.md（14KB/22KB 课程总目录）、TUTORIAL_IDEAS.md（17KB）、CLAUDE.md、.gitmodules（blazesym、bpftool 两子模块，本地未拉取）。本地新增：DECISIONS.md、PROGRESS.md"
+    ],
+    "知识形态": "按体积：上游 C/C++/Rust/Go/Python 源码 + 抓包样本 + 翻译文件 >99%；按知识价值：约 10 个自写中文 md（PROGRESS×2 / DECISIONS×2 / understanding 六件 / deepwiki-docs/README）约 150KB 承载全部独有内容；另有 40 页 DeepWiki 生成的英文 wiki 镜像（458,024 字符，可再生的二手知识）。无 frontmatter、无数据集",
+    "组织约定": "会话纪律工件制：两仓根部各一份 PROGRESS.md（任务表 + 关键事实 + 遗留 + 临时工件）与 DECISIONS.md（编号 D1…Dn，『背景→决定→理由』三段式，见 bpf-developer-tutorial/DECISIONS.md:3-24、wireshark/DECISIONS.md:5-27）；证据分级标注 [V file:line]=本地实测 / [W]=DeepWiki 陈述（understanding/README.md:26-29）；wiki 原文与组织层分离——raw/ 零改写仅加快照头，导读/映射/口径修正全放 README（wireshark/DECISIONS.md D2）；bpf 账本提交以 'lab:' 前缀直接落 main，wireshark 则另开 docs 分支保持 master==upstream（wireshark/DECISIONS.md D1、PROGRESS.md:27）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "bpf-developer-tutorial/PROGRESS.md",
+        "价值": "22 个 eBPF 实验的完整账本（ex01-ex22 对应教程 ch1-ch42）：每个实验带可验证证据（如 ex01 trace_pipe 5 秒 2,366,795 行、ex15 泄漏 509,920B→512,250B）；『WSL 5.15 内核能力边界』实测表（SOCKMAP/CGROUP_ARRAY -524 拒绝、generic XDP 不支持 XDP_TX、sched_ext/tcx/user ringbuf 不可用）；『libbpf 0.5 → 教程代码的系统性 API 断层』9 条 patch 清单；common/ 通用 loader/Makefile 模板/vmlinux.h 沉淀——上游教程里没有、全网难找的实战知识"
+      },
+      {
+        "路径": "wireshark/understanding/ARCHITECTURE.md",
+        "价值": "Wireshark 六层静态视图（L1 wsutil→L6 前端）+ 一帧包端到端生命周期（离线读路径 9 步 / 在线抓路径 4 步，每步带 [V] file:line 锚点如 epan/epan.c:818 epan_dissect_run、packet-frame.c:744 dissect_frame）+ EPAN 注册/显示过滤器编译/Wiretal 三张速查表 + 五条架构风格总结——4336 个 C 文件的浓缩心智模型"
+      },
+      {
+        "路径": "wireshark/understanding/VERIFICATION.md",
+        "价值": "DeepWiki 主张 vs 本地代码逐条核对：A 节 14 个关键符号的 wiki 行号 vs 实测行号（规律：±100 行漂移常态，blf_open 一处严重失真 32→3951）；B 节 12 条结构性主张三档判定；C 节规模事实卡——『生成者与评估者分离』方法论的实证样本"
+      },
+      {
+        "路径": "wireshark/deepwiki-docs/README.md",
+        "价值": "40 页 DeepWiki 的中文导读索引：每页『摘要 + 本地落点』映射表 + 『本地实测口径』修正表（packet-*.c 1706 vs wiki 3000+ 为协议数口径、ASN.1 131/PIDL 33 目录、extcap 17、EPAN 插件 14）+ 诚实边界声明（行号漂移、wiki 未标 commit）"
+      },
+      {
+        "路径": "bpf-developer-tutorial/DECISIONS.md + wireshark/DECISIONS.md",
+        "价值": "13 条编号决策记录：bpf D1-D5（WSL 原生 fs 构建、apt 系统包替代子模块、bpftool 从本机 BTF 生成 vmlinux.h、第一课自写 30 行 loader 不用已归档的 eunomia-bpf、linux-tools 真身路径）；wireshark D1-D8（产物就近未跟踪、原文/组织层分离、C 仓自建 include 图、行号仅导航、双口径标注、反向边如实保留、Understand-Anything 适配边界）——可直接复用的环境与方法论决策模板"
+      }
+    ],
+    "亮点发现": [
+      "bpf-developer-tutorial/PROGRESS.md:77 ex18 pidhide：BPF rootkit 全生命周期实证——getdents64 结果篡改让 victim PID 从 /proc 消失（命中 1→0）、卸载恢复，并捕获 CO-RE 重定位细节（task_struct.real_parent offset 1448）",
+      "bpf-developer-tutorial/PROGRESS.md:80 ex21 sslsniff：uprobe 挂 SSL_read/SSL_write 抓到 TLS 明文双向（`<!doctype html>` / HTTP/2 前言）；教训『符号解析必须 strcmp 精确匹配』（strncmp 前缀把 SSL_write 静默错挂到 SSL_write_ex）",
+      "bpf-developer-tutorial/PROGRESS.md:35-36 XDP 三坑与『generic XDP 不支持 XDP_TX』、教程 ch42 设计缺陷（只改 MAC 不改 dst IP → 后端 input 丢弃）——对上游教程的纠错性发现",
+      "wireshark/understanding/GRAPH.md:25-42：epan/packet.h 入度 2041 / expert.h 1002 / prefs.h 754——全仓构建时间的真正杠杆点；D3 记录了 v1 只解析引号包含得 6,174 边严重低估→v2 加尖括号前缀 19,452 边的教训『先验证解析覆盖率再采信图』",
+      "wireshark/understanding/TOUR.md:44-53：第 4 站把显示过滤器当『一个小编译器』读（scanner.l→grammar.lemon→semcheck→gencode→DFVM），并给出官方调试后门 `dftest \"tcp.port == 80 && http\"` 直接打印语法树+字节码",
+      "bpf-developer-tutorial/src/47-cuda-events、src/xpu/{flamegraph,gpu-kernel-driver,npu-kernel-driver}：eBPF 追踪 CUDA/Intel GPU/NPU 驱动的课程（README.md:58-63），与用户性能工程域直接相关，但 PROGRESS.md:90 记为『GPU 环境依赖』未跑",
+      "bpf-developer-tutorial/.agents/skills/ 四个 SKILL.md：上游维护者用 agent 写教程的生产流程（选题/写作风格/KVM 测试/生产级教程）——仓库自带 CLAUDE.md（CLAUDE.md:39-61 构建链与目录职责），是『知识库自带 agent 手册』的样本"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "wireshark：C（引擎 + 1706 解析器，C17）+ C++/Qt 6（GUI，C++17）+ CMake ≥3.22（CMakeLists.txt 177KB）+ Python 工具链（tools/make-regs.py 生成 register.c、check_*.py 静态检查、pytest 套件）+ Flex/Lemon（显示过滤器 scanner.l/grammar.lemon）+ Lua（epan/wslua 脚本扩展）；bpf-developer-tutorial：C + libbpf（主体）+ Rust（libbpf-rs：12-profile、37-uprobe-rust）+ Go（31-goroutine）+ GNU Make/cargo，Clang/LLVM 编 .bpf.c→.bpf.o，bpftool 生成 .skel.h（CLAUDE.md:41-46）；本机 .vscode/settings.json 以 CMake 工程打开 wireshark",
+    "架构模式": "wireshark：四库依赖栈 wsutil→wiretap→epan→apps（understanding/KNOWLEDGE.md:44-55）+ 两个正交子系统横切（capture/+dumpcap 特权隔离与 sync pipe IPC、extcap 外部抓取源）；注册表驱动的解析器调度（两阶段 register/handoff，make-regs.py 扫描 proto_register_* 自动聚合，新增协议零中心文件改动）；管道-过滤器（wiretap 字节→epan 树→dfilter 谓词→输出器）；Application Flavor 双品牌机制（app/application_flavor.h + wireshark_flavor.c/stratoshark_flavor.c，同一内核驱动网络分析器与系统调用分析器）（understanding/ARCHITECTURE.md:117-123）。bpf-developer-tutorial：每课自包含目录（README + *.bpf.c 内核态 + loader.c 用户态 + Makefile），CO-RE 依赖 BTF 与预生成 vmlinux 头（x86/arm/arm64/riscv/powerpc/loongarch 六架构，CLAUDE.md:58-61），third_party/ 子模块提供 libbpf/bpftool/blazesym",
+    "关键机制": [
+      "wireshark 解剖主干：epan_dissect_run @ wireshark/epan/epan.c:818 [V] → call_dissector(frame) → dissect_frame @ epan/dissectors/packet-frame.c:744 [V] → 按 WTAP_ENCAP_* 查表分发 → 每层 tvb_new_subset_* 切子缓冲 + proto_tree_add_item 建树 + dissector_try_uint(\"tcp.port\",80,…) 下钻（understanding/ARCHITECTURE.md:50-58）",
+      "wireshark 显示过滤器 = 寄存器式字节码 VM：scanner.l + grammar.lemon → dfilter_compile_full @ epan/dfilter/dfilter.c:606 [V] → semcheck 类型相容 → gencode → dfvm_apply_full @ epan/dfilter/dfvm.c:1561 [V]（READ_TREE/ALL_EQ/IF_TRUE_GOTO）；字段引用跟踪让无关字段在解剖期被 fake 跳过（understanding/ARCHITECTURE.md:87-97）",
+      "wireshark 特权隔离：仅 dumpcap.c（6001 行）提权，前端经 sync_pipe_start @ capture/capture_sync.c:691 [V] fork/exec dumpcap -Z capture-child，经 sync pipe 回报 F(新文件)/P(包数)/E(错误)/D(丢包)，前端 tail 临时 pcapng 走回解剖路径；引擎崩溃不丢包（understanding/ARCHITECTURE.md:65-71、:121）",
+      "eBPF skeleton 链路（ex07 实证）：clang → bpftool gen object → gen skeleton → gcc，ringbuf 事件流抓到 exec/exit；对比 ex01 自写 30 行 loader（open→load→attach→sleep→destroy）——libbpf 0.5 下 Makefile/Makefile.template 的系统包改造见 PROGRESS.md:31、DECISIONS.md D2/D4（bpf-developer-tutorial/PROGRESS.md:21-31）"
+    ],
+    "工程质量": "wireshark 上游：pytest 套件（test/ 608 文件：suite_dissection/decryption/wslua/dfilter/dissectors）+ tools/check_*.py 静态检查与 pre-commit 钩子 + CI 三路 fuzz（asan/randpkt/valgrind）+ OSS-Fuzz 集成，.gitlab-ci.yml 71KB 六阶段，月均 200-430 commits 持续 28 年（understanding/KNOWLEDGE.md:78-83）；bpf-developer-tutorial 上游：GitHub Actions test-libbpf.yml + trigger-sync.yml（README.md:3-4），scripts/ 带 pytest（test_check_internal_links.py 等 3 个）；本地新增层：无测试与 CI，但每个实验在 PROGRESS.md 留有可复现验证证据与复核命令（understanding/VERIFICATION.md:50-60 给出可重复 grep 口径）"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "上游：wireshark 1998-09 起 100,469 commits，近 15 个月月均约 300（2025-10 峰 428、2026-10 至 10 日 197）；bpf-developer-tutorial 2022-12 起 323 个上游 commits，间歇式（2025-10 峰 33，2026-09 后无上游提交）。本地：全部活动压缩在 2026-10-11 一天——bpf main 上 12 个 'lab:' 提交（09:51 clone → 12:17 末提交），wireshark 1 个 docs 提交 328463d04e（09:23 clone → 09:41 提交）；此后至 2026-12-01 共 51 天零改动，两仓工作树均干净（git status 无输出）",
+    "完成度": "两条自产线均显式收官：bpf-developer-tutorial/PROGRESS.md:43『实验线总结（2026-10-11 收官）』、:83『两轮总计：22 个实验 — 18 完整通过 + 1 机制级 + 3 环境不可行』；wireshark/PROGRESS.md:5『DeepWiki 流水线 + Understand-Anything 理解 —— 全部完成 ✅』且遗留项均标『非阻塞』。上游部分为完整参考 clone（子模块未拉取属有意为之，DECISIONS.md D2）。定性：一日式 harness 工作区，产出闭环后冻结；PROGRESS.md:106-109『下一步』清单已过时（所列观测补充批与总结在第二轮已完成），未跑章节清单（:87-93）保留作重启入口"
+  },
+  "与work4ai关系": {
+    "重叠度": "低-中。①eBPF 主题 ↔ code领域/07-软件可解释性/neo-os：neo-os 把 eBPF 列为规划中的真实 trace 数据源（04-layers/l1-event-ontology/README.md 8 处、03-methodology/trace-native-upgrade.md:34,74,126,129 自述『Trace 层是 GLM 构造的示例，非真实 eBPF 采集』）及根级 neo-os知识桥梁.md（3 处）；讲透Agent/实战案例-性能优化Agent/README.md 2 处提及——主题衔接紧密但 work4ai 侧尚无任何 eBPF 实操内容，本目录的 22 实验账本正好是其缺口；②Wireshark/网络 ↔ code领域/01-学习路线/csdiy/notes/network-程序员视角-从抓包到原理.md（:523,:545,:550 仅作工具推荐）、csdiy/cheatsheets/profiling-场景速查.md:218-222、top-cs-projects/stanford-cs-projects/docs/cs144/OVERVIEW.md:261、network-systems/（mini_tcp.py/routing.py，CS144 式手写协议栈，无协议分析器内容）——仅工具级提及，无源码级重叠；③GPU tracing（src/47-cuda-events、src/xpu/）↔ 讲透GPU与系统级、讲透profile-data：与用户性能工程域相邻，无内容重叠。本地仓库全景-Cworkspace迭代索引.md 未收录本目录；仅 .research/agent-map/L0-AGENTS.md:91 记为『bpf-developer-tutorial + wireshark 外部教程 | 冻结 10-11』",
+    "可合并资产": [
+      {
+        "源": "bpf-developer-tutorial/PROGRESS.md + DECISIONS.md",
+        "目标": "work4ai\\code领域\\ 新建『eBPF 可观测性实验线』单元（或与 code-projects\\体系结构实验室\\kernel-opt-lab 并列入 code-projects\\）——22 实验账本 + WSL 5.15 边界表 + libbpf 0.5 API 断层 patch 清单 + common/ 基础设施说明，约 137 行独有内容"
+      },
+      {
+        "源": "wireshark/understanding/{README,KNOWLEDGE,ARCHITECTURE,TOUR,VERIFICATION,GRAPH}.md + knowledge-graph.json",
+        "目标": "work4ai\\code领域\\ 新建『Wireshark 源码导读』单元（讲透式四件套已具雏形：事实卡/架构/阅读路线/核验），可与 02-编译器与LLVM 下 LLVM项目研究 的 Expert/Lens 结构互链"
+      },
+      {
+        "源": "wireshark/deepwiki-docs/README.md（中文索引 + 本地实测口径表 + 诚实边界）",
+        "目标": "同上单元的附录；raw/ 40 页与 manifest.json 为 DeepWiki 可再生镜像，可只挂 manifest 不搬原文"
+      },
+      {
+        "源": "wireshark/ 1.9G 与 bpf-developer-tutorial/ 61M 上游代码",
+        "目标": "不合并——记录 clone URL + 基准 commit（wireshark master@79c9341105 / bpf 110b91f）与 README.md:20-128 课程目录链接即可，需要时 git clone 再生"
+      }
+    ],
+    "建议动作": "仅索引 + 精选合并（组合）。理由：容器 99% 体积是可再生的上游代码（两个公开仓、已知 commit），合并进 work4ai 只会膨胀仓库并背上 GPLv2 代码的维护负担，故对 clone 本体做仅索引（在 本地仓库全景-Cworkspace迭代索引.md 登记路径、基准 commit、再生命令）；但约 10 个自写中文文件（两份账本 + 两份决策记录 + wireshark 理解六件）是不可从上游恢复的 harness 产物，体量仅 ~150KB，且与用户性能工程域（eBPF/XDP/GPU tracing、大型 C 仓读码方法）和 neo-os 的 eBPF trace 适配计划直接互补，应合并入 code领域 并桥接互链到 neo-os（04-layers/l1-event-ontology）与 csdiy network 笔记。两点提醒：①eBPF 实验代码本体在 WSL ~/ebpf-lab/（PROGRESS.md:3），不在本目录，合并账本时应在卡内标明该外部依赖；②bpf main 上 12 个账本提交领先 origin/main 且远端是上游 eunomia-bpf 而非 fork，这些提交大概率从未离开本机——账本合并入 work4ai 同时也完成了对它的异地备份"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\compute-network\\bpf-developer-tutorial\\PROGRESS.md",
+      "C:\\workspace\\compute-network\\bpf-developer-tutorial\\DECISIONS.md",
+      "C:\\workspace\\compute-network\\bpf-developer-tutorial\\README.md",
+      "C:\\workspace\\compute-network\\bpf-developer-tutorial\\CLAUDE.md",
+      "C:\\workspace\\compute-network\\wireshark\\understanding\\ARCHITECTURE.md",
+      "C:\\workspace\\compute-network\\wireshark\\understanding\\VERIFICATION.md",
+      "C:\\workspace\\compute-network\\wireshark\\understanding\\GRAPH.md",
+      "C:\\workspace\\compute-network\\wireshark\\deepwiki-docs\\README.md",
+      "C:\\workspace\\compute-network\\wireshark\\PROGRESS.md",
+      "C:\\workspace\\compute-network\\wireshark\\DECISIONS.md",
+      "C:\\workspace\\compute-network\\.vscode\\settings.json",
+      "C:\\workspace\\work4ai\\.research\\agent-map\\L0-AGENTS.md"
+    ]
+  },
+  "uncertain": [
+    "eBPF 实验代码本体（22 个实验 + common/ loader/Makefile 模板/148,825 行 vmlinux.h）位于 WSL ~/ebpf-lab/（bpf-developer-tutorial/PROGRESS.md:3），本目录不含任何实验源码；其当前存在与备份状态未验证 [不确定]",
+    "bpf-developer-tutorial main 领先 origin/main 12 个提交，远端为上游 eunomia-bpf（非用户 fork），这些账本提交是否曾推送到别处未验证——大概率仅存于本机 [不确定]",
+    "inventory 记 8776 文件，git ls-files 合计 7900 + 723 = 8623 个跟踪文件，差额 153 应为 .git 内部对象与少量未跟踪文件，未逐一核对 [不确定]",
+    "wireshark understanding 系列的 [V] 行号锚定于 master@79c9341105；上游月均约 300 commits，若日后 git pull 行号将漂移（VERIFICATION.md:25 已自述规律）",
+    "是否重启：PROGRESS.md:87-93 列出未跑章节（ch15/ch31/ch37/ch39/ch40/ch47 等因语言/服务/GPU 环境依赖未跑），但 51 天零改动且 inventory 判冻结，重启意图未知 [不确定]",
+    "bpf-developer-tutorial src/ 含 32-wallclock-profiler 目录但 README.md 总目录未列（README.md:86-87 从 31 跳到 33），该课是否为未完成草稿未核实 [不确定]"
+  ]
+}
