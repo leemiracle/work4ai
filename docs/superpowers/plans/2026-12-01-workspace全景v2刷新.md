@@ -40,12 +40,12 @@
 - Produces: `build(ws: Path, meta_path: Path, today: date) -> list[dict]`；`check(tsv: Path, expected: int) -> list[str]`；`write_tsv(rows, out)`；`human_size(n) -> str`；CLI `python build_inventory.py [--check] [--expect N]`
 - TSV 列（固定顺序）：`name size size_bytes files sampled kind last_commit mtime layer depth_tier status fate note`
 
-- [ ] **Step 1: 确认 pytest 可用**
+- [x] **Step 1: 确认 pytest 可用**
 
 Run: `python -m pytest --version`
 Expected: `pytest 8.x` 或更高。若报 No module：`pip install pytest -i https://mirrors.aliyun.com/pypi/simple/`
 
-- [ ] **Step 2: 写失败测试**
+- [x] **Step 2: 写失败测试**
 
 `.research/workspace-repos/tests/test_build_inventory.py`：
 
@@ -134,12 +134,12 @@ def test_check_passes_then_catches_bad_enum_and_pending(ws):
     assert any("[待查]" in e for e in bi.check(out, 5))
 ```
 
-- [ ] **Step 3: 跑测试确认失败**
+- [x] **Step 3: 跑测试确认失败**
 
 Run: `python -m pytest .research/workspace-repos/tests/test_build_inventory.py -q`
 Expected: FAIL — `FileNotFoundError`/`AttributeError`（脚本不存在）
 
-- [ ] **Step 4: 写实现**
+- [x] **Step 4: 写实现**
 
 `.research/workspace-repos/build_inventory.py`：
 
@@ -341,12 +341,12 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-- [ ] **Step 5: 跑测试确认通过**
+- [x] **Step 5: 跑测试确认通过**
 
 Run: `python -m pytest .research/workspace-repos/tests/test_build_inventory.py -q`
 Expected: `5 passed`
 
-- [ ] **Step 6: 提交**
+- [x] **Step 6: 提交**
 
 ```bash
 git add .research/workspace-repos/build_inventory.py .research/workspace-repos/tests/test_build_inventory.py
@@ -368,7 +368,7 @@ EOF
 - Consumes: Task 1 的 `build_inventory.py`
 - Produces: TSV 78 行；`ghosts-2026-12.tsv` 列 `name  fate  evidence`（tab 分隔，含表头）
 
-- [ ] **Step 1: 写 `inventory-meta.yaml`（完整内容；`[待核]` = Step 3 核实，`[待查]` = Step 2 取证）**
+- [x] **Step 1: 写 `inventory-meta.yaml`（完整内容；`[待核]` = Step 3 核实，`[待查]` = Step 2 取证）**
 
 ```yaml
 # inventory-meta.yaml — 人维护的条目分类；build_inventory.py 读取
@@ -462,7 +462,7 @@ entries:
   csdiy:               {layer: C, depth: tombstone, status: 去向不明, fate: '[待查]'}
 ```
 
-- [ ] **Step 2: 去向取证（只读；15 个名字 = 5 墓碑待查 + v1 卡引用过但已消失的 2 个 + project-doc.md 幽灵 10 个减重叠）**
+- [x] **Step 2: 去向取证（只读；15 个名字 = 5 墓碑待查 + v1 卡引用过但已消失的 2 个 + project-doc.md 幽灵 10 个减重叠）**
 
 Run:
 ```bash
@@ -482,7 +482,7 @@ Expected：`math-expert-pro` 命中 `.claude/worktrees/code-universe/code领域/
 - 无命中 → `status: 去向不明`，`fate: '[不确定]'`（**禁止编造**）
 - 全部 15 个名字写进 `ghosts-2026-12.tsv`（含已知 trending-repos → `code-projects/GitHub热门仓分析/`，evidence 填 find 输出或"v1 §6 备案"）
 
-- [ ] **Step 3: `[待核]` 条目核实（18 个）**
+- [x] **Step 3: `[待核]` 条目核实（18 个）**
 
 Run（逐个，看顶层 + README 前 20 行）:
 ```bash
@@ -499,17 +499,17 @@ done
 - 服务其他项目的工具/环境/设备数据 → `D`
 - `aiplugin-starkylin`：若 `/c/workspace/ai-os/aiplugin-starkylin` 也存在 → 比对 `diff -rq` 两目录；相同则顶层标 note「与 ai-os/aiplugin-starkylin 重复」，保留 `D`；不同则各自保留
 
-- [ ] **Step 4: 生成 TSV**
+- [x] **Step 4: 生成 TSV**
 
 Run: `python .research/workspace-repos/build_inventory.py`
 Expected: `wrote ...inventory-2026-12.tsv (78 行)`。若报 `[meta 缺项]`：该名字是盘点后新出现的目录，按 Step 3 规则补一行；若报 `[墓碑非法]`/`[墓碑缺 fate]`：Step 2 回填遗漏。
 
-- [ ] **Step 5: 校验**
+- [x] **Step 5: 校验**
 
 Run: `python .research/workspace-repos/build_inventory.py --check`
 Expected: `OK 78 行，枚举合法，无 [待查]`，exit 0。交叉验证磁盘数：`ls -1A /c/workspace | grep -vx work4ai | wc -l` 应为 67。
 
-- [ ] **Step 6: 提交**
+- [x] **Step 6: 提交**
 
 ```bash
 git add .research/workspace-repos/inventory-meta.yaml .research/workspace-repos/ghosts-2026-12.tsv .research/workspace-repos/inventory-2026-12.tsv
@@ -536,7 +536,7 @@ EOF
 - Consumes: `outline.yaml`（此刻仍是 v1，20 items）、`results/*.json`（20 张 v1 卡）
 - Produces: `validate(outline: dict, results: Path, strict: bool, v1_compat: bool, only: set[str] | None = None) -> list[str]`；CLI `python validate_cards.py [--strict] [--v1-compat] [--only a,b,c]`，exit 0/1
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 `.research/workspace-repos/tests/test_validate_cards.py`：
 
@@ -614,12 +614,12 @@ def test_v1_compat_ignores_new_fields(env):
     assert vc.validate({"items": [{"name": "x"}]}, res, strict=True, v1_compat=True) == []
 ```
 
-- [ ] **Step 2: 跑测试确认失败**
+- [x] **Step 2: 跑测试确认失败**
 
 Run: `python -m pytest .research/workspace-repos/tests/test_validate_cards.py -q`
 Expected: FAIL — 脚本不存在
 
-- [ ] **Step 3: 写实现**
+- [x] **Step 3: 写实现**
 
 `.research/workspace-repos/validate_cards.py`：
 
@@ -748,12 +748,12 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-- [ ] **Step 4: 跑测试确认通过**
+- [x] **Step 4: 跑测试确认通过**
 
 Run: `python -m pytest .research/workspace-repos/tests/test_validate_cards.py -q`
 Expected: `4 passed`
 
-- [ ] **Step 5: v1 回归 dry-run（验证器本身正确的证据）**
+- [x] **Step 5: v1 回归 dry-run（验证器本身正确的证据）**
 
 Run: `python .research/workspace-repos/validate_cards.py --v1-compat --strict`
 Expected: `OK outline 20 条目，results 校验通过（strict=True, v1_compat=True）`，exit 0。
@@ -762,7 +762,7 @@ Expected: `OK outline 20 条目，results 校验通过（strict=True, v1_compat=
 - 个别卡缺 `uncertain` 或 `key_files` → **v1 卡缺陷**，记录条目名，由 Task 5（墓碑批）或 Task 6（diff 批）修；不改验证器
 - 20 张全部在同一条规则失败 → **验证器规则过严**，对照 `fields.yaml` v1 的 rules 节修正该规则并重跑 Step 4
 
-- [ ] **Step 6: 提交**
+- [x] **Step 6: 提交**
 
 ```bash
 git add .research/workspace-repos/validate_cards.py .research/workspace-repos/tests/test_validate_cards.py
@@ -775,6 +775,8 @@ EOF
 
 ### Task 4: `build_outline.py` + `fields.yaml` v2 → `outline.yaml` v2
 
+> **勘误（执行后，commit `da5ef7220`）**：① Step 5b 的 `fate` desc 含 `[不确定]`，在 flow mapping 内须**单引号**包裹整段 desc，否则在 `[` 处断开；② Step 5c 末条 rule 含 `refresh: true`，须**双引号**包裹整条，否则静默解析为 dict。提交版已加引号，解析后字串与意图一致。③ 实际批次 **16** 非预估 14：37 个新 full 含 19 个 >100MB 大仓，保序 + ≤2 大仓/批 ⇒ F 批 12（F1/F2/F5/F10 为 2 项批）。④ essence.json 已 `git mv` 至 `results/_v1-archive/`（控制器裁定：现仓为 2026-10-25 新建，v1 卡描述的是已收编旧仓）。
+
 **Files:**
 - Create: `.research/workspace-repos/build_outline.py`
 - Create: `.research/workspace-repos/tests/test_build_outline.py`
@@ -785,7 +787,7 @@ EOF
 - Consumes: `inventory-2026-12.tsv`（Task 2）、`results/*.json` 文件名集合（判断 refresh）
 - Produces: `outline.yaml` v2 —— `items[]` 每项 `{name, tier, layer, kind, path, status, depth_tier, scale, description, fate?, refresh?, note?}`；`execution.batches[]` 每批 `{id, group, items}`，group ∈ {tombstone, diff, full}
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 `.research/workspace-repos/tests/test_build_outline.py`：
 
@@ -827,12 +829,12 @@ def test_make_outline_groups_and_flags():
     assert doc["version"] == 2
 ```
 
-- [ ] **Step 2: 跑测试确认失败**
+- [x] **Step 2: 跑测试确认失败**
 
 Run: `python -m pytest .research/workspace-repos/tests/test_build_outline.py -q`
 Expected: FAIL — 脚本不存在
 
-- [ ] **Step 3: 写实现**
+- [x] **Step 3: 写实现**
 
 `.research/workspace-repos/build_outline.py`：
 
@@ -936,12 +938,12 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-- [ ] **Step 4: 跑测试确认通过**
+- [x] **Step 4: 跑测试确认通过**
 
 Run: `python -m pytest .research/workspace-repos/tests/test_build_outline.py -q`
 Expected: `2 passed`
 
-- [ ] **Step 5: `fields.yaml` 升 v2（三处编辑）**
+- [x] **Step 5: `fields.yaml` 升 v2（三处编辑）**
 
 5a. 第 1 行注释改为：
 ```yaml
@@ -959,14 +961,14 @@ Expected: `2 passed`
   - refresh 项（outline 标 refresh: true）做 diff 刷新：只改变化字段，其余原样保留 v1 值；证据锚点.key_files 保留 v1 全部条目并追加新证据
 ```
 
-- [ ] **Step 6: 生成 outline v2 并校验**
+- [x] **Step 6: 生成 outline v2 并校验**
 
 Run: `python .research/workspace-repos/build_outline.py && python .research/workspace-repos/validate_cards.py`
 Expected：第一行 `wrote ...outline.yaml: items=78 batches=N (T1:11, D1:4, D2:4, D3:4, D4:1, F1:4, ...)`；第二行 **预期 FAIL**，且清单**只含两类**：① 7 张 v1 旧墓碑卡 `{neo-os, world-ai4sci-math, math-expert-pro, social-laws, economy, Machine-Learning-Interviews, csdiy}` 报 `depth_tier 应为 tombstone` / `墓碑 status 非法` / `墓碑卡不得含 [...]`（Task 5 熄灭）；② 13 张 refresh 卡各 3 行 `基本信息 缺 status` / `基本信息 缺 depth_tier` / `depth_tier 应为 full`，共 39 行（Task 6 熄灭）。两类之外**不得有任何条目**。
 
 若出现 `孤儿 JSON`、或 46 个新 full 条目以外的名字报错：outline 生成有误，回 Step 3。（46 个新 full 条目缺卡在非严格模式下不报。）
 
-- [ ] **Step 7: 提交**
+- [x] **Step 7: 提交**
 
 ```bash
 git add .research/workspace-repos/build_outline.py .research/workspace-repos/tests/test_build_outline.py .research/workspace-repos/fields.yaml .research/workspace-repos/outline.yaml
@@ -992,7 +994,7 @@ EOF
 - Consumes: `outline.yaml` v2（Task 4）
 - Produces: `render(kind: str, name: str, root: Path = RESEARCH) -> str`；CLI `python render_prompt.py <full|diff|tombstone> <name>` 打印完整提示词。后续每个 Agent 调用都是薄包装："运行 render_prompt.py … 然后严格按输出执行"
 
-- [ ] **Step 1: 写失败测试**
+- [x] **Step 1: 写失败测试**
 
 `.research/workspace-repos/tests/test_render_prompt.py`：
 
@@ -1030,12 +1032,12 @@ def test_render_unknown_name_raises(tmp_path: Path):
         pass
 ```
 
-- [ ] **Step 2: 跑测试确认失败**
+- [x] **Step 2: 跑测试确认失败**
 
 Run: `python -m pytest .research/workspace-repos/tests/test_render_prompt.py -q`
 Expected: FAIL — 脚本不存在
 
-- [ ] **Step 3: 写 `render_prompt.py`**
+- [x] **Step 3: 写 `render_prompt.py`**
 
 ```python
 #!/usr/bin/env python3
@@ -1071,7 +1073,7 @@ if __name__ == "__main__":
     print(render(sys.argv[1], sys.argv[2]))
 ```
 
-- [ ] **Step 4: 写三份模板（`prompts/` 目录；只用上表占位符，不得出现其他花括号）**
+- [x] **Step 4: 写三份模板（`prompts/` 目录；只用上表占位符，不得出现其他花括号）**
 
 `prompts/full.md`：
 ```
@@ -1147,12 +1149,12 @@ if __name__ == "__main__":
 只回一行：DONE {name} → fate 前 60 字；或 FAIL {name} 原因。
 ```
 
-- [ ] **Step 5: 跑测试确认通过 + 渲染冒烟**
+- [x] **Step 5: 跑测试确认通过 + 渲染冒烟**
 
 Run: `python -m pytest .research/workspace-repos/tests/ -q && python .research/workspace-repos/render_prompt.py tombstone neo-os | head -12`
 Expected: 全部测试通过（累计 7+6+2+2=17）；冒烟输出前 12 行无 `{…}` 占位符残留，`name：neo-os` 已替换
 
-- [ ] **Step 6: 派发墓碑批 T1（11 个并行 Agent，主会话内联）**
+- [x] **Step 6: 派发墓碑批 T1（11 个并行 Agent，主会话内联）**
 
 对 `outline.yaml` 中 `T1.items` 的每个名字，各发一个 Agent（同一条消息内并行 11 个 `Agent` 调用，`subagent_type: general-purpose`），提示词统一为：
 
@@ -1162,14 +1164,14 @@ Expected: 全部测试通过（累计 7+6+2+2=17）；冒烟输出前 12 行无 
 
 Expected：11 行 DONE。
 
-- [ ] **Step 7: 验证（熄灭 Task 4 的 7 张红灯）**
+- [x] **Step 7: 验证（熄灭 Task 4 的 7 张红灯）**
 
 Run: `python .research/workspace-repos/validate_cards.py`
 Expected: **FAIL 39 项**，且 39 行**全部**属于 13 个 refresh 名（`agi-venture, ai-atlas, ai-os-dd, ai-lab-landscape, essence, gongwen-mastery, growth-hub, master-equivalent, CNTK, Foundations-of-LLMs, cracking-the-data-science-interview, earthly, mips-sim`），每名恰 3 行 `缺 status / 缺 depth_tier / depth_tier 应为 full`。**不得再有** 7 张墓碑名的任何报错（已熄灭）。批内门复核：`python .research/workspace-repos/validate_cards.py --only neo-os,csdiy,math-expert-pro,trending-repos` exit 0。
 
 对 FAIL/缺失的条目：用同一提示词重派一次，并在提示词末尾附上验证器的具体报错行；再失败则留空，记入本计划末尾「待补清单」。
 
-- [ ] **Step 8: 提交**
+- [x] **Step 8: 提交**
 
 ```bash
 git add .research/workspace-repos/render_prompt.py .research/workspace-repos/prompts/ .research/workspace-repos/tests/test_render_prompt.py .research/workspace-repos/results/*.json
@@ -1192,12 +1194,12 @@ EOF
 - Consumes: `outline.yaml` `execution.batches[group=diff]`、`render_prompt.py diff`
 - Produces: 13 张 v2 格式卡（基本信息 含 `status/depth_tier/fate`；`key_files` ⊇ v1）
 
-- [ ] **Step 1: 读批次表**
+- [x] **Step 1: 读批次表**
 
 Run: `python -c "import yaml;d=yaml.safe_load(open('.research/workspace-repos/outline.yaml',encoding='utf-8'));[print(b['id'],b['items']) for b in d['execution']['batches'] if b['group']=='diff']"`
 Expected: `D1 [4 个]` `D2 [4 个]` `D3 [4 个]` `D4 [1 个]`，合计 13 名
 
-- [ ] **Step 2–5: 逐批执行（每批重复下面四步；批与批之间必须提交）**
+- [x] **Step 2–5: 逐批执行（每批重复下面四步；批与批之间必须提交）**
 
 对批内**每个**名字发一个 Agent（同一条消息并行，`subagent_type: general-purpose`），提示词：
 
@@ -1224,12 +1226,12 @@ EOF
 
 | 批 | 条目 | 完成 |
 |---|---|---|
-| D1 | （Step 1 输出） | - [ ] |
-| D2 | （Step 1 输出） | - [ ] |
-| D3 | （Step 1 输出） | - [ ] |
-| D4 | （Step 1 输出） | - [ ] |
+| D1 | （Step 1 输出） | - [x] |
+| D2 | （Step 1 输出） | - [x] |
+| D3 | （Step 1 输出） | - [x] |
+| D4 | （Step 1 输出） | - [x] |
 
-- [ ] **Step 6: 批组验收**
+- [x] **Step 6: 批组验收**
 
 Run: `python .research/workspace-repos/validate_cards.py && git log --oneline -5 | grep -c "diff 刷新批"`
 Expected: validate exit 0；grep 计数 4
@@ -1245,12 +1247,12 @@ Expected: validate exit 0；grep 计数 4
 - Consumes: `outline.yaml` `execution.batches[group=full]`、`render_prompt.py full`
 - Produces: 全部 `full` 条目有卡 → `validate_cards.py --strict` exit 0
 
-- [ ] **Step 1: 读批次表并抄进下表**
+- [x] **Step 1: 读批次表并抄进下表**
 
 Run: `python -c "import yaml;d=yaml.safe_load(open('.research/workspace-repos/outline.yaml',encoding='utf-8'));[print(b['id'],len(b['items']),b['items']) for b in d['execution']['batches'] if b['group']=='full']"`
 Expected: F1…Fn，合计 46（Task 2 的 `[待核]` 翻转可能让此数 ±几）
 
-- [ ] **Step 2–5: 逐批执行（规程与 Task 6 完全相同，只换 `diff`→`full`）**
+- [x] **Step 2–5: 逐批执行（规程与 Task 6 完全相同，只换 `diff`→`full`）**
 
 Agent 提示词：
 ```
@@ -1278,19 +1280,23 @@ EOF
 
 | 批 | 条目 | 完成 |
 |---|---|---|
-| F1 | （Step 1 输出） | - [ ] |
-| F2 | | - [ ] |
-| F3 | | - [ ] |
-| … | （按 Step 1 实际批数增删行） | - [ ] |
+| F1 | （Step 1 输出） | - [x] |
+| F2 | | - [x] |
+| F3 | | - [x] |
+| … | （按 Step 1 实际批数增删行） | - [x] |
 
-- [ ] **Step 6: 批组验收（严格模式 = 全账本齐）**
+- [x] **Step 6: 批组验收（严格模式 = 全账本齐）**
 
 Run: `python .research/workspace-repos/validate_cards.py --strict`
 Expected: `OK outline 78 条目，results 校验通过（strict=True, v1_compat=False）`，exit 0。若有「待补」，此处会列 `缺 results/<name>.json`——如实保留，进入 Task 8 的「待补清单」节。
 
 **待补清单**（Task 5–7 累积；Task 8 §8 原样抄入）：
 
+无——T1 墓碑 24/24、D 批 12/12、F 批 37/37 全部 DONE，`validate_cards.py --strict` exit 0。卡片级小勘误（FoLL 波6→波7、rl-v2 日分桶 5/8、essence 13→12 root、k8s 跟踪体积已修）记于全景 §8 待补与 SDD ledger，不阻断账本。
+
 ### Task 8: P3 全景重写（前置：csdiy 实例的 main 已合入）
+
+> **勘误（执行后，commits `af3a2645c` + `25b7daccc`）**：① 6f 的 §3b 提取命令原为 `a.get('目标','')`，漏掉 4 张 v1 刷新卡（CNTK/Foundations-of-LLMs/ai-lab-landscape/earthly）用 `去向` 键的 19 条——已改为 `a.get('目标') or a.get('去向','')`（上方已修）；根治应把 §3b 迁入 `build_panorama.py`。② 简报「09–12 RL 域为活跃期」被 TSV 否定（四仓末次提交 09-29～10-17 → 冻结(有未提交)），叙事按账本改写；§2③ pre-2025 实例实为 CNTK/qiubaiying.github.io/gluon-api/earthly。③ `build_panorama.py` 加 `newline="\n"`（Windows CRLF 防护）；§1 墓碑行补齐 5 列；ghost 表头「名字」。④ §7 写为已执行记录（agent-map 会话已归档 project-doc.md、重写 AGENTS.md），并披露两账本层切分不同。⑤ 实际批次 16（T1:24 / D×3:12 / F×12:37）、卡 73、测试 20。
 
 **Files:**
 - Create: `.research/workspace-repos/build_panorama.py`
@@ -1301,12 +1307,12 @@ Expected: `OK outline 78 条目，results 校验通过（strict=True, v1_compat=
 - Consumes: `inventory-2026-12.tsv`、`ghosts-2026-12.tsv`、`results/*.json`
 - Produces: `build_tables(rows, results) -> (table_md, appendix_md)`；`splice(text, start, end, block) -> str`；标记常量 `T_START/T_END`、`A_START/A_END`、`G_START/G_END`；CLI `python build_panorama.py [--dry-run]`
 
-- [ ] **Step 1: 前置检查（不满足则停在这里，不抢）**
+- [x] **Step 1: 前置检查（不满足则停在这里，不抢）**
 
 Run: `git merge-base --is-ancestor b77bb377a HEAD && echo MERGED || echo WAIT`
 Expected: `MERGED`。若 `WAIT`：Task 8 挂起，在收尾报告写"待 csdiy 实例合 main 后执行 P3"，其余任务不受影响。
 
-- [ ] **Step 2: 写失败测试**
+- [x] **Step 2: 写失败测试**
 
 `.research/workspace-repos/tests/test_build_panorama.py`：
 
@@ -1353,12 +1359,12 @@ def test_splice_missing_marker_raises(tmp_path: Path):
         pass
 ```
 
-- [ ] **Step 3: 跑测试确认失败**
+- [x] **Step 3: 跑测试确认失败**
 
 Run: `python -m pytest .research/workspace-repos/tests/test_build_panorama.py -q`
 Expected: FAIL — 脚本不存在
 
-- [ ] **Step 4: 写 `build_panorama.py`**
+- [x] **Step 4: 写 `build_panorama.py`**
 
 ```python
 #!/usr/bin/env python3
@@ -1457,12 +1463,12 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-- [ ] **Step 5: 跑测试确认通过**
+- [x] **Step 5: 跑测试确认通过**
 
 Run: `python -m pytest .research/workspace-repos/tests/ -q`
 Expected: 全部通过（累计 7+6+2+2+2=19）
 
-- [ ] **Step 6: 手工改全景（用 Edit 逐节替换；§6 一字不动）**
+- [x] **Step 6: 手工改全景（用 Edit 逐节替换；§6 一字不动）**
 
 先取一次性统计数（下面各 `<…>` 都由此得出）：
 ```bash
@@ -1576,7 +1582,7 @@ import json,glob
 for p in sorted(glob.glob('.research/workspace-repos/results/*.json')):
     d=json.load(open(p,encoding='utf-8'))
     for a in d.get('与work4ai关系',{}).get('可合并资产',[]) or []:
-        if isinstance(a,dict) and a.get('源'): print('|',d['基本信息']['name'],'|',a.get('源',''),'|',a.get('目标',''),'|')"
+        if isinstance(a,dict) and a.get('源'): print('|',d['基本信息']['name'],'|',a.get('源',''),'|',(a.get('目标') or a.get('去向','')),'|')"
 ```
 表头：`| 条目 | 源 | 建议目标 |`。粘贴后删掉本段命令说明。
 
@@ -1631,17 +1637,17 @@ for p in sorted(glob.glob('.research/workspace-repos/results/*.json')):
 | 执行 | 计划 docs/superpowers/plans/2026-12-01-workspace全景v2刷新.md（Task 1–9） |
 ```
 
-- [ ] **Step 7: 生成并拼入总表**
+- [x] **Step 7: 生成并拼入总表**
 
 Run: `python .research/workspace-repos/build_panorama.py`
 Expected: `spliced into 本地仓库全景-Cworkspace迭代索引.md: 总表 <≈59+11> 行 / 附录 8 行 / 去向 15 行`。再跑一次，输出行数相同（幂等）。
 
-- [ ] **Step 8: 链接门 + 幂等门**
+- [x] **Step 8: 链接门 + 幂等门**
 
 Run: `python .research/linkcheck.py 本地仓库全景-Cworkspace迭代索引.md && git diff 本地仓库全景-Cworkspace迭代索引.md | grep -c "^[-+].*六仓收编"`
 Expected: linkcheck 0 死链 exit 0；第二个计数为 0（§6 标题行未被增删）。
 
-- [ ] **Step 9: 提交**
+- [x] **Step 9: 提交**
 
 ```bash
 git add .research/workspace-repos/build_panorama.py .research/workspace-repos/tests/test_build_panorama.py 本地仓库全景-Cworkspace迭代索引.md
@@ -1664,21 +1670,21 @@ EOF
 - Modify: 本计划文件（勾选全部复选框、填「待补清单」）
 - Verify only: `README.md`、`code-projects/README.md` 中引全景的链接
 
-- [ ] **Step 1: 回链活性**
+- [x] **Step 1: 回链活性**
 
 Run: `grep -n "本地仓库全景" README.md code-projects/README.md 2>/dev/null; python .research/linkcheck.py README.md 本地仓库全景-Cworkspace迭代索引.md code-projects/README.md`
 Expected: grep 列出引用行；linkcheck 对三文件 0 死链 exit 0。若根 README 文字仍写「21 仓」——**不改**（spec §8 只核链接），在收尾报告列为后续。
 
-- [ ] **Step 2: 终验三门**
+- [x] **Step 2: 终验三门**
 
 Run: `python .research/workspace-repos/build_inventory.py --check && python .research/workspace-repos/validate_cards.py --strict && python -m pytest .research/workspace-repos/tests/ -q`
 Expected: `OK 79 行…` / `OK outline 79 条目…` / `19 passed`，三者 exit 0（行数以 Task 2 对账后为准：55 磁盘 + 24 墓碑 = 79）
 
-- [ ] **Step 3: 勾选与待补**
+- [x] **Step 3: 勾选与待补**
 
 把本计划所有 `- [ ]` 改为 `- [x]`（未真正完成的除外，保留 `[ ]` 并在行末注明原因）；「待补清单」若无内容写"无"。
 
-- [ ] **Step 4: 提交计划勾选**
+- [x] **Step 4: 提交计划勾选**
 
 ```bash
 git add docs/superpowers/plans/2026-12-01-workspace全景v2刷新.md
