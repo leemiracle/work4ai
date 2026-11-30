@@ -1,0 +1,105 @@
+# Workspace AGENTS.md
+
+> Auto-generated workspace-level configuration for opencode
+
+## 硬约束（红线，2026-10 起）
+
+1. 【模型预算】2027-01-15 前所有配置不得添加或使用「智谱 coding plan max」之外的大模型调用；MCP 额度 2026-10-15 前已用约 90%，优先本地/免费链路，付费调用前必须停下询问用户。
+2. 【完成判定】完成=可执行验证证据（命令/测试通过），不采信 agent 自述；生成者与评估者分离。
+3. 【WIP=1】任何时刻一个任务进行中；禁止「顺便」式修改；端到端验证通过才开下一个。
+4. 【状态落盘】跨会话状态必须写 PROGRESS.md / DECISIONS.md；验证不通过不 commit。
+5. 【会话退出五检】构建通过 / 测试通过 / 进度已记录 / 临时工件已清理 / 启动路径可用。
+6. 全部 agent 工作规则见唯一权威来源：`harness-meta/META-RULES.md`（52 条，从 Learn Harness Engineering 14 讲提炼）。
+
+## 会话纪律
+
+- 上班：读目标项目 PROGRESS.md → DECISIONS.md → 跑验证 → 继续。
+- 下班：更新 PROGRESS/DECISIONS → 清理临时工件 → 提交。
+- 失败先归因 harness 五层（任务规范/上下文/环境/验证/状态），最后才考虑换模型。
+
+## Workspace Overview
+
+Multi-domain R&D workspace at `/mnt/c/workspace` with 49 subdirectories spanning AI/ML, systems programming, Android OS, mathematics, and open-source analysis.
+
+## Project Domains
+
+### AI Platform (`ai-os/`)
+Primary AI research platform with 11 sub-projects. See `ai-os/AGENTS.md` for details.
+- `agent/` - LLM Agent Memory (AgentMem) - Python/SGLang
+- `face/` - Face Recognition - Python/C++/TensorRT
+- `firecrawl/` - Web Data Platform - TypeScript/Rust
+- `inference-engine/` - Android AI (AiKit) - Kotlin/LiteRT
+- `jiuyuan/` - China Sovereign AI Stack - C++/Python
+- `llama.cpp/` - LLM Inference - C/C++
+- `ocr/` - OCR & Document AI - Python/Kotlin
+- `aiplugin-starkylin/` - Android AI Plugin - Kotlin/AIDL
+- `sglang/` - LLM Serving - Python/CUDA
+- `vllm/` - LLM Inference - Python/CUDA
+- `phytium-device-perf-kit/` - NPU Benchmarking - C/C++/ArkTS
+
+### Systems Programming
+- `linux/` - Kernel 6.19 + gdb/glibc/systemtap/valgrind
+- `llvm/` - Full LLVM compiler toolchain
+- `kylinos/` - Kylin OS 114+ projects (OpenStack)
+- `android-os/` - AOSP NNAPI/ML modules
+- `phytium/` - Phytium ARM platform SDK
+- `SatellinkALG/` - Satellite comms + ML vision (Kotlin/ONNX)
+
+### Learning & Research
+- `Foundations-of-LLMs/` - ZJU LLM textbook + paper list
+- `math/` - Lean4, Mathlib4, math roadmaps
+- `leemiracle/` - ML-SYS tutorials (RLHF, SGLang)
+- `cracking-the-data-science-interview/` - DS interview prep
+- `Machine-Learning-Interviews/` - ML interviews
+
+### Open Source Analysis
+- `trending-repos/` - 17 analyzed GitHub trending projects with reports
+
+## Recommended Agents by Task
+
+| Task | Recommended Agent |
+|------|------------------|
+| AI/LLM research | `deep-researcher`, `agent-architect` |
+| Python development | `python-reviewer`, `python-development__python-pro` |
+| Kotlin/Android | `kotlin-reviewer` |
+| C++ systems | `cpp-reviewer` |
+| Rust | `rust-reviewer` |
+| Go | `go-reviewer` |
+| Code review | `code-reviewer` |
+| Debugging | `debugger`, `debug-helper` |
+| Performance | `performance-analyst` |
+| Security audit | `security-auditor` |
+| Documentation | `docs-writer`, `doc-updater` |
+
+## Recommended Skills by Domain
+
+| Domain | Skills |
+|--------|--------|
+| AI/LLM | `llm-mastery`, `agent-development`, `prompt-engineering` |
+| ML Theory | `ml-theory`, `ml-experiment` |
+| CV | `cv-learning` |
+| NLP | `nlp-learning` |
+| Mathematics | `math-learning` |
+| Backend | `python-development-*`, `javascript-typescript-*` |
+| Systems | `systems-programming-*` |
+| DevOps | `cicd-automation-*`, `kubernetes-operations-*` |
+| Research | `paper-mastery`, `research-companion`, `deep-research` |
+
+## Commands
+
+- `/plan` - Create implementation plan for any project
+- `/code-review` - Review code in any sub-project
+- `/debug` - Debug issues systematically
+- `/research <topic>` - Deep technical research
+- `/refactor` - Refactor code safely
+- `/commit` - Structured git commit
+- `/trending` - Explore GitHub trending projects
+
+## Key Files
+
+| File | Purpose |
+|------|---------|
+| `project-doc.md` | Full workspace documentation |
+| `harness-meta/META-RULES.md` | **Agent 工作元规则唯一权威来源（52 条）** |
+| `ai-os/AGENTS.md` | AI platform sub-project index |
+| `trending-repos/SUMMARY_REPORT.md` | Trending projects analysis |
