@@ -4,8 +4,11 @@
 # 墓碑须给 status(已收编/已删除/已迁移/去向不明) 与 fate（去向路径）
 # 2026-12-01 Task 2：18 个「待核」已逐个核实（ls 顶层+README+git remote），翻转与证据见各条 note；
 #   5 个「待查」墓碑经 find 取证回填，全部命中 work4ai 内落点改 已收编（见 ghosts-2026-12.tsv）。
+# 2026-12-01 对账（物理收编③ Tier S2 磁盘漂移，01:49-01:50）：9 个空目录被删→墓碑 已删除；
+#   4 个散文件移入 _archive-2026-12/→墓碑 已迁移；gpu 未被该轮删除仍在磁盘（保持 E appendix）。
+# 分节：在盘条目按 layer 分节（A/B/C/D/E），墓碑统一在末节按 status 分组。
 entries:
-  # ---- A · 自有 AI/研究项目 ----
+  # ---- A · 自有 AI/研究项目（在盘）----
   AI基础设施研究:      {layer: A, depth: full}
   AI编译器研究:        {layer: A, depth: full}
   Paper2Agent:         {layer: A, depth: full}
@@ -18,11 +21,9 @@ entries:
   sci-os:              {layer: A, depth: full, note: '四层本体(数理化生)知识图谱系统：vault Markdown+YAML 真值层+DuckDB 图索引+sci CLI 校验/重建+MCP server；git 末次 2026-10-28 → A 确认'}
   ai-atlas:            {layer: A, depth: full, note: 'v1 卡 2026-08-15'}
   ai-os-dd:            {layer: A, depth: full, note: 'v1 卡 2026-08-15'}
-  # ---- B · 自有知识库 ----
+  # ---- B · 自有知识库（在盘）----
   AI学习路线_深度版:    {layer: B, depth: full, note: 'spec 预判 A，按"学习路线=知识库"定 B'}
   agent-guide:         {layer: B, depth: full, note: 'AI Agent 开发者指南（7 课+7 进阶，配套代码 GLM-5.2 实测）；非 git；体积几乎全为 .opencode 缓存（du 60M；TSV 实测 53.1M/3496 文件，v1 卡记 61M/3489），正文约 700K；教程+示范代码属知识库非系统项目 → A 改 B'}
-  analytics:           {layer: E, depth: appendix, note: '0 文件 0 条目空目录 → B 改 E'}
-  collaboration:       {layer: E, depth: appendix, note: '0 文件 0 条目空目录 → B 改 E'}
   essence:             {layer: B, depth: full, note: 'v1 卡描述旧仓（436 文件，2026-09-10 已入 work4ai/code领域/08-世界本质/essence/）；现仓为 2026-10-25 新建（ai DECISIONS D14，末次提交 2026-11-17），METHOD.md 为直觉三件套真值源'}
   exam:                {layer: B, depth: full}
   gongwen-mastery:     {layer: B, depth: full, note: 'v1 卡；字数虚高 3-5 成'}
@@ -37,7 +38,7 @@ entries:
   自然科学:            {layer: B, depth: full}
   agi-venture:         {layer: B, depth: full, note: 'v1 卡；28 分钟单次生成后零迭代'}
   ai-lab-landscape:    {layer: B, depth: full, note: 'v1 卡'}
-  # ---- C · 外部参考库 ----
+  # ---- C · 外部参考库（在盘）----
   CNTK:                {layer: C, depth: full, note: 'v1 卡；1.5G 大仓抽样；末次提交 2022-09-23'}
   Foundations-of-LLMs: {layer: C, depth: full, note: 'v1 卡写"停 2025-01"但末次提交 2026-10-31，diff 必修'}
   aima-experiments:    {layer: C, depth: full}
@@ -51,7 +52,7 @@ entries:
   qiubaiying.github.io: {layer: C, depth: full}
   tvm-test:            {layer: C, depth: full, note: 'project-doc 标 broken（NumPy 2.0）'}
   图形学:              {layer: C, depth: full}
-  # ---- D · 基建/工具/工作目录 ----
+  # ---- D · 基建/工具/工作目录（在盘）----
   aiplugin-starkylin:  {layer: D, depth: full, note: '与 ai-os/aiplugin-starkylin 为两份不同版本（均非链接）：顶层 561 文件 com.kylinos 包+AICoreSDK/AICoreService+DESIGN-*.md 五份，ai-os 版 3018 文件 com.starkylin 包+AISDK/AIService/CVPlugin/MMRetrievalPlugin；diff -rq 大量差异 → 各自保留；git 远程 gitlab.kylincloud.org（工作项目，末次 2026-07-27）'}
   compute-network:     {layer: D, depth: full}
   hpc:                 {layer: D, depth: full}
@@ -60,24 +61,14 @@ entries:
   script-tools:        {layer: D, depth: full, note: '自写 kexue-fm.py 科学空间数学文章抓取器（requests+bs4+reportlab）+其产物 Mathematics_Articles.md/pdf（外部博客文章汇编，2025-08-08）；3 文件非 git；脚本属工具、产物非自产笔记 → C 改 D'}
   tools:               {layer: D, depth: full, note: 'Lean 4.33.1 独立版在此（仓库外）'}
   诚泰--工程部:         {layer: D, depth: full, note: '工作目录：只记结构与规模，不读业务文档内容'}
-  # ---- E · 非资产（附录列名，零 agent）----
+  # ---- E · 非资产（在盘，附录列名，零 agent）----
   .mcp-data:           {layer: E, depth: appendix, note: '0 文件'}
   .pytest_cache:       {layer: E, depth: appendix, note: 'pytest 缓存，4 文件'}
-  AGENTS.md:           {layer: E, depth: appendix, note: 'opencode 自动加载；2026-12-01 01:22 已由 agent-map 并行会话重写（真值源 work4ai/.research/agent-map/inventory-2026-12.tsv；旧 2026-06 版 49 项目/META-RULES 52 条已被其标为过期）'}
+  AGENTS.md:           {layer: E, depth: appendix, note: 'opencode 自动加载；2026-12-01 01:50 已由 agent-map 并行会话重写（真值源 work4ai/.research/agent-map/inventory-2026-12.tsv；旧 2026-06 版 49 项目/META-RULES 52 条已被其标为过期）'}
   ProgramData:         {layer: E, depth: appendix, note: '0 字节 0 文件'}
-  android-battery:     {layer: E, depth: appendix, note: '0 文件 0 条目空壳（project-doc 所称属实）→ D 改 E'}
-  android-logs:        {layer: E, depth: appendix, note: '0 文件 0 条目空壳（project-doc 所称属实）→ D 改 E'}
-  android-performance: {layer: E, depth: appendix, note: '0 文件 0 条目空壳（project-doc 所称属实）→ D 改 E'}
-  android-screenshots: {layer: E, depth: appendix, note: '0 文件 0 条目空壳（project-doc 所称属实）→ D 改 E'}
-  cache:               {layer: E, depth: appendix, note: '0 文件 0 条目空目录（并非 pip/HF 缓存）→ D 改 E'}
-  codegen:             {layer: E, depth: appendix, note: '0 文件 0 条目空目录 → A 改 E'}
-  conda.html:          {layer: E, depth: appendix, note: '69.6MB 网页存档（2025-02-20）'}
-  custom-templates:    {layer: E, depth: appendix, note: '0 文件 0 条目空目录 → D 改 E'}
-  gpu:                 {layer: E, depth: appendix, note: '0 文件 0 条目空目录 → D 改 E'}
-  opencode-upgrade-2026-07-25.md: {layer: E, depth: appendix, note: '4.6KB 升级记录（2026-07-25）'}
-  project-doc.md:      {layer: E, depth: appendix, note: '2026-06-06 快照（49 项目口径），AGENTS.md 2026-12-01 重写版已标其过期仅作考古；全景 §7 建议降级为指针'}
-  storyshi.ab:         {layer: E, depth: appendix, note: '47 字节 Android 备份存根（v5，2025-12-22）'}
-  # ---- 墓碑（v1 已登记，顶层已消失）----
+  gpu:                 {layer: E, depth: appendix, note: '0 文件 0 条目空目录 → D 改 E；2026-12-01 01:49 物理收编③ Tier S2 删空目录时未动，command ls 复核仍在磁盘（0 文件）'}
+  _archive-2026-12:    {layer: E, depth: appendix, note: '根目录非资产隔离区（agent-map 物理收编③）；4 文件 + README；用户确认后可 rm -rf；command ls 复核 README.md 带 md5 与恢复法（mv _archive-2026-12/<file> .）'}
+  # ---- 墓碑 · 已收编（v1 登记，work4ai 内落点）----
   world-ai4sci-math:   {layer: A, depth: tombstone, status: 已收编, fate: 'code-projects/世界模型与AI4Sci调研/（选粹 29.8%，2026-09-09）'}
   social-laws:         {layer: B, depth: tombstone, status: 已收编, fate: 'code-projects/社会规律计算实验室/（选粹，2026-09-09）'}
   political-studies:   {layer: B, depth: tombstone, status: 已收编, fate: 'code-projects/政治学研修/（全量，2026-09-09）'}
@@ -89,3 +80,18 @@ entries:
   economy:             {layer: B, depth: tombstone, status: 已收编, fate: 'code领域/09-投资与经济/economy/（3→2，.opencode 缓存豁免，2026-09-10 删源；main 侧 b77bb377a）'}
   Machine-Learning-Interviews: {layer: C, depth: tombstone, status: 已收编, fate: 'code领域/05-系统与ML工程/Machine-Learning-Interviews/（51→51 对账全平，2026-09-10 删源；main 侧 b77bb377a）'}
   csdiy:               {layer: C, depth: tombstone, status: 已收编, fate: 'code领域/01-学习路线/csdiy/（自有+索引卡 885；github-repos 21G/books PDF 用户豁免，2026-09-10 删源；main 侧 b77bb377a）'}
+  # ---- 墓碑 · 已删除（2026-12-01 01:49 物理收编③ Tier S2 删空目录；note 保留 0 文件证据）----
+  codegen:             {layer: E, depth: tombstone, status: 已删除, fate: '[2026-12-01 物理收编③ Tier S2 删除空目录]', note: '0 文件 0 条目空目录 → A 改 E；command ls 复核已不存在'}
+  analytics:           {layer: E, depth: tombstone, status: 已删除, fate: '[2026-12-01 物理收编③ Tier S2 删除空目录]', note: '0 文件 0 条目空目录 → B 改 E；command ls 复核已不存在'}
+  collaboration:       {layer: E, depth: tombstone, status: 已删除, fate: '[2026-12-01 物理收编③ Tier S2 删除空目录]', note: '0 文件 0 条目空目录 → B 改 E；command ls 复核已不存在'}
+  android-battery:     {layer: E, depth: tombstone, status: 已删除, fate: '[2026-12-01 物理收编③ Tier S2 删除空目录]', note: '0 文件 0 条目空壳（project-doc 所称属实）→ D 改 E；command ls 复核已不存在'}
+  android-logs:        {layer: E, depth: tombstone, status: 已删除, fate: '[2026-12-01 物理收编③ Tier S2 删除空目录]', note: '0 文件 0 条目空壳（project-doc 所称属实）→ D 改 E；command ls 复核已不存在'}
+  android-performance: {layer: E, depth: tombstone, status: 已删除, fate: '[2026-12-01 物理收编③ Tier S2 删除空目录]', note: '0 文件 0 条目空壳（project-doc 所称属实）→ D 改 E；command ls 复核已不存在'}
+  android-screenshots: {layer: E, depth: tombstone, status: 已删除, fate: '[2026-12-01 物理收编③ Tier S2 删除空目录]', note: '0 文件 0 条目空壳（project-doc 所称属实）→ D 改 E；command ls 复核已不存在'}
+  cache:               {layer: E, depth: tombstone, status: 已删除, fate: '[2026-12-01 物理收编③ Tier S2 删除空目录]', note: '0 文件 0 条目空目录（并非 pip/HF 缓存）→ D 改 E；command ls 复核已不存在'}
+  custom-templates:    {layer: E, depth: tombstone, status: 已删除, fate: '[2026-12-01 物理收编③ Tier S2 删除空目录]', note: '0 文件 0 条目空目录 → D 改 E；command ls 复核已不存在'}
+  # ---- 墓碑 · 已迁移（2026-12-01 01:49 物理收编③ Tier S2 移入 _archive-2026-12/，字节数与原件一致）----
+  conda.html:          {layer: E, depth: tombstone, status: 已迁移, fate: '_archive-2026-12/conda.html（物理收编③ Tier S2，2026-12-01；README 带 md5）', note: '69.6MB 网页存档（2025-02-20）'}
+  opencode-upgrade-2026-07-25.md: {layer: E, depth: tombstone, status: 已迁移, fate: '_archive-2026-12/opencode-upgrade-2026-07-25.md（物理收编③ Tier S2，2026-12-01；README 带 md5）', note: '4.6KB 升级记录（2026-07-25）'}
+  project-doc.md:      {layer: E, depth: tombstone, status: 已迁移, fate: '_archive-2026-12/project-doc.md（物理收编③ Tier S2，2026-12-01；README 带 md5）', note: '2026-06-06 快照（49 项目口径），AGENTS.md 2026-12-01 重写版已标其过期仅作考古；另有 git 备份 47b2d1f22'}
+  storyshi.ab:         {layer: E, depth: tombstone, status: 已迁移, fate: '_archive-2026-12/storyshi.ab（物理收编③ Tier S2，2026-12-01；README 带 md5）', note: '47 字节 Android 备份存根（v5，2025-12-22）'}
