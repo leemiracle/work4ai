@@ -28,6 +28,10 @@ DFA↔NFA 等价，图灵奖级）；Huffman/Moore 1956（顺序电路的数学�
 
 Sipser 第 1 章｜Hopcroft–Motwani–Ullman｜《自动机理论、语言和计算导论》
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：Stanford CS143: Compilers · NJU 编译原理 · SJTU 编译原理 · USTC: Principles and Techniques of Compiler → [bridge/编译原理](../../../../../code领域/01-学习路线/csdiy/bridge/编译原理.md)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法（待产）
 
 | # | 章 | 状态 |

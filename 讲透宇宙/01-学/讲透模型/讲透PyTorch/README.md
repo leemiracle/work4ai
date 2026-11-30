@@ -181,3 +181,7 @@ ezyang 主持的播客，每集一个 PyTorch 内部主题（codegen / native_fu
 ---
 
 🔗 **交叉链接**：Stanford CS336 论文精读 · 优化器（AdamW→SOAP→Muon，8 篇），见 [`../../../../讲透宇宙/01-学/讲透公开课//06-CS336论文精读/G-优化器.md`](讲透宇宙/01-学/讲透公开课//06-CS336论文精读/G-优化器.md)；配套可运行验证实验见 [`其 experiments/`](讲透宇宙/01-学/讲透公开课//06-CS336论文精读/experiments)。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU 10-414/714: Deep Learning Systems · CMU 11-868: Large Language Model Systems · CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition) → [bridge/机器学习系统](../../../../code领域/01-学习路线/csdiy/bridge/机器学习系统.md) · [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->

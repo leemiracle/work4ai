@@ -80,3 +80,7 @@
 - 各支 README 章目表=各自宪法;本 README=家族导航宪法
 
 📌 **生产进度**:家族层 ✅(建族日完成)→ 八支五章+实验按 v2 模式逐支后批 → 教材化深化另立项(SDD)。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：UCB CS126 : Probability theory · CMU 10-708: Probabilistic Graphical Models → [bridge/数学进阶](../../../../code领域/01-学习路线/csdiy/bridge/数学进阶.md) · [bridge/机器学习进阶](../../../../code领域/01-学习路线/csdiy/bridge/机器学习进阶.md)
+<!-- /csdiy-bridge -->

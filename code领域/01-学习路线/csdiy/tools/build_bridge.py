@@ -61,11 +61,15 @@ DESC_KEYS = {"所属大学": "offered_by", "Offered by": "offered_by",
 # 中文页用「课程简介」+ 中文标签(全角冒号); 英文页用 Descriptions; 少数用 Course Introduction/Overview
 DESC_HEADINGS = ("课程简介", "Descriptions", "Course Introduction", "Course Overview")
 # 资源目录: 填映射时只能从这里选路径 (防止编造路径)
-CATALOG_JIANGTOU = ["讲透计算机科学技术", "讲透数学", "讲透模型", "讲透统计学", "讲透高性能计算",
-                    "讲透GPU与系统级", "讲透vLLM", "讲透分布式AI系统", "讲透形式化验证",
-                    "讲透信息科学与系统科学", "讲透工程与技术科学基础", "讲透复杂系统", "讲透Agent"]
+# 2026-12-01「讲透宇宙物理重组」后根级 讲透X/ 全部迁入 讲透宇宙/{01-学,02-透,03-查,04-研,05-侦}/;
+# 讲透高性能计算 被用户令 gitignore (.gitignore:119, 不入公开仓), 不入目录; code-projects/ 尚未入 main, 不入目录
+CATALOG_JIANGTOU = ["讲透宇宙/01-学/讲透计算机科学技术", "讲透宇宙/01-学/讲透数学", "讲透宇宙/01-学/讲透模型",
+                    "讲透宇宙/01-学/讲透统计学", "讲透宇宙/01-学/讲透GPU与系统级", "讲透宇宙/02-透/讲透vLLM",
+                    "讲透宇宙/01-学/讲透分布式AI系统", "讲透宇宙/01-学/讲透形式化验证",
+                    "讲透宇宙/01-学/讲透信息科学与系统科学", "讲透宇宙/01-学/讲透工程与技术科学基础",
+                    "讲透宇宙/01-学/讲透复杂系统", "讲透宇宙/01-学/讲透Agent"]
 CATALOG_COURSES = ["top-cs-projects", "top-math-courses", "algorithms", "network-systems", "database-systems",
-                   "Karpathy经典代码精读", "code-projects/体系结构实验室", "cs224n"]
+                   "Karpathy经典代码精读"]
 CATALOG_CSDIY = ["notes", "labs", "source-reading", "paths", "cheatsheets", "projects"]
 
 

@@ -196,3 +196,7 @@ graph TB
 ## 🔗 与其他宇宙的连接
 
 - **[`../../../../讲透宇宙/01-学/讲透视频//`](讲透宇宙/01-学/讲透视频)**：视频生成=生成模型五族的时序巅峰（Sora=DiT 的视频化）
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：Columbia STAT 8201: Deep Generative Models · MIT6.S184: Generative AI with Stochastic Differential Equations · 深度生成模型学习路线 → [bridge/机器学习进阶](../../../../code领域/01-学习路线/csdiy/bridge/机器学习进阶.md) · [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->

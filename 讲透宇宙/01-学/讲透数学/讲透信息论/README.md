@@ -161,3 +161,7 @@ python3 -u experiments/07_attention_info.py      # 信息论视角看 attention
 ## 🔗 与其他宇宙的连接
 
 - **[`讲透高维概率/`](../讲透高维概率)**：集中不等式=熵压缩的概率面；率失真与维数诅咒互为对偶
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT6.050J: Information theory and Entropy · The Information Theory, Pattern Recognition, and Neural Networks → [bridge/数学基础](../../../../code领域/01-学习路线/csdiy/bridge/数学基础.md) · [bridge/数学进阶](../../../../code领域/01-学习路线/csdiy/bridge/数学进阶.md)
+<!-- /csdiy-bridge -->

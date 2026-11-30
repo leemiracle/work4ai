@@ -135,3 +135,6 @@ experiments/
 
 ## 🔗 与其他宇宙的连接
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU 11-711: Advanced Natural Language Processing (ANLP) → [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->

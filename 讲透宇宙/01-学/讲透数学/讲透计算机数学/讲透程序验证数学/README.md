@@ -44,6 +44,10 @@ Curry–Howard 对应:「A 蕴涵 A」的证明就是恒等函数 `fun a => a`�
 - 家族内配套:[../02-语言特征.md](../02-语言特征.md)、[../04-计算机数学转代码.md](../04-计算机数学转代码.md)(三条走廊)
 - 工程现场:[../../讲透Lean4数学/](../../讲透Lean4数学)
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：Cambridge: Semantics of Programming Languages · NJU 软件分析 · 北京大学 软件分析技术 → [bridge/编程语言设计与分析](../../../../../code领域/01-学习路线/csdiy/bridge/编程语言设计与分析.md)
+<!-- /csdiy-bridge -->
+
 ## 章目宪法(五问→五章,待产记账)
 
 | # | 章 | 内容 | 状态 |

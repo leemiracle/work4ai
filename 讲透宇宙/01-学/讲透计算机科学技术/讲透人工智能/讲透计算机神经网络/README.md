@@ -36,6 +36,10 @@
 - Goodfellow et al.《Deep Learning》（标准教材）
 - [讲透Transformer](../../../讲透Transformer)（架构正主）、家族实验 perceptron_xor_demo.py（引擎最小标本）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：The Information Theory, Pattern Recognition, and Neural Networks · CMU 11-785: Introduction to Deep Learning · Coursera: Deep Learning · 国立台湾大学：李宏毅机器学习 · MIT 6.7960: Deep Learning · NYU DLSP21: NYU Deep Learning Spring 2021 · 神经网络：从零到英雄 → [bridge/人工智能](../../../../../code领域/01-学习路线/csdiy/bridge/人工智能.md) · [bridge/数学进阶](../../../../../code领域/01-学习路线/csdiy/bridge/数学进阶.md) · [bridge/深度学习](../../../../../code领域/01-学习路线/csdiy/bridge/深度学习.md)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法
 
 | # | 章 | 状态 |

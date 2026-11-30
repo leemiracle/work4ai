@@ -137,3 +137,7 @@
 ---
 
 🔗 **交叉链接**：Stanford CS336 论文精读 · 对齐与后训练（PPO/RLHF/DPO/GRPO/R1，8 篇），见 [`../../../../讲透宇宙/01-学/讲透公开课//06-CS336论文精读/H-对齐与后训练.md`](讲透宇宙/01-学/讲透公开课//06-CS336论文精读/H-对齐与后训练.md)；配套可运行验证实验见 [`其 experiments/`](讲透宇宙/01-学/讲透公开课//06-CS336论文精读/experiments)。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS285: Deep Reinforcement Learning · STA 4273 Winter 2021: Minimizing Expectations → [bridge/机器学习进阶](../../../../code领域/01-学习路线/csdiy/bridge/机器学习进阶.md) · [bridge/深度学习](../../../../code领域/01-学习路线/csdiy/bridge/深度学习.md)
+<!-- /csdiy-bridge -->

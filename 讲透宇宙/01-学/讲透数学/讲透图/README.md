@@ -90,3 +90,7 @@
 ---
 
 🔗 [`AI_MATH_FOREST` 图×GNN 域] · [`讲透数值线代`](../讲透数值线代) · `../../../../讲透宇宙/01-学/讲透高性能计算//mlsys-papers C12` · [`讲透Loop`](讲透宇宙/01-学/讲透Loop)（记忆即图）
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS224w: Machine Learning with Graphs → [bridge/深度学习](../../../../code领域/01-学习路线/csdiy/bridge/深度学习.md)
+<!-- /csdiy-bridge -->

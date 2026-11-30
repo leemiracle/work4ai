@@ -56,3 +56,7 @@
   [讲透物理学](讲透宇宙/01-学/讲透物理学//README.md)·计算物理家族(波2 建族后升级家族级链接)
 
 > 本 README=家族宪法;章目表状态列记账。支层宪法占位见各支 README。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：ETH: Computer Architecture → [bridge/体系结构](../../../../code领域/01-学习路线/csdiy/bridge/体系结构.md)
+<!-- /csdiy-bridge -->

@@ -134,3 +134,7 @@ python3 -u experiments/10_mlm_bert.py             # MLM/BERT
 - `../讲透RAG/` —— 第 11 章的深度版
 - `../../../../讲透宇宙/01-学/讲透Prompt//` `../讲透微调/` —— 第 9 章的深度版
 - `../讲透分词器/`（笔记在 `../notes/`）—— 第 2 章的深化版
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS224n: Natural Language Processing · CMU 11-711: Advanced Natural Language Processing (ANLP) → [bridge/深度学习](../../../../code领域/01-学习路线/csdiy/bridge/深度学习.md) · [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->

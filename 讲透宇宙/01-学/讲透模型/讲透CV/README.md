@@ -91,3 +91,7 @@ updated: 2026-08-13
 ---
 
 📌 **下一步**：`02`（三范式数学统一）和 `03`（三个最小实现）是技术核心。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS231n: CNN for Visual Recognition · UMich EECS 498-007 / 598-005: Deep Learning for Computer Vision → [bridge/深度学习](../../../../code领域/01-学习路线/csdiy/bridge/深度学习.md)
+<!-- /csdiy-bridge -->

@@ -20,6 +20,10 @@
 ## 教材锚
 Axler《Linear Algebra Done Right》(算子本位)/ Strang《Introduction to Linear Algebra》(矩阵本位)/ Artin《Algebra》前半 / Roman《Advanced Linear Algebra》(张量与典范形)。
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT18.06: Linear Algebra → [bridge/数学基础](../../../../../code领域/01-学习路线/csdiy/bridge/数学基础.md)
+<!-- /csdiy-bridge -->
+
 ## 章目宪法(五问→五章,待产记账)
 
 | # | 章 | 要点 | 状态 |

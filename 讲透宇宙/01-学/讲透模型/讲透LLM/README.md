@@ -94,3 +94,7 @@
 ## 更新日志
 
 - **2026-08-13**：新建本目录作为 LLM 方向整合枢纽——00 LLM 是什么 / 01 完整生命周期 / 02 能力地图 / 03 工程全栈 / 04 训练数据 / 05 前沿。明确与 Transformer/NLP/微调/Agent 的边界，做"整合叙事 + 导航 + 补空白"。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CSE234: Data Systems for Machine Learning · 神经网络：从零到英雄 · 深度生成模型学习路线 · CMU11-667: Large Language Models: Methods and Applications · CMU 11-868: Large Language Model Systems · CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition) → [bridge/人工智能](../../../../code领域/01-学习路线/csdiy/bridge/人工智能.md) · [bridge/机器学习系统](../../../../code领域/01-学习路线/csdiy/bridge/机器学习系统.md) · [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->
