@@ -90,3 +90,7 @@
 ## 🔗 与其他宇宙的连接
 
 - **`讲透因果推断/`**：i.i.d. 假设崩塌之后：因果结构是 SLT 的出口
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS189: Introduction to Machine Learning · CS229: Machine Learning · Coursera: Machine Learning · STATS214 / CS229M: Machine Learning Theory → [bridge/机器学习](../../code领域/01-学习路线/csdiy/bridge/机器学习.md) · [bridge/机器学习进阶](../../code领域/01-学习路线/csdiy/bridge/机器学习进阶.md)
+<!-- /csdiy-bridge -->

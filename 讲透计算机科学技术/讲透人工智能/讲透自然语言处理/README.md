@@ -32,6 +32,10 @@
 - Jurafsky & Martin《Speech and Language Processing》（学科标准地图）
 - Manning 统计 NLP 讲义（统计朝代正史）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU 11-711: Advanced Natural Language Processing (ANLP) → [bridge/深度生成模型](../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法
 
 | # | 章 | 状态 |

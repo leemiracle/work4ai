@@ -72,3 +72,7 @@ python3 -u experiments/04_resolution_cdl.py      # SAT=证明搜索
 ```
 
 📌 **下一步**：读完 00 章建立版图 → 02 章吃透"规范化"双关 → 04 章看证明如何变成产业。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT 6.042J: Mathematics for Computer Science → [bridge/数学进阶](../../code领域/01-学习路线/csdiy/bridge/数学进阶.md)
+<!-- /csdiy-bridge -->

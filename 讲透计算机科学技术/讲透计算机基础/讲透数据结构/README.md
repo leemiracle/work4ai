@@ -28,6 +28,10 @@ AVL 树 1962（第一批自动文献检索的产物）；B 树 1972（磁盘时�
 
 CLRS｜Sedgewick《算法》｜Okasaki《纯函数式数据结构》
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS61B: Data Structures and Algorithms → [bridge/数据结构与算法](../../../code领域/01-学习路线/csdiy/bridge/数据结构与算法.md)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法（待产）
 
 | # | 章 | 状态 |

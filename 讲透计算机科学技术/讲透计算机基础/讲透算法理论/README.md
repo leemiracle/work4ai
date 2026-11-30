@@ -29,6 +29,10 @@ Knuth《TAOCP》(1968-) 立科；Cook–Levin (1971-72) NP 完全；Karp 21 问�
 
 CLRS《算法导论》｜Kleinberg–Tardos｜Knuth TAOCP
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT 6.006: Introduction to Algorithms · MIT 6.046: Design and Analysis of Algorithms · Coursera: Algorithms I & II · CS170: Efficient Algorithms and Intractable Problems → [bridge/数据结构与算法](../../../code领域/01-学习路线/csdiy/bridge/数据结构与算法.md)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法（待产）
 
 | # | 章 | 状态 |

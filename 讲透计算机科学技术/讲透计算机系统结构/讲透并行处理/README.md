@@ -40,6 +40,10 @@ MESI 四态协议用「修改/独占/共享/无效」四个字母+窥探总线,
 - 《计算机组成与设计》硬件/软件接口(RISC-V 版)
 - GPU 侧实勘正主:[讲透/讲透GPU与系统级](../../../讲透GPU与系统级/)
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU 15-418/Stanford CS149: Parallel Computing → [bridge/并行与分布式系统](../../../code领域/01-学习路线/csdiy/bridge/并行与分布式系统.md)
+<!-- /csdiy-bridge -->
+
 ## 章目宪法(五问→五章,待产记账)
 
 | # | 章 | 内容 | 状态 |

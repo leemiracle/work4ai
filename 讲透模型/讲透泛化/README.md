@@ -118,3 +118,7 @@ for f in 0*.py; do echo "===== $f ====="; python3 "$f"; done
 ## 🔗 与其他宇宙的连接
 
 - **[`讲透统计学习理论/`](../../讲透数学/讲透统计学习理论)**：泛化之谜（双层下降/隐式正则）的理论工具全在 SLT（Rademacher/PAC-Bayes）
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：STATS214 / CS229M: Machine Learning Theory → [bridge/机器学习进阶](../../code领域/01-学习路线/csdiy/bridge/机器学习进阶.md)
+<!-- /csdiy-bridge -->

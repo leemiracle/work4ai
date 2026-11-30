@@ -70,3 +70,7 @@
 ---
 
 🔗 **交叉链接**：Stanford CS336 论文精读 · 分布式训练（GPipe/Megatron/ZeRO/3D 并行/Megascale，6 篇），见 [`讲透公开课/06-CS336论文精读/F-分布式训练.md`](../讲透公开课/06-CS336论文精读/F-分布式训练.md)；配套可运行验证实验见 [`其 experiments/`](../讲透公开课/06-CS336论文精读/experiments)。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CSE234: Data Systems for Machine Learning → [bridge/机器学习系统](../code领域/01-学习路线/csdiy/bridge/机器学习系统.md)
+<!-- /csdiy-bridge -->

@@ -36,6 +36,10 @@
 Hennessy & Patterson《量化研究方法》第 6 版 ·
 Harris & Harris《DDCA》（入门首选）· 《CPU 自制入门》（动手派）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：ETH: Computer Architecture · ETH Zurich：Digital Design and Computer Architecture · Coursera: Nand2Tetris → [bridge/体系结构](../../../code领域/01-学习路线/csdiy/bridge/体系结构.md)
+<!-- /csdiy-bridge -->
+
 ## 五问章目表
 
 | # | 章 | 状态 |

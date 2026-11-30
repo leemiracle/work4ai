@@ -25,6 +25,10 @@
 - Zorich《数学分析》（俄系全景）
 - 配套：MIT 18.01（top-math-courses 阶段0）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT Calculus Course → [bridge/数学基础](../../../code领域/01-学习路线/csdiy/bridge/数学基础.md)
+<!-- /csdiy-bridge -->
+
 ## 关系
 
 - 上承 [讲透集合](../../讲透集合/)（集合语言）

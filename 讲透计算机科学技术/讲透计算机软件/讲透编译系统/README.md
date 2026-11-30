@@ -39,6 +39,10 @@ MLIR 2019+（把 IR 思想抬到张量/AI 层）。
 - 《Engineering a Compiler》（Cooper/Torczon，工程标准）
 - chibicc（可自举 C 教学编译器，源码即教材）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：Machine Learning Compilation · Stanford CS143: Compilers · CS420: Compiler Design · NJU 编译原理 · PKU 编译原理实践 · SJTU 编译原理 · USTC: Principles and Techniques of Compiler · NJU 软件分析 · 北京大学 软件分析技术 → [bridge/机器学习系统](../../../code领域/01-学习路线/csdiy/bridge/机器学习系统.md) · [bridge/编程语言设计与分析](../../../code领域/01-学习路线/csdiy/bridge/编程语言设计与分析.md) · [bridge/编译原理](../../../code领域/01-学习路线/csdiy/bridge/编译原理.md)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法（待产记账）
 
 | # | 章 | 状态 |

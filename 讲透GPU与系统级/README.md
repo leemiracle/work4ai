@@ -97,3 +97,6 @@ experiments/
 
 - **[`讲透分布式AI系统/`](../讲透分布式AI系统)**：往上走一层：DDP/FSDP/ZeRO 把单卡 kernel 编成集群交响
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：智能计算系统 · CMU 10-414/714: Deep Learning Systems · CMU 15-442/642: Machine Learning Systems · MIT6.5940: TinyML and Efficient Deep Learning Computing · Machine Learning Compilation → [bridge/机器学习系统](../code领域/01-学习路线/csdiy/bridge/机器学习系统.md)
+<!-- /csdiy-bridge -->

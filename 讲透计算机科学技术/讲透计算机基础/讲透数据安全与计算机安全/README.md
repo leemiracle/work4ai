@@ -28,6 +28,10 @@ GMR 1985 零知识证明（后获图灵奖）；侧信道时代 1996（Kocher �
 
 Katz–Lindell《现代密码学》｜Boneh–Shoup《密码学讲义》（免费在线）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：UCB CS161: Computer Security · ASU CSE365: Introduction to Cybersecurity · ASU CSE466: Computer Systems Security · MIT6.1600: Foundations of Computer Security · MIT 6.858: Computer System Security · SEEDLabs → [bridge/系统安全](../../../code领域/01-学习路线/csdiy/bridge/系统安全.md)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法（待产）
 
 | # | 章 | 状态 |

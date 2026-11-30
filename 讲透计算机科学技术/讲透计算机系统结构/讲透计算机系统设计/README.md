@@ -40,6 +40,10 @@
 - Patterson & Hennessy《硬件/软件接口》(COD,入门)
 - 家族内配套:[../00-体系结构.md](../00-体系结构.md)、[../experiments/roofline_cache.py](../experiments/roofline_cache.py)
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS61C: Great Ideas in Computer Architecture · PKU 编译原理实践 · CS110: Principles of Computer Systems · CMU CS15213: CSAPP → [bridge/体系结构](../../../code领域/01-学习路线/csdiy/bridge/体系结构.md) · [bridge/编译原理](../../../code领域/01-学习路线/csdiy/bridge/编译原理.md) · [bridge/计算机系统基础](../../../code领域/01-学习路线/csdiy/bridge/计算机系统基础.md)
+<!-- /csdiy-bridge -->
+
 ## 章目宪法(五问→五章,待产记账)
 
 | # | 章 | 内容 | 状态 |

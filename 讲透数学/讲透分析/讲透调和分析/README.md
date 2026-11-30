@@ -25,6 +25,10 @@
 - Grafakos《Classical/Modern Fourier Analysis》
 - 工程锚：FFT（家族04章走廊3）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：UCB EE120: Signal and Systems · MIT 6.007 Signals and Systems → [bridge/电子基础](../../../code领域/01-学习路线/csdiy/bridge/电子基础.md)
+<!-- /csdiy-bridge -->
+
 ## 关系
 
 - 上承 [讲透实分析](../讲透实分析/)（Lebesgue 积分）

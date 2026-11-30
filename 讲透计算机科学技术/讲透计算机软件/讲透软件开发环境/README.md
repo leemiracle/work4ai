@@ -39,6 +39,10 @@ McIlroy 1969（管道——组件复用的第一枪）；Make 1976（Feldman，�
 - Pro Git（官方书，免费）
 - 《Building Git》（动手实现一个玩具 git——走廊入口）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMake · Git · GitHub · GNU Make · MIT-Missing-Semester · MIT 6.031: Software Construction → [bridge/必学工具](../../../code领域/01-学习路线/csdiy/bridge/必学工具.md) · [bridge/编程入门](../../../code领域/01-学习路线/csdiy/bridge/编程入门.md) · [bridge/软件工程](../../../code领域/01-学习路线/csdiy/bridge/软件工程.md)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法（待产记账）
 
 | # | 章 | 状态 |

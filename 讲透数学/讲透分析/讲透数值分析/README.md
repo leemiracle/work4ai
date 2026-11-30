@@ -25,6 +25,10 @@
 - 线代篇由 [讲透数值线代](../../讲透数值线代/) 承担（Trefethen & Bau）
 - 前沿：SciML（[讲透应用数学](../../讲透应用数学/) 01章）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT18.330 : Introduction to numerical analysis → [bridge/数学进阶](../../../code领域/01-学习路线/csdiy/bridge/数学进阶.md)
+<!-- /csdiy-bridge -->
+
 ## 关系
 
 - 互补 [讲透数值线代](../../讲透数值线代/)（它=线代计算面，本支=方程计算面）

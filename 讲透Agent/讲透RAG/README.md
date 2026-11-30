@@ -79,3 +79,7 @@ for f in experiments/0*.py; do echo "=== $f ==="; python3 -u "$f"; done
 ## 🔗 与其他宇宙的连接
 
 - **[`讲透记忆/`](../讲透记忆)**：检索是最简单的记忆原语——长期/情景/语义记忆的完整谱系见记忆宇宙
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU11-667: Large Language Models: Methods and Applications → [bridge/深度生成模型](../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->

@@ -57,3 +57,7 @@
 🔗 理论锚点：Amdahl/Roofline 的形式化边界 ↔ [`讲透复杂系统`](../讲透复杂系统)（约束与瓶颈的普适数学）；能耗批判 ↔ 复杂系统四视角之热力学视角
 
 > 🔗 **源码深读专区（2026-09-03 补）**：本系列讲物理层定律，源码级延伸见 `../讲透PyTorch源码/`（DeepWiki 80 页+KG 4730 节点）与 `../讲透vLLM/`（64 页+11615 节点）；统一组织轴=四层编译管线（Python→算子图→算子→硬件指令），总索引 `/data/usershare/ai/hpc-agent/docs/FOUR-LAYER-PIPELINE.md`。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：智能计算系统 → [bridge/机器学习系统](../code领域/01-学习路线/csdiy/bridge/机器学习系统.md)
+<!-- /csdiy-bridge -->

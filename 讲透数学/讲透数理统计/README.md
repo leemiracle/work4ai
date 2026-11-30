@@ -74,3 +74,7 @@
 - 建族日 2026-09-06(GB/T 13745 全景 lane,spec D1-D9);十二支=GB/T 11067 三级逐条落子,无遗漏
 - 就地成员零迁移(统计学习理论挂链不改写);迁移待办见全景表 §四
 - 各支 README 篇目表 = 各自宪法;本 README = 家族导航宪法;内容按五问模板逐支生产(状态列📝)
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：UCB Data100: Principles and Techniques of Data Science → [bridge/数据科学](../../code领域/01-学习路线/csdiy/bridge/数据科学.md)
+<!-- /csdiy-bridge -->

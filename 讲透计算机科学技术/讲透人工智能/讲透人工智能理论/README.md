@@ -32,6 +32,10 @@
 - Russell & Norvig《AIMA》第 3-6 章（搜索）与 17-21 章（规划）
 - Sutton & Barto《Reinforcement Learning》（学习理论侧；正主[讲透MRL](../../../讲透MRL/)）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS188: Introduction to Artificial Intelligence · CS50’s Introduction to AI with Python · CS189: Introduction to Machine Learning · CS229: Machine Learning · Coursera: Machine Learning → [bridge/人工智能](../../../code领域/01-学习路线/csdiy/bridge/人工智能.md) · [bridge/机器学习](../../../code领域/01-学习路线/csdiy/bridge/机器学习.md)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法
 
 | # | 章 | 状态 |

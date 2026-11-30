@@ -60,3 +60,7 @@
 - 本 README=家族宪法；七支 README=支宪法（占位种子，内容逐支后批）
 - 与挂靠系列分工：本家族讲"AI 学科的结构与历史"，工程细节正主在 AI 系列群——本家族卡是**地图**，不是领土
 - 2026-09-07 创刊（六学科 GB13745 扩展波1）
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS188: Introduction to Artificial Intelligence · CS50’s Introduction to AI with Python → [bridge/人工智能](../../code领域/01-学习路线/csdiy/bridge/人工智能.md)
+<!-- /csdiy-bridge -->

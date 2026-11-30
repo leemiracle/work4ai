@@ -91,3 +91,7 @@ updated: 2026-08-15
 
 ---
 📌 **下一步**：`advanced/02`（JEPA vs diffusion 的数学对比）和 `04-不足`（model exploitation）是核心。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：深度生成模型学习路线 → [bridge/深度生成模型](../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->

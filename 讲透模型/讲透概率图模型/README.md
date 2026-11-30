@@ -88,3 +88,7 @@ updated: 2026-08-15
 ## 更新日志
 
 - **2026-08-15**：基础层补齐 04-精确推断/05-MCMC/06-HMM，advanced 层建成 A00-A03；README 篇目对齐实际编号（原 03/04 顺序声明与文件不符），补 frontmatter，收编枢纽笔记。全系列 11 篇 ✅
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU 10-708: Probabilistic Graphical Models · STA 4273 Winter 2021: Minimizing Expectations · Columbia STAT 8201: Deep Generative Models → [bridge/机器学习进阶](../../code领域/01-学习路线/csdiy/bridge/机器学习进阶.md)
+<!-- /csdiy-bridge -->

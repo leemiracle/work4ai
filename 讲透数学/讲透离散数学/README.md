@@ -73,3 +73,7 @@
 - 2026-09-06 建族(GB13745 全景 lane):三章+实验+SKILL+三支宪法同批产出
 - 就地成员零迁移零改写(D5);迁移待办见 [../GB-T13745全景.md](../GB-T13745全景.md) §四
 - 各支 README 篇目表=各自宪法;本 README=家族导航宪法
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT 6.042J: Mathematics for Computer Science · UCB CS70 : discrete Math and probability theory → [bridge/数学进阶](../../code领域/01-学习路线/csdiy/bridge/数学进阶.md)
+<!-- /csdiy-bridge -->

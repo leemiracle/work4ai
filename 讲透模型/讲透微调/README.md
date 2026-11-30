@@ -75,3 +75,7 @@ for f in experiments/0*.py experiments/1*.py; do echo "=== $f ==="; python3 -u "
 ## 🔗 与其他宇宙的连接
 
 - **[`讲透优化理论/`](../讲透优化理论)**：每一行微调代码背后是一条优化定理——拉格朗日对偶见优化宇宙
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU11-667: Large Language Models: Methods and Applications → [bridge/深度生成模型](../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->

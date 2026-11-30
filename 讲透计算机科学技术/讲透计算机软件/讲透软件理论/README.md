@@ -35,6 +35,10 @@ Milner 1970s-80s 把并发也形式化（CCS/π 演算）。
 - Pierce《Types and Programming Languages》（类型论标准教程）
 - Winskel《The Formal Semantics of Programming Languages》（三派语义）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：Cambridge: Semantics of Programming Languages · CS242 Programming Languages · NJU 软件分析 · 北京大学 软件分析技术 → [bridge/编程语言设计与分析](../../../code领域/01-学习路线/csdiy/bridge/编程语言设计与分析.md)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法（待产记账）
 
 | # | 章 | 状态 |

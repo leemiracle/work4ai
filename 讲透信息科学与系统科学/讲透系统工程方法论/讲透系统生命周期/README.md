@@ -28,6 +28,10 @@ Royce 1970 论文被误读成"瀑布"(他本人画的是带反馈的迭代图)�
 - 高德拉特《关键链》(1997, 项目管理小说体)
 - Forsgren/Ace/Humble《Accelerate》(2018, DevOps 的实证科学)
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：UCB CS169: software engineering → [bridge/软件工程](../../../code领域/01-学习路线/csdiy/bridge/软件工程.md)
+<!-- /csdiy-bridge -->
+
 ## 五问章目表
 
 | # | 章 | 状态 |

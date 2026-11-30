@@ -44,6 +44,10 @@ FLP 不可能定理:**异步系统里,哪怕只允许一台机器宕机,
 - Tanenbaum & van Steen《分布式系统》
 - Lamport 论文集(TLA+ 的现场:[讲透/讲透形式化验证](../../../讲透形式化验证/))
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT 6.5840 (原 6.824): Distributed System → [bridge/并行与分布式系统](../../../code领域/01-学习路线/csdiy/bridge/并行与分布式系统.md)
+<!-- /csdiy-bridge -->
+
 ## 章目宪法(五问→五章,待产记账)
 
 | # | 章 | 内容 | 状态 |

@@ -84,3 +84,7 @@
 - 建族日 2026-09-06(GB13745 全景 lane,fork 产出)
 - 就地成员**零迁移零改写**(多会话协议 D5);物理建族迁移记入全景表待办
 - 各支 README 篇目表=各自宪法;本 README=家族导航宪法
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT18.330 : Introduction to numerical analysis → [bridge/数学进阶](../../code领域/01-学习路线/csdiy/bridge/数学进阶.md)
+<!-- /csdiy-bridge -->

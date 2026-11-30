@@ -63,3 +63,7 @@
 ---
 
 *系列谱系：2026-09-06 由 complexityzoo.net 全量中文化创刊（设计文档：[specs/2026-09-06-讲透计算复杂度-design](../../docs/superpowers/specs/2026-09-06-讲透计算复杂度-design.md)；计划：[plans/2026-09-06-讲透计算复杂度](../../docs/superpowers/plans/2026-09-06-讲透计算复杂度.md)）。*
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS170: Efficient Algorithms and Intractable Problems → [bridge/数据结构与算法](../../code领域/01-学习路线/csdiy/bridge/数据结构与算法.md)
+<!-- /csdiy-bridge -->

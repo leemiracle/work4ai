@@ -31,6 +31,10 @@
 - Anderson《An Introduction to Multivariate Statistical Analysis》(经典中的经典)
 - Izenman《Modern Multivariate Statistical Techniques》(现代视野)
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：UCB Data100: Principles and Techniques of Data Science → [bridge/数据科学](../../../code领域/01-学习路线/csdiy/bridge/数据科学.md)
+<!-- /csdiy-bridge -->
+
 ## 章目宪法(五问 → 五章,待产记账)
 
 | # | 章 | 主题 | 状态 |

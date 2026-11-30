@@ -74,3 +74,6 @@ python3 08_kv_notes.py              # 复用等价性/块拼接/字段编辑（�
 - **[`讲透Agent/讲透上下文缓存/`](../../讲透Agent/讲透上下文缓存/README.md)**：08 章的 Agent/产品侧镜像——同一范式的缓存经济学（厂商计价/命中率/TTL），08 站模型/机制视角，它站工程/经济视角
 - **[`讲透Agent/04-记忆机制`](../../讲透Agent/04-记忆机制.md)**：08 章第五动词"归档"的对照面——KV 记忆（存笔记本身）vs 向量库记忆（存原文重新阅读）的策略分野
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU 11-868: Large Language Model Systems · CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition) → [bridge/深度生成模型](../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->
