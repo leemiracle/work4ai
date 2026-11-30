@@ -74,14 +74,13 @@ def test_api_get_offline_403_classification(monkeypatch):
 
 
 SAMPLE_FM = """---
-name: python
-display_name: Python
-description: Python is a dynamically typed programming language.
+aliases: python3, python2, py
 created_by: Guido van Rossum
-released: 1991
-aliases:
-  - py3
-  - python3
+display_name: Python
+related: language, ruby
+released: February 20, 1991
+short_description: Python is a dynamically typed programming language.
+topic: python
 ---
 Here are 1,234 public repositories matching this topic...
 """
@@ -91,7 +90,10 @@ def test_parse_index_md_frontmatter():
     rec = fetch_explore.parse_index_md(SAMPLE_FM)
     assert rec == {"name": "python", "display_name": "Python",
                    "description": "Python is a dynamically typed programming language.",
-                   "aliases": ["py3", "python3"], "released": "1991"}
+                   "aliases": ["python3", "python2", "py"], "released": "February 20, 1991", "related": ["language", "ruby"]}
+    legacy = "---\nname: py-legacy\ndescription: Old-style\naliases:\n  - a\n  - b\n---\nbody"
+    rec2 = fetch_explore.parse_index_md(legacy)
+    assert rec2["name"] == "py-legacy" and rec2["description"] == "Old-style" and rec2["aliases"] == ["a", "b"] and rec2["related"] == []
 
 
 def test_collect_reads_every_topic_dir(tmp_path):
@@ -103,6 +105,11 @@ def test_collect_reads_every_topic_dir(tmp_path):
     got = fetch_explore.collect(d)
     assert [g["dir"] for g in got] == ["a-topic", "b-topic"]        # 排序稳定
     assert all(g["name"] == "python" for g in got)
+    # frontmatter 缺 topic/name → name 回落目录 slug（R7）
+    d2 = tmp_path / "topics2"
+    (d2 / "orphan").mkdir(parents=True)
+    (d2 / "orphan" / "index.md").write_text("---\ndisplay_name: X\n---\nbody", encoding="utf-8")
+    assert fetch_explore.collect(d2)[0]["name"] == "orphan"
 
 
 if __name__ == "__main__":
