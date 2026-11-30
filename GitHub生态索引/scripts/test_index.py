@@ -481,7 +481,16 @@ def test_readme_block_has_triple_check_and_status_counts():
     blk = render_docs.readme_block(S_MINI)
     assert blk.startswith("<!-- STATS:START -->\n") and blk.endswith("<!-- STATS:END -->")
     assert "三重校验" in blk and "A 声称 100 = B 抓取 100" in blk
-    assert "对接 1 ✅ / 0 🟡 / 1 ❌" in blk                                    # Counter 计数：agent ✅ / other ❌
+    assert "对接 1 ✅ / 0 🟡 / 0 ❌（不含 other 兜底）" in blk                    # Counter 计数：agent ✅；S_MINI 唯一 ❌ 是 other → 不计
+
+
+def test_ordered_tracks_puts_other_last_and_readme_gap_count_excludes_other():
+    assert render_docs.ordered_tracks({"track_order": ["other", "agent"], "tracks": {}}) == ["agent", "other"]
+    assert render_docs.ordered_tracks({"track_order": ["b", "a"], "tracks": {}}) == ["b", "a"]       # 无 other → 原序
+    assert "0 ❌（不含 other 兜底）" in render_docs.readme_block(S_MINI)                            # other 的 ❌ 不进 README 计数
+    S_O = {**S_MINI, "track_order": ["other", "agent"]}                                           # 数据里 other 排前也要置末
+    assert render_docs.render_01(S_O).index("`agent`") < render_docs.render_01(S_O).index("`other`")
+    assert render_docs.render_03(S_O).index("`agent`") < render_docs.render_03(S_O).index("`other`")
 
 
 def test_query_find_track_by_id_or_name():
