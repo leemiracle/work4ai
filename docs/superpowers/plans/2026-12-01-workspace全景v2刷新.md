@@ -530,7 +530,7 @@ EOF
 
 **Interfaces:**
 - Consumes: `outline.yaml`（此刻仍是 v1，20 items）、`results/*.json`（20 张 v1 卡）
-- Produces: `validate(outline: dict, results: Path, strict: bool, v1_compat: bool) -> list[str]`；CLI `python validate_cards.py [--strict] [--v1-compat]`，exit 0/1
+- Produces: `validate(outline: dict, results: Path, strict: bool, v1_compat: bool, only: set[str] | None = None) -> list[str]`；CLI `python validate_cards.py [--strict] [--v1-compat] [--only a,b,c]`，exit 0/1
 
 - [ ] **Step 1: 写失败测试**
 
@@ -594,6 +594,11 @@ def test_strict_reports_missing(env):
                for e in vc.validate(outline, res, strict=True, v1_compat=False))
 
 
+def test_only_scope(env):
+    outline, res = env
+    assert vc.validate(outline, res, strict=False, v1_compat=False, only={"x", "t"}) == []
+
+
 def test_v1_compat_ignores_new_fields(env):
     outline, res = env
     card = json.loads((res / "x.json").read_text(encoding="utf-8"))
@@ -626,6 +631,7 @@ Expected: FAIL — 脚本不存在
   python validate_cards.py              # 非严格：只校验已存在的 JSON + tombstone/appendix 规则 + 孤儿
   python validate_cards.py --strict     # 严格：另要求每个 full 条目有 JSON
   python validate_cards.py --v1-compat  # 回归：v1 语义（全部视为 full，不要求 status/depth_tier）
+  python validate_cards.py --only a,b,c # 批内门：只校验指定条目，跳过孤儿检查
 """
 from __future__ import annotations
 import argparse, json, sys
@@ -677,7 +683,8 @@ def check_tombstone(card: dict, name: str) -> list[str]:
     return errs
 
 
-def validate(outline: dict, results: Path, strict: bool, v1_compat: bool) -> list[str]:
+def validate(outline: dict, results: Path, strict: bool, v1_compat: bool,
+              only: set[str] | None = None) -> list[str]:
     errs: list[str] = []
     items = outline.get("items", [])
     names = [i["name"] for i in items]
@@ -685,6 +692,8 @@ def validate(outline: dict, results: Path, strict: bool, v1_compat: bool) -> lis
         errs.append("outline 存在重名条目")
     for it in items:
         name = it["name"]
+        if only is not None and name not in only:
+            continue
         p = results / f"{name}.json"
         depth = "full" if v1_compat else it.get("depth_tier", "full")
         if depth == "appendix":
@@ -704,9 +713,10 @@ def validate(outline: dict, results: Path, strict: bool, v1_compat: bool) -> lis
             errs += check_tombstone(card, name)
         else:
             errs += check_full(card, name, v2=not v1_compat)
-    for p in results.glob("*.json"):
-        if p.stem not in names:
-            errs.append(f"孤儿 JSON：{p.name} 不在 outline")
+    if only is None:
+        for p in results.glob("*.json"):
+            if p.stem not in names:
+                errs.append(f"孤儿 JSON：{p.name} 不在 outline")
     return errs
 
 
@@ -716,9 +726,11 @@ def main() -> int:
     ap.add_argument("--results", type=Path, default=RESEARCH / "results")
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--v1-compat", action="store_true")
+    ap.add_argument("--only", default="", help="逗号分隔，只校验这些条目（批内门）；跳过孤儿检查")
     a = ap.parse_args()
     outline = yaml.safe_load(a.outline.read_text(encoding="utf-8"))
-    errs = validate(outline, a.results, a.strict, a.v1_compat)
+    only = set(filter(None, a.only.split(","))) or None
+    errs = validate(outline, a.results, a.strict, a.v1_compat, only)
     if errs:
         print(f"FAIL {len(errs)} 项：")
         print("\n".join(f"  - {e}" for e in errs))
@@ -735,7 +747,7 @@ if __name__ == "__main__":
 - [ ] **Step 4: 跑测试确认通过**
 
 Run: `python -m pytest .research/workspace-repos/tests/test_validate_cards.py -q`
-Expected: `3 passed`
+Expected: `4 passed`
 
 - [ ] **Step 5: v1 回归 dry-run（验证器本身正确的证据）**
 
@@ -946,9 +958,9 @@ Expected: `2 passed`
 - [ ] **Step 6: 生成 outline v2 并校验**
 
 Run: `python .research/workspace-repos/build_outline.py && python .research/workspace-repos/validate_cards.py`
-Expected：第一行 `wrote ...outline.yaml: items=78 batches=N (T1:11, D1:4, D2:4, D3:4, D4:1, F1:4, ...)`；第二行 **预期 FAIL**，清单恰为 7 条——`{neo-os, world-ai4sci-math, math-expert-pro, social-laws, economy, Machine-Learning-Interviews, csdiy}: depth_tier 应为 tombstone`（或"墓碑 status 非法"），**不得出现其他条目**。这是 v1 旧卡在 v2 口径下的正确红灯，Task 5 熄灭它。
+Expected：第一行 `wrote ...outline.yaml: items=78 batches=N (T1:11, D1:4, D2:4, D3:4, D4:1, F1:4, ...)`；第二行 **预期 FAIL**，且清单**只含两类**：① 7 张 v1 旧墓碑卡 `{neo-os, world-ai4sci-math, math-expert-pro, social-laws, economy, Machine-Learning-Interviews, csdiy}` 报 `depth_tier 应为 tombstone` / `墓碑 status 非法` / `墓碑卡不得含 [...]`（Task 5 熄灭）；② 13 张 refresh 卡各 3 行 `基本信息 缺 status` / `基本信息 缺 depth_tier` / `depth_tier 应为 full`，共 39 行（Task 6 熄灭）。两类之外**不得有任何条目**。
 
-若 FAIL 清单含 13 个 refresh 条目或任何 `孤儿 JSON`：outline 生成有误，回 Step 3。
+若出现 `孤儿 JSON`、或 46 个新 full 条目以外的名字报错：outline 生成有误，回 Step 3。（46 个新 full 条目缺卡在非严格模式下不报。）
 
 - [ ] **Step 7: 提交**
 
@@ -1134,7 +1146,7 @@ if __name__ == "__main__":
 - [ ] **Step 5: 跑测试确认通过 + 渲染冒烟**
 
 Run: `python -m pytest .research/workspace-repos/tests/ -q && python .research/workspace-repos/render_prompt.py tombstone neo-os | head -12`
-Expected: 全部测试通过（累计 5+3+2+2=12）；冒烟输出前 12 行无 `{…}` 占位符残留，`name：neo-os` 已替换
+Expected: 全部测试通过（累计 5+4+2+2=13）；冒烟输出前 12 行无 `{…}` 占位符残留，`name：neo-os` 已替换
 
 - [ ] **Step 6: 派发墓碑批 T1（11 个并行 Agent，主会话内联）**
 
@@ -1149,7 +1161,7 @@ Expected：11 行 DONE。
 - [ ] **Step 7: 验证（熄灭 Task 4 的 7 张红灯）**
 
 Run: `python .research/workspace-repos/validate_cards.py`
-Expected: `OK outline 78 条目，results 校验通过（strict=False, v1_compat=False）`，exit 0。清单里**不得再有** 7 张 v1 旧墓碑卡。
+Expected: **FAIL 39 项**，且 39 行**全部**属于 13 个 refresh 名（`agi-venture, ai-atlas, ai-os-dd, ai-lab-landscape, essence, gongwen-mastery, growth-hub, master-equivalent, CNTK, Foundations-of-LLMs, cracking-the-data-science-interview, earthly, mips-sim`），每名恰 3 行 `缺 status / 缺 depth_tier / depth_tier 应为 full`。**不得再有** 7 张墓碑名的任何报错（已熄灭）。批内门复核：`python .research/workspace-repos/validate_cards.py --only neo-os,csdiy,math-expert-pro,trending-repos` exit 0。
 
 对 FAIL/缺失的条目：用同一提示词重派一次，并在提示词末尾附上验证器的具体报错行；再失败则留空，记入本计划末尾「待补清单」。
 
@@ -1191,7 +1203,7 @@ Expected: `D1 [4 个]` `D2 [4 个]` `D3 [4 个]` `D4 [1 个]`，合计 13 名
 
 批次完成判定（三条都要满足）：
 1. 每个 `results/<name>.json` 的 mtime 晚于派发时刻（`ls -l --time-style=+%H:%M:%S .research/workspace-repos/results/<name>.json`）
-2. `python .research/workspace-repos/validate_cards.py` exit 0
+2. `python .research/workspace-repos/validate_cards.py --only <批内逗号分隔名>` exit 0（批内门；其余尚未刷新的 refresh 卡仍是 v1 格式，全量非严格门要等 D4 后才绿）
 3. 抽一张卡核对：`python -c "import json;c=json.load(open('.research/workspace-repos/results/<name>.json',encoding='utf-8'));print(c['基本信息']['status'],c['基本信息']['depth_tier'],len(c['证据锚点']['key_files']))"` 输出 `冻结 full N` 且 N ≥ v1 的条目数
 
 提交：
@@ -1243,7 +1255,7 @@ Agent 提示词：
 
 批次完成判定：
 1. 批内每个 `results/<name>.json` 存在
-2. `python .research/workspace-repos/validate_cards.py` exit 0（非严格：只查已存在的卡）
+2. `python .research/workspace-repos/validate_cards.py --only <批内逗号分隔名>` exit 0（批内门，只查批内卡）
 3. 抽一张：`python -c "import json;c=json.load(open('.research/workspace-repos/results/<name>.json',encoding='utf-8'));b=c['基本信息'];print(b['tier'],b['kind'],b['status'],len(c['证据锚点']['key_files']),len(c['uncertain']))"` 输出 5 个值且 key_files ≥ 1
 
 提交：
@@ -1444,7 +1456,7 @@ if __name__ == "__main__":
 - [ ] **Step 5: 跑测试确认通过**
 
 Run: `python -m pytest .research/workspace-repos/tests/ -q`
-Expected: 全部通过（累计 5+3+2+2+2=14）
+Expected: 全部通过（累计 5+4+2+2+2=15）
 
 - [ ] **Step 6: 手工改全景（用 Edit 逐节替换；§6 一字不动）**
 
@@ -1656,7 +1668,7 @@ Expected: grep 列出引用行；linkcheck 对三文件 0 死链 exit 0。若根
 - [ ] **Step 2: 终验三门**
 
 Run: `python .research/workspace-repos/build_inventory.py --check && python .research/workspace-repos/validate_cards.py --strict && python -m pytest .research/workspace-repos/tests/ -q`
-Expected: `OK 78 行…` / `OK outline 78 条目…` / `14 passed`，三者 exit 0
+Expected: `OK 78 行…` / `OK outline 78 条目…` / `15 passed`，三者 exit 0
 
 - [ ] **Step 3: 勾选与待补**
 
