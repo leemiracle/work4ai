@@ -9,6 +9,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gh_common  # noqa: E402
 import fetch_explore  # noqa: E402
+import fetch_awesome  # noqa: E402
 
 
 def test_seeds_yaml_shape():
@@ -120,6 +121,85 @@ def test_parse_index_md_edge_cases():
     num = "---\ntopic: 2023\nreleased: 2014\nshort_description: d\n---\n"
     rec = fetch_explore.parse_index_md(num)
     assert rec["name"] == "2023" and isinstance(rec["name"], str) and rec["released"] == "2014"
+
+
+def test_star_buckets_disjoint_and_cover():
+    b = fetch_awesome.STAR_BUCKETS
+    assert len(b) == 13 and b[0] == (10000, None) and b[-1] == (0, 0)
+    for (lo1, hi1), (lo2, hi2) in zip(b, b[1:]):          # 下一桶的上界必须严格小于本桶下界 → 无重叠无缝隙
+        assert lo1 == (hi2 + 1 if hi2 is not None else lo2)
+
+
+def test_slice_query_syntax():
+    S = fetch_awesome.Slice
+    assert S("awesome", None, None, None, None).query() == "topic:awesome"
+    assert S("awesome", 10000, None, None, None).query() == "topic:awesome stars:>=10000"
+    assert S("awesome", 500, 999, None, None).query() == "topic:awesome stars:500..999"
+    assert S("awesome", 0, 0, None, None).query() == "topic:awesome stars:0"
+    s = S("awesome", 0, 0, dt.date(2015, 1, 1), dt.date(2015, 12, 31))
+    assert s.query() == "topic:awesome stars:0 created:2015-01-01..2015-12-31"
+    assert s.key == "awesome|0-0|2015-01-01-2015-12-31"
+
+
+def test_next_split_sequence():
+    S = fetch_awesome.Slice
+    root = S("awesome", None, None, None, None)
+    subs = fetch_awesome.next_split(root)
+    assert len(subs) == 13 and all(s.lo is not None for s in subs)       # 无 star 界 → 13 个 star 桶
+    subs = fetch_awesome.next_split(S("awesome", 0, 0, None, None))
+    assert len(subs) == 2 and subs[0].d1 == fetch_awesome.DATE_MIN and subs[1].d2 == dt.date.today()   # 桶内 → 日期二分（d2 物化为 today）
+    assert fetch_awesome.next_split(S("awesome", 0, 0, dt.date(2015, 1, 1), dt.date(2015, 1, 1))) is None  # 单日不可再切
+
+
+def test_split_by_dates_no_gap_no_overlap():
+    s = fetch_awesome.Slice("x", 0, 0, dt.date(2020, 1, 1), dt.date(2020, 12, 31))
+    a, b = fetch_awesome.split_by_dates(s)
+    assert a.d1 == s.d1 and b.d2 == s.d2 and a.d2 + dt.timedelta(days=1) == b.d1
+
+
+def test_merge_unions_sources_and_ranks():
+    a = fetch_awesome.to_record({"id": 1, "full_name": "o/r", "stargazers_count": 10, "topics": ["awesome"]}, "awesome", "list")
+    b = fetch_awesome.to_record({"id": 1, "full_name": "o/r", "stargazers_count": 10, "topics": ["agent"]}, "agent", "subject", rank=3)
+    fetch_awesome.merge(a, b)
+    assert sorted(a["source_topics"]) == ["agent", "awesome"]
+    assert sorted(a["seed_kind"]) == ["list", "subject"]
+    assert a["subject_ranks"] == {"agent": 3}
+
+
+def test_check_gates_three_doors():
+    ok = {"A_declared": 50000, "B_harvested": 50010, "C_unique": 40000, "drift_ratio": 0.0002, "incomplete": []}
+    assert fetch_awesome.check_gates(ok, 40000) == (True, [])
+    bad = dict(ok, incomplete=["awesome|0-0|2020-01-01-2020-01-01"], drift_ratio=0.02)
+    good, reasons = fetch_awesome.check_gates(bad, 39999)
+    assert not good and any("门1" in r for r in reasons) and any("门2" in r for r in reasons) and any("门3" in r for r in reasons)
+
+
+def test_build_outputs_incomplete_only_flags_ge_1pct(tmp_path, monkeypatch):
+    import json as _json
+    monkeypatch.setattr(fetch_awesome, "DATA", tmp_path)
+    monkeypatch.setattr(fetch_awesome, "SHARDS", tmp_path / "shards")
+    monkeypatch.setattr(gh_common, "DATA", tmp_path)          # write_repos/iter_repos 读的是 gh_common.DATA → 测试不得碰真实 repos.jsonl.gz
+    (tmp_path / "shards").mkdir()
+    led = {"declared": {"awesome": 1000}, "completed": {}}
+    rows = [{"id": i, "full_name": f"o/r{i}", "stargazers_count": 1, "topics": []} for i in range(1000)]
+    for key, n in (("awesome|100-199|*", 1000), ("awesome|200-499|*", 995), ("awesome|500-999|*", 980)):   # 0% / 0.5% / 2% drift
+        _json.dump({"slice": key, "seed": "awesome", "kind": "list", "total": n, "items": rows[:n]}, open(fetch_awesome.shard_path(key), "w", encoding="utf-8"))
+        led["completed"][key] = {"rows": n, "total": 1000}
+    monkeypatch.setattr(fetch_awesome, "load_ledger", lambda: led)
+    rc = fetch_awesome.build_outputs({"list_seeds": ["awesome"], "subject_seeds": []}, 0)
+    m = _json.load(open(tmp_path / "fetch_manifest.json", encoding="utf-8"))
+    assert m["incomplete"] == ["awesome|500-999|*"] and rc == 1        # 只有 ≥1% 的切片进 incomplete；A≠B 也触发门 2
+
+
+def test_shard_path_windows_safe_and_bijective(tmp_path, monkeypatch):
+    """切片 key 含 `|`/`*`（Windows 保留字符）→ 文件名必须百分号编码：无保留字符、可逆、不同 key 不碰撞。"""
+    import urllib.parse
+    monkeypatch.setattr(fetch_awesome, "SHARDS", tmp_path)
+    keys = ["awesome|*-*|*-*", "awesome|100-199|*-*", "awesome|0-0|2015-01-01-2015-12-31", "agent|subject|top150"]
+    names = [fetch_awesome.shard_path(k).name for k in keys]
+    assert all(n.endswith(".json") and not set(n) & set('<>:"/\\|?*') for n in names)   # Windows 文件名保留字符全排除
+    assert [urllib.parse.unquote(n[:-5]) for n in names] == keys                        # 双射：可逆
+    assert len(set(names)) == len(keys) and fetch_awesome.shard_path(keys[0]).parent == tmp_path
 
 
 if __name__ == "__main__":
