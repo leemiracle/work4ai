@@ -228,12 +228,36 @@ def test_harvest_slice_oversized_is_probe_only(monkeypatch):
 def test_tracks_yaml_invariants():
     rules = classify.load_rules()
     assert set(rules.priority) == set(rules.tracks), "priority 与 tracks 必须一一对应"
+    assert len(rules.priority) == len(rules.tracks) == len({t["id"] for t in rules.tracks.values()}), "priority/id 不得重复"
     assert rules.default == "other" and rules.default in rules.tracks
+    assert set(rules.overrides.values()) <= set(rules.tracks), "overrides 只能指向已有赛道"
     seeds = gh_common.load_yaml(gh_common.BASE / "seeds.yaml")
     banned = set(seeds["list_seeds"]) | {"awesome-list"}
     offenders = {t["id"]: sorted(banned & set(t.get("topics") or [])) for t in rules.tracks.values()}
     offenders = {k: v for k, v in offenders.items() if v}
     assert not offenders, f"这些赛道的 topics 含种子标签（会吸走全部清单）: {offenders}"
+
+
+def test_resolve_keyword_hijacks_fixed():
+    """R11：劫持词收紧回归——design/profil/kernel/autonomous/network/maps/unity/electron/react 等不再误吸；覆盖缺口词能命中。"""
+    rules = classify.load_rules()
+    cases = {
+        "x/awesome-design-patterns": ("design patterns for humans", "other"),
+        "x/profile-readme": ("GitHub Profile README", "other"),
+        "x/awesome-bash": ("bash shell scripting", "productivity-tools"),
+        "x/awesome-go": ("A curated list of awesome Go frameworks, libraries and software", "lang-go"),
+        "x/neural-net": ("neural network resources", "ml"),
+        "x/linux-kernel": ("Linux kernel internals", "systems-arch"),
+        "x/self-driving": ("autonomous driving", "robotics-embedded"),
+        "x/awesome-electron": ("electron apps", "desktop"),
+        "x/electron-microscopy": ("electron microscopy image processing", "cv"),
+        "x/react-native-ui": ("react native components", "mobile"),
+        "x/awesome-unity": ("unity assets", "game-dev"),
+        "x/eval-harness": ("model evaluation benchmark", "mlops-infra"),
+    }
+    for fn, (desc, want) in cases.items():
+        got = classify.resolve_track({"full_name": fn, "topics": [], "description": desc}, rules)
+        assert got == want, f"{fn}: {desc!r} → {got}, want {want}"
 
 
 def test_resolve_priority_order():
