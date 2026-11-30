@@ -1,0 +1,91 @@
+# inventory-meta.yaml — 人维护的条目分类；build_inventory.py 读取
+# layer: A 自有AI/研究项目 | B 自有知识库 | C 外部参考库 | D 基建/工具/工作目录 | E 非资产
+# depth: full | tombstone | appendix；status 留空=按末次提交推导（≤30天活跃/否则冻结）
+# 墓碑须给 status(已收编/已删除/已迁移/去向不明) 与 fate（去向路径）
+# 2026-12-01 Task 2：18 个「待核」已逐个核实（ls 顶层+README+git remote），翻转与证据见各条 note；
+#   5 个「待查」墓碑经 find 取证回填，全部命中 work4ai 内落点改 已收编（见 ghosts-2026-12.tsv）。
+entries:
+  # ---- A · 自有 AI/研究项目 ----
+  AI基础设施研究:      {layer: A, depth: full}
+  AI编译器研究:        {layer: A, depth: full}
+  Paper2Agent:         {layer: A, depth: full}
+  ai:                  {layer: A, depth: full, note: 'git 仓无 README；SDD 工作区（DECISIONS D11-D14/PROGRESS，末次提交 2026-11-29）含自有项目 agentic-rl-platform（pyproject/tests）+aima 学习工作区+math-lib 项目；内嵌巨型外部书库克隆 math-lib 43万/math-series 4万/physics-series 3.1万文件（触发 20 万文件抽样）；D13/D14 派生 math/essence 独立仓；顶层杂有抓取临时文件(html/json)；名称泛但性质为自有研究工作区 → A 确认'}
+  ai-os:               {layer: A, depth: full, note: '含 11 子项目，单一条目，子项目进「顶层组织」表'}
+  model:               {layer: A, depth: full, note: 'RL 研究域'}
+  model-v2:            {layer: A, depth: full, note: 'RL 研究域'}
+  rl:                  {layer: A, depth: full, note: 'RL 研究域'}
+  rl-v2:               {layer: A, depth: full, note: 'RL 研究域，当前主战场；INDEX.md 为入口'}
+  sci-os:              {layer: A, depth: full, note: '四层本体(数理化生)知识图谱系统：vault Markdown+YAML 真值层+DuckDB 图索引+sci CLI 校验/重建+MCP server；git 末次 2026-10-28 → A 确认'}
+  ai-atlas:            {layer: A, depth: full, note: 'v1 卡 2026-08-15'}
+  ai-os-dd:            {layer: A, depth: full, note: 'v1 卡 2026-08-15'}
+  # ---- B · 自有知识库 ----
+  AI学习路线_深度版:    {layer: B, depth: full, note: 'spec 预判 A，按"学习路线=知识库"定 B'}
+  agent-guide:         {layer: B, depth: full, note: 'AI Agent 开发者指南（7 课+7 进阶，配套代码 GLM-5.2 实测）；非 git；体积几乎全为 .opencode 缓存（du 60M；TSV 实测 53.1M/3496 文件，v1 卡记 61M/3489），正文约 700K；教程+示范代码属知识库非系统项目 → A 改 B'}
+  analytics:           {layer: E, depth: appendix, note: '0 文件 0 条目空目录 → B 改 E'}
+  collaboration:       {layer: E, depth: appendix, note: '0 文件 0 条目空目录 → B 改 E'}
+  essence:             {layer: B, depth: full, note: 'v1 卡描述旧仓（436 文件，2026-09-10 已入 work4ai/code领域/08-世界本质/essence/）；现仓为 2026-10-25 新建（ai DECISIONS D14，末次提交 2026-11-17），METHOD.md 为直觉三件套真值源'}
+  exam:                {layer: B, depth: full}
+  gongwen-mastery:     {layer: B, depth: full, note: 'v1 卡；字数虚高 3-5 成'}
+  growth-hub:          {layer: B, depth: full, note: 'v1 卡；曾吞并 csdiy（今仅存 02-roadmaps/csdiy-paths 与 10-course-guides/csdiy-*.md 衍生路线图，原件已入 code领域/01-学习路线/csdiy/）'}
+  harness-meta:        {layer: B, depth: full, note: 'meta-rules.md R1-R64 唯一权威源'}
+  master-equivalent:   {layer: B, depth: full, note: 'v1 卡'}
+  math:                {layer: B, depth: full, note: '现仓为 2026-10-25 新建（ai DECISIONS D13，末次提交 2026-11-24）数学双轨工作区：math-analysis 深耕轨+pcm 地图轨+bibpipe/gtm；非被收编的旧 math（9,523 文件 2026-09-10 已入 work4ai/code领域/04-数学基础/math/）；无 Mathlib4（仅 pcm/lean）→ B 确认'}
+  network:             {layer: B, depth: full, note: 'git 仓 230+ 提交（末次 2026-11-14）；网络/Unix 系统知识体系：15 本经典书深度笔记+T1-T8 主题域+前沿精读+十年论文地图 143 篇；自产知识库 → D 改 B'}
+  sci:                 {layer: B, depth: full}
+  政治:                {layer: B, depth: full}
+  社科:                {layer: B, depth: full}
+  自然科学:            {layer: B, depth: full}
+  agi-venture:         {layer: B, depth: full, note: 'v1 卡；28 分钟单次生成后零迭代'}
+  ai-lab-landscape:    {layer: B, depth: full, note: 'v1 卡'}
+  # ---- C · 外部参考库 ----
+  CNTK:                {layer: C, depth: full, note: 'v1 卡；1.5G 大仓抽样；末次提交 2022-09-23'}
+  Foundations-of-LLMs: {layer: C, depth: full, note: 'v1 卡写"停 2025-01"但末次提交 2026-10-31，diff 必修'}
+  aima-experiments:    {layer: C, depth: full}
+  android-os:          {layer: C, depth: full, note: 'AOSP NNAPI/ML 模块，第三方代码'}
+  cracking-the-data-science-interview: {layer: C, depth: full, note: 'v1 卡'}
+  earthly:             {layer: C, depth: full, note: 'v1 卡'}
+  gluon-api:           {layer: C, depth: full}
+  kylinos:             {layer: C, depth: full, note: '114+ 项目，大仓抽样'}
+  mips-sim:            {layer: C, depth: full, note: 'v1 卡；约 2/3 未提交，核 git status'}
+  phytium:             {layer: C, depth: full}
+  qiubaiying.github.io: {layer: C, depth: full}
+  tvm-test:            {layer: C, depth: full, note: 'project-doc 标 broken（NumPy 2.0）'}
+  图形学:              {layer: C, depth: full}
+  # ---- D · 基建/工具/工作目录 ----
+  aiplugin-starkylin:  {layer: D, depth: full, note: '与 ai-os/aiplugin-starkylin 为两份不同版本（均非链接）：顶层 561 文件 com.kylinos 包+AICoreSDK/AICoreService+DESIGN-*.md 五份，ai-os 版 3018 文件 com.starkylin 包+AISDK/AIService/CVPlugin/MMRetrievalPlugin；diff -rq 大量差异 → 各自保留；git 远程 gitlab.kylincloud.org（工作项目，末次 2026-07-27）'}
+  compute-network:     {layer: D, depth: full}
+  hpc:                 {layer: D, depth: full}
+  jetbra:              {layer: D, depth: full, note: 'JetBrains 工具（ja-netfilter.jar+config-jetbrains/plugins-jetbrains/vmoptions/scripts），31 文件非 git 无 README；属环境工具非参考库 → C 改 D'}
+  k8s:                 {layer: D, depth: full}
+  script-tools:        {layer: D, depth: full, note: '自写 kexue-fm.py 科学空间数学文章抓取器（requests+bs4+reportlab）+其产物 Mathematics_Articles.md/pdf（外部博客文章汇编，2025-08-08）；3 文件非 git；脚本属工具、产物非自产笔记 → C 改 D'}
+  tools:               {layer: D, depth: full, note: 'Lean 4.33.1 独立版在此（仓库外）'}
+  诚泰--工程部:         {layer: D, depth: full, note: '工作目录：只记结构与规模，不读业务文档内容'}
+  # ---- E · 非资产（附录列名，零 agent）----
+  .mcp-data:           {layer: E, depth: appendix, note: '0 文件'}
+  .pytest_cache:       {layer: E, depth: appendix, note: 'pytest 缓存，4 文件'}
+  AGENTS.md:           {layer: E, depth: appendix, note: 'opencode 自动加载；2026-12-01 01:22 已由 agent-map 并行会话重写（真值源 work4ai/.research/agent-map/inventory-2026-12.tsv；旧 2026-06 版 49 项目/META-RULES 52 条已被其标为过期）'}
+  ProgramData:         {layer: E, depth: appendix, note: '0 字节 0 文件'}
+  android-battery:     {layer: E, depth: appendix, note: '0 文件 0 条目空壳（project-doc 所称属实）→ D 改 E'}
+  android-logs:        {layer: E, depth: appendix, note: '0 文件 0 条目空壳（project-doc 所称属实）→ D 改 E'}
+  android-performance: {layer: E, depth: appendix, note: '0 文件 0 条目空壳（project-doc 所称属实）→ D 改 E'}
+  android-screenshots: {layer: E, depth: appendix, note: '0 文件 0 条目空壳（project-doc 所称属实）→ D 改 E'}
+  cache:               {layer: E, depth: appendix, note: '0 文件 0 条目空目录（并非 pip/HF 缓存）→ D 改 E'}
+  codegen:             {layer: E, depth: appendix, note: '0 文件 0 条目空目录 → A 改 E'}
+  conda.html:          {layer: E, depth: appendix, note: '69.6MB 网页存档（2025-02-20）'}
+  custom-templates:    {layer: E, depth: appendix, note: '0 文件 0 条目空目录 → D 改 E'}
+  gpu:                 {layer: E, depth: appendix, note: '0 文件 0 条目空目录 → D 改 E'}
+  opencode-upgrade-2026-07-25.md: {layer: E, depth: appendix, note: '4.6KB 升级记录（2026-07-25）'}
+  project-doc.md:      {layer: E, depth: appendix, note: '2026-06-06 快照（49 项目口径），AGENTS.md 2026-12-01 重写版已标其过期仅作考古；全景 §7 建议降级为指针'}
+  storyshi.ab:         {layer: E, depth: appendix, note: '47 字节 Android 备份存根（v5，2025-12-22）'}
+  # ---- 墓碑（v1 已登记，顶层已消失）----
+  world-ai4sci-math:   {layer: A, depth: tombstone, status: 已收编, fate: 'code-projects/世界模型与AI4Sci调研/（选粹 29.8%，2026-09-09）'}
+  social-laws:         {layer: B, depth: tombstone, status: 已收编, fate: 'code-projects/社会规律计算实验室/（选粹，2026-09-09）'}
+  political-studies:   {layer: B, depth: tombstone, status: 已收编, fate: 'code-projects/政治学研修/（全量，2026-09-09）'}
+  体系结构:            {layer: C, depth: tombstone, status: 已收编, fate: 'code-projects/体系结构实验室/（双库选收，2026-09-09）'}
+  tech-insight:        {layer: A, depth: tombstone, status: 已收编, fate: 'code-projects/tech-insight/（全量，2026-09-09）'}
+  trending-repos:      {layer: C, depth: tombstone, status: 已收编, fate: 'code-projects/GitHub热门仓分析/（蒸馏，2026-09-09）'}
+  neo-os:              {layer: A, depth: tombstone, status: 已收编, fate: 'code领域/07-软件可解释性/neo-os/（87→87 对账全平，2026-09-10 删源；main 侧 b77bb377a）'}
+  math-expert-pro:     {layer: A, depth: tombstone, status: 已收编, fate: 'code领域/04-数学基础/math-expert-pro/（2803→2803 对账全平，2026-09-10 删源；main 侧 b77bb377a）'}
+  economy:             {layer: B, depth: tombstone, status: 已收编, fate: 'code领域/09-投资与经济/economy/（3→2，.opencode 缓存豁免，2026-09-10 删源；main 侧 b77bb377a）'}
+  Machine-Learning-Interviews: {layer: C, depth: tombstone, status: 已收编, fate: 'code领域/05-系统与ML工程/Machine-Learning-Interviews/（51→51 对账全平，2026-09-10 删源；main 侧 b77bb377a）'}
+  csdiy:               {layer: C, depth: tombstone, status: 已收编, fate: 'code领域/01-学习路线/csdiy/（自有+索引卡 885；github-repos 21G/books PDF 用户豁免，2026-09-10 删源；main 侧 b77bb377a）'}
