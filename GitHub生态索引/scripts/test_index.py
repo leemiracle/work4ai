@@ -291,6 +291,37 @@ def test_resolve_keyword_hijacks_fixed():
         assert got == want, f"{fn}: {desc!r} → {got}, want {want}"
 
 
+def test_tuning_round2_no_generic_hijacks():
+    """R19：调优二轮——调优引入的泛标签（best-practices/stack/enterprise/foss/json/markdown…）已移除，不再吸走无关仓库；
+    mlops 的 ml 已锚定（yaml/xml benchmarks 不再误入）。四条用例文本去掉了 ruling 原文里会触发其他赛道合法关键词的词（css/frontend/android/html），期望值不变。"""
+    rules = classify.load_rules()
+    cases = {
+        "x/awesome-best-practices": ("protips and best practices", "other"),
+        "x/compose-examples": ("compose examples", "other"),
+        "x/case-studies": ("case studies for enterprise", "other"),
+        "x/oh-my-foss": ("foss apps", "other"),
+        "x/papers-we-love": ("papers from computer science conferences", "books-docs"),
+        "x/awesome-benchmarks": ("yaml and xml benchmarks", "other"),
+    }
+    for fn, (desc, want) in cases.items():
+        got = classify.resolve_track({"full_name": fn, "topics": [], "description": desc}, rules)
+        assert got == want, f"{fn}: {desc!r} → {got}, want {want}"
+    # topic 级：被移除的泛标签单独出现时不再归入任何赛道（fixtures 无描述，只验 topic 路由）
+    removed = ["best-practices", "guidelines", "mvvm", "tree", "sort", "stack", "dictionary", "dict", "dictionaries",
+               "json", "markdown", "web", "website", "websites", "github-pages",
+               "enterprise", "foss", "analytics", "marketplace", "free-software",
+               "pair-programming", "cursor", "skills", "backup", "server", "translation", "notes",
+               "rtl", "wearable", "wearables", "hardware", "bluesky", "decentralized",
+               "midi", "daw", "synth", "music-production", "vr", "augmented-reality", "virtual-reality",
+               "json-schema", "w3c", "static-analysis", "payload", "ai-theory", "applied-ai", "matrix"]
+    for tp in removed:
+        assert classify.resolve_track({"full_name": "x/y", "topics": [tp], "description": ""}, rules) == "other", tp
+    # 所有权迁移：edu 的 interview-preparation → algorithms；lang-js-ts 的 rollup → web3；books-docs 的 programming → edu（本就归 edu）
+    assert classify.resolve_track({"full_name": "x/y", "topics": ["interview-preparation"], "description": ""}, rules) == "algorithms"
+    assert classify.resolve_track({"full_name": "x/y", "topics": ["rollup"], "description": ""}, rules) == "web3"
+    assert classify.resolve_track({"full_name": "x/y", "topics": ["programming"], "description": ""}, rules) == "edu-learning"
+
+
 def test_resolve_priority_order():
     rules = classify.load_rules()
     assert classify.resolve_track({"full_name": "sindresorhus/awesome", "topics": []}, rules) == "meta"      # 1 overrides
