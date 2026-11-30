@@ -143,6 +143,8 @@ def test_slice_query_syntax():
     s = S("awesome", 0, 0, dt.date(2015, 1, 1), dt.date(2015, 12, 31))
     assert s.query() == "topic:awesome stars:0 created:2015-01-01..2015-12-31"
     assert s.key == "awesome|0-0|2015-01-01-2015-12-31"
+    assert S("awesome", 0, 0, dt.date(2015, 1, 1), None).query() == f"topic:awesome stars:0 created:2015-01-01..{dt.date.today()}"   # 仅 d1 → 上界 today
+    assert S("awesome", 0, 0, None, dt.date(2015, 12, 31)).query() == "topic:awesome stars:0 created:2000-01-01..2015-12-31"      # 仅 d2 → 下界 DATE_MIN
 
 
 def test_next_split_sequence():
@@ -153,6 +155,10 @@ def test_next_split_sequence():
     subs = fetch_awesome.next_split(S("awesome", 0, 0, None, None))
     assert len(subs) == 2 and subs[0].d1 == fetch_awesome.DATE_MIN and subs[1].d2 == dt.date.today()   # 桶内 → 日期二分（d2 物化为 today）
     assert fetch_awesome.next_split(S("awesome", 0, 0, dt.date(2015, 1, 1), dt.date(2015, 1, 1))) is None  # 单日不可再切
+    # R18-1：today 固化进 ledger 并穿透 next_split → 同一 today 子片 key 确定（跨午夜重启不再重切出不同 key）
+    s = S("awesome", 0, 0, None, None)
+    frozen = [x.key for x in fetch_awesome.next_split(s, dt.date(2026, 12, 1))]
+    assert frozen == [x.key for x in fetch_awesome.next_split(s, dt.date(2026, 12, 1))] and frozen[1].endswith("-2026-12-01")
 
 
 def test_split_by_dates_no_gap_no_overlap():
@@ -176,6 +182,8 @@ def test_check_gates_three_doors():
     bad = dict(ok, incomplete=["awesome|0-0|2020-01-01-2020-01-01"], drift_ratio=0.02)
     good, reasons = fetch_awesome.check_gates(bad, 39999)
     assert not good and any("门1" in r for r in reasons) and any("门2" in r for r in reasons) and any("门3" in r for r in reasons)
+    good, reasons = fetch_awesome.check_gates(dict(ok, C_unique=50011, B_harvested=50000), 50011)   # 门3b：文件行数 = C 也拦 C > B
+    assert not good and any("C > B" in r for r in reasons)
 
 
 def test_build_outputs_incomplete_only_flags_ge_1pct(tmp_path, monkeypatch):
@@ -226,6 +234,24 @@ def test_harvest_slice_oversized_is_probe_only(monkeypatch):
     monkeypatch.setattr(fetch_awesome, "search_repositories", fake_search_small)
     items, total = fetch_awesome.harvest_slice(fetch_awesome.Slice("topics", 100, None, None, None))              # ≤ CAP → 正常翻页
     assert calls == [1, 2] and len(items) == 150
+
+
+def test_overlapping_slices_guard():
+    """R18-1 门2 辅助：同种子清单型切片 star 区间与 created 区间同时相交即重叠（today 漂移重切 → 旧 shard 仍在 completed → B 重复计数）。"""
+    ok = {
+        "topics|*-*|*-*": {"rows": 427, "total": 427},                                  # ≤CAP 根直接成叶：lo/hi/d1/d2 全无界
+        "awesome|100-199|*-*": {"rows": 50, "total": 50}, "awesome|200-499|*-*": {"rows": 10, "total": 10},   # star 桶互斥
+        "awesome|500-*|*-*": {"rows": 30, "total": 30},                                  # 开上界桶与 0-0 桶互斥
+        "awesome|0-0|2000-01-01-2013-06-15": {"rows": 900, "total": 900},               # 日期二分互补，不重叠
+        "awesome|0-0|2013-06-16-2026-12-01": {"rows": 800, "total": 800},
+        "agent|subject|top150": {"rows": 150, "total": 150, "kind": "subject"},         # 主题型不参与
+    }
+    assert fetch_awesome.overlapping_slices(ok) == []
+    drift = dict(ok, **{"awesome|0-0|2000-01-01-2013-06-20": {"rows": 900, "total": 900}})   # 跨午夜重切：中点漂移 → 与两旧叶子相交
+    hits = fetch_awesome.overlapping_slices(drift)
+    assert len(hits) == 2 and all("awesome|0-0|2000-01-01-2013-06-20" in h for h in hits)
+    assert fetch_awesome.parse_slice_key("awesome|10000-*|*-*") == ("awesome", 10000, None, None, None)
+    assert fetch_awesome.parse_slice_key("agent|subject|top150") is None                  # 非清单型 key 不解析
 
 
 def test_tracks_yaml_invariants():
