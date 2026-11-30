@@ -1,0 +1,143 @@
+{
+  "基本信息": {
+    "name": "自然科学",
+    "tier": "B",
+    "kind": "dir",
+    "scale": "602 文件（600 md + 1 html + 1 SQLite db）；盘点 11.9M，Git Bash du -sh 实测 14M，其中 95-key-data/natsci-knowledge-index.db 单文件 8.19MB；md 合计 100,448 行（中位 165 行/文件）；非 git 目录无 commit；全部文件 mtime 仅落在 2026-07-26（146 个）与 2026-07-27（456 个）两天，最后修改 2026-07-27 17:55（30-china-science/biotech-and-synthetic-biology.md），至 2026-12-01 已 127 天零改动",
+    "一句话本质": "一套由 ai-mentor + Hermes 双 agent 在 2026-07-26/27 两天内批量生成的『自然科学全景认知系统』：以 T0-T4 五级学科分层 + 四阶段闭环（遍历→深入→综合→反思）为骨架，600 篇 md/10 万行，内嵌 391 个 Python 复现块、539 处 $$ 公式、43 个框架逆向工程案例、8MB SQLite FTS5 全文索引——学科正文只是『地图级』，真正独特的是方法论陷阱 / 非西方科学史 / 核心方程档案 / 经典实验复现 四类横切板块与显式的『批判与边界 + 可证伪声明』写作纪律；代价是反向链接自动化写错相对层级，54% 内部链接失效。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md / PROJECT.md / progress.md — 纲领三件套：项目宪章（一句话定位『认知引擎』/ 三层目标 / 四阶段闭环图 / 三条不可妥协原则 / 自然科学 vs 社科七维差异表 README.md:100-114）；给 ai-mentor 的协作契约（T 级分层 PROJECT.md:29-35、五维重要性坐标 PROJECT.md:37-45、文件命名与写作约定、禁止/鼓励行为、质量自检清单）；进度仪表盘（里程碑表 progress.md:13-38、模块清单、知行迭代引擎图、R1.0-R2.3 迭代记录 progress.md:169-177）",
+      "00-framework/（23 文件）— 方法论框架层：00-master-index + 01-22 编号文件（学科地图 / 框架分析 / 科学认知 / 认知-世界双螺旋 / 自我实现 / 数学建模 / 计算方法 / 实验设计 / 数据分析 / 还原论与涌现 / 科学革命 / 人择原理 / 复杂性 / 观察测量 / 模拟建模 / 学术写作 / 文献综述 / 跨学科桥梁 / 概念地图 / 学科网络）",
+      "10-disciplines/（88 文件）— 学科层：T0-methods（数学 / 科学哲学 / 科学计算 / 测量仪器）/ T1-pillars（物理 / 化学 / 生物 / 地球 / 天文，各带子目录）/ T2-applied（医学 / 材料 / 环境 / 能源 / 计算机 / 工程）/ T3-interdisciplinary（复杂系统 / 认知神经 / 生物物理 / 地球化学 / 古生物 / 生物信息）/ T4-frontier（AI4Science / 量子信息 / 合成生物 / 气候 / 空间 / 系统生物）+ _bridges 8 座跨学科桥 + _master-index.md 学科依赖矩阵",
+      "20-practice/（47 文件）— 实践层：3 个方法模板（frame-reverse-engineering / omitted-variables / cross-dimension-matrix）+ case-studies 43 案例（01-foundational 16 / 02-cross-disciplinary 5 / 03-comprehensive 14 / 04-current 8）",
+      "30-china-science/（24）— 中国科技：大科学装置 / 航天 / 量子生态 / AI 与基础模型 / 高能物理 / EV 与电池产业 / 生物合成 / 深空 + chinese-contributions-to-global-science.md（17.9KB）；40-global/（36）— 15 国科学实力（countries/ 子目录）+ 4 区域 + 前沿议题 + frontier-report-2025.md",
+      "50-self/（15）— 阶段 4 自我层模板（认知位置自述 / 偏差审计 / 世界观宣言 / 信息饮食 / 谦逊审计 …）；60-applications/（28）— 12 顶层应用 + 12 行业 + 3 职业；70-training/（20）— 训练营 / 工作坊 + 方法练习 + 学习路径",
+      "80-meta/（19）— 元层：glossary（300+ 术语，23KB）/ cheatsheet / cognitive-biases-in-science / statistics-traps / historical-fallacies / knowledge-graph-query-cookbook / math-physics-verification-report 等",
+      "90-concepts/（12，235+ 概念）/ 91-figures/（10，95+ 科学家档案）/ 92-data/（13，12 篇科学计算实践：NumPy-SciPy / ODE / 蒙特卡洛 / SymPy / 拟合 / 贝叶斯 / 分子动力学 / 量子模拟 / 系统发育 / 天体数据 / ML4Science / 可视化）/ 93-classics/（16，15 部经典全部含复现代码）/ 94-tech-policy/（14，双碳 / AI 治理 / 基因编辑 / 核能 / 聚变 …）",
+      "95-key-data/（22）— 真实数据层：physical-constants / astronomical-data / earth-vital-signs / periodic-table-data(118) / biological-essentials + 11 篇常数详解（planck / boltzmann / hubble / cosmological-constant / fine-structure / proton-mass / electron-mass / neutrino-mass-pmns / strong-coupling / weinberg-angle / quark-masses …）+ natsci-knowledge-index.db",
+      "96-concept-maps/（12，Mermaid 地图）/ 97-self-quiz/（7，185+ 题；comprehensive-quiz.md 27.5KB 为全库最大文件）/ 98-themes/（36，跨学科大主题：熵 / 演化 / 对称性 / 能量 / 信息 / 复杂性 / 尺度 / 时间 / 涌现 / 起源 + 意识 / 生命起源 / 量子引力 / 暗物质 / 量子纠缠 / 量子退相干 / noise-as-feature / robustness-fragility / universality …）/ 99-research-toolkit/（3 模板）",
+      "105-equations-archive/（29）— 核心方程档案（牛顿第二定律 → Maxwell → Schrödinger → Einstein 场方程 → Klein-Gordon → 引力波 → 反应扩散 → Hamilton-Jacobi …）；106-classic-experiments/（30）— 经典实验复现（光电效应 / Michelson-Morley / Davisson-Germer / Bell / LIGO / Higgs / 中微子 / 激光冷却 / 原子钟 / Casimir / Becquerel / Compton / Eötvös …）；107-disciplinary-timelines/（7）",
+      "108-non-western-science/（14）— 13 个非西方科学传统（中国古代 / 伊斯兰黄金时代 / 印度 / 玛雅-安第斯 / 日本明治 / 非洲 / 拜占庭 / 东南亚 / 当代印度 / 埃及两河 / 前伊斯兰波斯 / 中亚丝路 / 太平洋波利尼西亚）+ README；109-scientific-pitfalls/（24）— 方法论陷阱（p-hacking / 相关-因果 / 过拟合 / 量纲分析 / 费米估计 / 复制危机 / 确认偏差 / 锚定 / 政治化 / 模型误用 / 因果阶梯 / Cunningham 定律 …）；110-frontiers-2026/（17，AI4Science / 量子计算 / JWST / CRISPR / 核聚变 …）；111-knowledge-graphs/（5，3 篇图谱 md + interactive-network.html）",
+      "notes/（10：启动笔记 + Hermes 迭代报告 R2.0-R2.5 六份 + 3 模板）/ readings/（13 类阅读清单）/ reflections/（5 反思模板，全部待填）"
+    ],
+    "知识形态": "600/602 为 md（99.7%），另 1 个 SQLite（8.19MB，占目录体积约 58%）+ 1 个 vis-network HTML；md 不是纯文本知识卡，而是『正文 + 可运行代码 + 数据表 + 自测题』混合体：实测 ```python 围栏 391 块（progress.md:29 自述 540+，notes/2026-07-27-hermes-iteration-r2.5.md:43 自述 580+）、Mermaid 47、SQL 7、bash 4、无语言围栏 811；$$ 展示公式 539 处、$ 行内 1876 处；无 frontmatter、无独立 .py/.ipynb 文件",
+    "组织约定": "两位数编号前缀目录（00-111，100-104 空缺），文件名英文 kebab-case + 中文一级标题；学科文件统一模板（核心问题 / 前置知识 / 后续延伸 + `## 批判与边界` 区块，实测 369/600 文件含该区块、381/600 含『可证伪』字样、仅 3 个含 README.md:80 规定的 `## 信念区`）；学科成对 `X.md` + `X-debates.md`（共识与争议物理分离，如 10-disciplines/T1-pillars/physics.md + physics-debates.md）；案例按层次编号 A1-A16 / B1-B5 / C1-C14 / 2024-2025；每文件末尾『🔗 关联档案（自动生成）』反向链接区；学科状态标记 ⚪🟡🟢🔵⚫（PROJECT.md:56）；笔记命名 notes/YYYY-MM-DD-主题.md、≤2000 字、禁用『显然 / 众所周知 / 不言而喻』（PROJECT.md:50-52, 80）；SQLite 索引表 files / sections / equations / code_blocks / scholars / cross_refs / topic_keywords + FTS5 虚拟表 files_fts（files 509 条为 2026-07-27 08:31 快照，落后于现 600 文件）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "109-scientific-pitfalls/（24 文件，18 陷阱）",
+        "价值": "把『科学方法论的失败模式』系统化为横切板块：从 p-hacking / 相关-因果 / 过拟合 / 量纲误用 / 费米估计到复制危机、确认偏差、锚定、政治化、模型误用、Cunningham 定律与 23-ladder-of-causation.md（15KB 因果阶梯）——work4ai 现有单元无此系统度"
+      },
+      {
+        "路径": "108-non-western-science/（14 文件）",
+        "价值": "13 个非西方科学传统各成一篇，含拜占庭 / 东南亚 / 中亚丝路 / 太平洋波利尼西亚 / 前伊斯兰波斯等冷门传统，R2.5 自述『反欧洲中心主义系统化』（notes/2026-07-27-hermes-iteration-r2.5.md:72）——与讲透科学技术史形成互补视角"
+      },
+      {
+        "路径": "105-equations-archive/（29）+ 106-classic-experiments/（30）",
+        "价值": "从 Newton 第二定律到 Hamilton-Jacobi 的 20+ 核心方程档案、从光电效应到 LIGO/Higgs/Casimir 的 23+ 经典实验复现，每篇带 Python 复现代码与批判边界——『方程-实验-代码』三位一体的物理参考层"
+      },
+      {
+        "路径": "95-key-data/（22）+ 80-meta/math-physics-verification-report.md",
+        "价值": "真实数据层（CODATA 2018 常数、天文数据、地球生命体征、118 元素周期表）+ 11 篇常数详解（含 quark-masses、neutrino-mass-and-pmns）+ 46 项 SciPy/SymPy 数值验证记录（计算值 / 文件值 / 相对误差 / 状态四列表），并真实抓出并修复 1 处错误"
+      },
+      {
+        "路径": "10-disciplines/_master-index.md",
+        "价值": "18×18 学科依赖矩阵（✅ 强依赖 / ⚠️ 弱依赖）+ T0-T4 全部 87 个学科文件清单（核心问题 / 前置 / 延伸三列）+ 8 座 _bridges 映射——整个自然科学知识库唯一的『学科交通图』，单页即可定位任何学科的先修与去向"
+      },
+      {
+        "路径": "20-practice/case-studies/（43 案例）+ 3 方法模板",
+        "价值": "『框架逆向工程』方法（frame-reverse-engineering.md）+『缺失变量』训练集 + 跨维度矩阵，43 个真实议题（气候变化 / mRNA / 量子计算 / 基因编辑 / JWST …）按 A 基础 / B 跨学科 / C 综合 / 时事四层——把 README.md:16 的『能写出 20 个框架逆向工程』目标落到 43 个"
+      }
+    ],
+    "亮点发现": [
+      "80-meta/math-physics-verification-report.md:120-142 — 验证引擎真实抓出一处错误的完整记录：93-classics/06-planck-quantum.md 复现代码把频率空间峰值 x=2.821 当作波长峰，算出 879nm 近红外却声称『可见光绿』；报告给出雅可比变换根因与修复版——罕见的『验证留下伤痕』而非全绿自证",
+      "95-key-data/natsci-knowledge-index.db — 8.19MB SQLite 知识库：files 509 / sections 10,685（标题层级+行号）/ equations 401（LaTeX+行号）/ code_blocks 539 / scholars 1,103（学者提及+上下文）/ cross_refs 371 / topic_keywords 1,086 + FTS5 全文索引（unicode61 分词），配 80-meta/knowledge-graph-query-cookbook.md 的 24 条查询——一个把 md 知识库结构化为可查询表的完整管线样例",
+      "111-knowledge-graphs/interactive-network.html — 基于 vis-network（CDN）的交互式图谱，200 节点 + 500 边，覆盖 105/106/107/108/109/110/111/98/95 核心目录，浏览器直接可开（notes/2026-07-27-hermes-iteration-r2.5.md:22-26）",
+      "98-themes/ 36 篇跨学科主题采用严格统一结构（定义多视角 + 数学 + 跨学科统一 + 案例 + 未解 + 中国贡献 + 批判边界 + 可证伪声明，progress.md:116），universality.md（17.3KB）/ noise-as-feature.md（16.5KB）/ robustness-fragility.md（16KB）是把同一概念横跨物理-生物-社会的高密度篇章",
+      "README.md:100-114 自然科学 vs 社科七维差异表（研究对象 / 客观性 / 可重复性 / 数学化 / 共识积累 / 与价值关系 / 自我实现接口）+『宇宙尺度渺小感 vs 认知能力伟大感』核心张力——知识库对自身认识论位置的自觉定位，PROJECT.md:25 还要求 ai-mentor 主动挑战作者的『科学主义』倾向"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "无独立代码文件；代码全部内嵌 md 围栏：Python 391 块（NumPy / SciPy / SymPy / PyMC 贝叶斯 / Matplotlib；progress.md:94-97 称 92-data 与 93-classics『全部代码已验证』）、SQL 7 块（FTS5 查询 cookbook）、Mermaid 47 块（96-concept-maps）、bash 4 块；数据库 SQLite + FTS5；前端仅 1 个 vis-network HTML（CDN 依赖）",
+    "架构模式": "知识库而非软件，无分层代码架构；但有三层『元架构』值得借鉴：①知识组织层——T0-T4 五级学科分层 + 五维重要性坐标（PROJECT.md:29-45），显式声明『物理排第一是学科政治』；②流程控制层——『知-行-知』螺旋迭代引擎（progress.md:128-150）+ 10 维逐文件检查清单（深度 / 数学正确 / 代码可运行 / 批判性 / 交叉引用 / 可证伪出口 / 中国语境 / 时效 / 知行接口 / 一句话定位，progress.md:152-165）；③索引层——把 md 解析为 files / sections / equations / code_blocks / scholars / cross_refs / topic_keywords 七张关系表 + FTS5 全文表，使知识库可 SQL 查询",
+    "关键机制": [
+      "反向链接自动化（有缺陷）：R2.3『自动化反向链接 246 个旧文件』（progress.md:177）在每个文件末尾追加『🔗 关联档案』区，但写入路径按仓库根目录而非文件所在目录计算——实测 1316 条内部链接中 714 条死链（54.3%），其中 688 条位于关联档案区；420 条改为根相对即通、289 条差一级 ../、仅 5 条非层级问题（按目录：20-practice 106/106、70-training 58/58、97-self-quiz 37/37、50-self 19/19 全部失效；98-themes 0/76、105 0/63、95 0/20 完好）",
+      "验证引擎留痕：80-meta/math-physics-verification-report.md 用 SciPy/SymPy 对 46 项公式与常数做数值复核，每项列计算值 / 文件值 / 相对误差 / 状态；错误项按『原文代码 → 问题 → 正确做法 → 修复内容』四段记录（:120-142）",
+      "学科成对模板：X.md + X-debates.md（如 10-disciplines/T1-pillars/physics.md + physics-debates.md），把『共识正文』与『争议篇』物理分离；_master-index.md:13-23 依赖矩阵用 ✅/⚠️ 区分强弱前置并给出『跨级跳跃需补什么』用法（:25-28）",
+      "索引生成器（脚本未入库）：db 的 files 表记录 n_lines / n_chars / mtime，sections 表 10,685 条标题层级，equations 表 401 条 LaTeX + 行号——说明曾有解析脚本扫描全库并建 FTS5，但全库 0 个 .py 文件，脚本应在 agent 会话内临时运行后丢弃 [不确定]"
+    ],
+    "工程质量": "无测试框架 / 无 CI / 无构建（知识库）；以自建『验证报告』（46 项留痕）与『迭代检查清单』替代质量门，但清单第 5 条『≥2 个内部链接』与第 6 条『≥1 个可证伪声明』在反向链接破坏后已名存实亡；文档密度极高（中位 165 行/文件，93 文件 <100 行主要为 README 与 40-global/countries/ 小国卡）；链接健康差（54% 死链）；无版本管理（非 git），无 README 以外的入口脚本"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "非 git；mtime 分布仅两天：2026-07-26 146 文件（R1.0 创建 399 文件 + R1.2 深化 15 文件）+ 2026-07-27 456 文件（R2.0-R2.5 六轮 agent 迭代，每轮新增 8-50 文件，progress.md:169-177 与 notes/2026-07-27-hermes-iteration-r2.0-r2.5.md 逐轮留档）；最后文件 2026-07-27 17:55；progress.md:204 规划 2026-08 R2.4（FTS5 / 向量语义检索 / 更多常数 / 拜占庭）——FTS5 与拜占庭已落地，向量检索未做；此后 127 天零修改，README.md:87 约定的『每月一次回顾』与 reflections/ 月度反思从未发生",
+    "完成度": "阶段 0 框架 + 阶段 1 遍历自评完成，阶段 2 深入『⏸ 待用户启动』、阶段 4 反思『⏸ 待用户填写』（progress.md:44-48）；50-self/ 15 文件与 reflections/ 5 文件均为模板待填，即 README.md:18 定义的三份核心自我文档（认知位置自述 / 偏差审计 / 世界观宣言）无一完成；R2.x 六轮是 agent 单方面『深化 + 稠密化』，产出集中在横切板块而未推进用户阶段；progress.md 自述数字（526 文件 / Python 540+ / 链接 986）与实测（600 文件 / 391 块 / 1316 链其中 714 死）有偏差，末尾『项目规模 399 文件』（progress.md:219）陈旧未更新——典型『agent 两天高速生成后即冻结』形态，盘点判 冻结 与实测一致"
+  },
+  "与work4ai关系": {
+    "重叠度": "中。①学科正文层 10-disciplines/（88）↔ 讲透物理学 / 讲透数学 / 讲透统计学 / 讲透数学建模 / 讲透复杂系统 / 讲透计算机科学技术 / 讲透信息科学与系统科学：主题全面重叠但粒度差距大——讲透系列按 GB/T 13745 目录级穷尽（讲透物理学 README:5 自述 16 家族 195 篇正文），本库每学科 1 篇 ~165 行 + 分支子文件，属『地图级』；②横切板块 ↔ 讲透科学技术史（讲透科学思想史 / 讲透科技通史）：108-non-western-science / 107-disciplinary-timelines / 91-figures 重叠中；109-scientific-pitfalls ↔ 讲透科学的现代性/02-可重复性危机.md、讲透统计学（统计陷阱）重叠中；98-themes ↔ 讲透复杂系统 / 讲透数学/讲透信息论 / 讲透系统论 重叠中；③AI4Science 前沿 ↔ 实例/讲透AIfor各学科（化学 / 天文 / 地球气候 / 材料 / 复杂系统 子目录）、code-projects/世界模型与AI4Sci调研、top-physics-courses：110-frontiers-2026/04-ai4science-paradigm 重叠低-中；④30-china-science / 40-global / frontier-report-2025 ↔ 前沿与媒体：本库是非 AI 的科学前沿，互补；⑤work4ai 侧零连接：本地仓库全景-Cworkspace迭代索引.md 全文无『自然科学』条目，work4ai 内无任何文件引用 ../自然科学——尚未被索引的 B 层孤儿库（姊妹库 社科 同样在 C:\\workspace 原位）",
+    "可合并资产": [
+      {
+        "源": "109-scientific-pitfalls/（24 文件）",
+        "目标": "work4ai\\讲透科学的现代性\\ 新增『科学方法论陷阱库』子目录，与 02-可重复性危机.md、讲透统计学 互链"
+      },
+      {
+        "源": "108-non-western-science/（14 文件）",
+        "目标": "work4ai\\讲透科学技术史\\讲透科学思想史\\ 作为『非西方科学传统』分支"
+      },
+      {
+        "源": "105-equations-archive/（29）+ 106-classic-experiments/（30）",
+        "目标": "work4ai\\讲透物理学\\讲透物理学史\\ 或 top-physics-courses\\ 作为『核心方程档案 / 经典实验复现』参考层（带 Python 复现，需先跑通验证）"
+      },
+      {
+        "源": "80-meta/math-physics-verification-report.md",
+        "目标": "work4ai\\讲透物理学\\ 作为『数值验证报告』方法范例，与 essence 方法论的完成判定思想互证"
+      },
+      {
+        "源": "95-key-data/natsci-knowledge-index.db + 80-meta/knowledge-graph-query-cookbook.md",
+        "目标": "work4ai\\code-projects\\ 作为『md 知识库 → SQLite + FTS5 索引』管线样例（与 tech-insight 同类），须附『快照陈旧 + 54% 死链』警示"
+      },
+      {
+        "源": "20-practice/frame-reverse-engineering.md + omitted-variables.md + cross-dimension-matrix.md（3 方法模板）",
+        "目标": "work4ai\\视角库\\ 或 故事化学习法\\ 作为『框架逆向工程』方法卡"
+      },
+      {
+        "源": "110-frontiers-2026/04-ai4science-paradigm.md",
+        "目标": "work4ai\\实例\\讲透AIfor各学科\\README.md 或 code-projects\\世界模型与AI4Sci调研\\ 作为互链入口"
+      },
+      {
+        "源": "10-disciplines/_master-index.md（学科依赖矩阵）",
+        "目标": "work4ai\\讲透数学\\GB-T13745全景.md 旁作为『自然科学 T0-T4 学科依赖矩阵』单页参考"
+      }
+    ],
+    "建议动作": "桥接互链 + 精选合并 + 仅索引（组合）。理由：①主体学科层（00 / 10 / 90 / 91 / 92 / 93 / 96 / 97）与讲透系列重叠且粒度粗，保持原位，在 本地仓库全景-Cworkspace迭代索引.md 登记 B 层条目并从讲透物理学 / 讲透科学技术史 README 挂『外部姊妹库』链接（桥接互链 + 仅索引）；②四个独有横切板块（109 陷阱 / 108 非西方 / 105+106 方程实验档案 / 80-meta 验证报告）在 work4ai 现无对应深度，且自带 Python 复现与验证留痕，值得精选合并；③合并前必须修复反向链接层级错误——714 死链中 709 条可机械修复（420 条根相对改 ../、289 条补一级 ../），否则搬入 work4ai 会污染链检；④30-china-science / 40-global / 110 的『2025-2026 前沿』数据须按 [V]/[R] 标注校准日期后再引；⑤项目已冻结 127 天、阶段 2/4 从未启动，不必等待其在原位演进，但也无需整体迁移（学科正文层价值不足以占 10 万行）"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\自然科学\\README.md",
+      "C:\\workspace\\自然科学\\PROJECT.md",
+      "C:\\workspace\\自然科学\\progress.md",
+      "C:\\workspace\\自然科学\\10-disciplines\\_master-index.md",
+      "C:\\workspace\\自然科学\\80-meta\\math-physics-verification-report.md",
+      "C:\\workspace\\自然科学\\notes\\2026-07-27-hermes-iteration-r2.5.md",
+      "C:\\workspace\\自然科学\\95-key-data\\natsci-knowledge-index.db",
+      "C:\\workspace\\自然科学\\109-scientific-pitfalls\\23-ladder-of-causation.md",
+      "C:\\workspace\\work4ai\\讲透物理学\\README.md",
+      "C:\\workspace\\work4ai\\本地仓库全景-Cworkspace迭代索引.md"
+    ]
+  },
+  "uncertain": [
+    "规模口径：盘点 11.9M vs Git Bash du -sh 14M（后者含簇开销，db 单文件 8.19MB 为主），以盘点为准 [不确定]",
+    "progress.md 自述统计与实测偏差：Python 块自述 540+/580+ 实测 ```python 围栏 391；内部链接自述 986/~1150 实测 1316（含 714 死链）；文件数自述 526/550 实测 600——自述口径不明，卡内一律用实测并并列自述 [不确定]",
+    "生成 SQLite 索引的解析脚本未入库（全库 0 个 .py），推断为 agent 会话内临时脚本 [不确定]",
+    "『全部代码已验证』（progress.md:94-97）仅 46 项公式在 80-meta/math-physics-verification-report.md 留痕，391 个代码块整体可运行性本次未复核 [不确定]",
+    "db files 表 509 条为 2026-07-27 08:31 快照，之后新增约 90 文件未入索引；progress.md:204 所列 R2.4『向量语义检索』未见落地",
+    "死链复核：714 条中 2 条为正则把数学式误当链接（10-disciplines/T4-frontier/ai4science.md 的 x_j、80-meta/math-physics-verification-report.md 的 f(x+h），应剔除，真实死链 712；其中 3 条为非层级错链——106-classic-experiments/17-casimir-effect.md 链 cosmological-constant-detail.md 缺目录前缀、29-eotvos-equivalence-principle.md 链不存在的 T2-applied/astronomy.md、109/07-replication-crisis.md 链不存在的 80-meta/cognitive-biases.md（实为 cognitive-biases-in-science.md）",
+    "PROJECT.md:11 写项目路径 /mnt/c/workspace/自然科学/，说明在 WSL 内由 ai-mentor 创建；README.md:130 与 PROJECT.md:123 自述『由 ai-mentor 协作搭建』、progress.md:11 自述『Hermes R2.0-R2.3』——生成者身份为自述，无独立署名证据 [不确定]",
+    "盘点『末次提交 -』与实测一致：目录无 .git（NO_GIT）"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "基本信息": {
+    "name": "kylinos",
+    "tier": "C",
+    "kind": "dir",
+    "scale": "约 3.5 GB / 盘点文件数 200000（触发 FILE_CAP 截断，实际更多）；顶层 106 个子目录且 106/106 各含独立 .git（顶层本身非 git 仓），另 7 个散落文件（aws-sdk-go.zip 49.9 MB、kydrive-client.zip 32.4 MB、kydrive-server.zip 7.2 MB、kydrive-ui.zip 3.4 MB、kydrive-file-upload.zip 37 KB，合计约 93 MB，均 2024-01-23；local_settings.py 36 KB 2021-06-09；replay_pid140390.log 2 MB 2024-07-11）；抽样 8 仓 commit 数：nova 50208 / horizon 10457 / kcmp 849 / releases 549 / 麒麟经验 244 / kcenter 161 / kydrive-server 99 / docs 2；各仓最后提交 2017-02-25（horizon）至 2026-01-05（麒麟经验）",
+    "一句话本质": "作者 2021–2022 年在银河麒麟 KylinCloud 云平台产品线的工作目录快照：106 个从内网 Gerrit（dev.kylincloud.me:29418）克隆的仓库——过半是 OpenStack Queens 系（kc/queens 分支）的厂商 fork（nova/neutron/cinder/keystone/horizon/kolla-ansible…），其余是麒麟自研的云平台/云桌面/云盘/容器云组件（kcmp/kcenter/khatch/kydrive-*/kydesktop-*），外加一个持续生长到 2026 年的个人工作笔记仓『麒麟经验』；代码本体是上游公共代码+厂商补丁，真正独有的是麒麟经验笔记、khatch/specs 的 spec 驱动开发样本与 releases/docs 的私有云发行版工程文档。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "OpenStack 核心组件 fork 群（按目录名归类约 37 个）— nova / neutron / neutron-lib / cinder / glance / keystone / keystoneauth / keystonemiddleware / heat / ironic / nova-lxd / octavia / os-brick / horizon / django_openstack_auth / mistral(+mistral-dashboard) / murano(+murano-dashboard) / karbor / masakari(+masakari-monitors) / searchlight(+searchlight-ui) / vitrage / gnocchi / monasca-agent / monasca-api / monasca-events-api / monasca-notification / monasca-ui / python-cinderclient / python-heatclient / python-karborclient / python-neutronclient / python-novaclient / python-swiftclient — 远程均为 ssh://luowenzhuo@dev.kylincloud.me:29418/kylincloud/<组件>，分支 kc/queens（nova 顶部提交 'Merge … into kc/queens'）、kc/9.1.1（horizon）",
+      "OpenStack 打包/部署/CI 基础设施 fork（约 9 个）— kolla / kolla-ansible / helm-charts / devstack / requirements / project-config / rpm-packaging / pbr / zuul — 负责容器化与上游依赖锁定",
+      "麒麟自研云平台与桌面/云盘/发行版组件（约 46 个）— 控制台层：kcmp（KylinCloud Dashboard，kylin_dashboard Django）/ kcmp-xstatic / kcenter（用户中心）/ kcenter-ui / khatch（自服务门户，.idea 的源根）/ khatch-ui / khatch-ss / kone / kone-ui / kframe-ui / komponents / tkcmp；身份与授权：kpass / kup / kyindex / licence / licence-gen / liclib / kylincloud-keygen；云桌面与云盘：kydesktop / kydesktop-api / kydrive-client / kydrive-server / kydrive-ui / kydrive-file-upload / peony-emblems-icon-plugin；ISO 与镜像：mkiso / kymkiso / kylincloud-mkiso / containercloud-mkiso / os-dvd1 / kylindla-docker-image（2025-04-27 新增）；容器云：container / kcc-apiserver-manifest；发行版工程：releases / releases-doc / patch-debian / auto-builder / apidoc2yapi / monitoring-for-kylincloud / kylin-scheduler / kylin-uploader / kyxbackup / docs（KylinStorage 手册）/ build、tutorial（仅 .git 的空仓）",
+      "第三方库 fork（约 11 个）— aws-sdk-go / INSPINIA / libvirt / pylxd / logarithmus / ulfius / spice-html5 / spice-web-client / node-addon-examples / pritunl / kops",
+      "未归类 2 个 — practice / vapp-client-ex（未打开）",
+      "麒麟经验/ — 个人工作笔记仓（55 个子目录，244 commits，2023-08-30 起无远程，最后提交 2026-01-05）：工作/（cuda、mlsys、k8s、pytorch源代码情景分析、mindspore源代码情景分析、c++、cmake、linux、maca、opencv…）、想法/（2024–2026 年度构想、ai工程化、机器学习和人工智能、俄罗斯数学教材等 5 份数学书单、每日一读/）、Lean4离散数学/（空目录，2026-03-25 建）、IDE/、云原生/、云盘/、aosabook/ 等与 12 个根级 md（主要工作/工作日常/学习心得/学习计划/调试/实用工具/体检/信息系统项目管理/医疗影像/deb/aws-v4-sign）",
+      "散落文件 — .idea/（JetBrains PYTHON_MODULE 工程文件，2021-06-08 建：kylinos.iml 把 khatch/ 设为源根、khatch/media/templates 为模板目录；vcs.xml 2021-06-11 仅映射 karbor/khatch/kolla/kolla-ansible 四仓）/ local_settings.py（horizon 的 Django local_settings，第 7-9 行 import horizon.utils.secret_key 与 openstack_dashboard.settings）/ replay_pid140390.log（HotSpot JIT 编译器 ciObject dump，IDEA 崩溃残留）/ 5 个 zip（与同名目录重复的打包副本）"
+    ],
+    "知识形态": "代码绝对主导（Python/Django、Go、JS/TS/Angular、Shell/Ansible、Makefile/debian rules、少量 C），md 文档极少且分散在各仓 README/doc/specs；无 frontmatter、无统一索引、无编号体系；数据文件仅 麒麟经验/工作/cuda/指标.csv、fail.csv 等零星；整体是『多仓工作区』而非知识库——知识密度集中在 麒麟经验/（约 12 个根级 md + 工作/想法 两棵 outline 笔记树）与 khatch/specs/（≥20 个 spec 条目），估计 md/文档占比不足 1%",
+    "组织约定": "顶层零 README、零 md，靠 .idea/ 工程文件与目录名自解释；各子仓沿用 OpenStack 社区约定：.gitreview（Gerrit review 配置）、tox.ini、setup.cfg/setup.py、playbooks/、tools/、doc/；提交信息用 [BUG]/[BP]/[OP]/[BUG85861]/[BP9404] 前缀 + Gerrit 'Merge … into kc/queens' 合并式历史（kcenter、nova、kydrive-server 的 git log）；khatch 自定 spec 驱动流程：重要变动先写 khatch/specs/<feature>.md（同级 template.md 为模板），核心人员审核合并后再编码（khatch/README.md:8-13）；发行版版本号 year.minor.patch.b/rcNum，year 直接对应 OpenStack 大版本如 2017→pike（releases/README.rst:53-56）；releases-doc 按云平台/云桌面/容器云三产品线×版本号组织 release notes（releases-doc/SUMMARY.md:5-17）；docs 用 GitBook（book.json + SUMMARY.md 33 条目录）组织；麒麟经验 为纯 outline 风格 md（'- ' 多级缩进），.gitignore 排除 *.pdf/*.jpg/*.png/*.svg/*.zip"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "麒麟经验/",
+        "价值": "全库唯一持续演进的个人知识仓（2023-08→2026-01 提交，文件改动到 2026-05-17）：工作/cuda（cuda-c-programming/cutlass/ncu/优化方法/算子 + 指标.csv）、工作/mlsys、工作/k8s、mindspore源代码情景分析（ai编译/计算图/分布式训练/数据处理框架/模型部署/硬件加速器/编程接口/设计目标 8 主题）、想法/（2024–2026 年度构想、ai工程化、5 份数学书单）、主要工作.md（云盘 client/server/UI 工作清单）——作者从云平台转向 AI 系统工程的轨迹证据"
+      },
+      {
+        "路径": "khatch/specs/（≥20 个 spec 条目，含 template.md 模板）",
+        "价值": "KylinCloud 自服务门户的 spec 驱动开发全套样本：apply_resource/clustering/data_protection/floating_ips/images/instance-snapshot/manage_flavors/manage_security_groups/mistral/networkmanager_routers/object_storage/octavia/operate_metadata/orchestration/quota_manager/revise_cache/revise_user_mapping/scheduler_affinity/tag——每个功能一份设计文档先于代码，是『规格驱动』工程范式的真实工业案例"
+      },
+      {
+        "路径": "releases/ + releases-doc/ + patch-debian/",
+        "价值": "OpenStack 私有云发行版工程：new-releases 脚本按 deliverables/<series>/组件.yaml 驱动源码包/二进制包/tag 生成并推送（releases/README.rst:4-6，依赖 patch-debian 的 kyrelease.sh）；releases-doc 记录云平台 5.2（20210524）/云桌面 2.4/容器云 5.1 三产品线 release notes 结构（releases-doc/SUMMARY.md:5-17）"
+      },
+      {
+        "路径": "docs/",
+        "价值": "KylinStorage（Ceph 发行版）GitBook 手册源：概述/技术架构/硬件规划 + 部署集群（部署向导/管理主机/ceph.conf/ntpd/mon/mgr/授权文件/osd/rgw/监控）+ 运维知识（日志收集/磁盘漂移/Ceph 命令/MON-OSD-MGR-RGW 运维），docs/SUMMARY.md 共 33 条目录，配 build_pages.sh/build_pdf.sh/review.sh"
+      },
+      {
+        "路径": "kydrive-server/ + kydrive-client/ + kydrive-ui/ + peony-emblems-icon-plugin/",
+        "价值": "麒麟云盘全栈源码：Go/gin 服务端（STS token、S3 bucket/对象管理、websocket 推送、Ceph 私有化）+ 客户端（麒麟ID 登录/dbus/限速/配额）+ Electron 托盘 UI + 文件管理器角标插件（主要工作.md:5-41）——Go 服务端+Electron 桌面端+桌面集成插件的三端工程参考"
+      }
+    ],
+    "亮点发现": [
+      "khatch/README.md:8-13 明文规定『涉及重要的变动或新功能模块添加，在开始写代码之前，需要编写相关的 spec 文档放到 khatch/specs/，核心人员审核通过并合并 spec 以后，再开始写代码』——与 work4ai 自身 brainstorm→spec→plan→SDD 流程同构，是 2019–2021 年国内私有云厂商的工业实践样本；khatch/release-note.md 记录 1.03/1.04 版本（2019-07）的变更日志",
+      "releases/README.rst:53-56 的版本号语义 year.minor.patch.b/rcNum，year 直接映射 OpenStack 大版本（2017→pike），例 2017.2.0.b1 / 2017.2.0.rc1——把上游版本编进自家版本号的发行版技巧",
+      "所有子仓 remote 指向 ssh://luowenzhuo@dev.kylincloud.me:29418/…（docs/.gitreview、releases/kcenter/nova/horizon/kcmp/kydrive-server 的 remote -v），主要工作.md:1-4 残留内网 terraform/helm-dashboard 操作记录与 registry.kylincloud.org 镜像地址——可直接确认此目录是作者本人（luowenzhuo）的 KylinCloud 工作区，非匿名下载的代码集",
+      "主要工作.md:42-44 记录『云盘项目解决了 35 个 bug、云平台项目主要解决对象存储及备份相关 bug、ceph 测试及配置项 review』——一份罕见的岗位工作量化自述",
+      "麒麟经验/想法/2026.md:1-20 已是『编译技术/机器学习编译的场景与难题（白盒路线、量化与图优化、轻量 Runtime、编译优化泛化性）』构思，与 work4ai 讲透TVM/讲透Triton/讲透PyTorch源码 同一问题域——同一作者跨 5 年的问题连续性；想法/ai工程化.md:4-20 转录 microsoft/AI-System 课程 18 讲大纲",
+      "replay_pid140390.log（2 MB，2024-07-11）是 HotSpot JIT 编译失败时的 ciObject dump，属 IDEA 崩溃残留，无知识价值；5 个 zip 与同名目录内容重复"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 2/3 + Django（horizon/kcmp/kcenter/khatch/各 python-*client，OpenStack Queens 时代基线）为主；Go（kydrive-server gin、aws-sdk-go、kops、pritunl）；JS/TypeScript/Angular（kcmp 的 ng-kcmp、khatch/typescript、spice-html5、各 *-ui）；Shell/Ansible（kolla-ansible、各仓 playbooks/、dev-install.sh）；Makefile/debian rules（patch-debian、rpm-packaging、麒麟经验/MakeFile 13 KB）；少量 C（libvirt、node-addon-examples、ulfius、logarithmus）；Electron（kydrive-ui）；麒麟经验/main.py、gen-ca.sh 等零星脚本",
+    "架构模式": "多仓 fork-of-upstream 模式：上游 OpenStack 组件各自独立仓 + 厂商分支（kc/queens、kc/9.1.1）打补丁，再由 kolla-ansible 容器化、releases+patch-debian 打包成发行版。自研层复用 OpenStack Horizon 插件架构：kcmp 自带 kylin_dashboard/ 并要求自建 kylin_dashboard/local/local_settings.py（kcmp/README.rst:21-27），kcenter/khatch 为独立 Django 服务（manage.py + <name>_api/ + media/templates；.idea/kylinos.iml 把 khatch 设为源根并指 khatch/media/templates 为模板目录）；khatch 还分 khatch_backends/khatch_listener/khatch_worker 多进程模块，带 ohmyzsh_install.sh、sofiles.txt、typescript 等部署辅助文件；kydrive 为 Go gin REST + websocket + STS/Ceph S3 后端 + Electron 客户端的三端架构（主要工作.md:13-36）",
+    "关键机制": [
+      "Gerrit 评审驱动的提交规范：各仓 .gitreview + remote ssh://luowenzhuo@dev.kylincloud.me:29418/<project>（docs 为 ceph/docs、releases 为 kylincloud/releases、kcenter 为 kylincloud/kcenter.git）；提交信息前缀 [BUG]/[BP]/[OP]/[BUG85861]/[BP9404]（kcenter git log：'[OP] Password login optimization'、'[BP] Password expiration verification'、'[BUG] Add missing migration'）",
+      "spec 先行的功能开发：khatch/README.md:8-13 要求新功能先在 khatch/specs/ 写 spec（同级 template.md 为模板）并合并后才编码；specs/ 下现有 apply_resource/clustering/data_protection/floating_ips/octavia/quota_manager/scheduler_affinity 等 ≥20 份",
+      "deliverables 驱动的发行版流水线：releases/README.rst:4-6 new-releases 读 deliverables/<series>/组件 yaml（版本号/包类型/库路径/tag/分支/debian 目录）→ 调 patch-debian 的 kyrelease.sh 产源码包、二进制包并推 tag；--series 对应 deliverables 下的版本目录名（README.rst:43-44）；版本规则 README.rst:53-56",
+      "Ceph 发行版文档即代码：docs/ 用 GitBook（book.json + SUMMARY.md 33 条）+ build_pages.sh/build_pdf.sh/review.sh（docs/ 目录列表），覆盖部署向导到 RGW 运维全链；.gitreview 指向 ceph/docs 仓"
+    ],
+    "工程质量": "各子仓继承 OpenStack 上游的 tox.ini/setup.cfg/tools/gate 测试体系（nova/horizon/kcmp/kcenter/khatch 顶部均有 tox.ini、tools/），自研仓也有 tox.ini + playbooks/ + dev-install.sh（kcmp/kcenter/khatch）；文档密度极低（顶层零 md，自研仓 README 多为一两行：kcenter/README.md 仅 5 行、khatch/README.md 17 行），设计文档集中在 khatch/specs 与 khatch/doc、kcenter/doc；无顶层 CI，CI 靠 zuul/project-config 仓；git status 显示多仓有 M 文件，经 docs 仓验证为 0 行差异的 mode 变更（build_pages.sh 100755→100644，Windows 拷贝丢失可执行位），非真实修改；kcenter/kydrive 等仓工作区残留 venv/（未入库）"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "顶层目录时间戳：.idea/ 2021-06-08、local_settings.py 2021-06-09（工作区起点，与 khatch 1.04 版 2019-07 之后的开发期衔接）；各子仓目录多为 2024-10-21（整盘拷贝到本机）；zip 2024-01-23；kylindla-docker-image 2025-04-27 新增；顶层目录 2025-04-24；麒麟经验/ 最近改动 2026-05-17（ai-test.zip）。子仓最后提交抽样：horizon 2017-02（kc/9.1.1 分支，10457 commits）、kcmp 2020-11（849 commits，2019-10 起）、releases 2021-07（549 commits，2020-12 起，顶部连续 8 条 'Upgrade kolla-ansible version'）、docs 2021-01（2 commits）、nova 2021-12（50208 commits，kc/queens）、kcenter 2022-02（161 commits，2021-07 起）、kydrive-server 2022-11（99 commits，2022-03 起）、麒麟经验 2026-01-05（244 commits，2023-08-30 起，2023-11 峰值 29/月，2025-05 后仍月均 1–4）；即代码仓 2022 年底全部停更，仅个人笔记仓活跃到 2026 年初",
+    "完成度": "归档态工作区快照：106 仓均为公司产品某个历史版本的拷贝（kc/queens 系列对应 OpenStack Queens，2018 年前后基线），远程 Gerrit dev.kylincloud.me 仍配置在 remote 中但可达性未测 [不确定]；作者岗位已从云平台转向 AI 系统工程（麒麟经验/想法/2026.md 的编译技术构思、工作/mlsys、工作/cuda），代码仓无继续开发迹象；产品本身（KylinCloud 5.2-20210524 / KylinDesktop 2.4 / ContainerCloud 5.1）在 releases-doc 中已成文发布（releases-doc/SUMMARY.md:5-17）。定性：完成并归档的商用私有云产品代码集 + 一份仍在生长的个人笔记仓"
+  },
+  "与work4ai关系": {
+    "重叠度": "低（整体）。①麒麟经验/工作/cuda（cuda-c-programming/cutlass/ncu/优化方法/算子 + 指标.csv）+ 工作/mlsys ↔ 讲透高性能计算（当前仅 README.md，薄）、讲透GPU与系统级/06-CUDA-kernel.md、讲透DeepGEMM/TileKernels（作者 CUDA 算子域）：同一作者不同时期的笔记，主题重叠但 work4ai 深读层已远超这些 outline；②麒麟经验/工作/mindspore源代码情景分析（8 主题目录）↔ 讲透TVM/讲透Triton/讲透分布式AI系统/讲透Engram：MindSpore 源码情景分析在 work4ai 无对应单元，是缺口而非重叠；③麒麟经验/工作/pytorch源代码情景分析/结构.md（仅 1 文件，内容为资源链接）↔ 讲透PyTorch源码：微重叠；④想法/俄罗斯数学教材、数学名著译丛、现代数学基础丛书、美国研究生数学、图灵数学 5 份书单 ↔ 讲透数学、top-math-courses：书单视角可互补；⑤106 个 OpenStack/Go/Django 代码仓 ↔ code领域/05-系统与ML工程、network-systems、database-systems、讲透分布式AI系统：内容无重叠（work4ai 不含 OpenStack 系），仅作『分布式系统/私有云工程』外部代码参考；⑥khatch/specs + README 的 SDD 流程 ↔ 工程化手册库/harness工程手册、skills工程手册 及 AGENTS.md 流程：方法论同构，可互证；⑦Lean4离散数学/ 为空目录，与讲透Lean4数学 零重叠",
+    "可合并资产": [
+      {
+        "源": "麒麟经验/工作/cuda/（ncu.md、优化方法.md、算子.md、指标.csv）",
+        "目标": "work4ai\\讲透高性能计算\\（当前仅 README.md，可作『作者早期 CUDA 工作笔记选粹』一节，与 讲透GPU与系统级\\06-CUDA-kernel.md 互链）"
+      },
+      {
+        "源": "麒麟经验/工作/mindspore源代码情景分析/（ai编译/编程接口/计算图/设计目标/数据处理框架/模型部署/硬件加速器/分布式训练 8 主题）",
+        "目标": "work4ai\\讲透TVM\\ 或 讲透分布式AI系统\\ 的『国产框架对照』附录（work4ai 当前无 MindSpore 单元，按需新建）"
+      },
+      {
+        "源": "麒麟经验/想法/（2024.md、2025.md、2026.md、ai工程化.md、机器学习和人工智能.md + 5 份数学书单）",
+        "目标": "work4ai\\视角库\\（作者问题演化史：云平台→AI 编译）与 top-math-courses\\（俄罗斯教材/名著译丛书单对照）"
+      },
+      {
+        "源": "khatch/README.md:8-13 + khatch/specs/template.md + 3 份代表性 spec（data_protection.md、scheduler_affinity.md、quota_manager.md）",
+        "目标": "work4ai\\工程化手册库\\（『规格驱动开发的工业样本卡』，与 AGENTS.md 的 brainstorm→spec→plan→SDD 链互证）"
+      },
+      {
+        "源": "releases/README.rst + docs/SUMMARY.md + releases-doc/SUMMARY.md（三份发行版工程文档，合计 <10 KB）",
+        "目标": "work4ai\\实例\\用例库\\（『OpenStack 私有云发行版工程』产业用例卡，一页纸，不搬代码）"
+      }
+    ],
+    "建议动作": "仅索引 + 精选摘录（组合）。理由：①体量 3.5 GB/20 万+文件（FILE_CAP 截断）、约 95% 为上游公共代码（OpenStack Queens fork 37 仓 + 基础设施 9 仓 + 第三方 11 仓），按 work4ai code领域 的全量/选粹/蒸馏三档原则至多算『选粹』，而可选粹部分（麒麟经验 笔记、khatch/specs、releases/docs 发行版文档）合计不足 5 MB，不值得搬 3.5 GB；②OpenStack/Go/Django 代码与 work4ai 的 AI/数学主线无交集，保留原位作分布式系统考古参考即可；③麒麟经验/ 是唯一仍在生长的仓（2026-01 最后提交、2026-05 文件改动、5 个未提交 M 文件），不应移动或合并，建议在 本地仓库全景-Cworkspace迭代索引.md 登记为『活跃个人笔记仓』并对其 cuda/mlsys/mindspore 三块做桥接互链；④跳过『合并后删源』：远程 Gerrit 可达性未知，106 仓的厂商补丁（kc/queens 分支）可能是孤本，整体删除有丢失风险；⑤可选清欠项（需用户决定）：5 个 zip（约 93 MB，与同名目录重复）与 replay_pid140390.log（2 MB JIT dump）可先删，106 个 .git 可压缩为 bare 仓以省空间"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\kylinos\\khatch\\README.md",
+      "C:\\workspace\\kylinos\\kcmp\\README.rst",
+      "C:\\workspace\\kylinos\\releases\\README.rst",
+      "C:\\workspace\\kylinos\\docs\\SUMMARY.md",
+      "C:\\workspace\\kylinos\\releases-doc\\SUMMARY.md",
+      "C:\\workspace\\kylinos\\麒麟经验\\主要工作.md",
+      "C:\\workspace\\kylinos\\麒麟经验\\想法\\2026.md",
+      "C:\\workspace\\kylinos\\.idea\\kylinos.iml",
+      "C:\\workspace\\kylinos\\local_settings.py"
+    ]
+  },
+  "uncertain": [
+    "[分歧登记，不改判] status 照抄 inventory 为『冻结』；实测 麒麟经验 子仓 2026-01-05 仍有提交、2026-05-17 有文件改动（ai-test.zip）、当前 5 个 M 文件（kolla/分析.sh、个人.txt、工作/pytorch/构建/corex.md、工作/日志/2025.md、想法/2026.md）疑似真实未提交修改——若按子仓粒度应为『活跃/冻结(有未提交)』；顶层与其余 105 仓确属冻结",
+    "各子仓 git status 的 M 文件仅在 docs 仓验证为 mode 位变更（git diff --stat 4 files changed, 0 insertions, 0 deletions；build_pages.sh old mode 100755 → new mode 100644），nova/horizon/kcmp/kcenter/kydrive-server 的 M 文件未逐一 diff，推断同为 2024-10 Windows 拷贝所致 [不确定]",
+    "远程 Gerrit dev.kylincloud.me 是否仍可达未测试（避免网络操作）；不可达则 106 仓的厂商补丁为孤本 [不确定]",
+    "文件总数 200000 为 FILE_CAP 截断值，真实文件数未知（OpenStack 仓含大量测试文件，多仓工作区残留 venv/）；3.5 GB 为盘点值未复核；子仓分类数字（OpenStack 组件 37 / 基础设施 9 / 自研 46 / 第三方 11 / 未归类 2 / 个人 1）为按目录名人工归类，INSPINIA、logarithmus、kops、practice、vapp-client-ex、kylindla-docker-image 内容未打开核实",
+    "khatch/specs 计数 ≥20 基于 head -20 截断的目录列表，template.md 由 README.md:12 引用但未在列表前 20 行中出现，实际条目数可能更多",
+    "local_settings.py 仅读前 150 行（第 145 行起为 SECRET_KEY 设置段，未读取不转录）；replay_pid140390.log 仅读前 600 字节即判定为 HotSpot ciObject dump",
+    "麒麟经验/Lean4离散数学/ 为空目录（ls -la 仅 . 与 ..），创建于 2026-03-25 但无内容，与 讲透Lean4数学 的关系暂无法评估"
+  ]
+}

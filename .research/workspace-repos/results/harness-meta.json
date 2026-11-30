@@ -1,0 +1,112 @@
+{
+  "基本信息": {
+    "name": "harness-meta",
+    "tier": "B",
+    "kind": "dir",
+    "scale": "约 8.0 MB / 62 文件（32 html + 29 txt + 1 md），非 git 目录；全部文件时间戳落在 2026-09-22 19:17–19:36（约 19 分钟内一次抓取+蒸馏会话产物），最后修改 2026-09-22 19:36（META-RULES.md），此后零改动",
+    "一句话本质": "用户 agent 工作元规则的唯一权威源：把 walkinglabs《Learn Harness Engineering》中文站 27 页（14 讲 + 4 篇 harness 设计拆解 + 8 个项目页）整站抓成 HTML、抽成纯文本（_raw/→txt/），再蒸馏成一页 R1–R64 编号规则 META-RULES.md（含 R61–R64 本机环境专属约束），经 C:\\workspace\\AGENTS.md（L0 地图）与 ~/.claude/CLAUDE.md 派生为所有会话的入口纪律——是『规则』不是『教材』，一次成稿即冻结。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "META-RULES.md — 119 行 / 10 KB，R1–R64 编号规则，A–N 共 14 节：A 总纲（五层归因+五子系统 R1–R4）/ B 仓库即事实来源（R5–R9）/ C 指令分层（R10–R14）/ D 跨会话连续性（R15–R19）/ E 初始化独立阶段（R20–R22）/ F 边界与 WIP（R23–R26）/ G 功能清单原语（R27–R29）/ H 完成判定与验证（R30–R35）/ I 可观测性（R36–R39）/ J 会话收尾（R40–R42）/ K 循环工程（R43–R47）/ L 图工程（R48–R52）/ 会话纪律（3 条）/ M 补遗 R53–R60（2026-09-22 合流，逐讲亲读增量）/ N 本环境专属约束 R61–R64（用户指令 2026-09-22）",
+      "_raw/ — 34 文件 / 7.8 MB：27 页原始 HTML（每页 240–290 KB，含站点模板与导航）+ 5 个栏目索引页 _idx-{lectures,harness-designs,projects,resources,skills}.html + 2 个 URL 清单 _all.txt（27 条 URL）与 _lectures.txt（14 条）",
+      "txt/ — 27 文件 / 330 KB：与 _raw/ 同名的 HTML→纯文本抽取（14 讲 + 4 harness-designs + 8 projects + 1 skills-tree），仅剩正文，顶部残留一行站点导航（『English Version →』）",
+      "无 README、无 .git、无代码、无 frontmatter、无索引文件（META-RULES.md 顶部 5 行用法说明即入口）"
+    ],
+    "知识形态": "按字节：原始 HTML ≈ 98%（7.8 MB / 8.0 MB，_raw/）；按信息量：纯文本讲义 27 篇 ≈ 330 KB（txt/）+ 1 页 10 KB 规则蒸馏（META-RULES.md）。md 1 / txt 29 / html 32；无代码、无数据、无配置",
+    "组织约定": "_raw/X.html ↔ txt/X.txt 同名一一对应，文件名 = 站点 URL 路径把 / 换成 - 并保留尾部 -（如 lectures-lecture-14-graph-engineering-.txt）；栏目前缀 lectures-/harness-designs-/projects- 后接两位编号即讲次/项目号；索引文件用下划线前缀 _idx-/_all/_lectures；META-RULES.md 以 R<编号> 为规则的稳定引用 ID（C:\\workspace\\AGENTS.md:26 以『R1-R64』整体引用），节用 A–N 字母，补遗条目标 [L10]–[L14] 讲次来源，规则间用 (R17)/(R23–R26) 括号互引；文件无 frontmatter、无外链（讲次来源只在 txt 正文里）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "META-RULES.md",
+        "价值": "R1–R64 编号规则唯一权威版（:4 自述『agent 全局配置与项目规则文件均从本文件派生』）：一行一条、可执行、带层归属，被 C:\\workspace\\AGENTS.md:26,:68 与 ~/.claude/CLAUDE.md:3 引用为全部 agent 会话的规则源——全库唯一不可替代的资产"
+      },
+      {
+        "路径": "META-RULES.md §N（R61–R64，:114–119）",
+        "价值": "本机环境专属约束：供应商锁智谱 Coding Plan Max 至 2027-01-15 / MCP 费用分层（curl 优先、zhipu-tools 共用池、免费 MCP 白名单）/ 远程断电下本机 RTX 4060 仅允许 tiny smoke / 额度熔断实测协议（429-1302 等 2 分钟、429-1308 等重置，先写断点台账）——这四条不在课程里，是用户运维纪律的唯一落盘处（rl/meta-rules 的蒸馏版无此节）"
+      },
+      {
+        "路径": "txt/lectures-lecture-13-loop-engineering-.txt + txt/lectures-lecture-14-graph-engineering-.txt",
+        "价值": "全库最大两篇（各约 30 KB，258/198 行）：loop 六原语、maker-checker、goal/loop 之分、graph 四零件（节点/边/共享状态/路由）、字段级合并语义、编排税，以及对『图工程 +18%/-85%』的逐条事实核查（lecture-14:141 数字出自化工管道图纸论文且两基线不同）——R43–R60 的直接出处"
+      },
+      {
+        "路径": "txt/harness-designs-{claude-code,codex,deepseek,pi}-.txt",
+        "价值": "用课程五子系统框架拆解四种 agent CLI 的 harness 设计，每条论断附官方文档/源码报告 URL（Claude Code 篇 59 行：CLAUDE.md 四类作用域、五层压缩管线、Skills/MCP/Hooks/Subagents 四类扩展职责分离、PostToolUse/Stop 钩子防提前宣告完成）；codex 篇最大（16.6 KB）"
+      },
+      {
+        "路径": "txt/projects-project-01…08-*.txt",
+        "价值": "8 个教学项目页（同一 Electron 知识库 app 迭代，P(N+1) 的 starter = P(N) 的 solution），每篇 4–7 KB 含验证标准与『映射到课程框架』表；项目代码本体不在此库（在 C:\\workspace\\rl-v2\\learning\\walkinglabs\\learn-harness-engineering\\projects\\）"
+      }
+    ],
+    "亮点发现": [
+      "META-RULES.md:101–103『双血统说明』：R1–R52 由并行会话批量提取、R53–R60 由本会话逐讲亲读补遗，两线同源互为校验——是对自身 R32『生成者与评估者分离』的自我应用，也是 rl/meta-rules/batch1-4 之外另起一版的来历",
+      "txt/lectures-lecture-14-graph-engineering-.txt:7,141 对行业热词『Graph Engineering』的事实核查：+18%/-85% 数字出自一篇化工管道图纸论文、两个基线被拼成一个『前后对比』，『微软/斯坦福/Anthropic 同时发现』为假消息——课程自带反营销免疫，正是 R51 anchors 的范例",
+      "txt/harness-designs-claude-code-.txt:26 一句话职责分离：『CLAUDE.md 管是什么，技能管怎么做，MCP 管连到哪，钩子管何时强制』——可直接用于治理 work4ai 的 .claude/ 配置分层（AGENTS.md:25 frontmatter 规范、CLAUDE.md:7-9 全局/项目 skills 与 agents）",
+      "抓取缺口实证：_raw/skills-tree-.html 与 _raw/_idx-lectures.html 的 md5 完全相同（a8f9369e…），txt/skills-tree-.txt 仅 31 字节『404 | Learn Harness Engineering』——skills/tree 栏目抓取失败，『14 讲全量』对讲义成立、对 skills 不成立",
+      "16 篇 txt 正文引用 code/ 下 3 个文件（code/CLAUDE.md、code/maker_checker_graph.py、code/sprint-contract.md，如 lecture-14:2,132），均不在本库——代码示例在 rl-v2 克隆的 docs/zh/lectures/lecture-14-graph-engineering/code/"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "[不适用]（纯 md/txt/html 知识库，无代码文件；抓取与 HTML→文本抽取脚本未入库，工具链不可考）",
+    "架构模式": "[不适用]（无代码架构）。可推断为三段式离线管线：整站 curl/wget 抓 HTML（_raw/，19:17–19:21）→ html2text 类工具抽正文（txt/，19:18–19:21）→ LLM 蒸馏成编号规则（META-RULES.md，19:36）；中间产物全部保留，无增量更新机制",
+    "关键机制": [
+      "规则稳定 ID：META-RULES.md 以 R1–R64 作为规则的持久引用号，外部文件按号引用而不复制正文（C:\\workspace\\AGENTS.md:26 『R1-R64，按需展开』；META-RULES.md:97-99 会话纪律以 (R17)(R23–R26)(R40) 回指），是 R5/R7『知识就近放置+入口路由』的自证",
+      "分层派生而非复制：META-RULES.md:4 声明全局配置与项目规则均从本文件派生；实际链路 ~/.claude/CLAUDE.md（≤100 行硬约束压缩版，其:1-3 标注权威来源）→ work4ai/AGENTS.md:5 『全局直觉见 ~/.claude/CLAUDE.md』，实现 R10『入口 50–200 行』",
+      "原始/派生成对保留：_raw/ 存 HTML、txt/ 存抽取文本且同名一一对应，可随时重抽；代价是 7.8 MB 过程工件永久占用（R41 双模式清理未对自己的产物执行）"
+    ],
+    "工程质量": "[不适用]（无测试/CI）；文档质量：META-RULES.md 每条规则一行且可执行、按层分组，密度极高（119 行承载 64 条规则 + 3 条会话纪律）；txt 抽取有导航残留（『English Version →』）与表格拍平（lecture-14:12-16 四层栈表被压成无分隔文本）；非 git、无版本管理、无 README"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "非 git；62 文件全部时间戳 2026-09-22 19:17–19:36：_raw/ 19:17–19:21 → txt/ 19:18–19:21 → META-RULES.md 19:36:24，单次约 19 分钟会话一次成稿；find -newermt 2026-09-23 命中 0 文件，至 2026-12-01 已 70 天零改动。文内自述两轮血统：R1–R52 并行提取 + R53–R60 亲读增量『2026-09-22 合流』（META-RULES.md:101-103），§N 亦标 2026-09-22",
+    "完成度": "归档态且基本自洽：27/27 页 HTML 均有同名 txt（抽取 100% 覆盖），但 skills/tree 页为 404、课程 skills 栏目缺失；META-RULES.md 覆盖 14 讲全部主题（A–L 十二节 + 会话纪律）并含两次增补（M/N），其『唯一权威版本』地位已实证：C:\\workspace\\AGENTS.md:26,:68（🔥 冻结 09-22）与 ~/.claude/CLAUDE.md:1-3 均指向它。瑕疵：文件头写『2026-10 整理』（:3）而 mtime 与 §M/§N 均为 2026-09-22，日期自述不一致；R62『2026-10-15 前防额度触顶』时效已过仍留在权威源中（:117）"
+  },
+  "与work4ai关系": {
+    "重叠度": "高（主题与底本）/ 中（形态）。①同源：harness-meta 的底本 walkinglabs 14 讲正是 work4ai 的 透视GitHub-Harness高星仓库全景.md §3（:96,:116 以 walkinglabs 11.4k★ 为『§3 主源』，四层栈/五子系统概念卡）与 讲透Agent/harness精华合入-总入口.md §一（:71-95 会话生命周期仪式、四层栈、8 项目迭代设计）的主源——两侧蒸馏自同一课程，概念层高度重叠；②work4ai 已有深度覆盖：工程化手册库/harness工程手册/（14 章 + README，README 自述 2026-08-17 建、素材底座=37 仓蒸馏+三综述）、讲透Agent/讲透Harness/（00–12 共 13 篇 + papers/exercises/RESUME + experiments/）、讲透Loop/（16 篇 ↔ L13）、讲透Agent/讲透Graph/（↔ L14）、讲透Agent/实践阶梯/02-L2harness四文件.md（↔ P02）、讲透Agent/实践阶梯/agent-harness；③形态差异：work4ai 侧是章节体工程手册/五幕讲透（带实验），harness-meta 是编号规则 + 环境约束（R61–R64 供应商/费用/断电/熔断）——后者在 work4ai 内无对应物；④治理依赖但无回链：harness-meta 不在 work4ai 内却是 work4ai 每个会话的上游纪律（work4ai/AGENTS.md:3 L0=C:\\workspace\\AGENTS.md → :26 R1-R64；AGENTS.md:5 全局=~/.claude/CLAUDE.md → :3 权威源=harness-meta\\meta-rules.md），而 work4ai 的 AGENTS.md/CLAUDE.md/README.md 与 本地仓库全景-Cworkspace迭代索引.md 对 harness-meta / meta-rules / walkinglabs / 元规则 四关键词 grep 均 0 命中（全景索引末次全量深读 2026-08-15，早于 harness-meta 建库 09-22）",
+    "可合并资产": [
+      {
+        "源": "META-RULES.md（R1–R64 全文）",
+        "目标": "work4ai\\工程化手册库\\harness工程手册\\——推荐仅在 README 顶部加『元规则速查（R1–R64）：C:\\workspace\\harness-meta\\META-RULES.md』指针；备选新增 15-元规则速查R1-R64.md 逐条搬入并在 README 文件导航挂行（见建议动作的反对理由）；R61–R64 含个人供应商/硬件信息，按 AGENTS.md:47-50 公开仓脱敏规范只链不搬"
+      },
+      {
+        "源": "txt/harness-designs-{claude-code,codex,deepseek,pi}-.txt（4 篇）",
+        "目标": "work4ai\\讲透Agent\\讲透Harness\\11-活案例.md（扩为 Claude Code / Codex / DeepSeek / pi 四案例对照表，每案五子系统映射）或 14-生态工具带2026.md；讲透Harness/README.md 篇目表同步更新（AGENTS.md:44 目录宪法）"
+      },
+      {
+        "源": "META-RULES.md §K/§L（R43–R52）+ §M（R57–R60）",
+        "目标": "work4ai\\讲透Loop\\00-从Prompt到Context到Loop.md 与 讲透Agent\\讲透Graph\\ 的『操作规则对照』节（10+4 条压缩结论，带 R 号回指）"
+      },
+      {
+        "源": "txt/projects-project-01…08-*.txt（8 项目页的验证标准与迭代设计）",
+        "目标": "work4ai\\讲透Agent\\实践阶梯\\02-L2harness四文件.md（挂『课程 8 项目进阶路径』清单，代码指针指向 rl-v2 克隆的 projects/）"
+      },
+      {
+        "源": "txt/lectures-13/14 中文全文",
+        "目标": "仅索引：讲透Loop/ 与 讲透Graph/ 各挂一行『中文原文底本』指针——不搬全文，因 rl-v2 克隆 docs/zh/lectures/ 已有同一 14 讲的 markdown 原版（含每讲 code/），比 txt 抽取版更完整"
+      }
+    ],
+    "建议动作": "桥接互链 + 仅索引（组合），不合并。理由：①概念层重叠高——walkinglabs 14 讲已被 harness工程手册 / 讲透Harness / harness精华合入 三处消化，再搬正文是重复；②harness-meta 的真正价值是『权威规则源』地位而非内容：它被 C:\\workspace\\AGENTS.md:26 与 ~/.claude/CLAUDE.md:3 指为 R1–R64 唯一权威版本，若把 META-RULES.md 搬进 work4ai 会制造第二权威源（违反其自身 R5/R8 单一事实来源与『过时文档比没有更危险』），故应保持原位、在 work4ai 侧补回链：工程化手册库/harness工程手册/README.md 与 讲透Agent/讲透Harness/README.md 各加一行『元规则速查（R1–R64）：C:\\workspace\\harness-meta\\META-RULES.md』，并在 本地仓库全景-Cworkspace迭代索引.md 补 harness-meta 条目（当前缺登，L0 地图 C:\\workspace\\AGENTS.md:68 已有）；③四篇 harness-designs 拆解是 work4ai 讲透Harness 活案例的独有补充（pi/deepseek 视角），可按上表第 2 项摘编合并；④_raw/ 7.8 MB 原始 HTML 与 txt/ 抽取版均为过程工件（克隆 docs/zh/ 有更完整的 markdown 原版），不建议入 work4ai，若清理 harness-meta 自身可按 R41 删 _raw/ 保留 META-RULES.md + txt/"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\harness-meta\\META-RULES.md",
+      "C:\\workspace\\harness-meta\\_raw\\_all.txt",
+      "C:\\workspace\\harness-meta\\txt\\lectures-lecture-14-graph-engineering-.txt",
+      "C:\\workspace\\harness-meta\\txt\\harness-designs-claude-code-.txt",
+      "C:\\workspace\\harness-meta\\txt\\skills-tree-.txt",
+      "C:\\workspace\\AGENTS.md",
+      "C:\\workspace\\work4ai\\工程化手册库\\harness工程手册\\README.md",
+      "C:\\workspace\\work4ai\\讲透Agent\\harness精华合入-总入口.md"
+    ]
+  },
+  "uncertain": [
+    "抓取/蒸馏工具链不可考：仓库内无脚本，HTML→txt 抽取（txt 顶部残留『English Version →』导航、表格被拍平）与 R 规则蒸馏所用的具体工具/模型无记录 [不确定]",
+    "META-RULES.md 日期自述不一致：文件头『2026-10 整理』（:3）vs mtime 2026-09-22 19:36 与 §M/§N 标注的 2026-09-22（:101,:114），以 mtime 为准但原因不明 [不确定]",
+    "R61–R64 环境约束带时效：R62『2026-10-15 前防额度触顶』已过期、R61『2027-01-15 前只用智谱』临近到期，权威源未随之更新，引用时需校准是否仍有效 [不确定]",
+    "R1–R52『并行会话提取』的原稿是否即 C:\\workspace\\rl\\meta-rules\\batch1-4*.md（后者 README 自述 2026-09-22 抓取蒸馏、落地于 rl/AGENTS.md 与 si-harness-engineering 技能）——两版同日同源但条目数不同（10 条核心元规则 vs 64 条），对应关系未逐条核对 [不确定]",
+    "rl-v2 克隆 docs/zh/lectures/ 的 markdown 是否与 txt/ 抽取版逐字一致未比对（仅确认 14 讲目录齐全、md 总量约 220 KB、每讲含 code/ 子目录）[不确定]"
+  ]
+}
