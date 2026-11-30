@@ -1,0 +1,130 @@
+{
+  "基本信息": {
+    "name": "math",
+    "tier": "B",
+    "kind": "git-repo",
+    "scale": "盘点 1020 MB / 9829 文件；git 跟踪仅 588 文件（314 md + 135 py + json/lean/txt 等 139），差异主因是 gitignored 的 .tmp_fetch/ 缓存 6675 文件（find 计数）与 .git/ 132 MB（du）；194 commits（2026-10 共 127 / 2026-11 共 67），首 commit 2026-10-25（043bb5e 建域），末次 2026-11-24（e7c6ea7 essence math-notes 波1）；无 remote；工作树有 6 个 notes md 已修改未提交 + gtm/books/GTM141-143 三目录未跟踪 + 3 个顶层 log",
+    "一句话本质": "2026-10-25 新建的『数学双轨工作区』（D13 裁定，README.md:3）：深耕轨 math-analysis 用 40 张『教材图谱卡』把阿黑波夫/Rudin 三部曲/张筑生/Apostol/汪林反例/变分三态等分析学经典按章拆成接口表+去重矩阵+自测题；地图轨 pcm 把《普林斯顿数学指南》288 篇做成可拉动计数的索引并预填 37 篇导览；外加两条书目聚合管线（gtm 270 件逐篇『分析卡+verify.py+output.txt』三件套 134/270 ✅、notes 56 族 3547 件 Crossref/豆瓣目录聚合）与 bibpipe 工具层——本质是『以可运行实验和 exit 0 为证据的数学教材深读工厂』，形态是图谱卡+实验，不是讲透系列的原理深讲。",
+    "status": "活跃",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md（949 B）— 域总纲：双轨表（深耕轨 math-analysis / 地图轨 pcm / 跨轨图 modeling-graphics-map）+ 合流点声明（README.md:11：合流点=分析学，两轨互不阻塞）",
+      "PROGRESS.md（23.9 KB）— 域级薄账本：7 个项目条目（math-analysis / pcm / 跨轨图谱 / gtm 管线 / xdtsx-notes / gtm-notes / 56 族 bibpipe）+ 4 次『会话退出五检』记录（PROGRESS.md:60-94）",
+      "modeling-graphics-map.md（15.9 KB）— 跨轨图：『及其应用』三书（Lay/Feller/Goldstein）共用的『数学供给侧→建模方法论→模型谱系→图形图像技术栈』四层漏斗地图（modeling-graphics-map.md:3-5）",
+      "math-analysis/（40 md，约 1 MB）— 深耕轨：arkhipov-vol1/vol2/fullmap/series-param、rudin-trilogy/pma/pma-vol/rca/fa 及 rca 四详图/fa 三详图/fourier、zhangzhusheng、apostol、goldstein、lay、feller、gelfand-fomin、rockafellar×2、汪林反例四卷、concepts-ontology、formulas-map、analysis-family-map、abstract-analysis-map、textbook-sources",
+      "pcm/（git 跟踪 87 文件）— 地图轨：INDEX.md（25 KB，PCM 八部 288 篇权威索引+状态列+拉动计数列）、全域地图-v0.md、PROGRESS/DECISIONS/README、part1-introduction~part8-perspectives 八部目录（part4-branches 26 篇预填导览）、surveys/ 与 research-anchors/（层2 研究锚定）、ontology-export/（层3 本体馈送，仅 README）、lean/（层4 Lake 项目：Pcmlean.lean/Metric.lean/lakefile.lean/lean-toolchain/candidates.md）",
+      "gtm/（git 跟踪 396 文件，62 MB）— GTM 库逐篇管线：INDEX.md（27.9 KB，270 行书目表+✅/⬜状态）、PROGRESS.md（批次台账）、index_raw.json（源清单）、textlayer-report.txt（61/265 本有文本层）、tools/（scan_index/probe_text/check_links/purge_ghost/repair_index 5 脚本）、books/GTM001-140（132 目录，每目录 analysis.md+verify.py+output.txt 三件套；GTM141-143 未跟踪且含 PDF 采集件）",
+      "bibpipe/（README.md 3 KB + channels.py 8.3 KB）— 可提交的 durable 工具层：8 通道原语（豆瓣 suggest/subject、Crossref work/chapters、360 搜索/解析、知乎 CDP、Springer）+ 7 条事故契约（bibpipe/README.md:7-32）",
+      "notes/（58 md，约 2 MB）— 书目聚合笔记：按书系一族一文件（GSM 264 KB / 哈工大刘培杰 227 KB / 美国研究生数学 217 KB / LNM 211 KB / 现代数学基础丛书 184 KB / 图灵 136 KB / UTM 113 KB …），每书块=H1 书名+DOI/作者/出版社/摘要引用+H2 章节目录+[V]/[W] 标注（notes/美国研究生数学.md:1-31）",
+      ".tmp_fetch/（gitignored，109 顶层条目、6675 文件）— 目录抓取流水线缓存与一次性脚本（跨ref/豆瓣/360/知乎 HTML 页缓存、_tmp_cc*.json、ledger.jsonl 断点台账）；.serena/（gitignored，3 文件）",
+      "gtm_sg2.log / topup2.log / topup3.log — 知乎/豆瓣补采运行日志（含 CIRCUIT BREAK 熔断记录）；.gitignore 排除 .serena/.claude/*.tmp/gtm/books/GTM045/_work/.tmp_fetch/"
+    ],
+    "知识形态": "跟踪文件 588 中：md 知识卡 314（53%）+ py 实验/工具 135（23%，其中 132 份为 gtm/books/*/verify.py 逐书实验）+ json/lean/txt/日志 139（24%）；按体积 gtm/ 62 MB + .git/ 132 MB 占主体，math-analysis/pcm/notes/bibpipe 四目录合计仅约 5 MB。知识卡三类形态：①教材图谱卡（math-analysis，头注含定位/引用分级/状态三行+去重矩阵+自测四题）；②篇导览卡（pcm，模板 DA3：一句话主线/讲什么/拉动/连接/研究信号/自检三问）；③书块聚合（notes，H1 书名+H2 章节）。gtm 分析卡额外集成 essence 三件套（第一性原理/费曼，GTM001/analysis.md:51-60）",
+    "组织约定": "①引用分级全库贯彻：[V·本地]/[V·URL]=一手点验、[R]=高置信回忆待书核、[W]=缺口、[URL·日期]=网络核验（analysis-family-map.md:4、gtm/INDEX.md:6）；②状态符号 ⬜未读/📝草稿/✅完成/🔧在途（pcm/INDEX.md:8、gtm/INDEX.md:7）；③文件名=作者或书名-主题-map.md（rudin-pma-map / wanglin-fa-map），GTM 按编号建目录 books/GTMxxx/ 三件套固定名 analysis.md/verify.py/output.txt（gtm/PROGRESS.md:4）；④账本三层：域级 PROGRESS.md（项目粒度）→项目级 pcm/PROGRESS、gtm/PROGRESS（批次粒度）→.tmp_fetch/ledger.jsonl（断点）；⑤决策置顶 DECISIONS.md（pcm/DECISIONS.md DA1-DA3）；⑥跨目录相对路径互链（GTM001/analysis.md:24-27 用 ../../../math-analysis/ 与 ../../../pcm/INDEX.md 回链底盘）；⑦每次会话以『退出五检』段落收尾（构建/测试/进度/清理/启动路径五项，PROGRESS.md:60-64）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "math-analysis/analysis-family-map.md",
+        "价值": "分析学全域地图 v1.1：L0 源头→L1 六主干（数学分析/实分析/复分析/泛函/调和/ODE-PDE，每行配入门首选/硬核标准/桥梁/中文经典四列）→L2 23 支→L3 前沿簇→邻域，分支准入三要素（独立教科书传统/核心问题/期刊共同体，analysis-family-map.md:9），加 §2.5 汪林反例系列四卷伴侣层与四卷章级图谱指针（:29-44）；PCM M2 26 分支轮的预读底稿"
+      },
+      {
+        "路径": "pcm/INDEX.md",
+        "价值": "《普林斯顿数学指南》八部 288 篇权威索引：4+7+99+26+35+96+14+7=288 与 PUP 官方目录 PDF 逐部计数一致（INDEX.md:4-5），中译三卷映射、状态列与『拉动计数』列驱动 Part III 99 概念深读优先级（DA3 机制）——全仓唯一的全域数学地图级索引"
+      },
+      {
+        "路径": "gtm/books/GTM001-140/（132 目录 × analysis.md + verify.py + output.txt）",
+        "价值": "GTM 研究生教材逐本三件套：分析卡=书目 [V·本地]+定位与体系+核心内容地图 [R]+与工作区图谱接口表+实验设计+价值判定+挂账+第一性原理+费曼（GTM001/analysis.md:1-60）；verify.py=围绕主题的独立可运行实验（≥5 断言，`python -P -E verify.py > output.txt` exit 0 为完成判定，gtm/PROGRESS.md:4）；INDEX 实测 134/270 ✅"
+      },
+      {
+        "路径": "notes/（58 族聚合，3547 件）",
+        "价值": "数学专业书系目录/理解聚合：GSM 339/351 确定性 DOI 直连 100% 带章节 4717 章、LNM 298/302（2718 章）、UTM 135/397、GTM 230/270 章节 TOC、现代数学基础丛书 105 册豆瓣目录 66 本 [V]（bibpipe/README.md:40-47）——出版社一手章节级 TOC 的大规模结构化聚合，中文数学书系（华罗庚文集/布尔巴基/斯米尔诺夫/普里瓦洛夫/哈工大刘培杰等）目录在 work4ai 侧无对应物"
+      },
+      {
+        "路径": "bibpipe/channels.py + bibpipe/README.md",
+        "价值": "从 .tmp_fetch 七脚本实战提炼的通道原语层：每主机节流器 RATE、豆瓣 suggest 查询梯子、豆瓣详情页正则抽取（标题/作者/出版社/丛书/rating/目录 div）、Crossref DOI 直连零填充保留（channels.py:19-136）；README 把 7 次事故钉成 7 条契约（统一 {status} 返回/临时文件按调用方隔离/查询梯子/零填充/守卫合并/读侧容错/悬空 else，README.md:24-32）——可直接复用的『爬取事故→类型契约』方法论样本"
+      }
+    ],
+    "亮点发现": [
+      "gtm/books/GTM001/verify.py:11-45 — 在 HF 宇宙（V_ω 遗传有限集）上程序化检验 ZFC 公理组有限形态：frozenset 构造 von Neumann 层级至 |V5|=65536，外延/配对/并/幂/分离 PASS，**无穷公理按设计 FAIL** 作为『公理独立性』的最小活模型（analysis.md:31-37 明示这是设计要点而非 bug）；并记录一次勘误（初版误标 V4=65536，由 GTM008 对读发现，analysis.md:32）",
+      "math-analysis/ 的『去重矩阵』体例：每本书图谱都带与栈内其他书的章节级去重矩阵（如 apostol-ma-map 四线去重 阿黑波夫×PMA×RCA×张筑生×Apostol，PROGRESS.md:17；rudin-trilogy-map 阿黑波夫去重矩阵，PROGRESS.md:9）——多本书同一主题的『差异图谱五重镇』而非逐章复述，是教材对比阅读的结构化方法",
+      "『变分三态』闭链：rockafellar-wets-variational-analysis / rockafellar-convex-analysis / gelfand-fomin-calculus-of-variations 三图互链成 古典光滑无穷维→凸分析有限维→非光滑集值（PROGRESS.md:30），并记录 agent 实测三次纠正主线程预判（eISBN 勘误、中译实存、豆瓣无条目）——生成/评估分离的实证",
+      "pcm/lean/Pcmlean.lean + Metric.lean：层4 形式化『极小起步』——群论左律推右律、度量空间两概念，`lake build` exit 0 作为完成判定且『单篇 Lean 时间≤阅读时间』铁律（pcm/README.md:15）——克制的形式化边界设计",
+      "essence 三件套已批量集成：git log 显示 2026-11 的 essence 波次 math 波1-5 / math-pcm 波1-6 / math-notes 波1-4 各『三件套×3』+『批级词修』（998029d…e7c6ea7），GTM001/analysis.md:51-60 可见『第一性原理』『费曼』两节实装——与 work4ai 的 essence/费曼学习法方法论同源"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 3 标准库为主（subprocess 调 curl / re / json / itertools / pathlib，channels.py:12-14；verify.py 用 `python -P -E` 隔离模式运行，gtm/PROGRESS.md:4）；Lean 4 + lake（pcm/lean/，lean-toolchain 锁版）；无第三方依赖、无 requirements/pyproject、无 npm；数据格式 json（index_raw.json 47 KB）+ txt 证据 + md",
+    "架构模式": "管线式 + 每书独立目录。①书目聚合管线：SCAN（文件名→H1 清单）→ENRICH（按族策略调通道）→MERGE（守卫+原子替换）→VERIFY（H1 对照源序列）（bibpipe/README.md:34-38，run.py 运行器『规划』未实现，当前为 .tmp_fetch 一次性脚本 + channels.py 原语）；②GTM 逐篇管线：每本=提取→分析→实验→落盘 books/GTMxxx/，subagent×N 并行、每本独立目录零文件交集、主线程单线程合并 INDEX/账本（gtm/PROGRESS.md:5）；③通道原语统一返回 dict{status: ok|no_match|blocked|http_xxx}（channels.py:5），页缓存按通道落 pagecache 目录（channels.py:77-84）",
+    "关键机制": [
+      "bibpipe/channels.py:19-31 每主机节流器：Rate(lo,hi) 随机 sleep，按 host 查表（Crossref 1-2s / 豆瓣 1.5-3s / 360 8-15s / Springer 2-4s），_curl 完成后 wait（:46）——反爬节流与主机解耦",
+      "bibpipe/channels.py:51-73 douban_suggest 查询梯子：去掉尾部年份→去尾部罗马数字→截 12 字，四级降级逐个尝试直到有 type=b 候选（specificity 悬崖事故的代码化修复，README 契约 3）",
+      "bibpipe/channels.py:77-112 douban_subject：单文件正则抽取豆瓣详情页（<title> / <span class=pl>作者|出版社|出版年|丛书 / series_id / rating_num / id=dir_N_full 目录 div / 内容简介 intro），目录 <br> 转行后 split；丛书字段作『防错版锚』（README.md:12）",
+      "gtm/books/GTM001/verify.py:7-9 check() 断言助手（打印 [PASS]/[FAIL] 并返回 bool 累积到 results）+ :11-18 frozenset 构造 von Neumann 层级（itertools.combinations 求幂集）+ :37-45 is_inductive 归纳集判定扫描 V3/V5 全域使无穷公理 FAIL——『实验即证据』的最小模板，gtm/PROGRESS.md:10 称 GTM001 为首篇模板",
+      "gtm/tools/ 5 脚本分工：scan_index.py（PDF 页数探测→INDEX）/probe_text.py（文本层探测→textlayer-report.txt，61/265 有）/check_links.py/purge_ghost.py/repair_index.py（INDEX 一致性维护）——索引与磁盘真值的防漂移工具组"
+    ],
+    "工程质量": "无 pytest/unittest 框架、无 CI、无 lint 配置；测试以『每本 verify.py ≥5 断言 exit 0 + output.txt 落盘』替代（132 份）， bibpipe 以『VERIFY PASS（H1 对照源序列）』守卫替代；文档密度极高（每目录有 PROGRESS/README，域级 4 次退出五检记录）；事故→契约转化机制成熟（README 7 条契约每条对应一次事故）；已知薄弱：根目录 3 个 log 与 GTM141 目录内 PDF/HTML 采集件未纳入 .gitignore 也未提交（工作树脏），PROGRESS.md:46 的 GTM 进度『001-024 全清』与 INDEX 实测 134 ✅ 脱节"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "194 commits 全部落在 2026-10-25 建域后的两个月内：2026-10 127 / 2026-11 67；峰值日 2026-10-25（47 commits，建域+迁入 math-analysis+pcm 预填全量）、10-29（23）、10-30（28）、10-31（10，xdtsx 聚合管线）、11-01（56 族+bibpipe 诞生）、11-14~16（35，essence 富化波）；末次 2026-11-24（essence math-notes 波1），距盘点日 7 天；工作树现有 6 个 notes md 修改 + GTM141-143 未跟踪（gtm_sg2.log/topup 日志显示 2026-11-01 知乎/豆瓣补采在熔断中推进），属于『周级持续推进』的活跃仓",
+    "完成度": "活跃开发期、多线并行各有明确余项：①gtm 134/270 ✅（49.6%，INDEX.md 实测；⬜ 136 中含 GTM049/056/061 等跳号待补，GTM141-143 在途未提交）；②pcm 0/288 ✅ 但 Part I 4 + Part II 7 + Part IV 26 = 37 篇 📝 预填完成，余项=用户通读+答自检三问升 ✅（pcm/PROGRESS.md 篇账本），层2 首份研究锚定图、层4 两概念 Lean 已通；③math-analysis 深耕轨 agent 侧收官（Apostol 线收官，PROGRESS.md:7），余项为用户自测与 [R] 书核；④notes 56 族：Crossref 三族与豆瓣 8 族完成，mixed 族 ~1900 件与中文 8 族 no_match 二轮待续（PROGRESS.md:82-83）；⑤bibpipe 仅原语层，run.py 运行器『规划』态（README.md:34）；质量信号：2026-10-31 cache 蒸发事故后即装『空数据拒写+原子替换』守卫（PROGRESS.md:57），并行 subagent 撞车两次均登记教训（PROGRESS.md:21）——纪律性高，但单日 47 commits 的产出（40 图谱+37 预填）内容质量未抽查"
+  },
+  "与work4ai关系": {
+    "重叠度": "中。①math-analysis ↔ 讲透数学/讲透分析（讲透实分析 10 文件引 Rudin、讲透变分分析、讲透泛函分析、讲透数学分析、讲透复分析；grep 实测）：同教材主题，但本仓是『章表+接口表+去重矩阵+自测』的图谱卡，讲透是原理深讲，形态互补；②pcm ↔ top-math-courses（TEXTBOOK_LIBRARY/HISTORY_AND_TASTE/POPULAR_MATH/RESEARCH_METHODOLOGY 4 文件引 PCM）与 讲透数学/讲透数学史：本仓有 288 篇逐篇索引+37 篇导览，work4ai 侧仅书单级提及；③gtm/books 132 张分析卡 ↔ 讲透数学 各分支 + code领域/04-数学基础/math/（awesome-math/mathematics-roadmap/understanding-math/mathlib4/lean4ai 等 8 子目录——注意那是 2026-09-10 收编的旧 math 仓，与本仓无继承关系，本仓首 commit 2026-10-25 且自 ai 仓库迁入）：GTM 逐本分析卡在 work4ai 侧无对应粒度；④bibpipe ↔ code-projects/tech-insight（14 源自动采集→SQLite→LLM 管线）：同属『采集管线』但对象不同（书目标题 vs 技术媒体），事故契约可互鉴；⑤pcm/lean ↔ 讲透Lean4数学：极小重叠（两概念 vs NPG 讲透）；⑥essence 三件套 ↔ 费曼学习法/essence 方法论：同源方法论；⑦work4ai 侧零回链：本地仓库全景-Cworkspace迭代索引.md / README.md / 讲透数学/README.md 均无 workspace/math 引用（grep 实测），本仓仍在该索引『孤儿引用』名单之外（索引 2026-09 版未收录）",
+    "可合并资产": [
+      {
+        "源": "math-analysis/analysis-family-map.md（+ abstract-analysis-map.md / textbook-sources.md）",
+        "目标": "work4ai\\讲透数学\\讲透分析\\（挂为『分析学家族地图』伴读页，与 00-体系结构.md 互链；textbook-sources 的网络源索引与死链台账作附录）"
+      },
+      {
+        "源": "gtm/books/GTM001-140/*/analysis.md（132 张）",
+        "目标": "work4ai\\讲透数学\\ 对应分支（按 GTM 主题分流：代数→讲透代数学、拓扑→讲透代数拓扑/讲透拓扑学、分析→讲透分析各子目录、数论→讲透数论 等）作『GTM xx 分析卡』伴读；或先仅索引——gtm/INDEX.md 的 270 行书目表→top-math-courses/TEXTBOOK_LIBRARY.md"
+      },
+      {
+        "源": "bibpipe/README.md 通道矩阵 + 7 条契约 + channels.py",
+        "目标": "work4ai\\code-projects\\tech-insight\\（采集管线事故契约互鉴）或 工程化手册库（新增『书目/网页采集管线通道矩阵与事故契约』卡）"
+      },
+      {
+        "源": "pcm/INDEX.md（288 篇索引 + 三卷映射 + 拉动计数机制）",
+        "目标": "work4ai\\top-math-courses\\TEXTBOOK_LIBRARY.md 互链（PCM 从书单级提及升为逐篇索引指针）；DA1-DA3 决策可入 视角库（『地图优先』读法）"
+      },
+      {
+        "源": "modeling-graphics-map.md（建模·模型·图形图像四层漏斗图）",
+        "目标": "work4ai\\讲透数学建模\\（『数学供给侧→建模方法论→模型谱系』跨轨俯瞰页）"
+      },
+      {
+        "源": "notes/ 中文书系聚合（现代数学基础丛书 105 册 / 华罗庚文集 / 布尔巴基 / 斯米尔诺夫 / 普里瓦洛夫 / 哈工大刘培杰 等目录）",
+        "目标": "work4ai\\top-math-courses\\ 或 讲透数学\\GB-T13745全景.md 旁（中文教材目录层，work4ai 侧无对应物；注意 39 本 [W] 扫描件目录缺口）"
+      }
+    ],
+    "建议动作": "桥接互链为主 + 精选合并（组合）。理由：①本仓处于活跃生产期（194 commits/2 月，工作树有在途 GTM141-143 与 6 个 notes 修改，无 remote 无备份），整体合并会打断其管线且与『原位演进』冲突，不建议合并全仓；②其独特价值在 work4ai 侧确实缺失——分析学家族地图、GTM 逐本分析卡（含可运行实验与 exit 0 证据）、PCM 288 篇索引、bibpipe 事故契约、中文书系目录聚合——这五类是讲透系列『原理深讲』之外的『图谱+实验+书目』层，值得把 analysis-family-map 与 bibpipe README 两篇精选合并、gtm 分析卡与 pcm 索引做伴读互链；③work4ai 侧目前对本仓零回链，第一步应在 本地仓库全景-Cworkspace迭代索引.md 补一行（并明确区分本仓与已收编的 code领域/04-数学基础/math/ 旧 math 仓），再在 讲透数学/讲透分析/00-体系结构.md 与 top-math-courses/TEXTBOOK_LIBRARY.md 加出边；④两点保留：本仓单日高密度产出（10-25 47 commits）的内容质量仅抽查 2 份，合并前需按引用分级抽检 [R] 项；notes 的 [W] 缺口与 mixed 族 ~1900 件仍在途，目录聚合类资产待其稳定后再搬"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\math\\README.md",
+      "C:\\workspace\\math\\PROGRESS.md",
+      "C:\\workspace\\math\\modeling-graphics-map.md",
+      "C:\\workspace\\math\\math-analysis\\analysis-family-map.md",
+      "C:\\workspace\\math\\pcm\\INDEX.md",
+      "C:\\workspace\\math\\pcm\\README.md",
+      "C:\\workspace\\math\\gtm\\INDEX.md",
+      "C:\\workspace\\math\\gtm\\books\\GTM001\\analysis.md",
+      "C:\\workspace\\math\\gtm\\books\\GTM001\\verify.py",
+      "C:\\workspace\\math\\bibpipe\\README.md",
+      "C:\\workspace\\math\\bibpipe\\channels.py",
+      "C:\\workspace\\math\\notes\\美国研究生数学.md"
+    ]
+  },
+  "uncertain": [
+    "规模构成：盘点 9829 文件中 git 跟踪 588 + .tmp_fetch 6675 + .serena 3 = 7266，余约 2560 推算为 .git/ 松散对象与 packfile（未逐项点数 .git，du 仅取 132 MB）[推算]",
+    "GTM141 目录含 bfm_141.pdf 等 3 个 PDF 与多个 HTML/JSON 采集件且未跟踪，.gitignore 仅排 GTM045/_work——是否意图入库不明；若入库将把 62 MB 的 gtm/ 进一步推高 [不确定]",
+    "根 PROGRESS.md:46 写『001-024 段全清(24 本)』而 gtm/INDEX.md 实测 134 行 ✅（末 ✅ 为 140）——域级账本该条为 2026-10-25 旧文未随 gtm/PROGRESS 更新，以 INDEX 为准；本卡按 134/270 记 [以磁盘为准]",
+    "2026-10-25 单日 47 commits 产出 math-analysis 40 图谱 + pcm 37 篇预填，应为并行 subagent 产物；本卡仅深读 analysis-family-map 与 GTM001/analysis.md 两份内容卡，其余质量未抽查 [不确定]",
+    "本仓 spec 与 D12/D13 决策原文件在 ai 仓库 docs/superpowers/specs/2026-10-25-math-pcm-design.md 与 ai/DECISIONS.md（README.md:3、PROGRESS.md:4），ai 仓库本次未查 [不确定]",
+    "GTM 源 PDF 在 C:\\Users\\mirac\\Downloads\\美国研究生数学（1.4 GB，265 PDF+5 djvu，gtm/INDEX.md:3）不在仓内，纪律为『原位只读』——verify.py 实验不依赖源 PDF，但 [V·本地] 书目事实依赖用户侧源 [记录]",
+    "与 code领域/04-数学基础/math/ 的边界：该目录 8 子目录（awesome-math/mathematics-roadmap/understanding-math 等）为 2026-09-10 收编的旧 math 仓，本仓首 commit 2026-10-25 且 math-analysis 自 ai 仓库迁入（git log 4e5e8b2），二者无继承关系；用户提示已明示，本卡按此判定 [已核]"
+  ]
+}
