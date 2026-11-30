@@ -156,6 +156,7 @@ E 层非资产与已消失目录见 §7a 附录。墓碑一行一条，→ 后�
 
 由 results/*.json 的「与work4ai关系.可合并资产」机器汇总（2026-12-01）：49 张 full 卡中 48 张有候选，共 274 条——38 张新卡为 {源, 目标} 字典 221 条；4 张 v1 刷新卡（CNTK / Foundations-of-LLMs / ai-lab-landscape / earthly）为 {源, 去向} 字典 19 条（「去向」即「目标」，提取时取 `目标 or 去向`；v2 首稿曾因此漏成 19 个空格，fix round 1 补回）；6 张 v1 刷新卡（ai-atlas / ai-os-dd / cracking-the-data-science-interview / gongwen-mastery / growth-hub / mips-sim）为「源 → 目标」字符串 34 条，按首个 → 拆列；诚泰--工程部 仅记结构、无候选。单元格内 `|` 已转义为 ｜，长句未截断。
 
+<!-- assets:start -->
 | 条目 | 源 | 建议目标 |
 |---|---|---|
 | AI基础设施研究 | 改造蓝图_AIInfra.md（§0.2 特异性测试 / §1 七层价值链 / §8 五件套分工表） | work4ai\讲透GPU与系统级\ 或 讲透高性能计算\（新增『AI 基础设施七层价值链与跨仓分工宪法』总览篇，并与 code-projects\体系结构实验室\README.md 互链为『飞腾五件套』续篇） |
@@ -432,6 +433,7 @@ E 层非资产与已消失目录见 §7a 附录。墓碑一行一条，→ 后�
 | 自然科学 | 20-practice/frame-reverse-engineering.md + omitted-variables.md + cross-dimension-matrix.md（3 方法模板） | work4ai\视角库\ 或 故事化学习法\ 作为『框架逆向工程』方法卡 |
 | 自然科学 | 110-frontiers-2026/04-ai4science-paradigm.md | work4ai\实例\讲透AIfor各学科\README.md 或 code-projects\世界模型与AI4Sci调研\ 作为互链入口 |
 | 自然科学 | 10-disciplines/_master-index.md（学科依赖矩阵） | work4ai\讲透数学\GB-T13745全景.md 旁作为『自然科学 T0-T4 学科依赖矩阵』单页参考 |
+<!-- assets:end -->
 
 ## 4. 网络治理呼应
 
@@ -523,7 +525,7 @@ E 层非资产与已消失目录见 §7a 附录。墓碑一行一条，→ 后�
 | 卡片 | results × 73：新 full 37 + diff 刷新 12（v1 13 − essence）+ 墓碑 24；appendix 6 零卡 |
 | 批次 | 16 批 = T1（24 墓碑）/ D1–D3（12）/ F1–F12（37），每批 `validate_cards.py --strict --only` exit 0；终验 full `--strict` exit 0 |
 | 验证 | pytest 20 passed（含 build_panorama 2 测）；build_panorama.py 两次运行输出一致（幂等）；linkcheck 0 死链 |
-| 待补 | Task 6+7 抽查遗留的卡内勘误尚未改：FoLL 卡「波6」实为波7 / 「三载体」实为 2；rl-v2 卡日分桶 5/8→6/7、learning/ ?→M、INDEX 7.6KB→7054B；essence 卡「13 root 100%」实为 12；fresh 卡 key_files 绝对路径 vs diff 卡相对路径（风格不一）。k8s 卡 scale 勘误已修（c40a899ca） |
+| 待补 | 卡内勘误已全部修完（终审修复波，2026-12-01）：FoLL 卡 2e643ae「波6」→波7 / 「三载体」→2 载体；rl-v2 卡日分桶 6/7→5/8、learning/ porcelain 标记 ?→ M、INDEX 7.6KB→7,054 B；essence 卡「13 个 root 100%」→12（一句话本质 + 完成度两处）；csdiy 卡 growth-hub csdiy-*-complete.md 8 篇→7、分支误注 math-universe→github-eco-index；k8s 卡 scale 勘误已修（c40a899ca）。仍遗留（风格项，非事实错）：fresh 卡 key_files 绝对路径 vs diff 卡相对路径 |
 | 账本勘误候选（下轮盘点翻转） | Paper2Agent A→C：remote `github.com/jmiao24/Paper2Agent`、HEAD 作者 Jiacheng Miao（Stanford）、LICENSE 版权人同、README 引 Nature 2026（DOI 10.1038/s41586-026-11044-y）——证据一致指向外部项目浅克隆；本轮账本仍记 A（TSV 为唯一真值），证据见 results/Paper2Agent.json uncertain[0] |
 | 去向修正 | math-expert-pro / neo-os / economy / Machine-Learning-Interviews / csdiy → code领域（已收编，main 侧 b77bb377a）；project-doc.md / conda.html / opencode-upgrade-2026-07-25.md / storyshi.ab → _archive-2026-12/；9 个空 E 目录已删；其余见 §7a |
 | 规模修正 | v1「20 仓」→ 21（+deepseek-harness）；探索期曾报 65+ / 67 / 68 / 74 / 78，2026-12-01 物理收编③ 后精确 55 磁盘 + 24 墓碑 = 79 行 |
