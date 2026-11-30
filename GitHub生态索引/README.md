@@ -25,3 +25,18 @@ python "GitHub生态索引/scripts/build_index.py"      # 聚合/归类/覆盖 �
 python "GitHub生态索引/scripts/render_docs.py"      # 生成 01–04
 python -m pytest "GitHub生态索引/scripts/test_index.py" -q
 ```
+
+## agent 用法（后续会话直接调用，零网络）
+
+所有查询只读 `data/`，默认输出 Markdown，`--json` 输出 JSON 给程序消费；在仓库根执行：
+
+```bash
+python "GitHub生态索引/scripts/query.py" stats                      # 三重校验数字与规模
+python "GitHub生态索引/scripts/query.py" topic agent --top 10       # 某 topic 的头部仓 + 所属赛道 + 对接篇目
+python "GitHub生态索引/scripts/query.py" track "AI Agent 与编排"     # 某赛道（id 或中文名）的 Top15 列表
+python "GitHub生态索引/scripts/query.py" find "cuda kernel" --top 30 # 名称+描述正则搜索
+python "GitHub生态索引/scripts/query.py" map 讲透Agent              # 反向：哪些赛道/列表对接某讲透宇宙
+```
+
+**数据 schema（`data/repos.jsonl.gz`，一仓一行）**：`id` · `full_name` · `stars` · `forks` · `description` · `topics[]` · `language` · `license` · `archived` · `created_at` · `pushed_at` · `html_url` · `source_topics[]`（命中的种子）· `seed_kind[]`（`list` 清单型 / `subject` 主题型）· `subject_ranks{}`（主题种子中的按星名次）。
+**赛道规则** `tracks.yaml`、**对接真值源** `universe_map.yaml`、**种子** `seeds.yaml`——三者都是数据，改完重跑 `build_index.py` → `render_docs.py` 即可。

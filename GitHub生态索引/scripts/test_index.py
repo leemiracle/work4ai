@@ -13,6 +13,7 @@ import fetch_awesome  # noqa: E402
 import classify  # noqa: E402
 import build_index  # noqa: E402
 import render_docs  # noqa: E402
+import query  # noqa: E402
 
 
 def test_seeds_yaml_shape():
@@ -359,6 +360,21 @@ def test_render_all_docs_nonempty_and_links_relative():
         assert text.startswith("# 0") and "../讲透Agent)" in text
     assert "缺口清单" in render_docs.render_03(S_MINI) and "—（尚无 awesome 赛道对接）" in render_docs.render_03(S_MINI)
     assert "## 角色 `r`" in render_docs.render_04(S_MINI) and "c1；c2；c3" in render_docs.render_04(S_MINI)
+
+
+def test_query_find_track_by_id_or_name():
+    S = {"tracks": {"agent": {"name": "AI Agent 与编排"}, "other": {"name": "其他/待归类"}}}
+    assert query._find_track(S, "agent") == "agent"
+    assert query._find_track(S, "AI Agent 与编排") == "agent"
+    assert query._find_track(S, "nope") is None
+
+
+def test_query_md_renders_error_and_track():
+    assert "❌ x" in query.md({"error": "x", "suggestions": ["a"]})
+    out = query.md({"name": "N", "id": "i", "rank": 1, "count": 5, "lists": 4, "stars_total": 9, "active_1y": 3,
+                    "status": "✅", "targets": [{"path": "p"}],
+                    "top": [{"full_name": "a/b", "stars": 1, "html_url": "u", "pushed_at": "2026-01-01", "description": "d"}]})
+    assert "全站第 1" in out and "a/b" in out and "`p`" not in out and "对接: p" in out
 
 
 if __name__ == "__main__":
