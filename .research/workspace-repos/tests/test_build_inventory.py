@@ -1,4 +1,5 @@
 import datetime, importlib.util, subprocess
+import os, time
 from pathlib import Path
 import pytest
 
@@ -81,3 +82,20 @@ def test_check_passes_then_catches_bad_enum_and_pending(ws):
         "fate: 'code-projects/X'", "fate: '[待查]'"), encoding="utf-8")
     bi.write_tsv(bi.build(root, meta, TODAY), out)
     assert any("[待查]" in e for e in bi.check(out, 5))
+
+
+def test_meta_only_non_tombstone_aborts(ws):
+    root, meta = ws
+    meta.write_text(meta.read_text(encoding="utf-8")
+                    + "  vanished: {layer: A, depth: full}\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="墓碑缺 depth"):
+        bi.build(root, meta, TODAY)
+
+
+def test_dir_status_uses_newest_file_mtime(ws):
+    root, meta = ws
+    d = root / "plain"
+    old = time.time() - 86400 * 400
+    os.utime(d, (old, old))                        # 目录自身 mtime 推到 400 天前，文件 mtime 仍是今天
+    by = {r["name"]: r for r in bi.build(root, meta, TODAY)}
+    assert by["plain"]["mtime"] == TODAY.isoformat() and by["plain"]["status"] == "活跃"

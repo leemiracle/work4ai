@@ -38,21 +38,26 @@ def git(cmd: list[str], p: Path) -> str:
     return r.stdout.strip() if r.returncode == 0 else ""
 
 
-def measure(p: Path) -> tuple[int, int, bool]:
-    """(字节数, 文件数, 是否抽样)。"""
+def measure(p: Path) -> tuple[int, int, bool, float]:
+    """(字节数, 文件数, 是否抽样, 已遍历文件的最新 mtime；无文件为 0)。"""
     if p.is_file():
-        return p.stat().st_size, 1, False
+        st = p.stat()
+        return st.st_size, 1, False, st.st_mtime
     total = n = 0
+    newest = 0.0
     for root, _dirs, files in os.walk(p):
         for f in files:
             n += 1
             try:
-                total += os.path.getsize(os.path.join(root, f))
+                st = os.stat(os.path.join(root, f))
             except OSError:
                 pass
+            else:
+                total += st.st_size
+                newest = max(newest, st.st_mtime)
             if n >= FILE_CAP:
-                return total, n, True
-    return total, n, False
+                return total, n, True, newest
+    return total, n, False, newest
 
 
 def mtime_date(p: Path) -> str:
@@ -94,10 +99,12 @@ def build(ws: Path, meta_path: Path, today: datetime.date) -> list[dict]:
         if layer not in LAYERS or depth not in DEPTHS:
             raise SystemExit(f"[meta 非法] {name}: layer={layer!r} depth={depth!r}")
         kind = "git-repo" if (p / ".git").exists() else ("file" if p.is_file() else "dir")
-        size_b, files, sampled = measure(p)
+        size_b, files, sampled, newest = measure(p)
         last_commit = git(["log", "-1", "--format=%cs"], p) if kind == "git-repo" else ""
         dirty = bool(git(["status", "--porcelain"], p)) if kind == "git-repo" else False
-        mt = mtime_date(p)
+        mt = mtime_date(p)                               # 单文件取自身；空目录回退目录自身
+        if kind != "file" and newest > 0:                # 目录取已遍历文件的最新 mtime（NTFS 目录 mtime 不随嵌套文件编辑变化）
+            mt = datetime.date.fromtimestamp(newest).isoformat()
         status = m.get("status") or derive_status(kind, last_commit, mt, dirty, today)
         note = m.get("note", "")
         if dirty and status == "活跃":
@@ -106,8 +113,12 @@ def build(ws: Path, meta_path: Path, today: datetime.date) -> list[dict]:
                          sampled=int(sampled), kind=kind, last_commit=last_commit or "-", mtime=mt,
                          layer=layer, depth_tier=depth, status=status, fate=m.get("fate", ""), note=note))
     for name, m in meta.items():                       # 墓碑：meta 有、磁盘无
-        if name in on_disk or m.get("depth") != "tombstone":
+        if name == OBSERVER or name in on_disk:
             continue
+        if m.get("depth") != "tombstone":
+            raise SystemExit(f"[墓碑缺 depth] {name}: meta 有、磁盘无，须改 depth: tombstone 并给 status/fate（当前 depth={m.get('depth')!r}）")
+        if m.get("layer") not in LAYERS:
+            raise SystemExit(f"[meta 非法] {name}: layer={m.get('layer')!r}")
         if m.get("status") not in TOMB_STATUS:
             raise SystemExit(f"[墓碑非法] {name}: status={m.get('status')!r} 须为 {sorted(TOMB_STATUS)}")
         if not m.get("fate"):
