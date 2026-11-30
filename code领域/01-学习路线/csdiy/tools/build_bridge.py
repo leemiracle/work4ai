@@ -220,9 +220,17 @@ def landing_cell(cid: str, m: dict, from_dir: Path) -> str:
     parts = []
     for rel in e.get("jiangtou", []) + e.get("courses", []):
         parts.append(f"[{_link_text(_display(rel))}]({_rel(from_dir, REPO / rel)})")
-    for rel in e.get("csdiy_layer", []):
-        parts.append(f"[{_link_text(_display_layer(rel))}]({_rel(from_dir, CSDIY / rel)})")
-    return " · ".join(parts) or "⚠️ 待映射"
+    layer = [f"[{_link_text(_display_layer(rel))}]({_rel(from_dir, CSDIY / rel)})" for rel in e.get("csdiy_layer", [])]
+    if layer and not parts:
+        # 只有智能化层解析、无讲透/课程库落点: 诚实区分, 不让读者误以为仓库有该课内容
+        return "仅解析：" + " · ".join(layer)
+    return " · ".join(parts + layer) or "⚠️ 待映射"
+
+
+def analysis_only(cid: str, m: dict) -> bool:
+    """有落点但只有 csdiy_layer (讲透/课程库皆空)。"""
+    e = m.get(cid) or {}
+    return bool(e.get("csdiy_layer")) and not any(e.get(k) for k in ("jiangtou", "courses"))
 
 
 def render_section(sec: dict, m: dict) -> str:
@@ -249,6 +257,7 @@ def render_hub(data: dict, m: dict) -> str:
     secs = data["sections"]
     total = sum(len(s["courses"]) for s in secs)
     mapped = sum(1 for s in secs for c in s["courses"] if has_landing(c["id"], m))
+    only = sum(1 for s in secs for c in s["courses"] if analysis_only(c["id"], m))
     miss = data.get("missing", {})
     meta = m.get("_meta", {})
 
@@ -294,6 +303,8 @@ def render_hub(data: dict, m: dict) -> str:
     lines += [
         "", "## 覆盖判定", "",
         f"**{mapped} / {total} 门课有本仓落点，{total - mapped} 门 ⚠️ 待映射 / 真缺口。**",
+        f"其中 {only} 门为「仅解析」——仓库只有 csdiy 智能化层的逐 session 解析，**没有**讲透家族或课程库内容"
+        "（主要为 Web 开发 / 电子基础板块），读者不要误以为仓库有这些课的实现。",
         "真缺口（电路 / 信号系统工程版 / Web 开发 / CTF 实践 / 密码学专门课 / CS246 海量挖掘）的处置见课程地图 §四；"
         "本索引如实标 ⚠️，不为凑覆盖率虚构落点。",
     ]
