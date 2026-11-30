@@ -84,6 +84,15 @@ def test_check_passes_then_catches_bad_enum_and_pending(ws):
     assert any("[待查]" in e for e in bi.check(out, 5))
 
 
+def test_check_rejects_pending_classification(ws):
+    root, meta = ws
+    out = meta.parent / "out.tsv"
+    meta.write_text(meta.read_text(encoding="utf-8").replace(
+        "plain: {layer: B, depth: full}", "plain: {layer: B, depth: full, note: '[待分类]'}"), encoding="utf-8")
+    bi.write_tsv(bi.build(root, meta, TODAY), out)
+    assert any("plain: 仍有 [待分类]" in e for e in bi.check(out, 5))
+
+
 def test_meta_only_non_tombstone_aborts(ws):
     root, meta = ws
     meta.write_text(meta.read_text(encoding="utf-8")

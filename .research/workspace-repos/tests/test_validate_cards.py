@@ -31,10 +31,16 @@ def env(tmp_path: Path):
     (res / "ap.json").write_text(json.dumps(_full("ap"), ensure_ascii=False), encoding="utf-8")
     (res / "orphan.json").write_text("{}", encoding="utf-8")
     outline = {"items": [
-        {"name": "x", "depth_tier": "full"}, {"name": "y", "depth_tier": "full"},
+        {"name": "x", "depth_tier": "full", "layer": "A", "status": "活跃"}, {"name": "y", "depth_tier": "full"},
         {"name": "missing", "depth_tier": "full"}, {"name": "t", "depth_tier": "tombstone"},
         {"name": "t2", "depth_tier": "tombstone"}, {"name": "ap", "depth_tier": "appendix"}]}
     return outline, res
+
+
+def _full_with(name: str, **basic) -> dict:
+    card = _full(name)
+    card["基本信息"].update(basic)
+    return card
 
 
 def test_non_strict_catches_structure_and_rules(env):
@@ -87,3 +93,45 @@ def test_only_unknown_name_errors(env):
     outline, res = env
     errs = vc.validate(outline, res, strict=False, v1_compat=False, only={"nope"})
     assert errs == ["--only 含 outline 未定义的条目：['nope']"]
+
+
+def test_full_status_enum_and_outline_crosscheck(env):
+    outline, res = env
+    # 夹具 x：卡 (A,活跃) 与 outline (A,活跃) 一致 → 不得报 x
+    assert not any(e.startswith("x:") for e in vc.validate(outline, res, strict=False, v1_compat=False))
+    # z：status 在枚举外（卡与 outline 都写错 → 枚举错；交叉校验亦不一致）
+    (res / "z.json").write_text(json.dumps(_full_with("z", status="活跃的"), ensure_ascii=False), encoding="utf-8")
+    outline["items"].append({"name": "z", "depth_tier": "full", "layer": "A", "status": "活跃的"})
+    # w：status 枚举合法但与 outline 不一致
+    (res / "w.json").write_text(json.dumps(_full_with("w", status="冻结"), ensure_ascii=False), encoding="utf-8")
+    outline["items"].append({"name": "w", "depth_tier": "full", "layer": "A", "status": "活跃"})
+    # v：tier 与 outline layer 不一致（status 一致）
+    (res / "v.json").write_text(json.dumps(_full_with("v", tier="B"), ensure_ascii=False), encoding="utf-8")
+    outline["items"].append({"name": "v", "depth_tier": "full", "layer": "A", "status": "活跃"})
+    errs = vc.validate(outline, res, strict=False, v1_compat=False)
+    joined = "\n".join(errs)
+    assert "z: status 非法 '活跃的'" in joined
+    assert "w: 卡 tier/status (A,冻结) 与 outline (A,活跃) 不一致" in joined
+    assert "v: 卡 tier/status (B,活跃) 与 outline (A,活跃) 不一致" in joined
+    assert not any(e.startswith("x:") for e in errs)
+
+
+def test_full_crosscheck_skipped_under_v1_compat(env):
+    outline, res = env
+    outline["items"].append({"name": "w", "depth_tier": "full", "layer": "A", "status": "活跃"})
+    (res / "w.json").write_text(json.dumps(_full_with("w", status="冻结"), ensure_ascii=False), encoding="utf-8")
+    for f in ("y", "t", "t2", "ap", "orphan"):
+        (res / f"{f}.json").unlink()
+    outline["items"] = [i for i in outline["items"] if i["name"] in ("x", "w")]
+    v2_errs = vc.validate(outline, res, strict=True, v1_compat=False)
+    assert any("w: 卡 tier/status" in e for e in v2_errs)
+    assert vc.validate(outline, res, strict=True, v1_compat=True) == []   # v1 口径：不交叉校验
+
+
+def test_strict_requires_tombstone_card(env):
+    outline, res = env
+    outline["items"].append({"name": "t3", "depth_tier": "tombstone"})          # 墓碑无卡
+    errs = vc.validate(outline, res, strict=True, v1_compat=False)
+    assert any("t3: 缺 results/t3.json" in e for e in errs)
+    # 非严格口径仍容忍缺卡（只校验已存在的 JSON）
+    assert not any("t3" in e for e in vc.validate(outline, res, strict=False, v1_compat=False))

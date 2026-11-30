@@ -3,7 +3,7 @@
 
 用法：
   python build_inventory.py              # 生成 inventory-2026-12.tsv
-  python build_inventory.py --check      # 校验行数/枚举/无[待查]；exit 0/1
+  python build_inventory.py --check      # 校验行数/枚举/无[待查]/[待分类]；exit 0/1
   python build_inventory.py --init-meta  # 为磁盘上尚无分类的名字追加骨架行
 """
 from __future__ import annotations
@@ -152,8 +152,9 @@ def check(out: Path, expected: int) -> list[str]:
             errs.append(f"{r['name']}: depth 非法 {r['depth_tier']!r}")
         if r["status"] not in STATUSES:
             errs.append(f"{r['name']}: status 非法 {r['status']!r}")
-        if "[待查]" in r["fate"] or "[待查]" in r["note"]:
-            errs.append(f"{r['name']}: 仍有 [待查]")
+        bad = [t for t in ("[待查]", "[待分类]") if t in r["fate"] or t in r["note"]]
+        if bad:
+            errs.append(f"{r['name']}: 仍有 {'/'.join(bad)}")
         if r["depth_tier"] == "tombstone" and not r["fate"]:
             errs.append(f"{r['name']}: 墓碑缺 fate")
     return errs
@@ -194,7 +195,7 @@ def main() -> int:
         tombs = sum(1 for n, m in load_meta(meta).items() if n != OBSERVER and m.get("depth") == "tombstone")
         expected = a.expect if a.expect is not None else len(disk_entries(a.ws)) + tombs
         errs = check(out, expected)
-        print("\n".join(errs) if errs else f"OK {expected} 行，枚举合法，无 [待查]")
+        print("\n".join(errs) if errs else f"OK {expected} 行，枚举合法，无 [待查]/[待分类]")
         return 1 if errs else 0
     rows = build(a.ws, meta, datetime.date.today())
     write_tsv(rows, out)

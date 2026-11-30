@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""从 inventory TSV + ghosts TSV + results/*.json 生成本地仓库全景的总表/附录/历史去向（幂等，按标记注释替换）。"""
+"""从 inventory TSV + ghosts TSV + results/*.json 生成本地仓库全景的总表/附录/历史去向（幂等，按标记注释替换）。
+坏卡（json.loads 失败）响亮退出：[卡损坏] <文件>: <原因> 到 stderr，exit 1——不会把损坏卡静默渲染成空行。"""
 from __future__ import annotations
 import argparse, json, sys
 from pathlib import Path
@@ -9,6 +10,7 @@ PANORAMA = RESEARCH.parents[1] / "本地仓库全景-Cworkspace迭代索引.md"
 T_START, T_END = "<!-- table:start -->", "<!-- table:end -->"
 A_START, A_END = "<!-- appendix:start -->", "<!-- appendix:end -->"
 G_START, G_END = "<!-- ghosts:start -->", "<!-- ghosts:end -->"
+S_START, S_END = "<!-- assets:start -->", "<!-- assets:end -->"   # §3b 可合并资产表：标记已就位，生成器逻辑下轮刷新补
 ESSENCE_MAX, ACTION_MAX = 120, 60
 LAYER_NAME = {"A": "A · 自有 AI/研究项目", "B": "B · 自有知识库", "C": "C · 外部参考库",
               "D": "D · 基建/工具/工作目录", "墓碑": "墓碑 · 已收编 / 已删除 / 去向不明"}
@@ -30,8 +32,9 @@ def build_tables(rows: list[dict], results: Path) -> tuple[str, str]:
     for p in results.glob("*.json"):
         try:
             card[p.stem] = json.loads(p.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            card[p.stem] = {}
+        except (json.JSONDecodeError, UnicodeDecodeError) as e:
+            # 坏卡不得静默成 {}（否则总表出一行空本质而绿灯）；SystemExit(字符串) 由解释器打到 stderr 并以 1 退出
+            raise SystemExit(f"[卡损坏] {p.name}: {e}；修复后重跑或先跑 validate_cards.py")
     by_layer: dict[str, list[str]] = {k: [] for k in "ABCD"}
     tomb: list[str] = []
     apx: list[str] = []

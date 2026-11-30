@@ -33,3 +33,12 @@ def test_make_outline_groups_and_flags():
     assert by["t1"]["fate"] == "x" and by["t1"]["kind"] == "gone"
     assert by["ap"]["note"] == "空" and "ap" not in [n for b in doc["execution"]["batches"] for n in b["items"]]
     assert doc["version"] == 2
+
+
+def test_diff_batches_respect_large_cap():
+    """D 批（refresh）与 F 批同受 ≤2 大仓/批约束：下轮刷新时全部 full 都会变 refresh，不能靠 chunk_plain 漏掉上限。"""
+    rows = [_row(n, mb=500) for n in ("r1", "r2", "r3")] + [_row("r4")]
+    doc = bo.make_outline(rows, v1_cards={"r1", "r2", "r3", "r4"})
+    diff = [b["items"] for b in doc["execution"]["batches"] if b["group"] == "diff"]
+    assert diff == [["r1", "r2"], ["r3", "r4"]]                     # chunk_plain 会给 [["r1","r2","r3","r4"]]（3 大仓同批）
+    assert [i["id"] for i in doc["execution"]["batches"]] == ["T1", "D1", "D2"]

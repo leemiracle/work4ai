@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """inventory TSV → outline.yaml v2（items + 分批）。
 
-分批规则（spec §5/§6）：tombstone 全部一批；refresh（v1 已有卡）按 4 一批（diff 组）；
+分批规则（spec §5/§6）：tombstone 全部一批；refresh（v1 已有卡）按 ≤4 一批且 >100MB 每批 ≤2（diff 组，与 full 同贪心规则——下轮刷新全部 full 都会变 refresh）；
 其余 full 按 TSV 顺序（已按 layer, -size 排序）贪心装批：每批 ≤4，>100MB 条目每批 ≤2；appendix 不入批。
 """
 from __future__ import annotations
@@ -57,7 +57,7 @@ def make_outline(rows: list[dict], v1_cards: set[str]) -> dict:
         items.append(item)
     batches = [{"id": "T1", "group": "tombstone", "items": [i["name"] for i in tom]}]
     batches += [{"id": f"D{k + 1}", "group": "diff", "items": [x["name"] for x in b]}
-                for k, b in enumerate(chunk_plain(refresh))]
+                for k, b in enumerate(chunk_greedy(refresh))]
     batches += [{"id": f"F{k + 1}", "group": "full", "items": [x["name"] for x in b]}
                 for k, b in enumerate(chunk_greedy(fresh))]
     return {

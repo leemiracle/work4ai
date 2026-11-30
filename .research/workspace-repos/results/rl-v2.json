@@ -11,7 +11,7 @@
   },
   "目录结构与知识形态": {
     "顶层组织": [
-      "INDEX.md（7.6KB，2026-10-17 末次更新）— 路由器：目录地图表（L10-26）/ 验证命令（L30-32）/ 快速入口（L37-45）/ 勘误集中处 6 条（L47-54）/ 诚实边界（L56-61）/ 灾后结构变化路径表（L63-71）；开头明示 2026-09-24 18:23 清空事故后重建，被 ~/.claude/CLAUDE.md 引用为『RL 研究域索引』",
+      "INDEX.md（7,054 B，2026-10-17 末次更新）— 路由器：目录地图表（L10-26）/ 验证命令（L30-32）/ 快速入口（L37-45）/ 勘误集中处 6 条（L47-54）/ 诚实边界（L56-61）/ 灾后结构变化路径表（L63-71）；开头明示 2026-09-24 18:23 清空事故后重建，被 ~/.claude/CLAUDE.md 引用为『RL 研究域索引』",
       "PROGRESS.md（59KB）— 会话进度账（文件头『每会话开始先读此文件』），记录至 2026-09-28 R3 收官（exp70/71 全链完成）；工作树有未提交修改",
       "research-ideas-ledger.md（12KB）/ research-ideas-ledger-verdicts.md（24KB，168 行）— 假设账（H1-H18 + 机制线 M1-M15）/ 判词账 v3：17 假设判词（支持 4 / 不支持 7 / 不可判 6，L11-24）、15/15 翻转裁决表（§4）、十连裁决 exp52-60/65（§5）、无效旋钮摘要（§3.3）——INDEX 称其为『机制与判词数据的唯一权威承载』",
       "smoke-stability-matrix.md（14KB）— smoke 稳定性矩阵重建版：以判词账 §4 翻转裁决表为主体 + 现存实验状态 + 待再生清单；原 56 文件逐格读数不可复原",
@@ -77,7 +77,7 @@
     "工程质量": "无单元测试、无 CI、无 lint；替代物三层：verify.py 静态全树编译 + 实验内 C0 仪器门/锚/一致性列（运行期自检）+ review/ 五维度审查报告（现存 6 件 exp63/64/68/69/70/71，灾前更多已毁）+ *_fullrun.log 落盘。文档密度极高（cuda-lab/README.md 191KB 映射表 56+ 行每行含机制要点/审查报告链接/忠实度评分）。已知卫生问题：cuda-lab/cuda-lab/ 误嵌套副本（16 py + review 17 件）待清理（INDEX 勘误 #3）；.gitignore 仅 .tmp_batch/，__pycache__/*.pyc 与 cuda-lab/Temp/ 未忽略故出现在 untracked 中；exp72-75/78 五件只有 pyc 无 fullrun.log [不确定是否跑过]。README 头注纪律：全部脚本『不运行』只过 py_compile（目标机 4×AMD MI300X ROCm/HIP）——但 PROGRESS 显示本地 4060 已实际跑过全量 3-seed 批，README 头注已滞后于实践"
   },
   "活跃度与质量": {
-    "迭代节奏": "git log 月度分布：2026-09 21 次 / 2026-10 2 次（共 23 commits，历史起于 2026-09-24 灾后首提交）。09-24 当日 6 次（恢复→账本层→exp63/64 收尾），09-25 7 次（论文再生 P1-P3/R1 矩阵层/R2 实验代码/shutdown checkpoint），09-26 4 次（paper-v3 回迁/Paper 3 投稿包/venue-corpus 采集管线与全量），09-27 1 次（venue-corpus 补采），09-28 3 次（R3 exp70/71 断点续作→收官），10-12 1 次（lists 前沿指针），10-17 1 次（INDEX 分诊入口）；此后至 2026-12-01 无提交（45 天）。文件时间戳显示 2026-09-29 07:39-07:56 仍密集生成 exp72-75/78 与 exp35r（未提交未入账），故实际活动止于 09-29 实验线、10 月仅两次文档微调",
+    "迭代节奏": "git log 月度分布：2026-09 21 次 / 2026-10 2 次（共 23 commits，历史起于 2026-09-24 灾后首提交）。09-24 当日 5 次（恢复→账本层→exp63/64 收尾），09-25 8 次（论文再生 P1-P3/R1 矩阵层/R2 实验代码/shutdown checkpoint），09-26 4 次（paper-v3 回迁/Paper 3 投稿包/venue-corpus 采集管线与全量），09-27 1 次（venue-corpus 补采），09-28 3 次（R3 exp70/71 断点续作→收官），10-12 1 次（lists 前沿指针），10-17 1 次（INDEX 分诊入口）；此后至 2026-12-01 无提交（45 天）。文件时间戳显示 2026-09-29 07:39-07:56 仍密集生成 exp72-75/78 与 exp35r（未提交未入账），故实际活动止于 09-29 实验线、10 月仅两次文档微调",
     "完成度": "灾后重建态、活跃开发中骤停——证据：①INDEX 诚实边界自述 DECISIONS.md 待再生、~930 篇语料未恢复、各判据阈值明细与 IT-C/IT-D 判词 [交接缺失]、原矩阵逐格读数不可复原；②PROGRESS『下一步』D4（论文重迭代 + 实验重写）未做，Paper 3 J2 有效操纵与 M-C1/1.5B 阻塞需远程算力；③假设线 17/18 代码化（仅 H3 需真实数据集），路线图 Top10 exp70-79 中 exp70/71 完成、exp72-75/78 已写未提交未运行、exp76/77/79 未见；④当前 19 项未提交直接违反自家硬约束 16『落盘即 commit』，与 inventory 冻结(有未提交) 判定一致；⑤无 remote，备份依赖工作区外手动副本（C:/Users/mirac/rl-v2-backup-20260924/-20260928）。研究层面成熟度高于工程层面：判词账/路线图/论文链路完整闭环，但 reproducibility 依赖本地 4060 + 未版本控制的外部克隆"
   },
   "与work4ai关系": {
@@ -133,7 +133,7 @@
   "uncertain": [
     "7.1GB / 59,467 文件的体积构成未实测（任务禁止递归遍历）：『主体为 learning/ 下 41 个嵌套 git 克隆』系由 git 仅跟踪 1,878 文件 + venue-corpus 约 120MB + .git 189MB 推断 [不确定]",
     "git 历史仅 23 commits 且起于 2026-09-24：灾前是否有 git 版本控制不可考（事故档案称『无版本控制=全灭』，推断灾前无 git，故 2026-09 之前的真实迭代节奏无法从 git 还原，仅能由 PROGRESS/README 批次标注推算）",
-    "git status 中 learning/ 三项显示 `? ` 状态（Awesome-RL-based-Agentic-Search-Papers / awesome-rl-for-agents / walkinglabs/self-improving-agent-notebook），疑为嵌套仓未跟踪内容标记，未深究其含义",
+    "git status 中 learning/ 三项显示 ` M` 状态（Awesome-RL-based-Agentic-Search-Papers / awesome-rl-for-agents / walkinglabs/self-improving-agent-notebook），即嵌套仓工作树有已跟踪内容修改（porcelain 第二列 M = modified content，2026-12-01 复核），未深究具体差异",
     "exp72/73/74/75/78 五件（2026-09-29 生成）仅见 __pycache__ 中 cpython-314.pyc，无 fullrun.log、无 review、无 README 行——是否曾运行、是否入 PROGRESS 未提交修改中 [不确定]",
     "PROGRESS.md 工作树修改内容未 diff（任务不改判状态，仅登记有未提交）",
     "cuda-lab/README.md 头注称『不运行（全部通过 py_compile）』，但 PROGRESS 记录本地 4060 已跑全量 3-seed 批（W2d/W4c/X6/R3）——README 头注与实践不一致，何者为当前口径 [不确定]",
