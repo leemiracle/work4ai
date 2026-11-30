@@ -1,4 +1,4 @@
-# 字段定义：仓库迭代用例卡（v1，2026-08-15）
+# 字段定义：仓库迭代用例卡（v2，2026-12-01；v1 2026-08-15 见 git 806cb7382）
 # detail_level: 极简(一句话) / 简要(几行) / 详细(带证据段落)
 # 适用：A层自有项目 / B层知识库 / C层外部库；代码维度对 C层 与 含代码的 A层 必填
 
@@ -9,6 +9,9 @@ fields:
     kind: {desc: git-repo 或 dir(非git), detail_level: 极简}
     scale: {desc: 体积MB/文件规模/commit数/最后提交日（dir 则体积+文件数）, detail_level: 简要}
     一句话本质: {desc: 用一句有洞察的话概括这个仓库到底是什么, detail_level: 极简}
+    status: {desc: 活跃/冻结/冻结(有未提交)/已收编/已删除/已迁移/去向不明（以 inventory.tsv 为准，agent 不改判）, detail_level: 极简}
+    depth_tier: {desc: full/tombstone/appendix（与 outline 一致）, detail_level: 极简}
+    fate: {desc: '去向路径或 "[不确定]"；仅 tombstone 必填，full 留空串', detail_level: 极简}
 
   目录结构与知识形态:
     顶层组织: {desc: 一级目录结构及各自职责（表格或列表）, detail_level: 简要}
@@ -43,3 +46,5 @@ rules:
   - 不确定值标 [不确定]，并汇总到 uncertain 数组
   - 大仓（CNTK/csdiy/aiplugin 类）必须抽样取证：README + 目录结构 + 2-3 个核心文件深读，禁止全量遍历
   - 每个论断尽量带 文件路径（或 file:line）证据，与用例库卡同标准
+  - tombstone 卡顶层只含 基本信息(+uncertain)，基本信息 必含 name/tier/status/depth_tier/fate
+  - "refresh 项（outline 标 refresh: true）做 diff 刷新：只改变化字段，其余原样保留 v1 值；证据锚点.key_files 保留 v1 全部条目并追加新证据"
