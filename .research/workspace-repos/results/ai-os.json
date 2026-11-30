@@ -1,0 +1,221 @@
+{
+  "基本信息": {
+    "name": "ai-os",
+    "tier": "A",
+    "kind": "dir",
+    "scale": "17.6 GB / 约 200,000 文件（inventory 口径，本次禁遍历未复测）；顶层无 .git，24 个一级目录（9 个有内容 + 15 个 0 项空壳）+ AGENTS.md + .ruff_cache/；内嵌 6 个 git 子仓：sglang 13,295 commits 全量克隆、vllm 208 commits 浅克隆、llama.cpp 1 commit 浅克隆、firecrawl 1 commit 浅克隆、aiplugin-starkylin 1 commit（2026-05-20）、phytium-device-perf-kit 3 commits（2025-10→2026-04）；自研报告 10 篇共 268,467 B，全部署 2026-05-29/30；最晚内容 mtime 2026-08-03（firecrawl/）",
+    "一句话本质": "一个由 ECC（Everything Claude Code）多 agent 流水线在 2026-05-29~06-06 一周内批量生产的『AI 平台研究总壳』：9 个子项目各配一篇 20–50 KB 的 RESEARCH_REPORT.md，外围堆着 sglang/vllm/llama.cpp/firecrawl 上游克隆与约 20 个小克隆，唯一的原创代码产出是 agent/agentmem（AgentMem：Agent 感知 KV cache 内存管理，竞赛参赛作）与 aiplugin-starkylin 旧快照——研究做完即冻结，AGENTS.md 路由层已失修（列了 2 个磁盘上不存在的子项目、漏了 2 个存在的）。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      {
+        "#": 1,
+        "子项目": "agent/",
+        "职责（AGENTS.md 口径）": "LLM Agent Memory Management：AgentMem / KV Cache / PagedAttention / RadixAttention（AGENTS.md:11）",
+        "实测形态与规模": "13 项 + .opencode/（6 个 ECC agent 定义：agent-researcher / agent-engineer / paper-analyst / framework-analyst / kv-cache-expert / competition-guide + skills/ + node_modules/）+ opencode.json；原创代码 2 处（agentmem/ 无 .git，68 文件；agent-memory-system/ 无 .git，含 agent_mem_middleware / agent_runtime / backends / benchmark_results / report）+ output/（竞赛产物）+ 8 个克隆（agent-wshobson / ai-agents-beginners / awesome-agent-papers / awesome-agent-skills / awesome-agents / deeptutor / deer-flow / genai-agents-tutorials）；RESEARCH_REPORT.md 49,722 B（2026-05-30）",
+        "状态/备注": "竞赛『面向智能体的内存管理系统设计与实现』参赛作（agent/RESEARCH_REPORT.md:34）；目录 mtime 2026-05-31"
+      },
+      {
+        "#": 2,
+        "子项目": "face/",
+        "职责（AGENTS.md 口径）": "Face Recognition & Analysis：InsightFace / ArcFace / YOLOv8-face / TensorRT（AGENTS.md:12）",
+        "实测形态与规模": "16 项 + .opencode/ + opencode.json + AGENTS.md；9 个克隆（FaceAlgorithm / HivisionIDPhotos / awesome-Face_Recognition / deepface / face_recognition / insightface / openface / retinaface / yolov8-face）+ pdf_extracts/ + research_output/；RESEARCH_REPORT.md 39,728 B + paper_technical_summary.md 6,827 B + face_detection_paper_summary.md 16,608 B",
+        "状态/备注": "mtime 2026-05-30；AGENTS.md:12 称 6 agents + 5 skills"
+      },
+      {
+        "#": 3,
+        "子项目": "aiplugin-starkylin/",
+        "职责（AGENTS.md 口径）": "Android AI Plugin System：AIDL IPC / DexClassLoader / LiteRT / Sherpa-NCNN / ONNX，Kotlin/Gradle（AGENTS.md:13）",
+        "实测形态与规模": "git 仓：1 commit 5d9b607 2026-05-20『initial from startkylin project』，remote gitlab.kylincloud.org:aios/aiplugin-starkylin.git；59 项：AICommon/ AISDK/ AIService/ + AudioRecogPlugin/ CVPlugin/ MMRetrievalPlugin/ TTSPlugin/ + Demo/ docs/ build/ gradle/ + 约 30 个 .bat（build_all / deploy_plugins / run_demo / logcat / dump 等）+ generate_models.py + readme.md + hs_err_pid44976.log + RESEARCH_REPORT.md 36,309 B",
+        "状态/备注": "67 处未提交改动（M 多个 .kt / build.gradle.kts，D AISDK 下 TaskCallback/TaskRequest/TaskResult/TaskService.aidl 与 task/ 包）= AIDL 接口重构中断态；consolidation-ledger.md:25 已取证为旧快照（209 跟踪 / 567 MB），正本在 C:\\workspace\\aiplugin-starkylin（254d634 07-27）"
+      },
+      {
+        "#": 4,
+        "子项目": "firecrawl/",
+        "职责（AGENTS.md 口径）": "Web Scraping & Data Extraction：Express.js / Playwright / Redis / RabbitMQ / 34 API controllers（AGENTS.md:14）",
+        "实测形态与规模": "git 浅克隆：1 commit 76d4611 2026-05-29，remote github.com/firecrawl/firecrawl.git；17 项：apps/ examples/ img/ firecrawl-cli/ firecrawl-cli-skills/ firecrawl-skills/ firecrawl-workflows/ + CLAUDE.md / SELF_HOST.md / CONTRIBUTING.md / docker-compose.yaml / docker-compose.override.yaml / start-firecrawl.sh / requests.http + RESEARCH_REPORT.md 23,807 B",
+        "状态/备注": "4 处未提交（M docker-compose.yaml；?? RESEARCH_REPORT.md / docker-compose.override.yaml / start-firecrawl.sh）；目录 mtime 2026-08-03 = 全壳最晚"
+      },
+      {
+        "#": 5,
+        "子项目": "inference-engine/",
+        "职责（AGENTS.md 口径）": "On-Device Inference Engine (AiKit)：LiteRT 2.1.0 / ONNX / YOLOv8 / CLIP，Kotlin/Gradle（AGENTS.md:15）",
+        "实测形态与规模": "磁盘不存在：ls 顶层无此目录，*/inference-engine 深度 2 亦无",
+        "状态/备注": "幽灵条目（AGENTS.md 过期证据 1）"
+      },
+      {
+        "#": 6,
+        "子项目": "jiuyuan/",
+        "职责（AGENTS.md 口径）": "JiuYuan AI Infrastructure（启元）：CPM-9G / InfiniLM / InfiniTensor / JYCache / jydata（AGENTS.md:16）",
+        "实测形态与规模": "磁盘不存在：ls 顶层无此目录，*/jiuyuan 深度 2 亦无",
+        "状态/备注": "幽灵条目（AGENTS.md 过期证据 2）"
+      },
+      {
+        "#": 7,
+        "子项目": "llama.cpp/",
+        "职责（AGENTS.md 口径）": "AGENTS.md 未列（实际存在）",
+        "实测形态与规模": "git 浅克隆：1 commit d38d50e 2026-05-30，remote ghfast.top 代理 ggml-org/llama.cpp.git；60 项（AGENTS.md / CLAUDE.md / CMakeLists.txt / Makefile / app/ benches/ build/ ci/ cmake/ 等）；无 RESEARCH_REPORT.md；工作树干净",
+        "状态/备注": "内含 ≥9 个 ECC 同名空目录（analytics / android-battery / android-logs / android-performance / android-screenshots / cache / codegen / collaboration / custom-templates）；mtime 2026-06-06"
+      },
+      {
+        "#": 8,
+        "子项目": "ocr/",
+        "职责（AGENTS.md 口径）": "OCR & Document AI：PaddleOCR / MinerU / GOT-OCR2.0 / Presidio / RapidOcrCpp（AGENTS.md:17）",
+        "实测形态与规模": "5 项：MinerU/ awesome-ocr/ presidio/（三者均为 git 克隆）+ RESEARCH_REPORT_V2.md 25,598 B + OCR_RESEARCH_REPORT.md 20,096 B（V1/V2 并存）",
+        "状态/备注": "目录 mtime 2026-07-29 = inventory 冻结日"
+      },
+      {
+        "#": 9,
+        "子项目": "phytium-device-perf-kit/",
+        "职责（AGENTS.md 口径）": "Phytium Device Performance：glmark2 / NPU demo / ARM Mali / 飞腾 FT-2000/D2000（AGENTS.md:18）",
+        "实测形态与规模": "git 仓：3 commits（e3f0bc4 2025-10-14 v0.0.1 → 67b3743 2026-02 v0.1.0 → 87a5218 2026-04-03 v0.2.0 support android npu），remote gitee.com/phytium_embedded/phytium-device-perf-kit.git；5 项：LICENSE / README.md / glmark2/ / npu_demo/ + RESEARCH_REPORT.md 19,421 B（未跟踪）",
+        "状态/备注": "README.md:8-36：D3000M NPU demo，OpenHarmony HAP（YOLOv5s / ImageRecognition / PPOCRv4）+ Android APK（yolov5s / resnet50 / ppocr4）双端；2 处子模块态修改（glmark2/src/android/assets、jni/src）"
+      },
+      {
+        "#": 10,
+        "子项目": "sglang/",
+        "职责（AGENTS.md 口径）": "SGLang LLM Serving：RadixAttention / sgl-kernel CUDA / Rust gateway / 193 模型（AGENTS.md:19）",
+        "实测形态与规模": "上游全量克隆：13,295 commits（2023-10-09 → 2026-05-29 ec075d8bc），remote github.com/sgl-project/sglang；18 项（python/ sgl-kernel/ sgl-model-gateway/ rust/ 3rdparty/ benchmark/ docs/ docs_new/ examples/ experimental/ proto/ docker/ scripts/ test/ 等）+ RESEARCH_REPORT.md 30,351 B（未跟踪 ??）",
+        "状态/备注": "156 处未提交；比 work4ai\\code领域\\03-论文OS\\sglang（旧版：有 docs/ 无 docs_new/ 与 sgl-model-gateway/，.git 已剥）新；mtime 2026-06-01"
+      },
+      {
+        "#": 11,
+        "子项目": "vllm/",
+        "职责（AGENTS.md 口径）": "AGENTS.md 未列（实际存在）",
+        "实测形态与规模": "git 浅克隆：208 commits（2026-05-30 → 2026-06-05 a50e675），remote ghfast.top 代理 vllm-project/vllm.git；45 项（csrc/ vllm/ benchmarks/ rust/ tests/ cmake/ docker/ docs/ examples/ requirements/ tools/ pyproject.toml setup.py 等 + AGENTS.md / CLAUDE.md）；无 RESEARCH_REPORT.md",
+        "状态/备注": "36 处未提交；内含全部 15 个 ECC 同名目录（抽样 analytics / android-battery / cache / codegen / collaboration / custom-templates 6 个均 0 项）；mtime 2026-06-06"
+      },
+      {
+        "#": "附1",
+        "子项目": "15 个空目录壳：analytics/ android-battery/ android-logs/ android-performance/ android-screenshots/ cache/ codegen/ collaboration/ custom-templates/ learning/ memory/ predictive/ prompt-library/ swarm/ templates/",
+        "职责（AGENTS.md 口径）": "—（非子项目）",
+        "实测形态与规模": "全部 ls 0 项，mtime 统一 2026-06-06 14:13",
+        "状态/备注": "ECC 脚手架残骸：同名空目录同时喷在 ai-os 根 / vllm/ / llama.cpp/ 三处，与 work4ai 根级同名 9 空目录同源（docs/superpowers/specs/2026-12-01-物理收编-design.md:24 判『脚手架残骸』、:39『不在范围』；consolidation-ledger.md:29 记『≥9 个』，实测 15 个）"
+      },
+      {
+        "#": "附2",
+        "子项目": "AGENTS.md + .ruff_cache/",
+        "职责（AGENTS.md 口径）": "—（壳级文件）",
+        "实测形态与规模": "AGENTS.md 4,735 B（2026-05-30）：L1 路由器——9 项目表（:9-19）+ 4 领域分类（:21-26）+ 6 条跨域连接（:29-35）+ MCP / skills / agents / commands 清单（:37-78）；.ruff_cache/ ruff 0.15.15 缓存（2026-05-31）",
+        "状态/备注": "无 README.md（顶层唯一 md 即 AGENTS.md）；AGENTS.md:7 自述『Each subfolder is an independent research domain with its own ECC agents, skills, and research reports』"
+      }
+    ],
+    "知识形态": "代码与构建产物绝对主导（上游克隆 sglang / vllm / llama.cpp / firecrawl + agent/face/ocr 下约 20 个小克隆 + node_modules + build/，估计占 17.6 GB 的 95% 以上）；自产知识仅 10 篇 markdown 报告共 268,467 B（agent 49.7K / face 39.7K+6.8K+16.6K / aiplugin 36.3K / sglang 30.4K / ocr 25.6K+20.1K / firecrawl 23.8K / phytium 19.4K）；ECC 配置层（.opencode/agents ×2 + skills + opencode.json ×2 + AGENTS.md ×3 + CLAUDE.md ×3）；原创代码 2 处（agentmem 68 文件、agent-memory-system）+ 1 个 Android/Kotlin 工程；无 frontmatter、无数据集、无 CI 配置。",
+    "组织约定": "一级目录 = 独立研究域，每域一份 RESEARCH_REPORT.md（ocr 为 V2 + 旧版并存，llama.cpp / vllm 无报告）；报告统一模板：标题 → 引用块元信息（Date / Workspace / Scope / Research Method，agent/RESEARCH_REPORT.md:3-6）→ Table of Contents → Domain Overview → Existing Codebase Analysis → ECC Configuration Analysis → SOTA Research → Framework Landscape → Technical Deep Dive → Competition Context → Recommendations → References（:10-20）；日期 ISO 格式 2026-05-30；工作区路径写成 WSL 形式 /mnt/c/workspace/ai-os/...（agent:3、sglang:4）；正文大量用『模块 × 文件 × 行数 × 关键类』表与 ASCII 架构图；AGENTS.md 为壳级路由器，用相对链接指向各子项目报告（AGENTS.md:11-19）；ECC 脚手架目录名（analytics / android-* / cache / codegen / collaboration / custom-templates / learning / memory / predictive / prompt-library / swarm / templates）在 ai-os 根、vllm/、llama.cpp/ 三处重复出现且均为空。"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "agent/agentmem/",
+        "价值": "AgentMem 原创实现（无 .git，68 文件；报告自述 16 源文件 ~5,925 行 + 8 测试 ~1,700 行 + 7 基准 + 4 示例 + 文档，agent/RESEARCH_REPORT.md:99-108）：Agent 感知 KV cache 内存管理——AgentRadixCache 前缀共享 + 6 级优先级驱逐 + COW 分支 + 提示去重/工具结果外置 + GPU→CPU→Disk 三级存储 + SGLang 适配器（10 步流水线）；竞赛参赛作（:34）"
+      },
+      {
+        "路径": "agent/RESEARCH_REPORT.md",
+        "价值": "49.7 KB，全壳最完整的一篇：域概览、AgentMem 逐模块文件级剖析表（:78-97）、核心数据结构（:110-115）、配置默认值表（:117-134）、性能声明表（:136-146）、测试与基准（:148-150）、框架全景与竞赛上下文——可直接作为『Agent 记忆系统』案例卡素材"
+      },
+      {
+        "路径": "sglang/ + sglang/RESEARCH_REPORT.md",
+        "价值": "2026-05-29 上游全量克隆（13,295 commits，含 sgl-model-gateway/ Rust 网关、docs_new/、rust/sglang-grpc），比 work4ai\\code领域\\03-论文OS\\sglang 旧副本新；配 30.4 KB 架构概览报告（六层架构 :84-105 / Scheduler ~3,900 行 :99 / 内存层级 Unified Radix→HiRadix→C++ Radix Tree :107-124 / 并行策略 :126-137 / PD 分离后端 :139-146）"
+      },
+      {
+        "路径": "aiplugin-starkylin/",
+        "价值": "Android AI 插件系统旧快照（Kotlin/Gradle：AICommon/AISDK/AIService 三层 + AudioRecog/CV/MMRetrieval/TTS 四插件 + Demo；AIDL IPC + DexClassLoader + LiteRT + Sherpa-NCNN + ONNX）+ 约 30 个 .bat 运维脚本 + generate_models.py + 36.3 KB 报告；67 处未提交改动（删 AIDL task 接口 + 改 .kt）说明快照后仍在开发；正本在 C:\\workspace\\aiplugin-starkylin（consolidation-ledger.md:25）"
+      },
+      {
+        "路径": "ocr/RESEARCH_REPORT_V2.md + face/RESEARCH_REPORT.md",
+        "价值": "CV 两条线的方案选型浓缩：OCR 侧 PaddleOCR / MinerU / GOT-OCR2.0 / Presidio / RapidOcrCpp 对照（25.6 KB）；人脸侧 InsightFace / ArcFace / YOLOv8-face / TensorRT 部署栈（39.7 KB）+ 两篇论文技术摘要（face/paper_technical_summary.md、face/face_detection_paper_summary.md）"
+      }
+    ],
+    "亮点发现": [
+      "agent/agent-memory-system/ — 第二个原创实现（无 .git；agent_mem_middleware/ agent_runtime/ backends/ benchmark_results/ benchmarks/ models/ report/ + run_all.sh + pyproject.toml），与 agentmem/ 并存但 agent/RESEARCH_REPORT.md:38-45 子域表未列，关系待核",
+      "phytium-device-perf-kit/README.md — 飞腾 D3000M NPU 官方 demo 的罕有入口：OpenHarmony HAP（YOLOv5s / ImageRecognition / PPOCRv4 三个 signed .hap + 源码）与 Android APK（yolov5s / resnet50 / ppocr4）双端（README.md:8-36），加 glmark2 OpenHarmony 移植（:3-6）；gitee 官方仓 3 commits，RESEARCH_REPORT.md 19.4 KB 为本地未跟踪的自研件",
+      "firecrawl/firecrawl-cli-skills/ + firecrawl-skills/ + firecrawl-workflows/ — 上游仓之外的 skills / workflows 扩展目录 [不确定 是否上游自带]，加 start-firecrawl.sh 与 docker-compose.override.yaml 本地自托管补丁（git status 未跟踪）",
+      "agent/awesome-agent-skills/ — 1,424+ agent skills / 126 repos 的聚合克隆（agent/RESEARCH_REPORT.md:43），与 work4ai skills 工程手册素材直接相关",
+      "ECC 脚手架『污染』证据链：同名空目录在 ai-os 根（15 个）、vllm/（15 个，抽样 6 个为空）、llama.cpp/（≥9 个）三处出现，mtime 统一 2026-06-06 14:13——与 work4ai 根级同名 9 个空目录（docs/superpowers/specs/2026-12-01-物理收编-design.md:24）为同一次 ECC 安装误喷，可作为跨仓清理决议的共享证据"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python（agentmem / agent-memory-system 原创件；sglang / vllm 上游；根级 .ruff_cache 为 ruff 0.15.15）；Kotlin/Gradle + AIDL（aiplugin-starkylin）；C++/CUDA（sglang sgl-kernel、llama.cpp、vllm csrc/）；Rust（sglang sgl-model-gateway/ 与 rust/sglang-grpc）；TypeScript/Node（firecrawl、ECC .opencode/ node_modules）；Windows 批处理（aiplugin-starkylin 约 30 个 .bat）",
+    "架构模式": "三层嵌套：L0 ai-os 总壳（AGENTS.md 路由器，无代码）→ L1 子项目（各自独立 git 仓/目录 + ECC agent 配置 .opencode/agents）→ L2 上游克隆作参考库与原创代码并存。原创部分 AgentMem 为分层适配器架构（agent/RESEARCH_REPORT.md:57-76）：AgentRuntime（ReAct 循环 / 多 agent / 分支探索）→ SGLangAdapter（自含 HTTP 客户端 + CLI 入口，10 步流水线）→ 五大功能模块（KV Lifecycle / Branch COW / Compress Engine / Tool Data Store / Tiered Storage）→ AgentRadixCache → Priority Policy Engine → GPU(Hot)→CPU(Warm)→Disk(Cold)。SGLang 上游为六层（sglang/RESEARCH_REPORT.md:88-95）：Entrypoints / Manager / Memory / Model / Kernel / Gateway，Scheduler（srt/managers/scheduler.py ~3,900 行）为中心（:99）。aiplugin-starkylin 为 Android 插件化：AIDL IPC 边界 + DexClassLoader 动态加载 + 四插件（AudioRecog / CV / MMRetrieval / TTS）",
+    "关键机制": [
+      "Agent 感知 KV cache 驱逐：AgentPriorityStrategy 6 级优先级 + segment 推断（core/priority_policy.py 192 行，agent/RESEARCH_REPORT.md:83）；AgentRadixCache 节点字段 token_ids / kv_indices / priority / segment / ref_count / task_ids / is_branch_point（:112）；默认 eviction_policy=agent_priority（:124）——据报告自述，未读源码核实",
+      "COW 分支共享：BranchCOWManager create_root / fork / commit_branch / abandon_branch / prune_idle（branch/cow_manager.py 305 行，:85）；max_branches_per_task=8、idle_branch_timeout_sec=60（:125-126）；声明 53%+ 内存节省（:142）",
+      "上下文压缩 + 工具结果外置：PromptCompressor dedup_system_prompts（SHA-256）/ compress_tool_results / summarize_history（compression/prompt_compressor.py 478 行，:86）；ToolDataStore SQLite 后端 + OnDemandLoader 20 模式意图检测按需回载（:88-89）；summary_trigger_ratio=0.80、tool_result_max_tokens=512（:128-129）",
+      "SGLang 内存层级与 PD 分离：Unified Radix Cache → HiRadix Cache → C++ Radix Tree + HiCache Storage + Memory Pool / Host Memory Pool / SWA Memory Pool（sglang/RESEARCH_REPORT.md:107-124）；prefill/decode 分离后端 Mooncake / MORI / NIXL（:139-146）"
+    ],
+    "工程质量": "自研部分：agentmem 自述 8 测试文件 ~70+ 用例 + 7 基准（agent/RESEARCH_REPORT.md:148-150），但性能数字（72%+ 前缀命中 / 53%+ COW 节省 / 45-65% 总节省）为『Performance Claims』自述表（:136-146），无独立验证；aiplugin-starkylin 有 test_all.bat / test_fresh.bat，仓内留有 hs_err_pid44976.log（JVM 崩溃日志）与 logcat.txt / test_log.txt，67 处未提交改动含删除 AIDL 接口 = 重构中断态；壳级无 README、无 CI、AGENTS.md 过期（2 幽灵条目 + 2 遗漏）；上游克隆质量不计。文档密度：报告层高（每子项目 1 篇结构化长文），代码层 docstring 覆盖未核（未读源码）"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "单脉冲式：2026-05-20（aiplugin 快照 initial commit）→ 05-29~05-30（firecrawl / sglang / llama.cpp 克隆 + agent / face / sglang 报告 + AGENTS.md 同日；agent/RESEARCH_REPORT.md:6 自述『6 parallel ECC sub-agents (explore mode)』）→ 05-31（ruff 缓存；agent/ 目录 mtime）→ 06-05~06-06（vllm 浅克隆末 commit 06-05；ECC 15 空目录 06-06 14:13；llama.cpp / vllm 目录 mtime 06-06）→ 07-29（ocr 目录 mtime；顶层目录 mtime 07-29 09:54 = inventory 冻结日）→ 08-03（firecrawl/ 目录 mtime，全壳最晚）；此后至 2026-12-01 约 4 个月零信号。phytium 子仓 3 commits 跨 2025-10 / 2026-02 / 2026-04，为 gitee 上游节奏非本地",
+    "完成度": "研究阶段完成、开发半途、路由层失修，归档态。证据：10 篇报告覆盖 7/9 子项目（llama.cpp、vllm 无报告）；AgentMem 自述 v0.1.0 完整（36 文件 ~11,321 行，agent/RESEARCH_REPORT.md:108）但性能为自述、竞赛结果无记录；aiplugin 旧快照处于 AIDL 接口重构中断态（67 处未提交，正本已迁顶层）；AGENTS.md 列的 inference-engine/、jiuyuan/ 磁盘不存在，实际存在的 llama.cpp/、vllm/ 未列入——总壳索引与内容脱节。inventory 定『冻结』与 mtime 证据一致"
+  },
+  "与work4ai关系": {
+    "重叠度": "中。①sglang/ ↔ 讲透SGLang（README / FINAL-REPORT / deepwiki / explain / knowledge-graph / onboarding）与 code领域\\03-论文OS\\sglang（旧版副本）：主题同源，本处克隆更新（2026-05-29，含 sgl-model-gateway 与 docs_new）而 work4ai 副本为旧版；sglang/RESEARCH_REPORT.md 为浅层概览，与 FINAL-REPORT 互补有限。②vllm/ ↔ 讲透vLLM 与 code领域\\03-论文OS\\vllm：本处为 2026-05-30~06-05 浅克隆且无报告，仅源码时效价值。③agent/ ↔ 讲透Agent\\04-记忆机制.md、讲透Agent\\Agent记忆系统案例\\、讲透Agent\\Agent上下文案例\\、讲透Context\\06-Compaction的数学.md：主题高度重叠（KV cache 内存管理 / 上下文压缩 / 分级存储），但 AgentMem 为原创实现、work4ai 侧为原理与案例卡——互补。④aiplugin-starkylin/ + phytium-device-perf-kit/ + llama.cpp/ ↔ 端侧AI压缩技术\\06-端侧推理引擎对比.md、端侧AI架构参考.md、讲透MLC-LLM、讲透Llamafile、讲透KTransformers、讲透GPU与系统级：端侧 / NPU 实测入口互补。⑤ocr/ ↔ 讲透DeepSeek-OCR、讲透DeepSeek-OCR-2：外部 OCR 方案对照，低-中。⑥face/、firecrawl/ ↔ 讲透模型（CV 部分）、工程化手册库：低。⑦15 个 ECC 空目录 ↔ work4ai 根级同名 9 空目录（analytics / collaboration / codegen / custom-templates / predictive 等）：同源脚手架，双方均无内容。work4ai 根 README.md 与 本地仓库全景-Cworkspace迭代索引.md 均未提及 ai-os（grep 0 命中），仅 .research/agent-map/L0-AGENTS.md:51 与 docs/superpowers/specs 两处设计稿有登记",
+    "可合并资产": [
+      {
+        "源": "agent/RESEARCH_REPORT.md",
+        "目标": "work4ai\\讲透Agent\\Agent记忆系统案例\\（新增『Agent 感知 KV cache 内存管理』案例卡：模块表 / 配置默认值 / 性能声明三表直接可用，注明为自述数字）"
+      },
+      {
+        "源": "agent/agentmem/（源码 + tests/ + benchmarks/ + examples/ + docs/，剔除 agentmem.egg-info/ 与 __pycache__）",
+        "目标": "work4ai\\code-projects\\（新建 agentmem 选粹条目 + README 入库说明；原创件无 .git，搬前须先 git init 保历史）"
+      },
+      {
+        "源": "agent/agent-memory-system/（含 benchmark_results/ 与 report/）",
+        "目标": "同上条目内作第二实现并列（关系核清后再定主次）"
+      },
+      {
+        "源": "sglang/RESEARCH_REPORT.md",
+        "目标": "work4ai\\讲透SGLang\\onboarding\\（第三方入门概览互链，注明 2026-05-29 版本与上游 commit ec075d8bc）"
+      },
+      {
+        "源": "aiplugin-starkylin/RESEARCH_REPORT.md",
+        "目标": "work4ai\\端侧AI压缩技术\\06-端侧推理引擎对比.md 案例侧 或 实例\\（Android AIDL + LiteRT + ONNX 插件化架构实例）——须以顶层 C:\\workspace\\aiplugin-starkylin 正本（D 层独立卡）核对版本后再搬，避免搬旧版"
+      },
+      {
+        "源": "phytium-device-perf-kit/README.md + RESEARCH_REPORT.md",
+        "目标": "work4ai\\讲透GPU与系统级\\ 或 端侧AI架构参考.md（飞腾 D3000M NPU / Mali glmark2 实测入口指针，只挂链接不搬 demo 二进制）"
+      },
+      {
+        "源": "ocr/RESEARCH_REPORT_V2.md",
+        "目标": "work4ai\\讲透DeepSeek-OCR-2\\（PaddleOCR / MinerU / GOT-OCR2.0 外部对照段）"
+      },
+      {
+        "源": "face/RESEARCH_REPORT.md + face/paper_technical_summary.md",
+        "目标": "work4ai\\讲透模型\\（可选：人脸识别 TensorRT 部署栈对照）"
+      },
+      {
+        "源": "sglang/ 全量克隆（13,295 commits，2026-05-29）与 vllm/ 浅克隆",
+        "目标": "不搬：仅在 code领域\\03-论文OS\\README 登记『本机更新版源码在 C:\\workspace\\ai-os\\sglang（ec075d8bc）』作指针，供 讲透SGLang / 讲透vLLM 读源时跳转"
+      }
+    ],
+    "建议动作": "仅索引 + 桥接互链 + 精选合并（组合）。理由：(a) 17.6 GB / 20 万文件主体为上游克隆与构建产物，work4ai 已有 sglang / vllm 旧副本与 讲透SGLang / 讲透vLLM 深读体系，整仓收编无增益且违反 code-projects 三档原则的全量档门槛；(b) 真正独有的是 10 篇报告（268 KB）与 AgentMem / agent-memory-system 两处原创代码，值得按可合并资产 1–8 精选搬入对应单元并互链；(c) aiplugin-starkylin 在 ai-os 内是旧快照（consolidation-ledger.md:25 已取证，正本在顶层且为 D 层独立卡），不应从 ai-os 侧搬，只需在两卡间互指；(d) 15 个 ECC 空目录壳建议与 work4ai 根级同名 9 空目录一并按 物理收编 design 处置（rmdir 仅删空目录，自带保险）；(e) AGENTS.md 建议勘误（删 inference-engine / jiuyuan、补 llama.cpp / vllm）或在 L0-AGENTS.md:51 条目注明其过期，避免后续 agent 误读幽灵项目"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\ai-os\\AGENTS.md",
+      "C:\\workspace\\ai-os\\agent\\RESEARCH_REPORT.md",
+      "C:\\workspace\\ai-os\\agent\\agentmem\\README.md",
+      "C:\\workspace\\ai-os\\sglang\\RESEARCH_REPORT.md",
+      "C:\\workspace\\ai-os\\phytium-device-perf-kit\\README.md",
+      "C:\\workspace\\ai-os\\aiplugin-starkylin\\RESEARCH_REPORT.md",
+      "C:\\workspace\\ai-os\\ocr\\RESEARCH_REPORT_V2.md",
+      "C:\\workspace\\work4ai\\.research\\agent-map\\consolidation-ledger.md",
+      "C:\\workspace\\work4ai\\code领域\\03-论文OS\\sglang\\README.md"
+    ]
+  },
+  "uncertain": [
+    "子项目数口径：任务与 L0-AGENTS.md:51 的『11 子项目』= AGENTS.md 9 项 + llama.cpp + vllm，但其中 inference-engine/、jiuyuan/ 磁盘不存在（深度 ≤2 未找到），实际有内容的一级目录为 9 个；本次按实测 9 + 2 幽灵 + 2 附项入表。11 的原始出处为已归档的 project-doc.md（2026-06，49 项目口径）[不确定]",
+    "体积 17.6 GB / 文件 200,000 为 inventory 口径，本次禁全量遍历未复测",
+    "AgentMem 性能数字（72%+ 前缀命中 / 53%+ COW 节省 / 45-65% 总节省）与 ~11,321 行规模均为 agent/RESEARCH_REPORT.md 自述，未读源码、未跑测试核实；竞赛『面向智能体的内存管理系统设计与实现』结果无记录 [不确定]",
+    "agent/agent-memory-system/ 与 agent/agentmem/ 的关系（前后代 / 并行方案）未核 [不确定]",
+    "phytium-device-perf-kit 远端为 gitee 官方 phytium_embedded 组织，用户是否为作者 / 贡献者未核 [不确定]",
+    "firecrawl/ 下 firecrawl-cli-skills/、firecrawl-skills/、firecrawl-workflows/ 是否上游自带（2026-05-29 快照已含）未核 [不确定]",
+    "vllm/ 内 15 个 ECC 同名目录仅抽样 6 个确认空；llama.cpp/ 内 ≥9 个仅见目录名未逐个 ls",
+    "aiplugin-starkylin 旧快照内 RESEARCH_REPORT.md 与顶层正本是否同版未核；旧快照 67 处未提交改动的日期未核，可能含比顶层正本更新或更旧的工作 [不确定]",
+    "[勘误] consolidation-ledger.md:29 与 物理收编-design.md:24 记 ai-os 内『≥9 / 9 个』同名空目录，实测为 15 个（多 learning / memory / predictive / prompt-library / swarm / templates 6 个）；同名空目录还喷在 ai-os/vllm/（15 个）与 ai-os/llama.cpp/（≥9 个）内部，此前台账未记"
+  ]
+}

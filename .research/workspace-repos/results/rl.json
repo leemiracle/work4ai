@@ -1,0 +1,138 @@
+{
+  "基本信息": {
+    "name": "rl",
+    "tier": "A",
+    "kind": "dir",
+    "scale": "盘点 24.5G / 200000 文件；顶层非 git（无 commit，末次提交 -），ls 实测 37 个目录（含 5 个隐藏配置目录）+ 6 个顶层 md；内嵌 git 子仓 3 个且全部无 remote：rl-v2 53 commits（工作树 4 条未跟踪：cuda-lab/exp50 本体 + 3 个嵌套仓）、rsi_lab 34 commits、evoeng 18 commits，月度分布各仅 2026-09 一行；最后写入 2026-09-29 09:02（rl-v2/.git mtime），顶层目录 mtime 最晚 2026-09-27（models/、.claude/）",
+    "一句话本质": "2026-09 单月脉冲式爆发的『RL 文献工程 × 论文机制 toy 复现实验战役』工作区：以 2.46 万篇论文全文 + 525 个仓库语料（_collected/，约 29GB）为口粮，向上长出 rsi_lab（RSI 三篇 NAACL 投稿全稿）、rl-v2（1044 篇深读 → 69+ 个 toy 实验 → 18 条假设判词 → 7 篇论文草稿）、7 个 *-deep-dive 深读仓与 cuda-lab 实验集，并用 AGENTS.md/meta-rules 把 harness 元规则落成会话纪律——但 2026-09-24 遭两次整目录清空事故，大量实验源码与审查报告靠 regen 重建（台账 30/48），9 月底后冻结、无远端备份。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "入口与总纲（无 README.md）：AGENTS.md（38 行，工作区总纲/所有 agent 会话第一入口：上班初始化三步→任务边界→三层终止校验→下班五条件→硬约束→子项目导航）/ RESOURCE_INDEX.md（93 行，2026-09-18/22 两轮维护的『全工作区资源权威地图』§0-§8）/ external_gap_report.md",
+      "_collected/（主语料库，RESOURCE_INDEX §2 称 ~35GB 含 repos/ 28.9GB）：repos/ 525 个 RL 仓库克隆（.git 已剥，repos_disk_inventory.tsv 525 行）、text/ 24,6xx 篇论文全文（<<<PAGE N>>> 格式）、bili_rlchina/ RLChina 635 视频字幕 ASR、baai_ktree/ 智源知识树导出；分析产出 papers_catalog.jsonl（24,6xx 行）/ repos_catalog.jsonl / repo_deep_catalog.jsonl / notes 4,9xx 篇 / repo_notes 953 篇 / manifest.jsonl 入库账本 / 全景报告 RL_PANORAMA_v1.md、REWARD_MODEL_FAMILY_v1.md、repos_papers_linkage.md；baai_ext/ 账本群（quark_papers_ledger/papers_deleted 24,648 条 fid）；脚本群 ~50 个幂等可重跑（clone_repo.sh、build_batches.py、build_linkage.py、quark_up.py…）；COORDINATION.md 多会话黑板、_tmp/ 兄弟会话活实验区",
+      "rsi_lab/（git 34 commits）：RSI 研究仓——core/（habit_store.py、critic.py、gate.py、retrieval.py，19 测试绿）、adapters/、experiments/（E/A/B/C/D 五方向可复跑）、results/ 15+ JSON、data/、tests/、docs/specs+plans+related_work_map.md、docs/papers/（A_decidable_domain.tex/.bib NAACL 投稿全稿 + B/E 骨架→三稿 PDF 编译产物）",
+      "rl-v2/（git 53 commits，RL 研究主仓）：PROGRESS.md（126 行超长行账本）、experiment-roadmap.md（v2，39KB）、research-ideas-ledger.md + -verdicts.md（18 假设判词账 v2.4）、LOST-ASSETS-REGISTRY.md、INCIDENT-2026-09-24.md + INCIDENT-2026-09-24-rlv2-wipe.md、SESSION-HANDOFF、cuda-lab/（73 项：exp02-exp69 + r 版 + review/ + iteration/ + REGEN-SPEC/STATUS）、research-lab-v2/（experiments-v2/v3/v4 + synthesis）、papers-drafts/（7 篇 paper-A/B/C/D/F/G/H）、awesome-rl-for-agents/papers/（402 篇权威版深读）、papers-deep-dive/、lists-deep-dive/、learning/、paper-plant/、paper-projects/、experiments/、agent-tools-research/、dsh-session-export/、.tmp_batch/",
+      "evoeng/（git 18 commits）：兄弟会话的演化引擎实验（rlvar 域 PPO 变体进化 CartPole，hydra 配置），RESOURCE_INDEX 标『他人在用』",
+      "cuda-lab/（顶层，无 git）：exp02-exp20 + review/ + __pycache__——与 rl-v2/cuda-lab 同名同编号，疑为早期副本或事故前残留 [不确定]",
+      "exp-suite/（无 git）：README + autopilot/ + configs/ + exp_suite/ + review/ + scripts/ + tests/",
+      "7 个 *-deep-dive/（h/m/n/rl/w-notes-deep-dive + lists-deep-dive + papers-deep-dive，均无 git）：各方向论文深读笔记仓（rl-v2 语料锚引用 lists-deep-dive/deep-research/ 与 agent-memory/ 现存盘上）",
+      "顶层 3 篇深度解析 md：awesome-deep-research-agent-深度解析.md（31KB）/ awesome-deep-research-agent-复现路线.md（5KB）/ learning-papers-深度解析.md（44KB）；另 _dra_notes/ _dra_repro/（DRA 复现工作区）",
+      "awesome-* ×6（RLHF/RLVR/deep-rl/model-based-RL/rl/deep-reinforcement-learning，2026-09-12 克隆）：采集任务来源清单，只读溯源资产",
+      "learning/ + learning_batch2/：教程与论文复现仓克隆（Search-R1、R1-Searcher、MiroRL、DeepResearcher、FlashRAG、OpenManus、Agent-R1、Kimi-Researcher 等 25+）",
+      "agent 研究线：agent-innovation/ agent-tools-research/ llm-innovation-research/ tool-evaluation/ tool-evaluation-research/（均无 git）",
+      "meta-rules/（无 git）：walkinglabs Learn Harness Engineering 14 讲蒸馏 batch1-L01-L04 ~ batch4-L12-L14 + README.md 总索引（十条核心元规则）",
+      "models/qwen2.5-1.5b-instruct/（3.09GB，exp35r 真实数据实验权重，ModelScope 4 路分段下载）/ DRL-robot-navigation-IR-SIM/（60MB，去留待用户）/ docs/superpowers/ / .claude/ .superpowers/ .vscode/ .playwright-mcp/ .tmp_batch/",
+      "姊妹目录（工作区外、被 AGENTS.md:34-35 导航）：C:\\workspace\\rl-v2（另一血统，同日同型清空事故）与 C:\\workspace\\model-v2（Byte-Matryoshka 模型创新项目）——均 ls -d 确认存在"
+    ],
+    "知识形态": "混合型、三层叠加：①数据/语料层占体积绝大头（论文全文 txt 1.6GB + 仓库克隆 28.9GB + catalog jsonl + 字幕 ASR + 模型权重 3GB，估计 >95% 体积）；②md 知识卡与账本层（深读笔记 4.9k+953+402 篇、7 篇论文草稿、rsi_lab 3 篇 LaTeX、PROGRESS/ROADMAP/LEDGER/INCIDENT 账本群、全景报告）是全部知识价值的载体；③Python 实验代码层（cuda-lab exp02-69+r 版约 70 件、experiments-v3/v4 20 件、rsi_lab core+experiments、exp-suite、_collected 脚本 ~50）。比例估计：语料数据 ≈95% / md ≈3% / py+sh+tex ≈2%（按体积）[估计]",
+    "组织约定": "①会话入口链：AGENTS.md → RESOURCE_INDEX.md → 子项目 PROGRESS.md → DECISIONS.md → 跑验证命令确认基线（AGENTS.md:5-8），『全新会话测试』自检（AGENTS.md:8）；②实验编号 expNN[_hN|_mN|_r]：h=假设线 H1-H18、m=机制线 M1-M15、r=重写版；cuda-lab/README.md 用五列表『脚本↔复现论文(arXiv)↔机制要点↔审查报告↔忠实度 x/10』登记（README.md:8-10）；③r 范式五支柱：seeds(0,1,2)+一致性列+解析锚 A1-A5+fail3 + CRN 配对（experiment-roadmap.md:88），每件配 review/expNN-review.md（五维度评分）+ iteration/expNN-ratchet.tsv 棘轮账 + iteration-log，棘轮 ≤2-3 轮收束纪律；④单文件自包含实验：utf-8 头 + docstring（复现论文/机制要点/假设/预期观察/CUDA-ROCm 提示）+ 确定性 main() + guard（PROGRESS.md:70，exp02_pass_at_k_powerlaw.py:1-55 实证）；⑤账本即真相源：PROGRESS.md 行级登记、research-ideas-ledger-verdicts.md 判词三态（支持/不支持/不可判）、诚实负结果与仪器边界必须登记、推测标 [V]/[R]/[W]；⑥临时产物 _tmp*/ 前缀或子项目 _tmp/（AGENTS.md:24），批次缓存 .tmp_batch/；⑦多会话协作：COORDINATION.md 黑板 + 共享文件后读后写/行级插入合并（INCIDENT-2026-09-24-rlv2-wipe.md:78-82）；⑧备份纪律（事故后）：产物双写 C:/Users/mirac/rl-v2-backup-20260924/，实验产物必须工作区外备份（PROGRESS.md:64-66）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "_collected/text/ + papers_catalog.jsonl + manifest.jsonl + baai_ext/quark_papers_ledger.jsonl",
+        "价值": "24,6xx 篇论文全文（<<<PAGE N>>> 格式）+ 带来源 URL 的入库账本 + 24,648 个 PDF 的夸克云 fid 账本——本地零 PDF 副本，是全工作区最大且不可再生的资产（RESOURCE_INDEX.md:29,36,40,46,72）"
+      },
+      {
+        "路径": "rl-v2/awesome-rl-for-agents/papers/（402 篇，git 管理）",
+        "价值": "agentic RL / 深度研究 / 记忆 RL / 多智能体方向 402 篇 ≥1500 汉字四节结构权威版深读（2026-09-26 119 篇迭代收官，v1 基线勘误 20+ 处，每篇第二行 blockquote 注明），reindex.py 维护 INDEX.md（PROGRESS.md:74-80）"
+      },
+      {
+        "路径": "rl-v2/cuda-lab/（exp02-69 + r 版，review/ + iteration/）",
+        "价值": "69+ 个论文机制 toy 复现实验：每件 docstring 映射论文公式到实现、Triton kernel + CPU 参考逐项对照、review 五维度 7-8.5/10、棘轮账；exp60 为 r 范式五支柱参考实现（1347 行），exp35r 为真实数据版（2wiki 12,576 题 × PopQA 14,267 题 × Qwen2.5-1.5B）（cuda-lab/README.md:10-45，PROGRESS.md:88-112）"
+      },
+      {
+        "路径": "rl-v2/papers-drafts/（paper-A/B/C/D/F/G/H 7 篇）+ rsi_lab/docs/papers/（A/B/E 三篇 NAACL 投稿全稿 LaTeX+PDF）",
+        "价值": "两条论文线共 10 篇：A 噪声带裁决 / B 检索效用解耦（v1.2 升格真实数据 §3.4）/ C 记忆 RL credit 分解 / D sim2real 三通道归因 / F judge 共训 Goodhart 不可证伪 / G 横扩纵压 / H 多模态 agentic search；rsi_lab 三稿零未定义引用、PDF 5/4/4 页（rsi_lab git 641a59b、e53129a、7dde7f0、ba7fa3f）"
+      },
+      {
+        "路径": "meta-rules/README.md + AGENTS.md",
+        "价值": "walkinglabs Harness Engineering 14 讲蒸馏为十条核心元规则（失败先诊断五源/仓库唯一事实源/入口≤200 行/终止判定外部化/三层校验/下班五条件/编排税），再落成 38 行工作区总纲——已外溢为用户级 ~/.claude/CLAUDE.md 的会话纪律与硬约束"
+      }
+    ],
+    "亮点发现": [
+      "rl-v2/experiment-roadmap.md §4『跨实验综合发现』5 条横切结论（F1 条件性翻正：DR exp38 负/exp60 正由环境噪声×行为耦合度决定；F2 单位/口径敏感性：1.5×→KV 字节 1.12×；F3 通道容量下界家族；F4 诚实负机制归因三件套；F5 RL 作用面条件性）——把 60+ 个 toy 实验判词横切成可迁移方法学（PROGRESS.md:23）",
+      "exp59『标签盲』发现（PROGRESS.md:27）：冻结 trunk 上新增头即使梯度精确+探索充分仍塌常数决策，因标签特征在预训练目标下从未被监督——与探索死亡同形，修复为头直读冻结标签嵌入；已沉淀为跨实验处方（exp68 再证，PROGRESS.md:22）",
+      "exp35r『删档重放仪器三坍缩模式』（CB 稀释/能力钳位/零信号空虚）→ 筛选+门控+守卫三件套，任何『删 X 测因果』RAG 仪器可迁移（PROGRESS.md:109-110）",
+      "research-ideas-ledger-verdicts.md 18 假设判词账 v2.4：支持 4 / 不支持 7 / 不可判 7，代码化 18/18——罕见的把『诚实负结果』当一等公民入账的纪律（PROGRESS.md:6,107-108）",
+      "_collected/RL_PANORAMA_v1.md、REWARD_MODEL_FAMILY_v1.md、repos_papers_linkage.md：2.46 万篇论文 × 525 仓库的全景分析与论文-仓库链接图谱（RESOURCE_INDEX.md:42）",
+      "INCIDENT-2026-09-24-rlv2-wipe.md:84-96『按文件名定向的秒级删除-重写』二次危害记录——并行 regen 循环对活跃文件名空间的争用标本，含『恢复脚本须先快照后写入、禁止 delete-then-restore』处方",
+      "exp-suite/autopilot/ + configs/ + tests/：实验自动驾驶套件（未深读，README 可为入口）[不确定]"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 3 为主：PyTorch + Triton 自定义 kernel（CUDA 优先，无 GPU 时 CPU fallback，ROCm/HIP 兼容——exp02_pass_at_k_powerlaw.py:45-51）+ NumPy/SciPy/Matplotlib(Agg)；本机 triton 3.8 kernel 实跑需 CC 指向 MSVC cl.exe（PROGRESS.md:17）；rsi_lab 纯 Python + pytest（19 测试绿，RESOURCE_INDEX.md:63）；evoeng Python + hydra；exp-suite Python + tests/；shell 采集脚本（clone_repo.sh、run_*_todo.sh、fix_winpath_repo.sh）；LaTeX（rsi_lab 三篇，MiKTeX + ACL 样式，git 641a59b）",
+    "架构模式": "三层流水线：①采集层 _collected/——幂等脚本群（clone_repo.sh / ext_fetch_* / rsi_topup.py / quark_up.py / quark_login.py / bigfiles_offload.py）→ repos/ + text/ 语料 → 构建层（build_batches.py / build_repo_inventory.py / build_linkage.py / merge_catalog.py）→ catalog jsonl + batches/ 派发 → notes/ repo_notes/ 深读（RESOURCE_INDEX.md:51-54）；②深读层——*-deep-dive/ 与 rl-v2/awesome-rl-for-agents/papers/（论文 → 四节结构深读卡 → reindex.py 重建 INDEX.md），research-lab-v2/synthesis/ 做综合；③实验层——cuda-lab 单文件自包含实验（docstring 规格头 + 确定性 main() + guard，82-194 行/件）+ driver.py（importlib 复用本体做棘轮扫描）+ review/ + iteration/ 账本；rsi_lab 为分层包（core/ habit_store+critic+gate+retrieval → adapters/adapter_self 黑板解析器 → experiments/ 五方向 → results/ data/）；evoeng 为引擎+域插件（engine guards / mutator ctx / rlvar domain）",
+    "关键机制": [
+      "r 范式五支柱 + CRN 配对：rl-v2/experiment-roadmap.md:88『seeds(0,1,2)+一致性列+锚+fail3 + CRN 配对』；exp02_pass_at_k_powerlaw.py:12-28 docstring 把 LLM Monkeys 式(1)(2)(4)、Monkey Laws 定理 3.1/3.2 逐条映射到实现（pass@k 无偏估计 1-prod(1-k/j) 的 log-space Triton 规约 + CPU 参考逐项对照）",
+      "迷你棘轮（ratchet）迭代环：driver 以 importlib 复用本体，经 CUDA_LAB_TGRID/CUDA_LAB_POWER 等环境通道不改代码扫剂量/种子（PROGRESS.md:30），结果入 iteration/expNN-ratchet.tsv（kept=n）+ iteration-log，按停止规则 ≤2-3 轮收束（exp56 三轮、exp59 一轮，PROGRESS.md:5）",
+      "解析锚 + mutation 证伪：experiments-v3 15 件每文件 2-3 个 mutation 检查（机制反写/参数越带/结构移除）全部真实杀死对应断言并记入文件头『校准教训』（PROGRESS.md:71）；锚期望随旋钮自适应（exp54 A2 oracle 闭式随压缩器 lru/firstval/freq 自适应，PROGRESS.md:31）；空虚守卫（零信号臂无物可杀≠接线坏，exp35r R6，PROGRESS.md:101-102）",
+      "终止判定外部化 / 评估者≠生成者：AGENTS.md:11-20 三层校验静态→运行时→E2E 逐层递进、上层未过禁入下层、完成只认验证命令 rc=0 不认 agent 自述；断点续作核账——额度熔断后按盘上工件（fullrun.log 3-seed RC=0 + tsv pending）接续而非重跑（PROGRESS.md:24-28）",
+      "多会话行级合并协议：三会话（AA/AB/AC）共享 PROGRESS.md 以后读后写/行级插入合并、无覆写冲突（INCIDENT-2026-09-24-rlv2-wipe.md:78-82）；事故后止损=git init + 工作区外双写（同文 L41-46,66-68）"
+    ],
+    "工程质量": "实验层质量高且自评可追溯：每件 review 五维度 7-8.5/10、smoke 3-seed rc=0 → 全量 3-seed rc=0 → 棘轮收束三级完成口径、smoke 矩阵 100% 覆盖、崩溃账 0（PROGRESS.md:5）；rsi_lab pytest 19 测试绿（RESOURCE_INDEX.md:63）；experiments-v3/v4 20/20 py_compile + 运行全绿 + 27 个 mutation 检查（PROGRESS.md:70-71,84-85）；exp-suite 有 tests/。无 CI（本地单机 4060）。文档密度极高（cuda-lab/README.md 167 行映射表、PROGRESS 单行 2-4KB）。版本控制薄弱：顶层非 git；rl-v2 的 53 commits 全部是 2026-09-24 事故后才 git init（INCIDENT L67），无 remote；rsi_lab/evoeng 亦无 remote；两次整目录清空事故致 exp02-59/61-65 源码、review/ 全部审查报告（exp60 除外）、_paper_db_tagged.json 1044 篇语料 DB 丢失（INCIDENT L33-39），regen 台账仅 30/48（git d45bdcd）"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "单月脉冲：rl-v2 53 / rsi_lab 34 / evoeng 18 commits 的 git log --format=%cs 月度分布各仅『2026-09』一行；文件 mtime 轨迹 09-12（awesome-* ×6 克隆）→ 09-18（RESOURCE_INDEX 两轮整理）→ 09-19~20（895 篇全量深读 + 926 队列排空）→ 09-20~24（实验战役 exp02-65 + 假设线）→ 09-22（元规则提取与全局落地）→ 09-24 18:23 清空事故 → 09-24~27 regen 重建（exp63/64/68/69、experiments-v3/v4、exp35r、papers-drafts 归位、awesome-rl-for-agents 119 篇迭代、git 分波提交 9 个）→ 09-29 09:02 .git 最后写入；此后至 2026-12-01 两个月仅 .claude/（10-11）工具目录变动，零内容修改",
+    "完成度": "半途冻结。已完成：假设线 18/18 代码化收官（exp35r 2026-09-27 H3 真实数据收官，判词 支持4/不支持7/不可判7）、论文 7 篇草稿 + rsi_lab 三篇 NAACL 全稿 PDF、awesome-rl-for-agents 402 篇权威版、元规则落地。未完成：①regen 台账 30/48——cuda-lab 实验源码仍有 18 件未再生，review/ 审查报告与 _paper_db_tagged.json 语料 DB 永久丢失（LOST-ASSETS-REGISTRY.md 15KB 登记）；②全量判词悬置：exp52-54 仅 smoke 级、exp35r 需 7B+服务器（PROGRESS.md:112）；③D4 论文重迭代仅 paper B v1.2 一件（PROGRESS.md:117-119）；④路线图 v2 Top10 exp70-79 零启动、§2b 剩余 exp61/62/66/67 未做；⑤PROGRESS『已知问题』仍写『服务器断电：一切实验只生成不运行』（PROGRESS.md:44）与 AGENTS.md:31『无断电限制』矛盾——账本 stale。RL_PANORAMA 与 rsi_lab 属成熟归档态，rl-v2 实验线属事故后恢复态"
+  },
+  "与work4ai关系": {
+    "重叠度": "中。①讲透模型/讲透RL/（00-09 十一篇 + experiments/）↔ rl-v2/cuda-lab + experiment-roadmap.md：RLHF/DPO/GRPO/RLVR/策略梯度同题，但讲透RL 是原理教学层，rl 是论文机制 toy 复现 + 诚实负判词的实证层——互补不重复；②讲透DeepRL生态/（tianshou/d3rlpy/dopamine 等 20+ 框架 deepwiki）↔ _collected/repos 525 仓库 + RESOURCE_INDEX.md:21 记 09-18 已删 Gymnasium/tianshou/d3rlpy 克隆：框架生态同题；③讲透Agent/ + 讲透Loop/ ↔ rl-v2/awesome-rl-for-agents 402 篇（agentic search/memory RL/multi-agent）+ agent-innovation/ agent-tools-research/：agentic RL 论文深读是讲透Agent 缺的论文侧深度；④根级 强化学习视角-总入口.md / 强化学习视角-元迭代器.md / 强化学习视角-锚点块.md + notes/强化学习.md（未跟踪，斋藤康毅书目录页）↔ rl 整体：视角层 vs 实证层；⑤code-projects/（世界模型与AI4Sci调研、社会规律计算实验室——同为『调研→toy 实验』形态）↔ rsi_lab/ + research-lab-v2/；⑥meta-rules/ ↔ 工程化手册库/：harness 元规则与 work4ai 工程化主题重叠。实测 work4ai 内无任何指向 C:\\workspace\\rl 的链接（本地仓库全景-Cworkspace迭代索引.md、强化学习视角-总入口.md、讲透DeepRL生态/、讲透模型/讲透RL/ 四处 grep workspace\\rl|rl-v2|_collected|rsi_lab|cuda-lab 均 0 命中）；2026-08-15 本地仓库全景 20 仓表不含 rl——rl 于 2026-09 才建，是全景之后新出现的 A 层项目",
+    "可合并资产": [
+      {
+        "源": "rl-v2/experiment-roadmap.md（§4 跨实验综合发现 5 条 + §1 树域×语料覆盖矩阵 + §0 优先级公式 P=T×N÷C）",
+        "目标": "work4ai\\讲透模型\\讲透RL\\（新增『toy 实验跨实验综合发现与实验路线图方法』卡）或 前沿与媒体\\"
+      },
+      {
+        "源": "rl-v2/research-ideas-ledger-verdicts.md + research-ideas-ledger.md（18 假设判词账 v2.4）",
+        "目标": "work4ai\\讲透模型\\讲透RL\\experiments\\（诚实负结果库，与讲透RL 现有 experiments/ 互链）"
+      },
+      {
+        "源": "rl-v2/awesome-rl-for-agents/papers/（402 篇权威版深读 + INDEX.md，git 管理）",
+        "目标": "work4ai\\code-projects\\awesome-rl-for-agents\\（按三档原则选粹或全量；与 讲透Agent 双向互链）"
+      },
+      {
+        "源": "meta-rules/README.md（十条核心元规则）+ batch1-4 全文 + AGENTS.md（工作区总纲）",
+        "目标": "work4ai\\工程化手册库\\（harness 工程元规则卡 + 会话纪律模板）"
+      },
+      {
+        "源": "_collected/RL_PANORAMA_v1.md、REWARD_MODEL_FAMILY_v1.md、repos_papers_linkage.md、_collected/papers_panorama_report.md",
+        "目标": "work4ai\\前沿与媒体\\（RL 论语全景与奖励模型家族报告）"
+      },
+      {
+        "源": "rl-v2/INCIDENT-2026-09-24-rlv2-wipe.md + LOST-ASSETS-REGISTRY.md + PROGRESS.md 事故登记节",
+        "目标": "work4ai\\notes\\ 或 工程化手册库\\（『并行 agent 文件名空间争用 / 无 remote 工作区清空』事故案例与备份纪律卡）"
+      },
+      {
+        "源": "rsi_lab/docs/papers/ 三篇 NAACL 全稿 + rl-v2/papers-drafts/ 7 篇",
+        "目标": "仅索引：work4ai\\本地仓库全景-Cworkspace迭代索引.md §1 总表追加 rl 行 + 论文清单指针（正文留原位）"
+      }
+    ],
+    "建议动作": "桥接互链 + 精选合并（组合）。理由：rl 是 C:\\workspace 中唯一有实质实验产出与论文级资产的自有 A 层项目，与讲透RL/讲透Agent/讲透DeepRL生态 三单元同题互补——其『诚实负判词 + 跨实验综合发现 + 仪器处方 + 元规则』四类是 work4ai 讲透层没有的实证层，值得精选 4-5 篇合并并双向互链；402 篇 agentic RL 深读可按 code-projects 三档原则选粹；_collected 29GB 语料、模型权重与 toy 实验源码体量大且仍在 regen 中，留原位仅索引。两点保留：①rl-v2 无 remote 且 2026-09-24 两次清空事故，合并前须核对 regen 台账（30/48）与工作区外备份 C:/Users/mirac/rl-v2-backup-20260924/ 的一致性，合并本身即是对高价值账本的一种保护；②论文与账本数字密度极高（如 exp56 b1=1.1237 vs 解析 ceiling 1.124），合并时只搬结论层与方法学，不搬原始读数；③本地仓库全景 20 仓表缺 rl，建议补行"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\rl\\AGENTS.md",
+      "C:\\workspace\\rl\\RESOURCE_INDEX.md",
+      "C:\\workspace\\rl\\rl-v2\\PROGRESS.md",
+      "C:\\workspace\\rl\\rl-v2\\experiment-roadmap.md",
+      "C:\\workspace\\rl\\rl-v2\\INCIDENT-2026-09-24-rlv2-wipe.md",
+      "C:\\workspace\\rl\\rl-v2\\cuda-lab\\README.md",
+      "C:\\workspace\\rl\\rl-v2\\cuda-lab\\exp02_pass_at_k_powerlaw.py",
+      "C:\\workspace\\rl\\meta-rules\\README.md"
+    ]
+  },
+  "uncertain": [
+    "体积口径不一致：盘点 24.5G vs RESOURCE_INDEX.md:13 称 _collected ~35GB（repos/ 28.9GB）——差异或因 09-18 清理（删框架克隆 652MB）与后续打卷上云，未实测 du [不确定]",
+    "顶层 cuda-lab/（exp02-exp20 + review/，无 git）与 rl-v2/cuda-lab/（73 项）的关系：疑为早期副本或事故前残留，未比对内容 [不确定]",
+    "冻结时点：.git mtime 2026-09-29、.claude/ 10-11，但未全量扫文件 mtime（禁止遍历），inventory 判『冻结』沿用不改判",
+    "AGENTS.md:34 导航的 rl-v2/paper-v2/manuscript.md 与 RESOURCE_INDEX.md:89 提到的 rl-v2 INDEX.md/FINAL-MANIFEST.md 在当前 rl/rl-v2 顶层 ls 中均未见（疑 09-24 事故丢失或已改名 papers-drafts/）；AGENTS.md:35 导航的 C:\\workspace\\model-v2\\ 与姊妹血统 C:\\workspace\\rl-v2\\ 均 ls -d 确认存在但不在本卡范围 [不确定]",
+    "200000 文件数主要来自 _collected/repos 525 仓库克隆与 learning/ 25+ 仓库克隆（含 .git 已剥的源码树），未逐一核验",
+    "regen 实际完成度：最新提交 d45bdcd 称『台账 30/48』，但 REGEN-STATUS.md 未读，当前盘上再生实验件数 [不确定]",
+    "知识形态体积比例为估计值（语料 95% / md 3% / py 2%），未实测",
+    "PROGRESS.md:44『服务器断电：一切实验只生成不运行』与 AGENTS.md:31『2026-09-22 用户更正：无断电限制』矛盾，且 PROGRESS.md:20-22 记录 09-24 本地 4060 实跑全量——以前者为 stale 账本，但服务器实际状态未知 [不确定]"
+  ]
+}
