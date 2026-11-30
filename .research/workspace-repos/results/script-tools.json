@@ -1,0 +1,95 @@
+{
+  "基本信息": {
+    "name": "script-tools",
+    "tier": "D",
+    "kind": "dir",
+    "scale": "4.3K（4436 B）/ 3 文件（kexue-fm.py 3476 B + Mathematics_Articles.md 0 B + Mathematics_Articles.pdf 960 B）/ 非 git 无提交；三文件与目录 mtime 均为 2025-08-08（产物 15:45:07，脚本 15:54:03），至 2026-12-01 共 480 天零改动",
+    "一句话本质": "一次未成功的博客抓取残留：98 行 Python 脚本 kexue-fm.py 想把科学空间（kexue.fm）数学分类全站抓成 md+pdf，但两份产物均为空（md 0 字节、pdf 0 页）——脚本晚于产物 9 分钟的末次调试后再未成功产出，480 天无动静；唯一价值是反面教材：无条件打印『全部完成！』而从不校验产物非空。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "kexue-fm.py — 唯一代码：科学空间数学分类（https://kexue.fm/category/Mathematics）分页抓取器，requests+BeautifulSoup 解析列表/详情页 → markdownify 转 md → reportlab 出 pdf，98 行单文件",
+      "Mathematics_Articles.md — 脚本产物（kexue-fm.py:93 硬编码文件名），0 字节，md5 d41d8cd98f00b204e9800998ecf8427e（即空串 MD5）",
+      "Mathematics_Articles.pdf — 脚本产物（kexue-fm.py:96），960 B，reportlab 生成，页树 /Count 0 /Kids [] 即 0 页，内嵌 CreationDate D:20250808154507+08'00' 与文件 mtime 15:45:07 一致",
+      "无子目录、无 README、无 requirements/配置；目录 mtime 2025-08-08，此后无增删"
+    ],
+    "知识形态": "代码 1（3476 B，占体积 78%）+ 空产物 2（md 0 B / pdf 960 B 合占 22%，均为抓取失败留下的空壳）；无 md 知识卡、无数据、无配置——inventory 备注称其为『外部博客文章汇编』，实测知识含量为零",
+    "组织约定": "无 frontmatter/编号/索引；脚本以目标站点命名（kexue-fm = kexue.fm），产物名 Mathematics_Articles 由脚本硬编码且写到运行时当前目录（无输出子目录）；常量 BASE_URL/HEADERS 置顶（kexue-fm.py:9-10），函数按 列表页→详情页→落盘 顺序排列（:12/:58/:66/:71），main 顺序调用（:84-98）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "kexue-fm.py",
+        "价值": "唯一实质资产：一个可读的 WordPress 博客全站抓取模板——分页翻页（:15-54）+ 五重 CSS 选择器兜底（:26-34）+ HTML→Markdown（:63）+ reportlab 双格式落盘（:66-82）；作为『最小抓取器』结构清晰，但工程质量见代码维度"
+      },
+      {
+        "路径": "Mathematics_Articles.md",
+        "价值": "0 字节空文件；价值仅在于作为『抓取结果为空』的直接物证（空串 MD5 可独立复核）"
+      },
+      {
+        "路径": "Mathematics_Articles.pdf",
+        "价值": "960 B、0 页空 PDF；物证之二——reportlab 对空 story 也会正常 build 出合法但无页的 PDF，说明脚本流程『成功』跑完而内容为零"
+      }
+    ],
+    "亮点发现": [
+      "反面教材级『假完成信号』：kexue-fm.py:98 无条件打印『全部完成！』，而 :84-96 的 main 从不校验 len(links)/len(articles) > 0 就落盘——正是『完成判定必须外部化、不采信自信陈述』这条 harness 硬约束的活体反例，可直接用作教学案例",
+      "调试现场化石：kexue-fm.py:26-34 五重选择器兜底 + :38-45『没有找到文章，尝试查看页面结构…』调试打印，说明作者当时正与选择器失配/反爬搏斗；脚本 mtime 15:54:03 晚于产物 15:45:07 近 9 分钟，即最后一次改动之后再未成功产出",
+      "目标源本身是宝藏但未被收录：kexue.fm（苏剑林）是 RoPE 原始发源地（work4ai\\讲透模型\\讲透Transformer\\HISTORY.md:414），其数学分类对 讲透数学/讲透模型 是高质量中文源；但 work4ai 全库仅在 讲透模型\\讲透Transformer\\12-权威资源库.md:125 登记一处，且该处注明『本次抓取 403 (反爬)』（:214），前沿与媒体 信息源清单亦未收录"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 3 单文件；requests（HTTP）、BeautifulSoup4 + html.parser（解析）、markdownify（HTML→MD）、reportlab platypus（PDF）；无框架、无构建工具、无依赖清单、无虚拟环境痕迹",
+    "架构模式": "单文件三段式管线，无类无配置：get_all_article_links()（kexue-fm.py:12-56，列表页翻页收集链接）→ get_article_content()（:58-64，详情页抽标题+正文转 md）→ save_markdown()/save_pdf()（:66-82，双格式落盘）；main（:84-98）顺序串联，全局常量仅 BASE_URL/HEADERS（:9-10）；抽象层级为零，典型『一次性脚本』形态",
+    "关键机制": [
+      "翻页与终止条件：kexue-fm.py:15-54 while 循环，page>1 时拼 /page/N/（:16），非 200（:20-22）或本页 0 篇（:38-45）即 break，硬上限 10 页（:52-54）——终止条件齐全，但对『首页就失败』没有任何报警",
+      "多选择器兜底：kexue-fm.py:26-34 依次尝试 h2.entry-title a / .entry-title a / h2 a / article h2 a / .post-title a，全是 WordPress 主题标记，说明目标是 WordPress 站点且作者已知选择器不稳定",
+      "静默失败链：非 200 → print+break 返回空列表（:20-22）→ main 不校验直接 save_markdown(articles=[])（:92-93）→ save_pdf 用空 story build 出 0 页 PDF（:95-96）→ 打印『全部完成！』（:98）；这条链完整解释了两份空产物的成因",
+      "详情页抽取 None 不安全：kexue-fm.py:61 soup.find('h1', class_='entry-title').get_text() 未判空，:90 列表推导无 try/except——任一详情页结构异常即 AttributeError 炸掉整轮，且此时 md/pdf 都不会写出；由此可反推：产物既已存在，说明当轮在列表页就已为空，而非详情页崩溃"
+    ],
+    "工程质量": "一次性脚本级：无测试/CI/README/requirements；仅 print 调试无日志；requests.get 无 timeout（:18/:59）、无重试、无 Session，UA 仅 'Mozilla/5.0'（:10，残缺 UA 易被 WAF 拦）；无任何反爬应对。对照 work4ai\\code-projects\\tech-insight\\src\\collectors\\base.py:77/100/106（max_retries=3 / raise_for_status / 退避 sleep）可见工程差距"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "非 git，无提交史。三文件 mtime 全在 2025-08-08：Mathematics_Articles.md 15:45:07.371、.pdf 15:45:07.381（相隔 10 ms，即同一轮 :92-96 先 md 后 pdf），kexue-fm.py 15:54:03（晚于产物 8 分 56 秒）；目录 mtime 同日。此后至 2026-12-01 共 480 天零改动，典型单次尝试即弃",
+    "完成度": "失败/空壳——不是『半途』而是『未产出』：两份产物均为空（md 0 B、pdf 0 页），脚本末版晚于产物且再未成功运行；无 README 说明意图，只能从代码反推目标。inventory 定性『冻结』与实测一致（480 天无任何信号），不存在重启迹象"
+  },
+  "与work4ai关系": {
+    "重叠度": "低（实质为零）。①内容层：脚本目标 kexue.fm 数学分类在主题上与 讲透数学/讲透统计学/讲透模型 对口（kexue.fm 是 RoPE 发源地，讲透模型\\讲透Transformer\\HISTORY.md:414 已引用），但实际产物为空，没有任何可重叠的内容；②工具层：与 code-projects\\tech-insight（14 源采集→SQLite→向量→LLM 管线，含 rss/web/api 三类 collector）同属『技术内容采集』，tech-insight 是其成熟超集；③索引层：work4ai 全库 grep『kexue|科学空间』仅命中 讲透模型\\讲透Transformer 的 2 个文件，本地仓库全景-Cworkspace迭代索引.md 对 script-tools 零提及（grep 无命中）；④与 实例\\用例库、code-projects 其余五项目、前沿与媒体 各专题均无关联",
+    "可合并资产": [
+      {
+        "源": "Mathematics_Articles.md / Mathematics_Articles.pdf",
+        "目标": "不合并——两产物为空壳，没有任何可搬运内容"
+      },
+      {
+        "源": "kexue-fm.py 的目标源指针（https://kexue.fm/category/Mathematics）",
+        "目标": "work4ai\\前沿与媒体\\01-AI顶级信息源实时清单.md（新增『科学空间 kexue.fm｜中文数学/ML 博客』一条，与 讲透模型\\讲透Transformer\\12-权威资源库.md:125 的既有登记互链）——这是本目录唯一对 work4ai 有正向价值的部分"
+      },
+      {
+        "源": "kexue-fm.py（作为反面案例，非作为工具）",
+        "目标": "（可选）work4ai\\notes 或 harness 教学材料引用其 :98『全部完成！』假完成信号；不建议作为工具并入 code-projects\\tech-insight——若要复活 kexue 源，应以 tech-insight\\src\\collectors\\rss_collector.py:33-37（feedparser + XML fallback）为模板重写"
+      }
+    ],
+    "建议动作": "跳过 + 仅索引（组合）。理由：①3 文件 4.3 KB、两产物为空、脚本 98 行可在十分钟内重写，没有任何值得合并或互链的知识资产；②但 79 行账本既已登记，应在 本地仓库全景-Cworkspace迭代索引.md D 层补一行（当前零提及），记录『kexue.fm 抓取失败残留，产物空，可删』，避免下次盘点再花成本；③唯一正向动作是把『kexue.fm 数学分类』这个源登记进 前沿与媒体 信息源清单（与 12-权威资源库.md:125 互链），并注意该源有 403 反爬（12-权威资源库.md:214）；④若将来做工作区清理，本目录可在保留 kexue-fm.py 一份到考古归档后整体删除——需用户确认，本次不动"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\script-tools\\kexue-fm.py",
+      "C:\\workspace\\script-tools\\Mathematics_Articles.md",
+      "C:\\workspace\\script-tools\\Mathematics_Articles.pdf",
+      "C:\\workspace\\work4ai\\.research\\workspace-repos\\inventory-2026-12.tsv",
+      "C:\\workspace\\work4ai\\讲透模型\\讲透Transformer\\12-权威资源库.md",
+      "C:\\workspace\\work4ai\\讲透模型\\讲透Transformer\\HISTORY.md",
+      "C:\\workspace\\work4ai\\code-projects\\tech-insight\\src\\collectors\\base.py",
+      "C:\\workspace\\work4ai\\本地仓库全景-Cworkspace迭代索引.md"
+    ]
+  },
+  "uncertain": [
+    "产物为空的根因未实测（本次未重跑脚本，重跑会对 kexue.fm 发起真实请求）：最可能是 kexue.fm 对残缺 UA 返回 403/非 200 触发 kexue-fm.py:20-22 break（work4ai\\讲透模型\\讲透Transformer\\12-权威资源库.md:214 记录『苏剑林 kexue.fm 本次抓取 403 (反爬)』可作旁证），其次是 :26-34 五个选择器全部失配触发 :38-45 break [不确定]",
+    "脚本末版 mtime（2025-08-08 15:54:03）晚于产物（15:45:07）8 分 56 秒，之后是否被重新运行过不可知——若重跑并在 :61/:90 抛 AttributeError，产物同样不会更新；两种情形都意味着末版从未成功产出，但具体是『没再跑』还是『跑了又炸』无证据 [不确定]",
+    "kexue.fm 是否提供 WordPress 默认 /feed 路径（作为 tech-insight rss_collector 复活方案的前提）未实测 [不确定]",
+    "推断依据说明（非疑点）：『当轮抓到 0 篇』由两份独立物证推出——md 的 md5 为空串 MD5、PDF 页树 /Count 0；且 :90 若在详情页崩溃则两产物都不会写出，故可进一步排除『列表有链接但详情页失败』的情形",
+    "tier/status 与 inventory 一致（D / 冻结），无异议；inventory 备注『脚本属工具、产物非自产笔记 → C 改 D』与实测相符"
+  ]
+}
