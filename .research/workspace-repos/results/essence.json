@@ -1,0 +1,133 @@
+{
+  "基本信息": {
+    "name": "essence",
+    "tier": "B",
+    "kind": "git-repo",
+    "scale": "354.0M / 9654 文件（盘点口径；实测体积与文件数几乎全为 gitignored 的 manim/.venv：du 约 373M、9280 文件，.git 347 文件；受版本管理的实质内容约 16 文件——顶层 6 md + roots.json + LEDGER.tsv + tools 3 + skill 1 + manim 脚本 1 + tmp 5）/ 70 commits / 末次提交 2026-11-17（442c38e）；无 remote",
+    "一句话本质": "『全机学习内容直觉化流水线』的控制面：一份方法论（METHOD.md 三件套=第一性原理/费曼/3b1b 分镜 × 知识类型学 × 费曼协议 × 3b1b 五问）+ 一个零依赖 checker（节头检测→LEDGER.tsv/DASHBOARD.md 账本，--target exit 0 把『完成判定』外部化）+ 一个已装用户级的 /essence skill + 一条已渲染的 manim 旗舰动画——自身几乎不含学习内容，价值全在『规范+判定器+账本』三件，驱动 17 个白名单 root 共 1755 个 md 单元的富化进度（DASHBOARD 2026-11-23：13 个 root 100%，math 74%、master-equivalent 67%）。与 2026-09-10 收编进 work4ai\\code领域\\08-世界本质\\essence\\ 的旧同名仓（436 文件思想家洞察）无血缘。",
+    "status": "活跃",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md — 用法三命令（--scan / --target / pytest）+ 结构表，指向 ai 仓 spec 2026-10-25-essence-pipeline-design.md(D14)（README.md:1-24）",
+      "METHOD.md — 方法论唯一真值源：§0 三件套与规范节头 / §1 第一性原理（六类数学知识类型学+四类跨域扩展）/ §2 费曼段（类比+类型问句+反事实删除）/ §3 3b1b 五问 / §4 完成判定与评估分离（METHOD.md:1-73）",
+      "METHOD-PHYSICS.md — 物理域对偶方法论：物理知识类型学六类 + 六工具（量纲分析/费米估计/对称→守恒/极限情形/量级比较/理想化模型）+ 3b1b 五问物理化，差异仅在『压到底』落点=对称性-守恒(诺特)+量纲（DE6，commit 2b56ff5）（METHOD-PHYSICS.md:1-58）",
+      "roots.json — 17 root 扫描白名单（id/path/include/exclude），defaults.exclude 六项管理文件裸名+**/ 双形式（roots.json:1-184）；root 指向 C:/workspace 下 math、sci-os/vault、ai/aima、Foundations-of-LLMs、图形学、cracking-the-data-science-interview、Machine-Learning-Interviews、leemiracle、master-equivalent、AI学习路线_深度版、AI基础设施研究、AI编译器研究、hpc、sci、exam、ai/math-lib/books、ai/physics-series/books",
+      "LEDGER.tsv — 机器账本 1755 行，列 path/mtime/form/fp/feynman/b1b/feed_sci_os/last_checked（check_enrichment.py:116），--scan 增量覆写",
+      "DASHBOARD.md — 人读仪表盘（派生物勿手编）：17 root 覆盖率表 + 待富化清单（每 root 至多 50）+ 馈送队列（DASHBOARD.md:1-32）",
+      "PROGRESS.md — M0-M5 里程碑制进度（每里程碑带 pytest/commit SHA 证据+退出五检）+ W45-W47 波记碰撞复盘（PROGRESS.md:1-81）",
+      "DECISIONS.md — DE1-DE6 决策日志，新决策置顶（DECISIONS.md:1-25）",
+      "tools/ — check_enrichment.py（288 行，stdlib only）+ test_check_enrichment.py（390 行，32 个 test）+ install_skill.sh（8 行，cp 到 ~/.claude/skills/essence/）",
+      "skill/ — SKILL.md（25 行，/essence skill 源：五步工作流+三模式），本会话技能列表已可见用户级 essence 技能，证已安装",
+      "manim/ — derivative_difference_quotient.py（50 行旗舰动画）+ .venv（uv CPython3.12.13，manim 0.22.0）+ media/（DerivativeScene.mp4 已渲染 480p15）；.venv 与 media/ 均 gitignored（.gitignore:1-5）",
+      "tmp/ — 5 个一次性审计脚本（audit_scan.py / a7_corpus_grep.py / d6_eval_sec_grep.py / w2_eval_sec_grep.py / w3_eval_three.py），ed66c97『tmp排撞工具入库』",
+      ".serena/（0 文件缓存）/ .pytest_cache/（gitignored）— 工具残留，无内容"
+    ],
+    "知识形态": "代码+配置+账本为主、方法论 md 为辅：md 7（顶层 6 + SKILL.md）、py 7（核心 2 + tmp 5）、json 1、tsv 1（233KB 账本）、sh 1；无数据集、无教材。本仓是『控制面』而非『内容面』——被富化的学习内容全部在外部 17 个 root（C:/workspace 下兄弟仓），本仓只持有规范、判定器、进度账本与决策/进度日志。唯一带 frontmatter 的文件是 skill/SKILL.md（name/description）",
+    "组织约定": "①规范节头 `## 第一性原理` / `## 费曼` / `## 3b1b`，checker 关键词 fp=`第一性` feynman=`费曼` b1b=`3b1b|动画分镜|分镜`，兼容历史节头（sci-os `## 费曼段`、concepts-ontology `## 4. 费曼协议`）（METHOD.md:16；check_enrichment.py:13,23-24）；②管理文件六项默认排除 README/INDEX/PROGRESS/DECISIONS/AGENTS/CLAUDE.md，裸名与 **/ 双形式（check_enrichment.py:17-19），小写 readme.md 不进默认排除（DE2-B）；③点目录（.git/.serena）永不入账（check_enrichment.py:68,79-81）；④完成判定外部化三态 exit 0/1/2（check_enrichment.py:238-267）；⑤账本增量：mtime 不变沿用旧行只刷 last_checked（check_enrichment.py:178-185）；⑥决策日志 DE{n} 置顶编号、进度 M{n} 里程碑编号、commit 消息 `essence:` 前缀（SKILL.md:18）；⑦真值源三层：METHOD.md §0 节头 = 代码 DEFAULT_SECTIONS = roots.json defaults.sections，PROGRESS.md:33 记『三源冗余收敛』待 roots.json 去键继承代码默认；⑧全局副本纪律：改 METHOD-PHYSICS.md 须同步 ~/.claude/PHYSICS-METHOD.md（DECISIONS.md:5）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "METHOD.md",
+        "价值": "方法论核心：三件套规范节头 + 六类数学知识类型学（公理/定义/性质/定理/准则/公式，各配『为什么存在』与费曼问句，METHOD.md:22-31）+ 四类跨域扩展（算法/系统/现象/技巧，METHOD.md:35-40）+ 费曼三步（类比/类型问句/反事实删除，『断口数=概念重要性的量化』，METHOD.md:46-50）+ 3b1b 五问（METHOD.md:60-64）+ 评估者分离协议（至多 2 轮打回，仍不过标『需人审』禁硬凑，METHOD.md:71-73）"
+      },
+      {
+        "路径": "tools/check_enrichment.py",
+        "价值": "288 行零依赖 checker，整条流水线的判定器：配置加载（未知键告警不静默）→fnmatch 枚举→正则节检测→LEDGER 读写→mtime 增量 scan→DASHBOARD 渲染→CLI 三态退出码；附 32 个 pytest（test_check_enrichment.py 390 行，测试/实现行比 1.35）"
+      },
+      {
+        "路径": "skill/SKILL.md",
+        "价值": "/essence skill：五步工作流（分流/精读生成/评估者分离/门+收尾/manim 旗舰）+ 三模式（单文件 / `--batch N` 目录批量取 LEDGER 待富化前 N / `--scan-only`），把方法论、checker、429 熔断（全局硬约束 11）、commit 纪律封装成一条可点名命令；已装 ~/.claude/skills/essence/（install_skill.sh）"
+      },
+      {
+        "路径": "METHOD-PHYSICS.md",
+        "价值": "物理域对偶方法论：『数学压到公理/定义，物理压到对称性、守恒律与量纲』（METHOD-PHYSICS.md:5）；六类物理知识类型学（定律/守恒律/场势/状态方程/原理/近似方法，各给压到底标准，METHOD-PHYSICS.md:17-24）+ 六工具标准动作（METHOD-PHYSICS.md:28-33）+ 承诺地板三分法与双向禁（METHOD-PHYSICS.md:43-47）；全局副本 ~/.claude/PHYSICS-METHOD.md + CLAUDE.md 专题路由"
+      },
+      {
+        "路径": "DASHBOARD.md + LEDGER.tsv",
+        "价值": "17 root × 1755 单元的富化进度真值（2026-11-23）：math-lib 770/770、physics 150/150、ds-interview 120/120、FoLL 60/60、sci-os 52/52、aima 35/35、sci 30/30、ai-compiler 24/24 全齐；尾量 math 219/295(74%，待富化 76 件多为教材地图/丛书笔记)、master-equivalent 118/176(67%，待富化 58 件集中在新中特/ShangAnNotes 政治资料)；graphics 0 文件、ml-interviews/leemiracle MISSING（DASHBOARD.md:7-28）"
+      }
+    ],
+    "亮点发现": [
+      "PROGRESS.md:76-81 『波记 W45-W47 碰撞复盘』：四种真实失败模式入库——①证据跨状态拼接（并行分片下 wc 取前态/od 取现态跨越他人改写，判定失效→证据采集必须前态后态各一口呼）②古玩/二手砍价类比家族登记饱和（波 49+ 载体回避）③MSYS grep-CR 陷阱（CRLF 行 \\r 吞进匹配，EOL 判定一律 od/py/tr）④checker 节头唯一性盲点——harness 层教训，比方法论本身更稀有",
+      "DECISIONS.md:7-8 DE5 假阳性实证：双 agent 并发给 sci task1 追加两套三件套（都市报实习记者/古玩市场捡漏），checker 照样 pass——『存在性检查 ≥1 即过看不见第二套』，裁定留先写块删后写块（5386B），v2 挂账『各节恰一次』计数告警",
+      "DECISIONS.md:14-16 DE3 评估者分离战果：aima ch12 生成者把后验方向写反，独立评估者抓出并修正为精确后验 1.9%——全局硬约束 3『生成者/评估者分离』的直接实证；PROGRESS.md:74 累计 20+ 实证纠错（含 2 物理错/2 统计错/1 纪律违规）",
+      "DECISIONS.md:16 + PROGRESS.md:62 manim 环境死路与闭环全记录：py 3.14.2 下 srt 无 cp314 二进制轮（--only-binary 报 No matching distribution），源码构建 5 分钟时间盒截断（pip exit 124，srt 子进程 exit 143）→ M4 改 uv-CPython3.12.13 venv 3.12 源码秒建（9e51044），DerivativeScene.mp4 渲染 exit 0——可复现的 Windows 排障路径",
+      "manim/derivative_difference_quotient.py:1-7 脚本头注释把 3b1b 五问逐条映射到动画对象（①割线右端点随 h 减半沿 x² 曲线滑回切点 ②切点与曲线全程不动 ③Transform 到放大坐标把曲率拉平 ④指针定格读数 2 ⑤速度表重建里程表谜题）——『分镜即代码』的方法论自证样本；产物 manim/media/videos/derivative_difference_quotient/480p15/DerivativeScene.mp4 已存在",
+      "DECISIONS.md:22-25 DE1 三裁定：配置用 roots.json 而非 spec 原文 roots.yaml（stdlib 无 yaml，spec 就地修订）；3b1b ④⑤两问由用户 2026-10-25 裁定转正；账本排除 sci-os materials/** 与管理六项——小仓但决策链完整可追溯"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 3（checker 仅 stdlib：argparse/fnmatch/json/re/sys/dataclasses/pathlib/datetime，check_enrichment.py:1-10）+ pytest；运行解释器 Python 3.14.2（PROGRESS.md:16，`python` 别名系无 pytest 的 uv shim，须用 `py`）；manim 0.22.0 旗舰动画跑在独立 uv CPython3.12.13 venv（manim/.venv，与主 checker 解释器隔离）；bash 8 行安装脚本",
+    "架构模式": "单文件管线、零依赖、dataclass 配置（RootCfg，check_enrichment.py:27-34）。三段式：配置（roots.json→load_config，继承 defaults 并对 sections/display 未知键告警丢弃，check_enrichment.py:37-64）→ 枚举与检测（iter_files rglob *.md + _include_match/_excluded + detect_sections 正则，check_enrichment.py:71-109）→ 账本与渲染（read_ledger/write_ledger/run_scan/render_dashboard，check_enrichment.py:116-233）。CLI 两入口：--scan 增量全扫、--target 单元判定（check_enrichment.py:270-284）。真值源三层收敛见组织约定⑦。manim 子目录按『五问→分镜→代码』一一对应组织（derivative_difference_quotient.py:1-7 注释即分镜表）",
+    "关键机制": [
+      "mtime 增量账本：run_scan 对每个文件比对 LEDGER 旧行 mtime，相等则沿用旧行仅刷 last_checked，不等才重读检测并携带 form/feed（check_enrichment.py:178-185）——1755 文件全扫成本接近一次 stat 遍历；LEDGER 按 path 排序写 TSV（check_enrichment.py:136-138）",
+      "完成判定外部化三态：--target 命中 root 后依次 include（不命中 exit 2）/exclude（命中 exit 2）/读取（OSError exit 2）/缺节（exit 1，打印缺的节显示名）/三节齐 exit 0；不在任何 root 内 exit 2（check_enrichment.py:238-267）；节头正则 `^#{1,6}\\s.*关键词` MULTILINE，兼容 `## 费曼段`/`## 4. 费曼协议` 历史节头但拒绝正文行（check_enrichment.py:23-24；test_check_enrichment.py:32-37）",
+      "Windows fnmatch 大小写陷阱修复：_excluded 改用 fnmatchcase（Windows fnmatch 走 normcase 曾误排小写 readme.md×3，DE2-B；check_enrichment.py:75-81）；_include_match 补试去掉 `**/` 前缀使顶层文件也命中（fnmatch 的 `**/` 要求至少一层目录，check_enrichment.py:84-89）",
+      "嵌套 root 重复告警不拦截：math root 与其子树 aima/math-lib/physics 等子 root 同文件被双扫时仅 print `[warn] duplicate`，『统计各计、账本 last-wins』维持现状（check_enrichment.py:160-177）——已知债如实暴露而非静默"
+    ],
+    "工程质量": "测试：32 个 pytest（grep `^def test_` 计数；bb936f2 提交消息自称 32/32，PROGRESS.md:64 记 29 passed 时点）；无 CI 配置（无 .github/，判定靠本地 `py -m pytest` + `--target` exit 0）；文档密度高（PROGRESS 每里程碑带 commit SHA + 退出五检，DECISIONS 六条决策各带证据与修复路径）；已知盲区如实挂账 v2（节头唯一性计数、duplicate-key 告警，PROGRESS.md:51-58）；git status 有 DASHBOARD.md/LEDGER.tsv 两派生物未提交（2026-11-23 scan 刷出，+1760/-1753 行），源码与文档树干净"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "2026-10-25 建仓（335d203『建仓+骨架』）→ 2026-11-17 末次提交（442c38e『主管线账本合并 D17/D18/B15』），共 70 commits：2026-10 月 66 个（10-25 当日连过 M0-M3 四里程碑、10-26 M4、10-27 起 M5 波次推进至 W47+）、2026-11 月 4 个（11-02 ×2、11-15、11-17，均为跨会话『账本合并』型提交）；节奏特征=前 5 天高强度建仓、其后转为低频账本合并。工作区 DASHBOARD/LEDGER 2026-11-23 刷过未提交，至 2026-12-01 已 8 天无新动作",
+    "完成度": "活跃开发、主干成熟：M0-M4 全部闭环（PROGRESS.md:7-68，各带 pytest/SHA/端到端证据），M5『全量推进』标记进行中（PROGRESS.md:70）但 DASHBOARD 显示 17 root 中 15 OK、13 个覆盖 100%，仅 math 74% 与 master-equivalent 67% 留尾量；2 root MISSING（ml-interviews/leemiracle，DASHBOARD.md:13-14）为 DE2 已知项——二者已于 2026-09-10 收编进 work4ai\\code领域\\05-系统与ML工程\\ 并删源，roots.json:70-93 仍指向旧路径未清理；v2 挂账清单（PROGRESS.md:51-58）部分已落地（duplicate 告警、display 未知键告警）；manim 旗舰 1 条闭环（DE4）；tmp/ 5 个审计脚本入库属过程性工件"
+  },
+  "与work4ai关系": {
+    "重叠度": "低（内容层几乎零重叠）。①身份消歧：work4ai\\code领域\\08-世界本质\\essence\\（00-meta/01-natural-sciences/…/08-cross-cutting 九目录）是 2026-09-10 收编的旧同名『调用思想家洞察』仓（436 文件），与本仓（2026-10-25 新建、D14 派生的流水线）无血缘；work4ai 根 README.md:502 所述『essence 收编』指旧仓，易混淆。②本仓被富化的 17 个 root 全在 C:/workspace 兄弟仓，无一指向 work4ai（roots.json:19-183）；抽查 讲透Agent/讲透LLM/讲透数学 顶层 md，`## 3b1b` 节头命中 0 文件——三件套尚未进入讲透系列。③方法论层互补重叠：work4ai\\故事化学习法（01-方法论-故事化的认知科学.md + 05-5个prompt模板-任何概念故事化.md）同属『学习内容直觉化』方法论，但路径不同——故事化走『人物+冲突+时刻+反转』叙事（05 文件 Prompt 1），essence 走『第一性原理/费曼/3b1b』机制与分镜；④工程层重叠：tools/check_enrichment.py 是『完成判定外部化』（硬约束 2）的参考实现，与 work4ai\\工程化手册库 的 harness 模式卡同题",
+    "可合并资产": [
+      {
+        "源": "METHOD.md",
+        "目标": "work4ai\\故事化学习法\\06-三件套方法论-第一性原理×费曼×3b1b.md（与故事化五模板并列，形成『叙事/机制/动画』三条直觉化路径）"
+      },
+      {
+        "源": "METHOD-PHYSICS.md",
+        "目标": "work4ai\\top-physics-courses\\（物理学习方法论卡：六工具+诺特/量纲落点，挂到课程地图的学习方法区）"
+      },
+      {
+        "源": "tools/check_enrichment.py + tools/test_check_enrichment.py",
+        "目标": "work4ai\\工程化手册库（『完成判定外部化』范例卡：288 行零依赖 checker + 32 tests，展示 mtime 增量账本与三态退出码）"
+      },
+      {
+        "源": "PROGRESS.md:76-81 波记 + DECISIONS.md DE3/DE5",
+        "目标": "work4ai\\工程化手册库 或 docs（并行 agent 失败模式复盘：证据跨状态拼接/MSYS grep-CR/节头唯一性盲点/评估者分离实证 ch12 后验 1.9%）"
+      },
+      {
+        "源": "manim/derivative_difference_quotient.py",
+        "目标": "work4ai\\讲透数学（导数单元的动画分镜脚本，50 行自含，头注释即五问分镜表）"
+      },
+      {
+        "源": "skill/SKILL.md",
+        "目标": "work4ai\\.claude\\skills\\essence\\（仅当 work4ai 要在讲透系列上批量富化时复制；注意 SKILL.md:3,8 硬编码真值源路径 C:\\workspace\\essence\\，需保留原仓存在）"
+      }
+    ],
+    "建议动作": "桥接互链 + 仅索引（组合），不合并代码与账本。理由：①本仓是『活的方法论+判定器』控制面，正以 roots.json 绝对路径驱动 17 个外部仓、SKILL.md 硬编码真值源指针（SKILL.md:3,8）、全局副本 ~/.claude/PHYSICS-METHOD.md 依赖原位（DECISIONS.md:5）——搬进 work4ai 会同时切断三条指针，应保留原位；②把 METHOD.md / METHOD-PHYSICS.md 作方法论卡桥接进 故事化学习法 与 top-physics-courses，让 work4ai 读者能找到『三件套』这条与故事化互补的直觉化路径；③在 work4ai 根 README 本地仓库全景加一行消歧：code领域/08-世界本质/essence（旧仓 436 文件思想家洞察）≠ C:\\workspace\\essence（新仓 D14 流水线）；④可选低成本桥接：若用户想在讲透系列批量富化，只需 roots.json 增一条 root（id=work4ai-jiangtou，path 指向 work4ai，include=[讲透*/**/*.md]，exclude 沿用六项管理文件）即可复用整条流水线、/essence --batch N 与账本，无需搬任何代码；⑤可顺手向本仓提两项维护建议（不在本卡执行）：roots.json 清理 ml-interviews/leemiracle 两条 MISSING root，提交 2026-11-23 刷出的 LEDGER/DASHBOARD"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\essence\\README.md",
+      "C:\\workspace\\essence\\METHOD.md",
+      "C:\\workspace\\essence\\METHOD-PHYSICS.md",
+      "C:\\workspace\\essence\\roots.json",
+      "C:\\workspace\\essence\\tools\\check_enrichment.py",
+      "C:\\workspace\\essence\\tools\\test_check_enrichment.py",
+      "C:\\workspace\\essence\\skill\\SKILL.md",
+      "C:\\workspace\\essence\\PROGRESS.md",
+      "C:\\workspace\\essence\\DECISIONS.md",
+      "C:\\workspace\\essence\\DASHBOARD.md",
+      "C:\\workspace\\essence\\manim\\derivative_difference_quotient.py",
+      "C:\\workspace\\work4ai\\code领域\\08-世界本质\\essence\\（旧同名仓收编落点，消歧用）"
+    ]
+  },
+  "uncertain": [
+    "体积口径：盘点 354.0M 与 du 实测 manim/.venv 约 373M 不一致（块计量 vs 字节计量），但结论一致——体积 >99% 为 gitignored 的 uv 虚拟环境；受版本管理的实质体积未逐字节核算（.git 约 1.9M）[不确定]",
+    "roots.json 17 root 中 ml-interviews/leemiracle 为 MISSING（DASHBOARD.md:13-14；DE2 称『磁盘实证不存在』），与记忆中『2026-09-10 收编进 work4ai\\code领域\\05-系统与ML工程\\ 并删源』一致，但本卡未重新验证该收编路径 [不确定]",
+    "LEDGER.tsv 抽样前 6 行 form 列全为 unknown、feed_sci_os 全为 n/a，DASHBOARD 馈送队列为『(无)』——SKILL.md:12 的『概念形态分流→sci-os 馈送』机制似未实际启用，是否仅预留字段 [不确定]",
+    "工作区 DASHBOARD.md/LEDGER.tsv 未提交（2026-11-23 scan 产出，+1760/-1753 行）；status 按盘点保持『活跃』不改判，距末次提交 14 天亦不构成冻结",
+    "32 tests 为 grep `^def test_` 计数，未实际运行 pytest（避免在他仓生成缓存）；通过数以 bb936f2 提交消息『32/32 tests』与 PROGRESS.md:64『29 passed』时点为准",
+    "『讲透系列未用三件套节头』仅抽查 讲透Agent/讲透LLM/讲透数学 三目录顶层 md（命中 0），未全仓遍历，不能断言 work4ai 全库无三件套节头 [不确定]",
+    "tmp/ 5 个审计脚本与 .serena/ 空目录属过程性工件，是否应清理未在本卡裁定；tmp/a7_corpus_grep.py 等对应『A7/D6/W2/W3』编号系 ai 仓波次编号，本卡未展开"
+  ]
+}

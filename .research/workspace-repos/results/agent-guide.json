@@ -1,0 +1,128 @@
+{
+  "基本信息": {
+    "name": "agent-guide",
+    "tier": "B",
+    "kind": "dir",
+    "scale": "正文 794 KB / 47 文件（25 py 共 3432 行 + 9 md 共 1766 行 + 4 json + 1 yml + 7 pyc），另有 .opencode 工具缓存约 60 MB / 3442 文件（node_modules + package.json，占体积 99%，已跳过）；合计 3489 文件（inventory 记 3496 / 53.1M）；非 git 目录；正文文件 mtime 全部落在 2026-06-15~16 两天内，目录 mtime 2026-07-26，此后零修改",
+    "一句话本质": "一套用智谱 GLM-5.2（coding-plan 端点）实测跑通的 AI Agent 开发者教程：9 课渐进（mock ReAct→真实 LLM→Function Calling→记忆→规划→MCP→多 Agent→评估护栏→生产化）+ 8 进阶（RAG/ToT/LLM-as-judge/LangGraph HiL/FastAPI 流式/多 Agent 图/RAG Web 应用/Reflexion）+ 4 综合项目 + 6 篇方法论文档——真正稀缺的不是课程骨架（与市面教程同构），而是『推理模型九大坑』一手实测经验、adv7 唯一达到可部署+有测试的生产级样本，以及『落地方法论 + 七层批判』这两层多数 Agent 教程没有的心智；学习推进本身停在起点（仅第 1 课讲完）。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md（267 行）— 主指南：§0 一句话理解 Agent（五种说法打假）/ §1 六阶段路线 / §2 核心概念速查 / §3 GLM-5.2 九大坑 / §4 生产三件套 / §5 上线 checklist / §6 术语表 / §9 综合项目一览 / §10 LangGraph 心智模型 / §12 落地方法论导航 / §13 学习路线",
+      "AGENTS.md（146 行）— opencode agent 的『项目事实层』：项目定位、服务对象画像、36h 算术约束、ai-mentor 行为约束、成长路线表、docs 导航、与兄弟项目 ai-expert 的短板补强桥梁、工具委派规则、目录约定、写作规范",
+      "opencode.json — opencode 项目配置：默认模型 zhipuai-coding-plan/glm-5.2、default_agent=ai-mentor、instructions=[AGENTS.md]、7 个斜杠命令（roadmap/impl/paper/quiz/frontier/briefing/question）各带完整 prompt 模板",
+      "docs/（6 篇 md）— 方法论层：learning-roadmap（12 周作战计划）/ reality-landing（350 行，落地工程方法论）/ reality-cases（5 实战案例）/ critical-lens（207 行，七层批判 21 问）/ papers（ReAct/Reflexion/Toolformer 精读）/ research-resources（外部研究资源索引）",
+      "01-react-basics ~ 09-production/（9 课，每课 1 个 py 100-180 行）— 课程代码主线，均可独立 python3 运行；06-tools-mcp 额外含 mcp_server_skeleton.py（FastMCP 骨架）；02-real-llm-react 自带一份 config.py（与 common/ 近似重复）",
+      "advanced-1-rag ~ advanced-8-reflexion/（8 个进阶项目）— RAG（含预建 vector_store.json 200KB）/ ToT 24 点 / LLM-as-judge 回归测试 / LangGraph checkpointer+HiL / FastAPI SSE 流式 / LangGraph 多 Agent 图 / RAG Web 应用（唯一含 Dockerfile+docker-compose+DEPLOY.md+pytest）/ Reflexion 自我反思 loop",
+      "project1-cli-assistant ~ project4-langgraph/（4 个综合项目）— CLI 研究助手（带 session.json 持久化样本）/ 代码审查员（可接 gh PR）/ 3-Agent 内容工厂 / LangGraph StateGraph 重写",
+      "common/ — 共享凭证层 config.py（41 行）",
+      ".opencode/（跳过）— node_modules + package.json 工具缓存 + memory/project.md 学习进度档案"
+    ],
+    "知识形态": "代码为主体的教程仓：py 25 文件 3432 行（约 66% 行数）+ md 9 篇 1766 行（约 34%）；每个 py 文件头部 10-30 行 docstring 即教材（目标/生活类比/坑/运行方式），代码与知识不可分割；数据：2 个预建向量库 json（advanced-1-rag/vector_store.json 200KB、advanced-7-rag-webapp/doc_store.json 283KB）+ 1 个会话样本；配置：opencode.json / Dockerfile / docker-compose.yml；无 frontmatter、无索引文件、无 CI、无 requirements/pyproject（依赖散写在各文件 docstring）",
+    "组织约定": "课程目录 NN-主题 kebab-case 英文命名（01-react-basics），进阶 advanced-N-主题，项目 projectN-主题；每课单文件可独立运行，通过 sys.path.insert(0, parent.parent/'common') 共享凭证（08-eval-guardrails/agent.py:13、project4-langgraph/main.py:24）；所有 Agent 主循环带 max_steps 上限（01:104 / 02:98 / 03:90 / 08:129）；README 用 § 编号 + emoji（⚠️ ⭐ 📌）做视觉分层；AGENTS.md 作 agent 上下文事实层、opencode.json 用命令模板把 ai-mentor 行为固化；进度状态以 emoji 表格维护于 .opencode/memory/project.md（🟦 进行中 / ⬜ 未开始）；文档间用相对路径互引（README §11→docs/papers.md，critical-lens Q1.1→README §0，reality-landing §4.3→lesson 08/09/adv3），并以绝对路径 /data/usershare/ai/ai-expert/ 桥接兄弟项目"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "README.md §3（L84-110）+ 02-real-llm-react/react_real.py + 09-production/agent.py",
+        "价值": "GLM-5.2 推理模型在 Agent 场景的九大坑一手实测表（coding-plan 专属端点 403 / max_tokens 截断致 content 空 / reasoning_content 与 content 双通道 / 流式 0 字 / reasoning_tokens 单独计价 / 15-40s 延迟 / 格式漂移 / 摘要也截断 / message 不可直接 json 存）+ glm-4.6 ~33s vs glm-4-flash ~2.6s 的 13 倍速度实测——这是全网教程里几乎没有的供应商特定工程经验"
+      },
+      {
+        "路径": "docs/critical-lens.md",
+        "价值": "七层批判性提问框架（澄清/假设/证据/根源/反事实/边界/元认知）对 Agent 本身做体检：『SWE-bench X% 里多少是脚手架』（Q3.1）、『demo 真实成功率按看起来÷3~5 估』（Q3.2）、『删 planning/memory/tool-use 都还能用，删 verification 才退化成自信鹦鹉』（Q4.2）、『自主在确定性任务上是负债』（Q2.1）、『默认是管线，agent 是例外』（Q5.1）——与 work4ai 讲透Harness/讲透Loop 系列结论独立互证"
+      },
+      {
+        "路径": "docs/reality-landing.md（350 行）+ docs/reality-cases.md",
+        "价值": "AI 落地工程大脑：三迷思破除（落地≠调模型/好模型≠好业务/算法创新≠核心竞争力）、业务问题→ML 问题翻译三方案、『该不该用 ML/Agent』决策树、特征工程泄漏陷阱表、ML 调试黄金决策树（Q1 能否过拟合小批→Q2 train/val gap→Q3 误差分析）、离线≠在线评估诚实、5 个把方法论变具体的实战案例"
+      },
+      {
+        "路径": "advanced-7-rag-webapp/（server.py + test_retrieval.py + Dockerfile + docker-compose.yml + DEPLOY.md）",
+        "价值": "全仓唯一『可部署 + 有测试』的生产级样本：FastAPI + SSE 逐 token 流式、embedding-3 检索、检索源透明（前端展示命中片段+相似度）、库外护栏（最高相似度 <0.35 直接拒答，server.py:122）、4 个 pytest 检索质量测试（含『库外问题相似度应低于 0.35』的护栏回归测试）、python:3.12-slim 最小镜像"
+      },
+      {
+        "路径": "08-eval-guardrails/agent.py",
+        "价值": "生产三件套可复用组件的最小实现：CostTracker（读 completion_tokens_details.reasoning_tokens 单独计价，L22-43）/ input_guard+output_guard 关键词护栏（L72-84）/ evaluate 测试集成功率（L90-107，含 norm() 归一化防『6,371≠6371』误判的教学点）——套在第 3 课 Function Calling Agent 上的 safe_agent（L129）"
+      }
+    ],
+    "亮点发现": [
+      "advanced-8-reflexion/main.py:72-135：完整 Reflexion 闭环——actor 写码→run_tests 真起子进程跑单测（timeout=10）→失败则 reflector 生成反思→带记忆重试；用『真实执行环境当裁判』而非模型自评，正是 critical-lens Q4.2『verification 不可删核』的代码化",
+      "advanced-4-langgraph-advanced/main.py:75-85：build_graph(checkpointer, interrupt_before_tools) 一函数同时演示 InMemorySaver 跨调用记忆与 interrupt_before=['tools'] 的 human-in-the-loop 审批，Annotated[list[AnyMessage], add_messages] reducer（L65）讲清『追加而非覆盖』",
+      "09-production/agent.py:89 + 02-real-llm-react/react_real.py:121：非流式 getattr(msg,'reasoning_content') 与流式 delta.reasoning_content 的双通道处理，是 README 坑 #3/#4 的代码落点",
+      "project1-cli-assistant/session.json：一份真实的 GLM tool_calls 持久化样本（含 call_-7535011046948338791 的 function.arguments），可当『message 对象存前要转 dict』（坑 #9）的活教材",
+      "7 个 __pycache__/*.pyc（含 test_retrieval.cpython-312-pytest-9.0.3.pyc）是『实测通过』自述的物证：至少 config/rag/adv4 main/adv5 server/adv7 server+测试 共 7 个模块在本机被执行过",
+      "docs/research-resources.md:5-9：罕见地把『外部资源不挤占主线』写成铁律（『主线没跑完前不要来这里翻』），并如实标注 Awesome-Auto-Research-Tools『被科研骗了——其实是工业级 Agent 系统案例库』的反直觉判断",
+      "opencode.json:9-43：7 个斜杠命令的 prompt 模板本身就是一份『学习型 agent 怎么设计』的范例（/quiz 要求出 1 道直觉题+2 道实现题+1 道开放题且先不给答案；/question 铁律『不给标准答案只给问题』）"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 3.12；openai SDK（指向智谱 coding-plan 端点，全部课程）；langgraph 1.x + langchain_openai + langchain_core（project4 / advanced-4 / advanced-6）；fastapi + uvicorn + SSE（advanced-5 / advanced-7）；numpy（RAG 向量余弦）；mcp.server.fastmcp（06 骨架）；duckduckgo_search（project4 可选联网）；pytest（advanced-7）；Docker（advanced-7）；opencode 作 agent 运行时（opencode.json 配置）。无 requirements.txt / pyproject.toml，依赖在各文件 docstring 里口头声明",
+    "架构模式": "教学渐进式单文件课程，刻意不做抽象：01 用 mock LLM 演示循环结构（零依赖可跑），02 换真 LLM，03 换原生 Function Calling，04-07 逐个加记忆/规划/工具协议/多 Agent，08-09 加生产三件套；分层仅两层——common/config.py 凭证层（make_client + DEFAULT_MODEL）与各课独立实现层，课与课之间不 import 而是复制改写（工具函数 calculate/search 在 01/08/06/project1 各有一份）；两种 Agent 架构并列示范：手写 while 循环（01-09、project1-3）与 LangGraph StateGraph 图（project4、adv4、adv6），README §10 明确给出『手写 while 循环 = 图里 agent→tools_condition→tools→回 agent 的环』的等价心智模型；多 Agent 为中心化编排（07/adv6 的 researcher→writer→reviewer 流水线，adv6 加修订条件环）；RAG 为 chunk→embedding→余弦→rerank→溯源生成（advanced-1-rag/rag.py:32-167）",
+    "关键机制": [
+      "三级凭证查找：common/config.py:17-32 _load_key() 依次读环境变量 ZHIPU_CODING_PLAN_API_KEY → ZHIPU_API_KEY → ~/.local/share/opencode/auth.json 的 zhipuai-coding-plan.key，找不到抛带修复指引的 RuntimeError；DEFAULT_MODEL 可被环境变量 AGENT_MODEL 覆盖（L41）；全部课程复用，Key 零硬编码（Dockerfile/compose 也只走 env）",
+      "推理 token 单独计价：08-eval-guardrails/agent.py:31-38 CostTracker.record() 用 getattr(usage,'completion_tokens_details') 读 reasoning_tokens 并单独累计，PRICING 表把 reasoning 与 completion 分列（L25）——对应 README 坑 #5『推理 token 占输出 30%+』的量化手段",
+      "reasoning_content / content 双通道：02-real-llm-react/react_real.py:121 非流式 getattr(msg,'reasoning_content') 可选展示思考过程；09-production/agent.py:89 流式 rc = getattr(delta,'reasoning_content',None) 与 content 分流打印——坑 #3/#4 的代码落点，缺它则『content 返回空字符串』误判为模型故障",
+      "LangGraph HiL 一函数两用：advanced-4-langgraph-advanced/main.py:75-85 build_graph(checkpointer, interrupt_before_tools) 用 Annotated[list[AnyMessage], add_messages]（L65）做追加 reducer，add_conditional_edges('agent', tools_condition)（L81）做路由，compile(interrupt_before=['tools']) 让工具执行前暂停等人审；配合 InMemorySaver（L93）实现跨调用记忆",
+      "真实执行当裁判：advanced-8-reflexion/main.py:72 run_tests(code, test_code, timeout=10) 起子进程跑单测，:93 actor 带历史反思写码，:114 reflector 读失败信息生成反思，:128 reflexion() 串成 loop——verification 外置给测试而非 LLM 自评"
+    ],
+    "工程质量": "测试：仅 advanced-7 有 4 个 pytest 用例（test_retrieval.py，覆盖相关召回/相似度降序/库外低相似度/持久化），其余 24 个 py 无测试；无 CI、无 lint 配置、无依赖锁文件；类型注解部分有（def 签号带 str/int/float/list[dict]，tuple[bool, str]）；文档密度极高——每个 py 头部 10-30 行 docstring 即教材，README/AGENTS/docs 六篇互引成网；工程纪律：max_steps 防死循环、Key 零硬编码、Docker 最小依赖（只装 openai/fastapi/uvicorn/numpy，不拖 langchain）；版本管理缺失（非 git，02-real-llm-react/config.py 与 common/config.py 近似重复且前者有 typo CODEING_PLAN_BASE，属未清理的先行版）"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "非 git，以 mtime 计：正文 47 文件全部产生于 2026-06-15 13:31 ~ 06-16 21:41 的约 32 小时内（06-15 集中产出课程代码 + README/reality 三篇 + papers，06-16 追加 AGENTS.md / learning-roadmap / research-resources 三篇），此后内容零改动；目录 mtime 2026-07-26（与 inventory『冻结 07-26』一致，推测为迁移/复制触碰而非内容修改）；至 2026-12-01 距最后内容修改 168 天、距目录触碰 128 天",
+    "完成度": "教学内容成熟归档、学习推进停在起点。课程侧：AGENTS.md:37-46 成长路线表 6 阶段 + 进阶 + 实战全部标『课程就绪』，README:3 自述『全部用 GLM-5.2 实测通过』，7 个 pyc（含 pytest 产物）与 session.json/tool_calls 样本佐证至少 7 个模块实跑过，advanced-7 达到可部署+有测试；学习侧：.opencode/memory/project.md:18-20 记『阶段 1 基础模式 进行中（2026-06-16 启动），第 1 课 ReAct 已讲解 + react_minimal.py 已跑通；练习 1-3 待用户动手』，:26-33 进度表仅 01 为 🟦 其余 14 行全 ⬜，:42『路线图待用户启动』——即教程写完那天学习就停了。无弃坑声明，目录在原位"
+  },
+  "与work4ai关系": {
+    "重叠度": "中。①概念层与 讲透Agent 高度重叠但形态互补：讲透Agent/01-经典Agent范式对比（ReAct/Reflexion/ToT/Plan-Execute）、02-工具调用工程、03-规划与搜索、04-记忆机制 与本仓 01-07 课一一对应，讲透Agent/README.md 开篇同样用『Agent = LLM + 工具 + 循环』定义（与本仓 README §0 逐字相同），但讲透是原理深讲、本仓是可跑代码+供应商坑；②讲透Agent/Agent工程实战Checklist-2026-08.md 与本仓 README §5 上线 checklist + 08 课主题重叠，量级悬殊（Checklist 每项带 MAST/Harbor 出处，本仓 12 行□）；③讲透Agent/实践阶梯/（L1 裸loop→L5 模型插槽，端侧 Qwen2.5-0.5B + 34 条任务集消融）与本仓 01-09+project1 同为『动手阶梯』，但一个本地小模型+评估环、一个云端 API+GLM 推理模型坑，互补不重复；④工程化手册库/Agents工程手册、RAG工程手册、MCP工程手册 与本仓 adv1/adv7 RAG、06 MCP 骨架：手册是工程知识卡，本仓是最小可跑实现；⑤docs/reality-landing.md『该不该用 Agent』决策树 + critical-lens『脚手架 vs 模型能力』『verification 不可删核』与 讲透Agent/Agent设计总纲、讲透Harness、讲透Loop 系列结论高度一致但独立得出，可互证，文字不重复；⑥docs/papers.md（ReAct/Reflexion/Toolformer 三篇精读）与 讲透Agent/01 及 awesome-deep-research-agent 知识包重叠高，增量有限；⑦反向依赖：本仓已被 work4ai 两处收编件大量引用——code-projects/世界模型与AI4Sci调研/docs/geekbang-courses-qna.md 约 25 处、code-projects/社会规律计算实验室/07-crosscuts/02-llm-society.md 约 7 处，均以 agent-guide/01-react-basics、project4-langgraph、advanced-7-rag-webapp、docs/papers.md 等相对路径指回 C:\\workspace\\agent-guide（并将其作为『比黄佳极客时间课更现代』的对照基准），本仓若移动则这些引用断；.research/agent-map/L0-AGENTS.md:53 已登记为『AI Agent 开发者指南（3,496 文件）🌤 冻结 07-26』",
+    "可合并资产": [
+      {
+        "源": "README.md §3（L84-110 九大坑表）+ 02-real-llm-react/react_real.py + 09-production/agent.py",
+        "目标": "work4ai\\工程化手册库\\Inference工程手册\\（新增『智谱推理模型 Agent 接入九坑实测卡』）并在 讲透Agent\\02-工具调用工程.md 加互链"
+      },
+      {
+        "源": "docs/critical-lens.md",
+        "目标": "work4ai\\讲透Agent\\（新增『Agent 批判性视角-七层21问.md』，与 实践阶梯\\07-批判收尾.md 和 Agent设计总纲-2026-08.md 互链）"
+      },
+      {
+        "源": "docs/reality-landing.md + docs/reality-cases.md",
+        "目标": "work4ai\\讲透Agent\\Agent架构模式参考\\（『该不该用 Agent』决策树 + ML 调试决策树）或 实例\\用例库\\（5 个落地案例作为『反例/取舍』视角批次）"
+      },
+      {
+        "源": "08-eval-guardrails/agent.py + advanced-3-eval/eval.py + advanced-7-rag-webapp/（server/test/Dockerfile/compose/DEPLOY.md）+ advanced-4-langgraph-advanced/main.py",
+        "目标": "work4ai\\讲透Agent\\实践阶梯\\（新增 L0『云端 API 版最小 Agent』与 L3b『HiL + 可部署 RAG』两档可跑代码），或按 code-projects 收录三档原则以『选粹』档入 work4ai\\code-projects\\agent-guide选粹\\（只收 08/adv3/adv4/adv7/adv8 五个有生产价值的单元 + 六篇 docs，弃收 01-07/其余进阶的入门代码）"
+      },
+      {
+        "源": "opencode.json（7 命令模板）+ AGENTS.md（ai-mentor 项目事实层）",
+        "目标": "work4ai\\工程化手册库\\harness工程手册\\ 或 skills工程手册（『学习型项目的 agent 配置范例』：命令模板即行为规格、project 记忆块隔离、兄弟项目桥接规则）"
+      },
+      {
+        "源": "docs/papers.md",
+        "目标": "work4ai\\讲透Agent\\01-经典Agent范式对比.md（附录互链即可，不搬正文）"
+      }
+    ],
+    "建议动作": "桥接互链 + 精选合并（组合），源目录保留原位。理由：①本仓对 work4ai 的独特增量集中在三块——GLM 推理模型九大坑实测（供应商特定，work4ai 无等价物）、critical-lens/reality-landing 两层批判与落地心智（结论与讲透Harness/Loop 互证但文字独立）、adv7+adv4+adv8 三个『可部署/HiL/真执行当裁判』的最小实现（讲透Agent 实践阶梯是端侧小模型线，缺云端 API 线）——这四块值得搬入对应单元并互链；②01-07 课、ToT、多 Agent 入门代码与市面教程同构，讲透Agent 原理层已覆盖，不必搬，留原处靠索引可达；③源目录不能动：code-projects 两个收编件共 30+ 处相对路径引用指回此处，且 .opencode/memory 进度档案与 opencode.json 是一套可恢复的 ai-mentor 学习环境，搬走即失效；④若将来要彻底收编，须按 code-projects『选粹』档处理并同步改写上述 30+ 处引用。两点保留：合并九大坑时需标注『2026-06 实测、glm-5.2 口径』（README 自身已把 tool-calling 推荐改为 glm-4.6、高频调用改为 glm-4-flash，口径在文内已分裂）；learning-roadmap/research-resources 中约 20 处 /data/usershare/ai/ 桥接为远程路径，合并时只取方法论不取路径"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\agent-guide\\README.md",
+      "C:\\workspace\\agent-guide\\AGENTS.md",
+      "C:\\workspace\\agent-guide\\opencode.json",
+      "C:\\workspace\\agent-guide\\docs\\critical-lens.md",
+      "C:\\workspace\\agent-guide\\docs\\reality-landing.md",
+      "C:\\workspace\\agent-guide\\08-eval-guardrails\\agent.py",
+      "C:\\workspace\\agent-guide\\advanced-7-rag-webapp\\test_retrieval.py",
+      "C:\\workspace\\agent-guide\\.opencode\\memory\\project.md"
+    ]
+  },
+  "uncertain": [
+    "规模口径三不一：inventory 记 3496 文件 / 53.1M，本次实测 3489 文件（正文 47 + .opencode 3442），盘点 plan（docs/superpowers/plans/2026-12-01-workspace全景v2刷新.md:385）note 记『61M/3489』；差 7 文件来源不明，体积差疑为 MB/MiB 换算 [不确定]",
+    "『全部用 GLM-5.2 实测通过』为 README:3 自述；pyc 仅佐证 7 个模块被执行过，其余 18 个 py 无运行物证；且 DEFAULT_MODEL=glm-5.2 之外，project4/adv5/adv7 实际改用 glm-4.6 / glm-4-flash，README §3 +1 行也承认这点——『GLM-5.2 实测』口径在文内已分裂 [不确定]",
+    "学习完成度矛盾：.opencode/memory/project.md 显示仅第 1 课讲解完成、练习未动、其余全⬜；而 code-projects/世界模型与AI4Sci调研 与 社会规律计算实验室 的收编件多处称用户『已完成』agent-guide（geekbang-courses-qna.md:436/1061、02-llm-society.md:4）。推测前者指学习推进、后者指课程代码产出，但无法从仓内证实 [不确定]",
+    "层级归属：盘点 plan 标 agent-guide 为 layer A，本次任务说明按 B（自有知识库）口径出卡，tier 字段照任务说明写 B，不改判",
+    "目录 mtime 2026-07-26 与文件 mtime 2026-06-15/16 不一致，推测为迁移/复制触碰目录项，非 git 无 log 可证 [不确定]",
+    "AGENTS.md / learning-roadmap.md / research-resources.md 共约 20 处指向 /data/usershare/ai/ai-expert/ 与 /data/usershare/ai/research-sources/（远程服务器绝对路径），本机 C:\\workspace 下是否存在未核（任务禁止遍历），这些桥接在本机很可能失效",
+    "02-real-llm-react/config.py 与 common/config.py 功能重复且前者含 typo（CODEING_PLAN_BASE），系第 2 课先行版未清理；README/AGENTS 的『目录约定』均未提及此文件",
+    "advanced-1-rag/vector_store.json（200KB）与 advanced-7-rag-webapp/doc_store.json（283KB）为预建向量库，内容为 embedding-3 对内置知识文档的向量化产物；未解析其 JSON 结构，是否含过期向量（模型版本变更后失效）未核 [不确定]"
+  ]
+}
