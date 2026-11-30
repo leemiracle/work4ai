@@ -202,6 +202,28 @@ def test_shard_path_windows_safe_and_bijective(tmp_path, monkeypatch):
     assert len(set(names)) == len(keys) and fetch_awesome.shard_path(keys[0]).parent == tmp_path
 
 
+def test_harvest_slice_oversized_is_probe_only(monkeypatch):
+    calls = []
+    def fake_search(q, page=1, per_page=100):
+        calls.append(page)
+        return {"total_count": 20355, "items": [{"id": page, "full_name": f"o/r{page}", "stargazers_count": 1, "topics": []}]}
+    monkeypatch.setattr(fetch_awesome, "search_repositories", fake_search)
+    monkeypatch.setattr(fetch_awesome.time, "sleep", lambda s: None)
+    items, total = fetch_awesome.harvest_slice(fetch_awesome.Slice("awesome-list", None, None, None, None))   # full-cap, oversized
+    assert total == 20355 and calls == [1]                                   # 只探针，不翻页
+    calls.clear()
+    items, total = fetch_awesome.harvest_slice(fetch_awesome.Slice("agent", None, None, None, None), max_pages=2)  # subject Top-K
+    assert calls == [1, 2] and len(items) == 2                               # 显式限页的主题种子仍抓第 2 页
+    calls.clear()
+    def fake_search_small(q, page=1, per_page=100):                          # 真实 API 行为：满页 100、末页 50 → 两页共 150
+        calls.append(page)
+        n = max(0, min(per_page, 150 - (page - 1) * per_page))
+        return {"total_count": 150, "items": [{"id": (page - 1) * per_page + i, "full_name": f"o/r{page}-{i}", "stargazers_count": 1, "topics": []} for i in range(n)]}
+    monkeypatch.setattr(fetch_awesome, "search_repositories", fake_search_small)
+    items, total = fetch_awesome.harvest_slice(fetch_awesome.Slice("topics", 100, None, None, None))              # ≤ CAP → 正常翻页
+    assert calls == [1, 2] and len(items) == 150
+
+
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-q"]))
