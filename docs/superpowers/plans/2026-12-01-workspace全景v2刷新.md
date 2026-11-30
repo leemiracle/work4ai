@@ -29,6 +29,8 @@
 
 ### Task 1: `build_inventory.py` — 磁盘度量 × 分类 → TSV
 
+> **勘误（执行后修正，commit `4b11dde56`）**：下方 Step 4 代码有两处已修缺陷——① `measure()` 现返回 4 元组 `(bytes, files, sampled, newest_mtime)`，目录 mtime 取**最新文件**而非目录自身（NTFS 目录 mtime 不随嵌套编辑变化，否则约 40 个非 git 条目会被系统性误判"冻结"）；② 墓碑循环对"meta 有、磁盘无 且 depth≠tombstone"的条目**中止**报 `[墓碑缺 depth]` 而非静默跳过，并加 OBSERVER 守卫与墓碑 layer 校验。测试相应为 7 个。**以提交代码为准，下方代码块保留为设计原稿。**
+
 **Files:**
 - Create: `.research/workspace-repos/build_inventory.py`
 - Create: `.research/workspace-repos/tests/test_build_inventory.py`
@@ -1146,7 +1148,7 @@ if __name__ == "__main__":
 - [ ] **Step 5: 跑测试确认通过 + 渲染冒烟**
 
 Run: `python -m pytest .research/workspace-repos/tests/ -q && python .research/workspace-repos/render_prompt.py tombstone neo-os | head -12`
-Expected: 全部测试通过（累计 5+4+2+2=13）；冒烟输出前 12 行无 `{…}` 占位符残留，`name：neo-os` 已替换
+Expected: 全部测试通过（累计 7+4+2+2=15）；冒烟输出前 12 行无 `{…}` 占位符残留，`name：neo-os` 已替换
 
 - [ ] **Step 6: 派发墓碑批 T1（11 个并行 Agent，主会话内联）**
 
@@ -1456,7 +1458,7 @@ if __name__ == "__main__":
 - [ ] **Step 5: 跑测试确认通过**
 
 Run: `python -m pytest .research/workspace-repos/tests/ -q`
-Expected: 全部通过（累计 5+4+2+2+2=15）
+Expected: 全部通过（累计 7+4+2+2+2=17）
 
 - [ ] **Step 6: 手工改全景（用 Edit 逐节替换；§6 一字不动）**
 
@@ -1668,7 +1670,7 @@ Expected: grep 列出引用行；linkcheck 对三文件 0 死链 exit 0。若根
 - [ ] **Step 2: 终验三门**
 
 Run: `python .research/workspace-repos/build_inventory.py --check && python .research/workspace-repos/validate_cards.py --strict && python -m pytest .research/workspace-repos/tests/ -q`
-Expected: `OK 78 行…` / `OK outline 78 条目…` / `15 passed`，三者 exit 0
+Expected: `OK 78 行…` / `OK outline 78 条目…` / `17 passed`，三者 exit 0
 
 - [ ] **Step 3: 勾选与待补**
 
