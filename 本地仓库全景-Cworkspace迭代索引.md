@@ -516,6 +516,10 @@ E 层非资产与已消失目录见 §7a 附录。墓碑一行一条，→ 后�
 | 彭于斌 | 去向不明 → [不确定] | find 0 命中（含文件与变体补查）；project-doc L91 "OpenGL slides"；不在 16 源对账表与删源记录 |
 <!-- ghosts:end -->
 
+## 9. 增补：2026-12-01 GitHub 生态索引（`GitHub生态索引/`）
+
+> 非 C:\workspace 外部仓，是本仓库**新建**的生成型资产：13 个 GitHub topic 种子抓取 → 47 赛道归类 → 对接 55 讲透宇宙覆盖实测 → agent 查询 CLI。入口 [`GitHub生态索引/README.md`](GitHub生态索引/README.md)；设计 [`spec`](docs/superpowers/specs/2026-12-01-GitHub生态索引-design.md)。
+
 ## 8. 2026-12-01 刷新日志（v1 → v2）
 
 | 项 | 值 |
