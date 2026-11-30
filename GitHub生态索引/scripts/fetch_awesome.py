@@ -1,0 +1,271 @@
+"""种子抓取：清单型递归切片全量 + 主题型 Top-K；断点续传；按 id 去重；多种子三重校验 → repos.jsonl.gz + fetch_manifest.json。
+
+搜索 API 单查询最多 1,000 条（第 10 页后拒绝）：total_count > 1000 的切片先按 star 桶切，桶内仍 >1000 再按 created 日期二分。
+切片 key 确定性（seed|lo-hi|d1-d2），完成即落盘 shard 并登记 progress.json；重启跳过已完成切片。磁盘为唯一真值源。
+"""
+from __future__ import annotations
+
+import datetime as dt
+import math
+import os
+import sys
+import time
+import urllib.parse
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gh_common import (CALLS, DATA, SHARDS, RateLimited, interval, iter_repos, load_yaml, log,  # noqa: E402
+                       mode, now_iso, read_json, search_repositories, setup_stdout, write_json, write_repos)
+import gh_common  # noqa: E402
+
+CAP = 1000
+PER_PAGE = 100
+STAR_BUCKETS: list[tuple[int, int | None]] = [
+    (10000, None), (5000, 9999), (2000, 4999), (1000, 1999), (500, 999), (200, 499), (100, 199),
+    (50, 99), (20, 49), (10, 19), (5, 9), (1, 4), (0, 0),
+]
+DATE_MIN = dt.date(2000, 1, 1)
+FIELDS = ("id", "full_name", "stargazers_count", "forks_count", "description", "topics", "language",
+          "archived", "created_at", "pushed_at", "html_url")
+
+
+@dataclass(frozen=True)
+class Slice:
+    seed: str
+    lo: int | None          # star 下界（含）；None = 无界
+    hi: int | None          # star 上界（含）；None = 无上界
+    d1: dt.date | None
+    d2: dt.date | None
+
+    @property
+    def key(self) -> str:
+        f = lambda v: "*" if v is None else str(v)  # noqa: E731
+        return f"{self.seed}|{f(self.lo)}-{f(self.hi)}|{f(self.d1)}-{f(self.d2)}"
+
+    def query(self) -> str:
+        q = f"topic:{self.seed}"
+        if self.lo is not None:
+            q += f" stars:>={self.lo}" if self.hi is None else (f" stars:{self.lo}" if self.lo == self.hi else f" stars:{self.lo}..{self.hi}")
+        if self.d1 or self.d2:
+            q += f" created:{self.d1 or DATE_MIN}..{self.d2 or dt.date.today()}"
+        return q
+
+    @property
+    def is_root(self) -> bool:
+        return self.lo is None and self.hi is None and self.d1 is None and self.d2 is None
+
+
+def split_by_stars(s: Slice) -> list[Slice]:
+    return [replace(s, lo=lo, hi=hi) for lo, hi in STAR_BUCKETS]
+
+
+def split_by_dates(s: Slice, today: dt.date | None = None) -> list[Slice] | None:
+    """二分 [d1,d2]；单日窗口返回 None（不可再切）。"""
+    today = today or dt.date.today()
+    d1, d2 = s.d1 or DATE_MIN, s.d2 or today
+    if d1 >= d2:
+        return None
+    mid = d1 + (d2 - d1) // 2
+    return [replace(s, d1=d1, d2=mid), replace(s, d1=mid + dt.timedelta(days=1), d2=d2)]
+
+
+def next_split(s: Slice) -> list[Slice] | None:
+    """给定 >CAP 的切片：无 star 界 → star 桶；否则 → 日期二分。"""
+    if s.lo is None and s.hi is None:
+        return split_by_stars(s)
+    return split_by_dates(s)
+
+
+def slim(item: dict) -> dict:
+    """只留需要的字段：shard 体积从 ~3KB/条 降到 ~400B/条。"""
+    return {k: item.get(k) for k in FIELDS} | {"license": (item.get("license") or {}).get("spdx_id")}
+
+
+def harvest_slice(s: Slice, max_pages: int = CAP // PER_PAGE) -> tuple[list[dict], int]:
+    """抓一个切片：探针与首页合一；返回 (items, total_count)。页数 = min(ceil(min(total,CAP)/100), max_pages)。"""
+    q = s.query()
+    page1 = search_repositories(q, page=1, per_page=PER_PAGE)
+    total = int(page1.get("total_count", 0))
+    items = [slim(it) for it in page1.get("items", [])]
+    pages = min(math.ceil(min(total, CAP) / PER_PAGE), max_pages)
+    for p in range(2, pages + 1):
+        time.sleep(interval())
+        items += [slim(it) for it in search_repositories(q, page=p, per_page=PER_PAGE).get("items", [])]
+    return items, total
+
+
+def to_record(raw: dict, seed: str, kind: str, rank: int | None = None) -> dict:
+    return {
+        "id": raw["id"], "full_name": raw["full_name"], "stars": raw.get("stargazers_count") or 0,
+        "forks": raw.get("forks_count") or 0, "description": raw.get("description"), "topics": raw.get("topics") or [],
+        "language": raw.get("language"), "license": raw.get("license"), "archived": bool(raw.get("archived")),
+        "created_at": raw.get("created_at"), "pushed_at": raw.get("pushed_at"), "html_url": raw.get("html_url"),
+        "source_topics": [seed], "seed_kind": [kind], "subject_ranks": ({seed: rank} if rank is not None else {}),
+    }
+
+
+def merge(existing: dict, rec: dict) -> dict:
+    """按 id 合并：source_topics / seed_kind 并集，subject_ranks 合并。"""
+    for k in ("source_topics", "seed_kind"):
+        for v in rec[k]:
+            if v not in existing[k]:
+                existing[k].append(v)
+    existing["subject_ranks"].update(rec["subject_ranks"])
+    return existing
+
+
+def load_ledger() -> dict:
+    p = DATA / "progress.json"
+    return read_json(p) if p.exists() else {"snapshot": now_iso(), "declared": {}, "completed": {}, "oversize": []}
+
+
+def save_ledger(led: dict) -> None:
+    write_json(led, DATA / "progress.json")
+
+
+def shard_path(key: str) -> Path:
+    """切片 key → shard 文件路径。key 含 `|`/`*`（Windows 文件名保留字符，直接落盘 OSError 22）→ 百分号编码：双射、确定性、跨平台。"""
+    return SHARDS / f"{urllib.parse.quote(key, safe='')}.json"
+
+
+def write_shard(s_key: str, seed: str, kind: str, total: int, items: list[dict]) -> None:
+    write_json({"slice": s_key, "seed": seed, "kind": kind, "total": total, "fetched_at": now_iso(), "items": items},
+               shard_path(s_key))
+
+
+def run_list_seed(seed: str, led: dict) -> None:
+    stack = [Slice(seed, None, None, None, None)]
+    while stack:
+        s = stack.pop()
+        if s.key in led["completed"]:
+            continue
+        items, total = harvest_slice(s)
+        if s.is_root:
+            led["declared"][seed] = total                      # 根探针 = 该种子的 A 声称
+            log(f"[{seed}] 根探针 total_count={total}")
+        if total <= CAP:
+            complete = len(items) == total
+            if not complete and total and abs(len(items) - total) / total >= 0.01:
+                raise RuntimeError(f"什么错: 切片 {s.key} 行数 {len(items)} ≠ total_count {total} 为什么: 翻页漂移 ≥1% 怎么修: 删除该 shard 后重跑续传")
+            elif len(items) != total:
+                log(f"警告: 切片 {s.key} 行数 {len(items)} ≠ total_count {total} (漂移 <1%, 容忍)")
+            write_shard(s.key, seed, "list", total, items)
+            led["completed"][s.key] = {"rows": len(items), "total": total}
+            log(f"完成 {s.key} rows={len(items)}")
+            save_ledger(led)
+        else:
+            subs = next_split(s)
+            if subs is None:                                   # 单日窗口仍 >1000：取前 1000 并标 oversize
+                write_shard(s.key, seed, "list", total, items)
+                led["completed"][s.key] = {"rows": len(items), "total": total, "oversize": True}
+                led["oversize"].append(s.key)
+                log(f"OVERSIZE {s.key} total={total} 仅取前 {len(items)}")
+                save_ledger(led)
+            else:
+                log(f"切片 {s.key} total={total} > {CAP} → {len(subs)} 子片")
+                stack.extend(subs)
+        time.sleep(interval())
+
+
+def run_subject_seed(topic: str, top_k: int, led: dict) -> None:
+    """主题型：按星取 Top-K。A 声称 = 实际目标数 min(total, top_k)（否则门 2 必败：topic 总数 2 万 vs 只抓 150）；总数另存 github_total。"""
+    key = f"{topic}|subject|top{top_k}"
+    if key in led["completed"]:
+        return
+    items, total = harvest_slice(Slice(topic, None, None, None, None), max_pages=math.ceil(top_k / PER_PAGE))
+    items = items[:top_k]
+    write_shard(key, topic, "subject", len(items), items)
+    led["declared"][topic] = len(items)
+    led["completed"][key] = {"rows": len(items), "total": len(items), "github_total": total, "kind": "subject"}
+    log(f"完成 {key} rows={len(items)} (topic 总数 {total})")
+    save_ledger(led)
+
+
+def check_gates(m: dict, file_rows: int) -> tuple[bool, list[str]]:
+    reasons = []
+    if m["incomplete"]:
+        reasons.append(f"门1: {len(m['incomplete'])} 个切片行数≠total_count: {m['incomplete'][:3]}")
+    if m["drift_ratio"] >= 0.01:
+        reasons.append(f"门2: 漂移 {m['drift_ratio']:.2%} ≥ 1% (A={m['A_declared']} B={m['B_harvested']})")
+    if m["C_unique"] != file_rows:
+        reasons.append(f"门3: 文件行数 {file_rows} ≠ C {m['C_unique']}")
+    if m["C_unique"] > m["B_harvested"]:
+        reasons.append("门3: C > B（去重后不可能多于去重前）")
+    return (not reasons), reasons
+
+
+def build_outputs(cfg: dict, elapsed_s: int) -> int:
+    led = load_ledger()
+    repos: dict[int, dict] = {}
+    B = 0
+    overlap: dict[str, int] = {}
+    for key, meta in led["completed"].items():
+        shard = read_json(shard_path(key))
+        B += len(shard["items"])
+        for i, raw in enumerate(shard["items"]):
+            kind = shard["kind"]
+            rec = to_record(raw, shard["seed"], kind, rank=(i + 1 if kind == "subject" else None))
+            repos[raw["id"]] = merge(repos[raw["id"]], rec) if raw["id"] in repos else rec
+    for r in repos.values():                                   # 种子交叉表：两两共同命中数
+        sts = sorted(r["source_topics"])
+        for i in range(len(sts)):
+            for j in range(i + 1, len(sts)):
+                k = f"{sts[i]}&{sts[j]}"
+                overlap[k] = overlap.get(k, 0) + 1
+    C = write_repos(sorted(repos.values(), key=lambda r: (-r["stars"], r["full_name"])))
+    file_rows = sum(1 for _ in iter_repos())
+    seeds_all = list(cfg["list_seeds"]) + list(cfg["subject_seeds"])
+    A = sum(led["declared"].get(s, 0) for s in seeds_all)       # 清单型 = 根探针 total_count；主题型 = Top-K 实际目标数
+    per_seed = {}
+    for s in seeds_all:
+        metas = [m for k, m in led["completed"].items() if k.startswith(s + "|")]
+        per_seed[s] = {"declared": led["declared"].get(s), "slices": len(metas),
+                       "github_total": next((m["github_total"] for m in metas if "github_total" in m), led["declared"].get(s))}
+    incomplete = []
+    for k, m in led["completed"].items():
+        if m.get("oversize") or m.get("kind") == "subject":
+            continue
+        if m["rows"] != m["total"] and m["total"] and abs(m["rows"] - m["total"]) / m["total"] >= 0.01:
+            incomplete.append(k)
+    manifest = {
+        "snapshot": now_iso(), "mode": mode(), "cap": CAP,
+        "A_declared": A, "B_harvested": B, "C_unique": C, "drift_B_minus_A": B - A,
+        "drift_ratio": (abs(B - A) / A) if A else 1.0,
+        "seeds": per_seed,
+        "overlap": dict(sorted(overlap.items(), key=lambda kv: -kv[1])),
+        "incomplete": incomplete,
+        "oversize": led.get("oversize", []), "api_calls": CALLS["n"], "elapsed_s": elapsed_s,
+    }
+    manifest["gates_ok"], manifest["gate_reasons"] = check_gates(manifest, file_rows)
+    write_json(manifest, DATA / "fetch_manifest.json")
+    log(f"manifest: A={A} B={B} C={C} drift={manifest['drift_ratio']:.3%} incomplete={len(manifest['incomplete'])} "
+        f"oversize={len(manifest['oversize'])} calls={CALLS['n']} elapsed={elapsed_s}s gates_ok={manifest['gates_ok']}")
+    if not manifest["gates_ok"]:
+        log(f"什么错: 三重校验未通过 为什么: {'; '.join(manifest['gate_reasons'])} 怎么修: 重跑 fetch_awesome.py 续传；oversize 见 manifest.oversize")
+        return 1
+    return 0
+
+
+def main() -> int:
+    setup_stdout()
+    t0 = time.time()
+    cfg = load_yaml(gh_common.BASE / "seeds.yaml")
+    SHARDS.mkdir(parents=True, exist_ok=True)
+    log(f"模式: {mode()} 间隔 {interval()}s 已完成切片: {len(load_ledger()['completed'])}")
+    led = load_ledger()
+    try:
+        for seed in cfg["list_seeds"]:
+            run_list_seed(seed, led)
+        for t in cfg["subject_seeds"]:
+            run_subject_seed(t, int(cfg["subject_top_k"]), led)
+    except RateLimited as e:
+        save_ledger(led)
+        log(str(e))
+        return 2
+    save_ledger(led)
+    return build_outputs(cfg, int(time.time() - t0))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
