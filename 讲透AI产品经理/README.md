@@ -1,5 +1,10 @@
 # 讲透 AI 产品经理（AI Product Manager）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-为什么需要AI产品经理.md](00-为什么需要AI产品经理.md)。
+> 🌤 正文 19 篇 md（目录共 23 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 3 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **AI PM = 在概率性系统上做产品决策的人。** 传统 PM 管理确定性系统（按钮点了就触发事件）；AI PM 管理概率性系统（模型 92% 的时候是对的，你的工作是让那 8% 不毁掉用户信任）。本系列从角色本质 → 产品形态 → 方法论 → 评估 → 设计 → 画像 → 社科 → 商业 → 能力模型 → 前沿，十个视角讲透这个 2024-2026 年 crystallize 的新工种，并交付一个可运行的 **AI 产品经理 Agent**（`.opencode/agent/ai-pm.md`）。
 >
 > 信息来源：2026 年一手调研（OpenAI/Anthropic/DeepMind 职位描述、institutepm/ODSC/Paraform 2026 行业报告、Microsoft AI-native 四态框架、MCP/Linux Foundation 2025-12 治理事实）+ 本仓库姊妹条目。数字均标注来源与日期。

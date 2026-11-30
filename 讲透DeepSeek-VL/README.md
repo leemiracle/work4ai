@@ -1,5 +1,10 @@
 # 讲透 DeepSeek-VL
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 24 篇 md（目录共 25 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 首代"务实主义"多模态模型：SAM+SigLIP 混合编码器在固定 576 token 预算内吃下 1024 分辨率，70% 纯文本配比保语言能力；与 VL2 组成"混合编码器 → 动态 tiling + MoE"演进叙事。commit `681bffb`（2024-04-24）· 生成 2026-09-05
 
 ## 产物清单

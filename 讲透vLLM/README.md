@@ -1,5 +1,10 @@
 # 讲透 vLLM · 深度知识库
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 93 篇 md（目录共 94 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 基于 DeepWiki 全量文档 + understand-anything 中文知识图谱 + 核心源码深解的 vLLM 学习知识库。
 > 生成于 2026-09-03，对应 vLLM 源码 commit `$(git -C /data/usershare/ai/vllm rev-parse --short HEAD)`。
 

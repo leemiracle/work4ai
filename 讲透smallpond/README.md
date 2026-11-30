@@ -1,5 +1,10 @@
 # 讲透 smallpond
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 37 篇 md（目录共 38 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：explain。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 基于 3FS + DuckDB 的轻量级数据处理框架：Python API 声明式定义计算图，面向 AI 训推数据管道 · commit `52ecc5e`（2025-03-05）· 产物生成 2026-09-04/05
 
 ## 产物清单

@@ -1,5 +1,10 @@
 # 讲透 Open Infra Index
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 21 篇 md（目录共 22 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 开源基础设施索引仓的中文知识库：AI Infra 全家桶总导航，把推理训练栈拆成"算子—通信并行—存储数据"三线，串联 FlashMLA、DeepGEMM、DeepEP、DualPipe、EPLB/LPLB、3FS、smallpond，并附 V3/R1 推理系统架构与开源策略解读。
 
 ## 内容（deepwiki/ 19 页）

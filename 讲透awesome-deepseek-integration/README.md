@@ -1,5 +1,10 @@
 # 讲透 Awesome DeepSeek Integration
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 32 篇 md（目录共 33 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 集成生态清单仓的中文知识库：按应用场景分类收录接入了 DeepSeek 的聊天应用、生产力工具、IDE 插件、浏览器扩展与 AI 框架，是把 DeepSeek 嵌入日常工具链的选型目录。
 
 ## 内容（deepwiki/ 30 页）

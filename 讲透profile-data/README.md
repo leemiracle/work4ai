@@ -1,5 +1,10 @@
 # 讲透 Profile Data
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 19 篇 md（目录共 20 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 性能剖析数据仓的中文知识库：V3/R1 训练与推理的 trace 数据集，覆盖 DualPipe、MoE 层、Prefill/Decode 各阶段的并行配置与微批策略，并用 Chrome/Edge tracing 工具教你读懂火焰图、提炼优化洞察。
 
 ## 内容（deepwiki/ 17 页）

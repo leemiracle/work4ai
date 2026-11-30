@@ -1,5 +1,10 @@
 # 讲透 GPU 与系统级
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 10 篇 md（目录共 16 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 6 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 从"用 Transformer"到"理解它在 GPU 集群上怎么跑"再到"读懂真实 CUDA/Triton 源码"。硬核系统级深度。
 > 环境约束: 纯 CPU (无 GPU/CUDA), 但核心数学与算法全部用 numpy 实跑验证; 真实源码用 zread 精读。
 > 配套: `讲透Transformer/` 是前置 (01-15 篇架构与原理); 物理层原理 (Amdahl/Roofline/通信数学/混合精度) 与 MLSys 2019–2026 论文库见「讲透高性能计算」单元（本地资产，暂未入公开仓）。

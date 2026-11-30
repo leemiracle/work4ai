@@ -1,5 +1,10 @@
 # 讲透 LPLB
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 41 篇 md（目录共 42 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：explain。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 基于线性规划的 MoE 专家并行动态负载均衡器：按负载统计重排专家（重排由 EPLB 完成），单 SM 内点法（IPM）在 GPU 上解最优 token 分配 · commit `0490f79`（2025-11-19）· 产物生成 2026-09-04/05
 
 ## 产物清单

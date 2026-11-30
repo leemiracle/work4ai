@@ -1,5 +1,10 @@
 # 讲透 3FS
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 53 篇 md（目录共 54 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 开源的高性能分布式文件系统（Fire-Flyer File System）：SSD + RDMA 打造面向 AI 训练/推理负载的共享存储层 · commit `22fca04`（2026-05-07）· 产物生成 2026-09-04/05
 
 ## 产物清单

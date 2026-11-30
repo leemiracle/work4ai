@@ -1,5 +1,10 @@
 # 讲透 DeepEP
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 45 篇 md（目录共 46 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：explain。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek MoE 专家并行高性能通信库（DeepEveryParallel）：NVLink+RDMA 的 all-to-all dispatch/combine 内核，FP8 低精度，零/极低 SM 占用 · commit `01dc3aa`（2026-08-04）· 产物生成 2026-09-04/05
 
 ## 产物清单

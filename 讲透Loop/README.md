@@ -1,5 +1,10 @@
 # 讲透 Loop：让 Agent 转起来的循环设计学（Loop Engineering）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-从Prompt到Context到Loop.md](00-从Prompt到Context到Loop.md)。
+> 🌤 正文 16 篇 md（目录共 28 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 4 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 知识卡宇宙：`讲透X` 系列 | 三层宪法：**直觉 → 公式 → 代码（bash 跑通）** | 五幕：直觉→数学→代码→不足→应用
 > 定位：三部曲**终章**——`讲透Prompt/` 研究**单次调用一句话怎么写**，`讲透Context/` 研究**每次调用窗口里放什么**，本单元研究**跨调用的循环怎么设计**：谁触发、怎么验证、何时停、状态放哪、怎么叠。
 > 🌱 2026-08-26 谱系升级：loop = 最简单的有向**环**图（LangChain 原话），本单元现由 `讲透Graph/` 收口为五环谱系（Prompt→Context→Harness→Loop→Graph，arXiv 2608.21156）的第四环。

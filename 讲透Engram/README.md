@@ -1,5 +1,10 @@
 # 讲透 Engram
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 34 篇 md（目录共 35 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > PKU×DeepSeek 架构论文（ACL 2026）：把经典 N-gram 嵌入现代化成 O(1) 查表的条件记忆模块，与 MoE 同参数同 FLOPs 对比发现 U 形稀疏分配律，Engram-27B 全面胜过 MoE-27B——与 V3.2 的 DSA 同属"下一代稀疏建模原语"谱系。commit `fb7f84a`（2026-01-14）· 生成 2026-09-05
 
 ## 产物清单

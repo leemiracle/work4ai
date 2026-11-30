@@ -1,5 +1,10 @@
 # 讲透PyTorch源码 —— PyTorch 源码深度学习专区
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 94 篇 md（目录共 96 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 创建：2026-09-03 ｜ 源仓库：`/data/usershare/pytorch`（HEAD `f634d0e`, main）
 > 数据源：DeepWiki pytorch/pytorch 全量 80 页（@580b06，2026-09-02 索引）+ understand 知识图谱（637 文件/4730 节点）+ 10 篇源码精读
 

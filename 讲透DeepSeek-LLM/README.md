@@ -1,5 +1,10 @@
 # 讲透 DeepSeek-LLM
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 23 篇 md（目录共 24 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 首代基座的技术宣言：自己重拟合 scaling law 的"长期主义"，从零训练 7B/67B（2T tokens 中英双语），67B 代码/数学/推理全面超越 LLaMA-2 70B——V2/V3/R1 全系起点。commit `6712a86`（2024-02-04）· 生成 2026-09-05
 
 ## 产物清单

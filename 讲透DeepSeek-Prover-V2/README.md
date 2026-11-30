@@ -1,5 +1,10 @@
 # 讲透 DeepSeek-Prover-V2
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 11 篇 md（目录共 12 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 子目标分解 RL 的 671B MoE Lean 证明模型：用 DeepSeek-V3 把难题分解成 `have ... sorry` 证明草图、7B 模型递归求解再冷启动 RL，miniF2F-test 88.9%（pass@8192）——V1.5 两个坑（MCTS 昂贵/模型太小）的官方填法。commit `e598a57`（2025-07-18）· 生成 2026-09-05
 
 ## 产物清单

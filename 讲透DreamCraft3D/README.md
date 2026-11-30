@@ -1,5 +1,10 @@
 # 讲透 DreamCraft3D
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 25 篇 md（目录共 26 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 层级化 3D 内容生成开源实现：2D 参考图引导几何雕刻与纹理增强两阶段，核心贡献 Bootstrapped Score Distillation 解决一致性 · commit `5829ef1`（2025-04-22）· 产物生成 2026-09-04/05
 
 ## 产物清单

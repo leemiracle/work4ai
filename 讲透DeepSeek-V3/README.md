@@ -1,5 +1,10 @@
 # 讲透 DeepSeek-V3
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 35 篇 md（目录共 36 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 第三代 671B MoE 旗舰（37B 激活）：MLA + DeepSeekMoE + 首创 aux-loss-free 负载均衡 + MTP + FP8 混合精度，全流程训练成本压到 557.6 万美元，追平 GPT-4o/Claude-3.5-Sonnet。commit `9b4e978`（2025-08-28）· 生成 2026-09-05
 
 ## 产物清单

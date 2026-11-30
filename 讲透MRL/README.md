@@ -1,5 +1,10 @@
 # 讲透 MRL（Matryoshka Representation Learning）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-开场-防误解前言.md](00-开场-防误解前言.md)。
+> 🌤 正文 10 篇 md（目录共 13 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 1 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **一句话定位**：MRL 是 2022 年 NeurIPS（Kusupati et al.）提出的一种**训练时损失函数改造**，让嵌入向量的"前 N 维"自身就是一个有用嵌入——一次训练，部署时按需截断，存储/检索成本随截断线性下降而精度几乎不变。
 >
 > **本系列由"用户报告里的一句'维度压缩黑科技'"追问到底而成**：从工程部署（embeddinggemma-300m + sqlite-vec）追到原论文，再追到 2025–2026 的全部 follow-up（MatQuant、CSR、SMEC、2D-MRL、To-MRL、MIC、MatGPTQ、MetaEmbed、MM-MATRYOSHKA、Matryoshka-Adaptor、Matryoshka Hypencoder），最后落回到端侧 RAG 的实战决策。

@@ -1,5 +1,10 @@
 # 讲透 FlashMLA
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 36 篇 md（目录共 37 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：explain。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek Multi-head Latent Attention 优化内核库：驱动 DeepSeek-V3 / V3.2-Exp 的 MLA 与 DSA（稀疏注意力）解码 · commit `15f13e5`（2026-07-28）· 产物生成 2026-09-04/05
 
 ## 产物清单
