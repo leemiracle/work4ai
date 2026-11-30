@@ -43,7 +43,7 @@
 
 | 条目 | 一句话 | 冷热 | 状态 | 入口 |
 |---|---|---|---|---|
-| `ai/` | agentic-rl-platform 研究 + `aima/`；47.6 万文件（含环境/数据，非知识体量） | 🌤 | 活跃 11-29 | `PROGRESS.md` |
+| `ai/` | **数学专业文库全量分析**（`ai/math-lib/`：3,556 本数字化书，74 本 L2 完工 176 万字，10 线并行 agent，2026-11-28 用户暂停）+ agentic-rl-platform + aima；47.6 万文件 = 书页级 OCR/校验产物（❄️ **勿遍历**，只按书进）+ 两 venv | 🔥 | 活跃 11-29 | `math-lib/PROGRESS.md`（在飞断点 / 派发队列 3,471）→ `ai/PROGRESS.md` |
 | `rl/` | RL 研究域 v1：DRL 导航复现 / awesome-RLHF·RLVR 深读 / agent-tools-research；已被 rl-v2 接棒 | 🌤 | 冻结 09-27 | `RESOURCE_INDEX.md`（有 AGENTS.md） |
 | `rl-v2/` | RL 研究域 v2（当前主战场）：cuda-lab / 论文深读 / paper-v3-plan；含 09-24 清空事故档案 | 🔥 | 冻结(未提交) 10-17 | `INDEX.md` → `PROGRESS.md` |
 | `model/` | 模型项目总览（2026-09-28 v2 线合流后） | 🌤 | 冻结 09-29 | `README.md` |
