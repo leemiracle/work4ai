@@ -20,7 +20,7 @@ def test_build_tables_and_splice_idempotent(tmp_path: Path):
         ensure_ascii=False), encoding="utf-8")
     table, apx = bp.build_tables(bp.read_tsv(tsv), res)
     assert "| A | **x** |" in table and ("本质" * 59 + "本…") in table and "| 桥接互链 | 活跃 |" in table
-    assert "| **t** |  | → code-projects/T | 已收编 |" in table
+    assert "| 墓碑 | **t** |  | → code-projects/T | 已收编 |" in table
     assert "| `ap` | dir | 0B / 0 文件 | 空 |" in apx
     p = tmp_path / "pan.md"
     p.write_text("# h\n<!-- table:start -->\nOLD\n<!-- table:end -->\n"

@@ -34,7 +34,7 @@ updated: 2026-12-01
 
 **C:\workspace 不是 20 个孤立文件夹，是一个"AI 辅助知识生产实验室"的化石层**：几乎每个库都是 1-4 天单日冲刺的爆发产物，work4ai 是其中被显式依赖的方法论 hub——资产已经存在，缺的是边。
 
-**2026-12-01 温度曲线补读**：v1 索引点名的 07–08 月爆发期四仓——ai-atlas（末次提交 2026-07-14）/ growth-hub（07-16）/ ai-os-dd（07-22）/ agi-venture（非 git，mtime 07-29）——至今冻结、零迭代；同列的 essence 已非 v1 所指（旧仓 2026-09-10 入 `code领域/08-世界本质/essence/`，现仓为 2026-10-25 新建，末次提交 2026-11-17、活跃）。09–10 月的 RL 研究域脉冲（rl 10-11 / rl-v2 10-17 / model 与 model-v2 末次提交 09-29）至 12-01 均已越 30 天线转为冻结。按账本，55 磁盘条目中 status=活跃 仅 9（full 7：ai / network / math / essence / master-equivalent + C 层外部仓 cracking-the-data-science-interview / aima-experiments；appendix 2：_archive-2026-12 / AGENTS.md），full 卡 49 张中冻结 34、冻结(有未提交) 8。work4ai 的 hub 地位经六仓 / 16 源两次收编强化，但出边仍只在仓内——本文件是唯一系统性回链。
+**2026-12-01 温度曲线补读**：v1 索引点名的 07–08 月爆发期四仓——ai-atlas（末次提交 2026-07-14）/ growth-hub（07-16）/ ai-os-dd（07-22）/ agi-venture（非 git，mtime 07-29）——至今冻结、零迭代；同列的 essence 已非 v1 所指（旧仓 2026-09-10 入 `code领域/08-世界本质/essence/`，现仓为 2026-10-25 新建，末次提交 2026-11-17、活跃）。09–10 月的 RL 研究域脉冲（rl 非 git、末次修改取 mtime 10-11 / rl-v2 末次提交 10-17 / model 与 model-v2 末次提交 09-29）至 12-01 均已越 30 天线转为冻结。按账本，55 磁盘条目中 status=活跃 仅 9（full 7：ai / network / math / essence / master-equivalent + C 层外部仓 cracking-the-data-science-interview / aima-experiments；appendix 2：_archive-2026-12 / AGENTS.md），full 卡 49 张中冻结 34、冻结(有未提交) 8。work4ai 的 hub 地位经六仓 / 16 源两次收编强化，但出边仍只在仓内——本文件是唯一系统性回链。
 
 ## 1. 总表（79 条目 × 本质 × 动作 × 状态）
 
@@ -95,30 +95,30 @@ updated: 2026-12-01
 | D | **jetbra** | ja-netfilter 的 Windows 安装态副本：一个以 -javaagent 注入 JetBrains IDE 进程、用字节码改写替换 RSA 公钥并拦截授权校验请求的 Java agent 破解工具；它不是参考资料而是本机正在… | 跳过（不合并）+ 仅索引。理由：①零知识重叠、零文档、71% 二进制，没有任何可吸收的内容；②它是活跃的环境依赖而非归… | 冻结 |
 | D | **script-tools** | 一次未成功的博客抓取残留：98 行 Python 脚本 kexue-fm.py 想把科学空间（kexue.fm）数学分类全站抓成 md+pdf，但两份产物均为空（md 0 字节、pdf 0 页）——脚本晚于产物 9 分钟的末次调试后再未成… | 跳过 + 仅索引（组合）。理由：①3 文件 4.3 KB、两产物为空、脚本 98 行可在十分钟内重写，没有任何值得合并… | 冻结 |
 | **墓碑 · 已收编 / 已删除 / 去向不明** | | | | |
-| **math-expert-pro** | 一套「时间主轴×概念横切×数学家/从业者双透镜」的三维数学训练矩阵——把6-8年从AI速成者到研究级应用数学家的成长路径，工程化为18个编号模块+三重索引+多维进度追踪的自我训练操作系统 | → code领域/04-数学基础/math-expert-pro/（2803→2803 对账全平，2026-09-10 删源；main 侧 b77bb377a） | 已收编 |
-| **neo-os** | 通用复杂软件可解释性基础设施——用四层栈（L1 eBPF 事件本体 + L2 commit 蒸馏世界模型 + L2.5 Lean4 形式化规则 + L3 英文三层讲解）把 OS/浏览器/编译器/GPU/数据库的运行时行为翻译成可证明、可证… | → code领域/07-软件可解释性/neo-os/（87→87 对账全平，2026-09-10 删源；main 侧 b77bb377a） | 已收编 |
-| **tech-insight** | [v1 未登记] | → code-projects/tech-insight/（全量，2026-09-09） | 已收编 |
-| **world-ai4sci-math** | 一份约 133 万字、1152 个 arXiv 引用全部一手核实的『世界大模型 × AI4Science × AI4Math』全景深度调研卷，配 118 个可运行实验、约 50 个研究课题、10 条学习路径与统一 Thesis——不是笔记… | → code-projects/世界模型与AI4Sci调研/（选粹 29.8%，2026-09-09） | 已收编 |
-| **economy** | 一个『幽灵项目』的档案壳：本地只有README交付物总索引+CHANGELOG编年史+AI项目记忆卡三件元文档，却完整记录了远端本体 ~/ai/economy（git，30 commits，42文件=33md+9py，~55K词）『五域调… | → code领域/09-投资与经济/economy/（3→2，.opencode 缓存豁免，2026-09-10 删源；main 侧 b77bb377a） | 已收编 |
-| **political-studies** | [v1 未登记] | → code-projects/政治学研修/（全量，2026-09-09） | 已收编 |
-| **social-laws** | 按『子领域』而非『方法』组织的社科规律实验室：把弱连带、合作涌现、帕累托不平等、革命相变、Arrow不可能、文化演化、城市标度等每条社会规律，逐条写成『历史→直觉→数学→可运行Python→批判』五段式规律卡，再用21篇CSSCI真实顶刊… | → code-projects/社会规律计算实验室/（选粹，2026-09-09） | 已收编 |
-| **Machine-Learning-Interviews** | 一位手握Meta/Google/Amazon/Apple/Roku多个offer的ML工程师（前Meta ML Specialist方向）把自身面试备考经验结构化成的'五模块ML面试指南'——真正的核心资产不是题库而是MLSD章节：一套9… | → code领域/05-系统与ML工程/Machine-Learning-Interviews/（51→51 对账全平，2026-09-10 删源；main 侧 b77bb377a） | 已收编 |
-| **csdiy** | 表面是 PKUFlyingPig/cs-self-learning（74.9k stars 的 CS 自学指南）的 22GB 离线镜像仓，实质是在其上自建的『程序员能力转化管道』——在 L0 原始课程层之上加工出 L1-L5 五层自著资产… | → code领域/01-学习路线/csdiy/（自有+索引卡 885；github-repos 21G/books PDF 用户豁免，2026-09-10 删源；main 侧 b77bb377a） | 已收编 |
-| **trending-repos** | [v1 未登记] | → code-projects/GitHub热门仓分析/（蒸馏，2026-09-09） | 已收编 |
-| **体系结构** | [v1 未登记] | → code-projects/体系结构实验室/（双库选收，2026-09-09） | 已收编 |
-| **analytics** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
-| **android-battery** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
-| **android-logs** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
-| **android-performance** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
-| **android-screenshots** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
-| **cache** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
-| **codegen** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
-| **collaboration** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
-| **conda.html** | [v1 未登记] 69.6MB 网页存档（conda-forge/linux-aarch64 目录列表页，来源日期 2025-02-20） | → _archive-2026-12/conda.html（物理收编③ Tier S2，2026-12-01；README 带 md5） | 已迁移 |
-| **custom-templates** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
-| **opencode-upgrade-2026-07-25.md** | [v1 未登记] 4.6KB OpenCode 升级总结笔记（2026-07-25，1.17.13→1.18.5） | → _archive-2026-12/opencode-upgrade-2026-07-25.md（物理收编③ Tier S2，2026-12-01；README 带 md5） | 已迁移 |
-| **project-doc.md** | [v1 未登记] 5.8KB workspace 项目总览旧档（2026-06-06，49 项目口径） | → _archive-2026-12/project-doc.md（物理收编③ Tier S2，2026-12-01；README 带 md5） | 已迁移 |
-| **storyshi.ab** | [v1 未登记] 47B Android 备份文件（.ab，仅 ANDROID BACKUP 文件头，无有效载荷） | → _archive-2026-12/storyshi.ab（物理收编③ Tier S2，2026-12-01；README 带 md5） | 已迁移 |
+| 墓碑 | **math-expert-pro** | 一套「时间主轴×概念横切×数学家/从业者双透镜」的三维数学训练矩阵——把6-8年从AI速成者到研究级应用数学家的成长路径，工程化为18个编号模块+三重索引+多维进度追踪的自我训练操作系统 | → code领域/04-数学基础/math-expert-pro/（2803→2803 对账全平，2026-09-10 删源；main 侧 b77bb377a） | 已收编 |
+| 墓碑 | **neo-os** | 通用复杂软件可解释性基础设施——用四层栈（L1 eBPF 事件本体 + L2 commit 蒸馏世界模型 + L2.5 Lean4 形式化规则 + L3 英文三层讲解）把 OS/浏览器/编译器/GPU/数据库的运行时行为翻译成可证明、可证… | → code领域/07-软件可解释性/neo-os/（87→87 对账全平，2026-09-10 删源；main 侧 b77bb377a） | 已收编 |
+| 墓碑 | **tech-insight** | [v1 未登记] | → code-projects/tech-insight/（全量，2026-09-09） | 已收编 |
+| 墓碑 | **world-ai4sci-math** | 一份约 133 万字、1152 个 arXiv 引用全部一手核实的『世界大模型 × AI4Science × AI4Math』全景深度调研卷，配 118 个可运行实验、约 50 个研究课题、10 条学习路径与统一 Thesis——不是笔记… | → code-projects/世界模型与AI4Sci调研/（选粹 29.8%，2026-09-09） | 已收编 |
+| 墓碑 | **economy** | 一个『幽灵项目』的档案壳：本地只有README交付物总索引+CHANGELOG编年史+AI项目记忆卡三件元文档，却完整记录了远端本体 ~/ai/economy（git，30 commits，42文件=33md+9py，~55K词）『五域调… | → code领域/09-投资与经济/economy/（3→2，.opencode 缓存豁免，2026-09-10 删源；main 侧 b77bb377a） | 已收编 |
+| 墓碑 | **political-studies** | [v1 未登记] | → code-projects/政治学研修/（全量，2026-09-09） | 已收编 |
+| 墓碑 | **social-laws** | 按『子领域』而非『方法』组织的社科规律实验室：把弱连带、合作涌现、帕累托不平等、革命相变、Arrow不可能、文化演化、城市标度等每条社会规律，逐条写成『历史→直觉→数学→可运行Python→批判』五段式规律卡，再用21篇CSSCI真实顶刊… | → code-projects/社会规律计算实验室/（选粹，2026-09-09） | 已收编 |
+| 墓碑 | **Machine-Learning-Interviews** | 一位手握Meta/Google/Amazon/Apple/Roku多个offer的ML工程师（前Meta ML Specialist方向）把自身面试备考经验结构化成的'五模块ML面试指南'——真正的核心资产不是题库而是MLSD章节：一套9… | → code领域/05-系统与ML工程/Machine-Learning-Interviews/（51→51 对账全平，2026-09-10 删源；main 侧 b77bb377a） | 已收编 |
+| 墓碑 | **csdiy** | 表面是 PKUFlyingPig/cs-self-learning（74.9k stars 的 CS 自学指南）的 22GB 离线镜像仓，实质是在其上自建的『程序员能力转化管道』——在 L0 原始课程层之上加工出 L1-L5 五层自著资产… | → code领域/01-学习路线/csdiy/（自有+索引卡 885；github-repos 21G/books PDF 用户豁免，2026-09-10 删源；main 侧 b77bb377a） | 已收编 |
+| 墓碑 | **trending-repos** | [v1 未登记] | → code-projects/GitHub热门仓分析/（蒸馏，2026-09-09） | 已收编 |
+| 墓碑 | **体系结构** | [v1 未登记] | → code-projects/体系结构实验室/（双库选收，2026-09-09） | 已收编 |
+| 墓碑 | **analytics** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
+| 墓碑 | **android-battery** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
+| 墓碑 | **android-logs** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
+| 墓碑 | **android-performance** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
+| 墓碑 | **android-screenshots** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
+| 墓碑 | **cache** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
+| 墓碑 | **codegen** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
+| 墓碑 | **collaboration** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
+| 墓碑 | **conda.html** | [v1 未登记] 69.6MB 网页存档（conda-forge/linux-aarch64 目录列表页，来源日期 2025-02-20） | → _archive-2026-12/conda.html（物理收编③ Tier S2，2026-12-01；README 带 md5） | 已迁移 |
+| 墓碑 | **custom-templates** | [v1 未登记] 空目录 | → [2026-12-01 物理收编③ Tier S2 删除空目录] | 已删除 |
+| 墓碑 | **opencode-upgrade-2026-07-25.md** | [v1 未登记] 4.6KB OpenCode 升级总结笔记（2026-07-25，1.17.13→1.18.5） | → _archive-2026-12/opencode-upgrade-2026-07-25.md（物理收编③ Tier S2，2026-12-01；README 带 md5） | 已迁移 |
+| 墓碑 | **project-doc.md** | [v1 未登记] 5.8KB workspace 项目总览旧档（2026-06-06，49 项目口径） | → _archive-2026-12/project-doc.md（物理收编③ Tier S2，2026-12-01；README 带 md5） | 已迁移 |
+| 墓碑 | **storyshi.ab** | [v1 未登记] 47B Android 备份文件（.ab，仅 ANDROID BACKUP 文件头，无有效载荷） | → _archive-2026-12/storyshi.ab（物理收编③ Tier S2，2026-12-01；README 带 md5） | 已迁移 |
 <!-- table:end -->
 
 E 层非资产与已消失目录见 §7a 附录。墓碑一行一条，→ 后为去向。
@@ -129,7 +129,7 @@ E 层非资产与已消失目录见 §7a 附录。墓碑一行一条，→ 后�
 2. **work4ai 是方法论 hub，出边仍缺**：v1 后六仓 / 16 源两次收编把 A 层多数资产吸入 work4ai（见墓碑区：A 层墓碑 4 / B 层 3 / C 层 4），hub 入度进一步集中；但 25/49 张卡的重叠度首判为中/高（中 19 + 高 6；另 4 张为分层判定 model / exam / aiplugin-starkylin / tvm-test，其一侧亦为中或高），对应的桥接互链仅 v1 Top10 执行了 6 条（§3a：#3/#4/#6/#7/#8/#9 ✅，#5 仅互链成、单篇未成，#1/#2/#10 ❌）——**补边仍是第一优先级，优先于搬内容**。rl / rl-v2 / model 三卡实测 work4ai 内对其 0 提及（卡内 grep 0 命中）。
 3. **三大风险 2026-12 现状**：①未提交——14 条：status=冻结(有未提交) 8（rl-v2 / ai-atlas / ai-os-dd / growth-hub / gongwen-mastery / qiubaiying.github.io / mips-sim / k8s）+ status=活跃但 note 带 ⚠ 6（ai / network / math / essence / master-equivalent / cracking-the-data-science-interview）；mips-sim 实测 `git status --porcelain` 53 文件未提交（§3a #1，v1 首要动作仍未执行）；②虚标——gongwen-mastery v1 实测 121 万字 < 宣称 163 万（diff 卡复核结论：实测 121.3 万字符 / 269.3 万字节 < 宣称 163 万字，scripts/stats.py 以 st_size 字节数冒充字数、口径天然虚高；公基题宣称 840 vs 实数 650），v2 新卡中 uncertain 含"虚标/宣称/口径"的 26 张——其中自述与实测不符的 9 张（gongwen-mastery / ai-atlas README 265+ 篇 vs 实测 447 / ai-lab-landscape README 143 vs 165 / agent-guide「全部 GLM-5.2 实测」/ mips-sim 61 vs 100 视角 / 自然科学 progress.md 自述 / rl-v2 README 头注 vs PROGRESS / ai-os「11 子项目」vs 实测 9+2 幽灵 / phytium project-doc「armnn」），其余 17 张为口径说明（文件数含 .git、MB/MiB 换算等）而非虚标；③快照腐烂——C 层 last_commit 早于 2025 的 4 条：CNTK 停 2022-09-23、qiubaiying.github.io 停 2022-03-30、gluon-api 停 2018-02-26、earthly 停 2024-09-05；Foundations-of-LLMs 于 2026-10-31 复活（v1 卡"停 2025-01"已修正）。
 4. **动作分布**：合并 49 / 桥接 44 / 仅索引 34 / 考古 13 / 跳过 7（49 张 full 卡建议动作的子串组合计数；「合并」含"不整体合并/合并前"等否定语境，故为上界）——与 v1 同构，大部分价值在**网络连接**而非内容搬运，恰是《复杂系统迭代》"补桥"优先于"搬内容"的治理建议。
-5. **RL 研究域（v2 新增）**：rl（重叠度中：与 讲透RL / 讲透Agent / 讲透DeepRL生态 同题互补，work4ai 内 0 指向链接 → 桥接互链 + 精选合并）/ rl-v2（中：主题高度重叠、层次互补、当前零互链；RL-series / repo-series 可补讲透RL 论文级粒度、填讲透DeepResearch 空位 → 桥接互链 + 精选合并）/ model（双层：reference/ 1,443 md 为 work4ai 陈旧快照=高，Byte-Matryoshka 等原创层=低互补 → 桥接互链为主 + 精选合并，不整体收编）/ model-v2（高镜像 + 低原创；仅索引 + 精选桥接，合并面面向主线 model）——四仓 status 均=冻结（末次提交 2026-09-29～10-17），rl-v2 另带未提交增量；与 讲透RL、cuda-lab README、实验纪律（cuda-lab/README.md）的接口是本账本最重要的新增边。
+5. **RL 研究域（v2 新增）**：rl（重叠度中：与 讲透RL / 讲透Agent / 讲透DeepRL生态 同题互补，work4ai 内 0 指向链接 → 桥接互链 + 精选合并）/ rl-v2（中：主题高度重叠、层次互补、当前零互链；RL-series / repo-series 可补讲透RL 论文级粒度、填讲透DeepResearch 空位 → 桥接互链 + 精选合并）/ model（双层：reference/ 1,443 md 为 work4ai 陈旧快照=高，Byte-Matryoshka 等原创层=低互补 → 桥接互链为主 + 精选合并，不整体收编）/ model-v2（高镜像 + 低原创；仅索引 + 精选桥接，合并面面向主线 model）——四仓 status 均=冻结（rl 非 git，末次修改取 mtime 2026-10-11；rl-v2 末次提交 2026-10-17；model / model-v2 末次提交 2026-09-29），rl-v2 另带未提交增量；与 讲透RL、cuda-lab README、实验纪律（cuda-lab/README.md）的接口是本账本最重要的新增边。
 
 ## 3. 合并清单：v1 Top10 执行状态 + v2 新增候选
 
@@ -154,7 +154,7 @@ E 层非资产与已消失目录见 §7a 附录。墓碑一行一条，→ 后�
 
 ### 3b. v2 新增候选（只列不执行；执行属子项目②「收编入库」）
 
-由 results/*.json 的「与work4ai关系.可合并资产」机器汇总（2026-12-01）：49 张 full 卡中 48 张有候选，共 274 条——42 张新卡为 {源, 目标} 结构 240 条；6 张 v1 刷新卡（ai-atlas / ai-os-dd / cracking-the-data-science-interview / gongwen-mastery / growth-hub / mips-sim）为「源 → 目标」字符串 34 条，按首个 → 拆列；诚泰--工程部 仅记结构、无候选。单元格内 `|` 已转义为 ｜，长句未截断。
+由 results/*.json 的「与work4ai关系.可合并资产」机器汇总（2026-12-01）：49 张 full 卡中 48 张有候选，共 274 条——38 张新卡为 {源, 目标} 字典 221 条；4 张 v1 刷新卡（CNTK / Foundations-of-LLMs / ai-lab-landscape / earthly）为 {源, 去向} 字典 19 条（「去向」即「目标」，提取时取 `目标 or 去向`；v2 首稿曾因此漏成 19 个空格，fix round 1 补回）；6 张 v1 刷新卡（ai-atlas / ai-os-dd / cracking-the-data-science-interview / gongwen-mastery / growth-hub / mips-sim）为「源 → 目标」字符串 34 条，按首个 → 拆列；诚泰--工程部 仅记结构、无候选。单元格内 `|` 已转义为 ｜，长句未截断。
 
 | 条目 | 源 | 建议目标 |
 |---|---|---|
@@ -181,15 +181,15 @@ E 层非资产与已消失目录见 §7a 附录。墓碑一行一条，→ 后�
 | AI编译器研究 | Expert_04_MLIR_Infrastructure/README.md + Expert_05_StableHLO/README.md | work4ai\code领域\02-编译器与LLVM\LLVM项目研究\ 旁（MLIR/StableHLO 专家篇），并修复 17 处 ../../LLVM项目研究 死链指向该落点 |
 | AI编译器研究 | 领域资源库_AICompiler.md | work4ai\前沿与媒体\（『AI 编译器信息源/顶会地图』专题卡） |
 | AI编译器研究 | Lenses/Lens_01~07 + Expert_18 + Second_Phase/S2 + 两篇教学 StepByStep | 视角库\（编译器 × 商业/地缘/教育镜片应用案例，仅索引）/ 端侧AI压缩技术\（量化篇互链）/ 讲透分布式AI系统\（训练编译器篇互链）/ 原位索引 |
-| CNTK | README.md:47-65（Disclaimer 退场宣言）+ :75-130（2.4-2.7 版本演化史） |  |
-| CNTK | Source/Math/Matrix.h:35-100（双引擎抽象）+ Source/ComputationNetworkLib/ComputationNode.h:294-325,1254（节点体系）关键代码段摘录 |  |
-| CNTK | Source/CNTK/BrainScript/（Parser/Evaluator 结构 + 一个 .cntk 配置示例） |  |
-| CNTK | Source/1BitSGD/ + Source/SGDLib/IDistGradAggregator.h + README.md:283-286 |  |
-| CNTK | Documentation/CNTK-TechReport/（lyx 源） |  |
-| Foundations-of-LLMs | 大模型经典论文列表/readme.md（30 小节经典论文地图） |  |
-| Foundations-of-LLMs | 《大模型基础》教材/第5章 模型编辑.pdf |  |
-| Foundations-of-LLMs | Arxiv 一周进展报告（2024Q4~2025Q1 60 篇，2026-10 已全部三件套富化） |  |
-| Foundations-of-LLMs | 根 readme.md 章节目录表 |  |
+| CNTK | README.md:47-65（Disclaimer 退场宣言）+ :75-130（2.4-2.7 版本演化史） | 讲透PyTorch/框架演化史单元（一手史料直接引用） |
+| CNTK | Source/Math/Matrix.h:35-100（双引擎抽象）+ Source/ComputationNetworkLib/ComputationNode.h:294-325,1254（节点体系）关键代码段摘录 | 讲透PyTorch/（'前世今生对比盒'：与 torch.Tensor 设备语义、autograd 图对照） |
+| CNTK | Source/CNTK/BrainScript/（Parser/Evaluator 结构 + 一个 .cntk 配置示例） | 讲透PyTorch/ 或 工程化手册库（'框架该不该自研 DSL'决策卡） |
+| CNTK | Source/1BitSGD/ + Source/SGDLib/IDistGradAggregator.h + README.md:283-286 | 讲透分布式AI系统/（梯度量化通信考古证据） |
+| CNTK | Documentation/CNTK-TechReport/（lyx 源） | 讲透AI历史/（仅索引，不搬运） |
+| Foundations-of-LLMs | 大模型经典论文列表/readme.md（30 小节经典论文地图） | 讲透基础模型/讲透微调/讲透RAG/讲透Prompt 各 README 增设『外部教材配套论文列表』互链条目（仅链接，不搬运 987 行） |
+| Foundations-of-LLMs | 《大模型基础》教材/第5章 模型编辑.pdf | work4ai 若建『讲透模型编辑』新单元时的首发外部参考（当前仅索引占位，挂在 讲透基础模型/ README 相关参考） |
+| Foundations-of-LLMs | Arxiv 一周进展报告（2024Q4~2025Q1 60 篇，2026-10 已全部三件套富化） | 双路：①前沿与媒体/77-AI全景总索引.md 或 03-模态专题 作『2024Q4 前沿考古时间胶囊』参考条目；②60 篇富化 md 可按主题桥接互链到对应讲透单元（RL 偏好对齐/RAG/Agent 等，逐篇映射待定），仅链接不搬运；因富化层无远端备份，搬运或互链前先决定是否整仓镜像入 work4ai 可追踪位置 |
+| Foundations-of-LLMs | 根 readme.md 章节目录表 | work4ai/.research/ 外部教材索引卡（记录上游快照 2025-01-14 / 本地富化 2026-10-31，提示以 GitHub 最新版为准） |
 | Paper2Agent | skills/paper2agent/paper2mcp/references/orchestration.md + references/workflow-state.md（+ scripts/verify_workflow.py:12-21） | work4ai\工程化手册库\MCP工程手册\（新增『论文代码仓→MCP：多 Agent 流水线与阶段门』案例卡）+ 讲透Agent\Agent编排案例\（实现者-验证器分离的工业级契约样本，与全局规则 3 互证） |
 | Paper2Agent | skills/paper2agent/paper2mcp/references/tool-selection-and-wrapping.md + references/agents/test-verifier-improver.md + skills/paper2agent/SKILL.md | work4ai\工程化手册库\skills工程手册\（新增 08-案例-paper2agent：路由式组合 skill + 角色提示词分层 + 校验脚本内置） |
 | Paper2Agent | skills/paper2agent/paper2agent-paper/references/supplement.md（§2 系统对比表、§3 Step 0-3 Prompt 与 Algorithm 1、§8 对抗执行评估、§10 维护 Agent、§11 agentification 范围）+ references/paper.md（Overview of Paper2Agent、Large-scale evaluation、Discussion） | work4ai\前沿与媒体\（Nature 2026『论文即 Agent』范式深读卡：对比表 + 提示词原文 + 对抗评估结论，中文蒸馏并回链 supplement.md 精确标题） |
@@ -215,11 +215,11 @@ E 层非资产与已消失目录见 §7a 附录。墓碑一行一条，→ 后�
 | ai-atlas | tools/validate_links.py+health-check CI机制 | work4ai可直接复用的维护基建 |
 | ai-atlas | 10-practice/source-reading/57篇 | 与Karpathy经典代码精读及各讲透单元去重后择优搬入（同题以work4ai深度版为准） |
 | ai-atlas | courses/_anki与_video-scripts的课程配套结构 | 可作为讲透公开课的组件化改造模板 |
-| ai-lab-landscape | data/institutions-*.csv（4 份排名底表） |  |
-| ai-lab-landscape | synthesis/99-executive-summary.md（十大趋势+Top20 实验室榜） |  |
-| ai-lab-landscape | synthesis/topic-18-lean-deep-analysis.md（Lean 技术本质/生态/人物/AI 革命 10 维度） |  |
-| ai-lab-landscape | _prompt-template-tier{1,2,3}.md + methodology.md（三档调研协议+趋势判定/预测证伪标准） |  |
-| ai-lab-landscape | reports/ 内 PhD 招聘相关档案（如 stanford.md §7 资源流向、各校 PI 档案） |  |
+| ai-lab-landscape | data/institutions-*.csv（4 份排名底表） | work4ai/.research/ 或 前沿与媒体/13-AI学术圈与PhD招聘专题.md 的数据附录（引用为机构排名底表，标注 2026-07-17 快照） |
+| ai-lab-landscape | synthesis/99-executive-summary.md（十大趋势+Top20 实验室榜） | 前沿与媒体/13-AI学术圈与PhD招聘专题.md 增设互链条目『机构全景速览（外部姊妹库）』 |
+| ai-lab-landscape | synthesis/topic-18-lean-deep-analysis.md（Lean 技术本质/生态/人物/AI 革命 10 维度） | 讲透Lean4数学/ README 外部参考互链（不搬正文） |
+| ai-lab-landscape | _prompt-template-tier{1,2,3}.md + methodology.md（三档调研协议+趋势判定/预测证伪标准） | work4ai/前沿与媒体/05-AI研究工作流与学术工具专题.md 或 skills 工程手册（作为『批量机构调研方法论』被引案例） |
+| ai-lab-landscape | reports/ 内 PhD 招聘相关档案（如 stanford.md §7 资源流向、各校 PI 档案） | 前沿与媒体/13 专题按需点名引用（原地索引，不搬 3.3MB 正文） |
 | ai-os-dd | M14-attention-os-isomorphism.md | 讲透KV Cache（深化02-PagedAttention深挖.md：块表=OS页表视角）或讲透Transformer |
 | ai-os-dd | M18-transformers-deep.md | 讲透Transformer/讲透KV Cache（22个量化后端+双层Cache+continuous batching的源码实证） |
 | ai-os-dd | M12-arch-linux-ai/12章+每章demo | 讲透GPU与系统级（体系结构地基）或讲透公开课（课程型内容+可运行demo） |
@@ -270,11 +270,11 @@ E 层非资产与已消失目录见 §7a 附录。墓碑一行一条，→ 后�
 | cracking-the-data-science-interview | （索引级）Question-Bank/Interview-Query（39张，README索引38）+Data-Science-Prep（38）共77道带公司标注题目，均已带中文三件套 | 顶级专家资源库/09-奖学金与求职.md或讲透AI for 职业 面试节的'传统DS面试题样本库'引用条目 |
 | cracking-the-data-science-interview | （索引级）Case-Studies/Exercises.md的27题 | 与MLI库mlsd场景清单合并为一份'系统设计面试题目池'外部索引 |
 | cracking-the-data-science-interview | （方法论参考）Lean-Analytics笔记的'整本书→一份带TOC的可检索笔记'做法 | 与work4ai讲透公开课的读书笔记形态互鉴（仅参考不搬内容） |
-| earthly | docs/caching/caching-in-earthfiles.md（220 行，三层缓存模型 + COPY 粒度最佳实践） |  |
-| earthly | docs/earthfile/earthfile.md（Earthfile 语法规范）+ docs/basics/（入门） |  |
-| earthly | Earthfile（根，1012 行自举样本，重点 :29-84 deps→code 缓存分层与跨 target 引用） |  |
-| earthly | earthfile2llb/converter.go:68-120（命令枚举与 Converter 结构）+ ast/ast.go（ANTLR 解析入口） |  |
-| earthly | examples/monorepo + examples/multirepo + examples/multiplatform |  |
+| earthly | docs/caching/caching-in-earthfiles.md（220 行，三层缓存模型 + COPY 粒度最佳实践） | 工程化手册库/构建与缓存专题（可直搬或深度桥接） |
+| earthly | docs/earthfile/earthfile.md（Earthfile 语法规范）+ docs/basics/（入门） | 工程化手册库/构建工具横评（Make/Bazel/Nx/Earthly 对照卡的基础材料） |
+| earthly | Earthfile（根，1012 行自举样本，重点 :29-84 deps→code 缓存分层与跨 target 引用） | 工程化手册库/最佳实践案例卡（'一个真实工程的 Earthfile 长什么样'） |
+| earthly | earthfile2llb/converter.go:68-120（命令枚举与 Converter 结构）+ ast/ast.go（ANTLR 解析入口） | 工程化手册库/'DSL 编译到中间表示'模式卡（代码证据） |
+| earthly | examples/monorepo + examples/multirepo + examples/multiplatform | 工程化手册库（仅索引，按需查阅） |
 | essence | METHOD.md | work4ai\故事化学习法\06-三件套方法论-第一性原理×费曼×3b1b.md（与故事化五模板并列，形成『叙事/机制/动画』三条直觉化路径） |
 | essence | METHOD-PHYSICS.md | work4ai\top-physics-courses\（物理学习方法论卡：六工具+诺特/量纲落点，挂到课程地图的学习方法区） |
 | essence | tools/check_enrichment.py + tools/test_check_enrichment.py | work4ai\工程化手册库（『完成判定外部化』范例卡：288 行零依赖 checker + 32 tests，展示 mtime 增量账本与三态退出码） |
@@ -475,7 +475,7 @@ E 层非资产与已消失目录见 §7a 附录。墓碑一行一条，→ 后�
 
 ## 7. 根目录旧档处置（已执行记录——由 agent-map 并行会话于 2026-12-01 执行，本刷新未动手）
 
-`C:\workspace\project-doc.md`（2026-06-06，49 项目口径）已于 2026-12-01 迁入 `C:\workspace\_archive-2026-12\`（物理收编③ Tier S2；该目录 README 带 md5 与恢复法 `mv _archive-2026-12/<file> .`，work4ai 另有备份提交 47b2d1f22）；`C:\workspace\AGENTS.md` 于 2026-12-01 01:50 由同一会话重写为指针（真值源 `work4ai/.research/agent-map/inventory-2026-12.tsv`，旧版 49 项目 / 「META-RULES 52 条」口径已被其标为过期；实际 `harness-meta/meta-rules.md` 为 R1-R64）。两者均在账本：AGENTS.md 为 E 层 appendix，project-doc.md 为 E 层墓碑「已迁移」。spec D3 原则不变——仓库外文件无 git 保护，本刷新不触碰根文件；project-doc 记载但已不在顶层的名字见 §7a「历史目录去向」；其从未记录的 20+ 目录（RL 域 rl / rl-v2 / model / model-v2，sci / 政治 / 社科 / 自然科学 / exam，harness-meta，agent-guide，AI编译器研究 / AI基础设施研究 等）现已全部在 §1 总表。
+`C:\workspace\project-doc.md`（2026-06-06，49 项目口径）已于 2026-12-01 迁入 `C:\workspace\_archive-2026-12\`（物理收编③ Tier S2；该目录 README 带 md5 与恢复法 `mv _archive-2026-12/<file> .`，work4ai 另有备份提交 47b2d1f22）；`C:\workspace\AGENTS.md` 于 2026-12-01 01:50 由同一会话重写为指针（真值源 `work4ai/.research/agent-map/inventory-2026-12.tsv`，旧版 49 项目 / 「META-RULES 52 条」口径已被其标为过期；实际 `harness-meta/meta-rules.md` 为 R1-R64）。两者均在账本：AGENTS.md 为 E 层 appendix，project-doc.md 为 E 层墓碑「已迁移」。spec D3 原则不变——仓库外文件无 git 保护，本刷新不触碰根文件；project-doc 记载但已不在顶层的名字见 §7a「历史目录去向」；其从未记录的 20+ 目录（RL 域 rl / rl-v2 / model / model-v2，sci / 政治 / 社科 / 自然科学 / exam，harness-meta，agent-guide，AI编译器研究 / AI基础设施研究 等）现已全部在 §1 总表。另注：AGENTS.md 的真值源 `agent-map/inventory-2026-12.tsv`（55 行）的层切分为 A16 / B15 / C14 / D3 / E7，与本文件 A12 / B16 / C13 / D8 / E6 不同——两账本分层口径各异（agent-map 面向 opencode 会话加载的工作区分层；本文件分层来自 `inventory-meta.yaml`，单列 D 层基建/工具/工作目录与 E 层非资产），磁盘条目集两边一致（均 55，名字集零差），差异只在层归属（14 条层不同，如 agent-guide A↔B、k8s/hpc B↔D、android-os D↔C、gpu D↔E）；本文件数字一律以 `workspace-repos/inventory-2026-12.tsv` 为准。
 
 ## 7a. 附录
 
@@ -495,7 +495,7 @@ E 层非资产与已消失目录见 §7a 附录。墓碑一行一条，→ 后�
 ### 历史目录去向（project-doc.md（2026-06）与 v1 卡引用过、现已不在顶层的名字）
 
 <!-- ghosts:start -->
-| 已消失目录 | 去向 | 证据 |
+| 已消失名字 | 去向 | 证据 |
 |---|---|---|
 | neo-os | 已收编 → code领域/07-软件可解释性/neo-os/ | find 1 命中 /c/workspace/work4ai/code领域/07-软件可解释性/neo-os；code领域/迁移完成报告 §二 对账 87→8… |
 | math-expert-pro | 已收编 → code领域/04-数学基础/math-expert-pro/ | find 1 命中 /c/workspace/work4ai/code领域/04-数学基础/math-expert-pro；对账 2803→2803 全平；2… |

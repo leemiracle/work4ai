@@ -38,7 +38,7 @@ def build_tables(rows: list[dict], results: Path) -> tuple[str, str]:
     for r in rows:
         b = card.get(r["name"], {}).get("基本信息", {}) or {}
         if r["depth_tier"] == "tombstone":
-            tomb.append(f"| **{r['name']}** | {cut(b.get('一句话本质', ''), ESSENCE_MAX)} | → {r['fate']} | {r['status']} |")
+            tomb.append(f"| 墓碑 | **{r['name']}** | {cut(b.get('一句话本质', ''), ESSENCE_MAX)} | → {r['fate']} | {r['status']} |")
             continue
         if r["depth_tier"] == "appendix":
             apx.append(f"| `{r['name']}` | {r['kind']} | {r['size']} / {r['files']} 文件 | {cut(r['note'] or '—', 80)} |")
@@ -58,7 +58,7 @@ def build_tables(rows: list[dict], results: Path) -> tuple[str, str]:
 def build_ghosts(ghosts: Path) -> str:
     if not ghosts.exists():
         return "（ghosts TSV 不存在）"
-    out = ["| 已消失目录 | 去向 | 证据 |", "|---|---|---|"]
+    out = ["| 已消失名字 | 去向 | 证据 |", "|---|---|---|"]
     out += [f"| {r['name']} | {r['fate']} | {cut(r.get('evidence', ''), 80)} |" for r in read_tsv(ghosts)]
     return "\n".join(out)
 
