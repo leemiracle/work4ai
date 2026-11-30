@@ -112,6 +112,16 @@ def test_collect_reads_every_topic_dir(tmp_path):
     assert fetch_explore.collect(d2)[0]["name"] == "orphan"
 
 
+def test_parse_index_md_edge_cases():
+    assert fetch_explore.parse_index_md("") == {"name": None, "display_name": None, "description": None, "aliases": [], "released": "", "related": []}
+    bad = "---\naliases: [unclosed\n---\nbody"
+    assert fetch_explore.parse_index_md(bad)["name"] is None            # YAML 错误不抛，按空处理
+    assert fetch_explore.parse_index_md("---\n- just\n- a list\n---\n")["name"] is None   # 非映射同样按空处理
+    num = "---\ntopic: 2023\nreleased: 2014\nshort_description: d\n---\n"
+    rec = fetch_explore.parse_index_md(num)
+    assert rec["name"] == "2023" and isinstance(rec["name"], str) and rec["released"] == "2014"
+
+
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-q"]))
