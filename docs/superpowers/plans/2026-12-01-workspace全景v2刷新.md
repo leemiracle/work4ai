@@ -526,6 +526,8 @@ EOF
 
 ### Task 3: `validate_cards.py` — 用例卡结构验证器（TDD）+ v1 回归
 
+> **勘误（执行后修正，commit `84b70709e`）**：下方 Step 3 代码有三处已修——① 解码后加 `isinstance(card, dict)` 守卫，顶层非对象报 `顶层须为 JSON 对象` 而非 AttributeError；② `except` 并入 `UnicodeDecodeError`；③ `--only` 含 outline 未定义名时直接返回该错误（不再空洞通过），`main()` 对逗号分隔项 strip。测试为 6 个。**以提交代码为准。**
+
 **Files:**
 - Create: `.research/workspace-repos/validate_cards.py`
 - Create: `.research/workspace-repos/tests/test_validate_cards.py`
@@ -1148,7 +1150,7 @@ if __name__ == "__main__":
 - [ ] **Step 5: 跑测试确认通过 + 渲染冒烟**
 
 Run: `python -m pytest .research/workspace-repos/tests/ -q && python .research/workspace-repos/render_prompt.py tombstone neo-os | head -12`
-Expected: 全部测试通过（累计 7+4+2+2=15）；冒烟输出前 12 行无 `{…}` 占位符残留，`name：neo-os` 已替换
+Expected: 全部测试通过（累计 7+6+2+2=17）；冒烟输出前 12 行无 `{…}` 占位符残留，`name：neo-os` 已替换
 
 - [ ] **Step 6: 派发墓碑批 T1（11 个并行 Agent，主会话内联）**
 
@@ -1458,7 +1460,7 @@ if __name__ == "__main__":
 - [ ] **Step 5: 跑测试确认通过**
 
 Run: `python -m pytest .research/workspace-repos/tests/ -q`
-Expected: 全部通过（累计 7+4+2+2+2=17）
+Expected: 全部通过（累计 7+6+2+2+2=19）
 
 - [ ] **Step 6: 手工改全景（用 Edit 逐节替换；§6 一字不动）**
 
@@ -1670,7 +1672,7 @@ Expected: grep 列出引用行；linkcheck 对三文件 0 死链 exit 0。若根
 - [ ] **Step 2: 终验三门**
 
 Run: `python .research/workspace-repos/build_inventory.py --check && python .research/workspace-repos/validate_cards.py --strict && python -m pytest .research/workspace-repos/tests/ -q`
-Expected: `OK 78 行…` / `OK outline 78 条目…` / `17 passed`，三者 exit 0
+Expected: `OK 79 行…` / `OK outline 79 条目…` / `19 passed`，三者 exit 0（行数以 Task 2 对账后为准：55 磁盘 + 24 墓碑 = 79）
 
 - [ ] **Step 3: 勾选与待补**
 
