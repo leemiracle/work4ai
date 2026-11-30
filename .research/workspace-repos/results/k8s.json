@@ -3,7 +3,7 @@
     "name": "k8s",
     "tier": "D",
     "kind": "git-repo",
-    "scale": "inventory 记 15.9G / 200000 文件（FILE_CAP 封顶值，真实文件数 ≥20 万）/ 末次提交 2026-09-29；实测 git 86 commits（全部落在 2026-09-24~09-29）/ 无 remote / 21 个未跟踪项；自报构成：repos/ 139 浅克隆 ≈3-4GB、docs/ 436MB、books/ ≈42MB、specs/ 35MB、landscape/ 3.8MB、projects/laya checkpoints 2.3GB（README.md:105-114、.gitignore:17-18）；git 实际跟踪的自产内容估 <10MB",
+    "scale": "inventory 记 15.9G / 200000 文件（FILE_CAP 封顶值，真实文件数 ≥20 万）/ 末次提交 2026-09-29；实测 git 86 commits（全部落在 2026-09-24~09-29）/ 无 remote / 21 个未跟踪项；自报构成：repos/ 139 浅克隆 ≈3-4GB、docs/ 436MB、books/ ≈42MB、specs/ 35MB、landscape/ 3.8MB、projects/laya checkpoints 2.3GB（README.md:105-114、.gitignore:17-18）；git 跟踪 ≈3.1GB（git ls-tree -r -l HEAD：23,447 文件 / 3,115.5MB），其中 papers/pop/agents/ 已提交的 27 个 paper2agent 工作目录 ≈3.0GB（23,263 文件 / 2,977MB，含 mcp-work/ 克隆的 7,993 个 .go + 1,857 个 .png；A3 单目录 2,374.9MB、C18 246.5MB），books/ 44.2MB、papers/ 其余 90.2MB，自产地图/解读/代码/账本 <10MB",
     "一句话本质": "一个自建的『CNCF Landscape 知识库本地镜像』：把 139 个云原生经典仓库浅克隆 + kubernetes.io 全量文档（en/zh-cn）+ 免费经典书（SRE/SWE at Google 合订本+EPUB）+ 规范性文件采集 + Landscape 2,428 条目数据落盘，再用自写的 12 章知识体系、6 份源码串联图谱、43 篇顶会论文种群解读和一个可运行的 laya 驱动事件分诊 sidecar 串起来——镜像层可重建不入 git，真正入库的是自产的地图/索引/论文解读/代码与账本（86 commits 集中在 6 天内完成，此后冻结）。",
     "status": "冻结(有未提交)",
     "depth_tier": "full",
@@ -24,7 +24,7 @@
       "C:/Program Files/Git/home — Windows 路径伪影：某脚本把绝对路径当相对路径创建的空目录链（C: → Program Files → Git → home），非内容",
       ".claude/（scheduled_tasks.json + worktrees/ 空）/ .superpowers/sdd/ / .playwright-mcp/ / .pytest_cache/ — 工具工作区；根级 5 张图片（p4-view.jpg / sheet1-test.png / stack-p06-p07.jpg / zoom*-p07-table3.*）与 selftune.log 为第三波论文解读的截图证据，未提交"
     ],
-    "知识形态": "四类：①可重建镜像层（repos/ 139 仓 + docs/ 436MB + books/ + specs/ + laya 权重）——上游代码/官方文档/规范原文，占体积 >99%，全部 .gitignore 排除；②自产 markdown 知识层（knowledge/ 15 + landscape/ 报告 + README/PROGRESS/DECISIONS + papers/ 索引与解读）——地图与导读型，入库；③数据层（landscape/full.json 3.7MB、repos/repos.tsv、papers/pop/population.jsonl、manifest.log 追加式台账）；④代码层（landscape/ 3 py + specs/harvest.py + books/ 2 脚本 + repos/clone.sh + projects/k8s-event-triage triage/ 9 模块 + 56 tests）。git 跟踪的实质是 ②③④",
+    "知识形态": "四类：①可重建镜像层（repos/ 139 仓 + docs/ 436MB + books/ + specs/ + laya 权重）——上游代码/官方文档/规范原文，占体积 >99%，全部 .gitignore 排除；②自产 markdown 知识层（knowledge/ 15 + landscape/ 报告 + README/PROGRESS/DECISIONS + papers/ 索引与解读）——地图与导读型，入库；③数据层（landscape/full.json 3.7MB、repos/repos.tsv、papers/pop/population.jsonl、manifest.log 追加式台账）；④代码层（landscape/ 3 py + specs/harvest.py + books/ 2 脚本 + repos/clone.sh + projects/k8s-event-triage triage/ 9 模块 + 56 tests）；⑤意外入库的代理工作层（papers/pop/agents/ 27 个已提交的 paper2agent 工作目录，含 mcp-work/ 克隆 Go 源码与截图 ≈3.0GB / 23,263 文件，另 11 个未跟踪）——根 .gitignore 未排除，占 git 跟踪集 >95%。git 跟踪集 = ②③④（自产 <10MB）+ ⑤（≈3.0GB）+ books/ 44.2MB",
     "组织约定": "账本驱动：PROGRESS.md 为状态真值源（P0-P13 复选框 + 关键数字表 + 问题修复表 + 复原命令），DECISIONS.md D1-D19 表格记录每个边界决策及理由；分区各有 00-INDEX / 00-REPO-GUIDE / 00-SPEC-INDEX 索引文件；knowledge/ 章节两位数编号 01-12 + learning-paths.md，repo-map 按 G1-G6 编号；论文按簇编号（A 控制器/B 调度/C 伸缩/D Serverless/E ML/F 安全/G Go 并发/H 新增 + T 综述），agents/<id>/REPORT.md 每篇一份；证据标注 [V-fulltext]/[V-api]/[R]/[W] 分级；『可重建即不入 git』原则贯穿 .gitignore（镜像排除、脚本+台账用否定模式 ! 保留）；commit message 以分区前缀 papers:/knowledge: 起、超长单行含验证 exit code 与诚实边界；章节文件只做地图不复制内容，真值源永远在 books/docs/repos 原处（knowledge/README.md:78）"
   },
   "核心资产": {
@@ -101,7 +101,7 @@
         "目标": "work4ai\\工程化手册库\\（Windows 十万级文件仓管理与克隆台账实践卡）"
       }
     ],
-    "建议动作": "桥接互链 + 精选合并（组合），不整体收编。理由：①15.9G 中 >99% 是可重建镜像（139 浅克隆 + docs 436MB + books + specs 采集 + laya 2.3G 权重），与 csdiy 收编时『github-repos 21G / books PDF 用户豁免』同一原则，入 work4ai 会直接撞 FILE_CAP 且无增量价值——留在原位，work4ai 侧建索引卡指向；②真正自产且不可从外部重建的是 knowledge/ 地图、repo-map 图谱、papers/ 解读与索引、landscape 报告、k8s-event-triage 代码、PROGRESS/DECISIONS 账本，合计 <10MB，按上表六项选择性合并；③合并前必须先在原仓 commit 一次固化 21 个未跟踪项（否则合并的是半成品，且 papers/pop/agents/ 下工作目录含 env/克隆需按其 .gitignore 规则剔除）；④tier 标 D 但实质是自有研究/知识库（见 uncertain），合并目标应按 A/B 层单元（讲透分布式AI系统 / 高效AI前沿 / code-projects / GitHub生态索引）而非 D 层处理"
+    "建议动作": "桥接互链 + 精选合并（组合），不整体收编。理由：①15.9G 中 >99% 是可重建镜像（139 浅克隆 + docs 436MB + books + specs 采集 + laya 2.3G 权重），与 csdiy 收编时『github-repos 21G / books PDF 用户豁免』同一原则，入 work4ai 会直接撞 FILE_CAP 且无增量价值——留在原位，work4ai 侧建索引卡指向；②真正自产且不可从外部重建的是 knowledge/ 地图、repo-map 图谱、papers/ 解读与索引、landscape 报告、k8s-event-triage 代码、PROGRESS/DECISIONS 账本，合计 <10MB，按上表六项选择性合并；③合并前必须先在原仓 commit 一次固化 21 个未跟踪项（否则合并的是半成品），且 papers/pop/agents/ 已提交的 ≈3.0GB 克隆须先 git rm --cached 排除（见 uncertain）；④tier 标 D 但实质是自有研究/知识库（见 uncertain），合并目标应按 A/B 层单元（讲透分布式AI系统 / 高效AI前沿 / code-projects / GitHub生态索引）而非 D 层处理"
   },
   "证据锚点": {
     "key_files": [
@@ -124,6 +124,7 @@
     "两个残留分支 worktree-agent-a3fa6d233af54b27d / worktree-agent-aa85fa77f14d2ab7a：git worktree list 仅显示 main，.claude/worktrees/ 为空，对应工作区已删（SDD 工作区删除后遗留引用），未核实是否含未合并提交",
     "21 个未跟踪项中 11 个 papers/pop/agents/<id>/ 工作目录是否已达『REPORT.md 在位』终局标准未逐一核验；.claude/scheduled_tasks.json 中 03:33 cron 自动续跑是否仍有效未读",
     "冻结原因（额度熔断 429/1308 后未恢复 / 用户主动停止 / 其他）无直接声明，仅由 commit message 与 papers/pop/PROGRESS.md:24-33 推断",
-    "projects/laya/ 为嵌套 git 克隆且 .gitignore 排除，其上游 remote 与 2.3G checkpoints 现状未核；inventory 15.9G 的构成为 README 自报估算（repos/『≈3-4GB』口径 README.md:109 自注未重测），非 du 实测"
+    "projects/laya/ 为嵌套 git 克隆且 .gitignore 排除，其上游 remote 与 2.3G checkpoints 现状未核；inventory 15.9G 的构成为 README 自报估算（repos/『≈3-4GB』口径 README.md:109 自注未重测），非 du 实测",
+    "[勘误] 本卡初版称『git 实际跟踪的自产内容 <10MB』有误：git ls-tree -r -l HEAD 实测 23,447 文件 / 3,115.5MB，其中 papers/pop/agents/ 27 个已提交 paper2agent 工作目录占 23,263 文件 / 2,977MB（mcp-work/ 克隆 Go 源码 7,993 个 .go + 截图 1,857 个 .png；A3 2,374.9MB、C18 246.5MB），根 .gitignore 未排除 agents/，与 papers/pop/PROGRESS.md:26『工作目录已 gitignore（env/克隆不入库）』自述不符；任何依赖本仓跟踪集的合并/收编前，必须先 git rm --cached -r papers/pop/agents/*/mcp-work/（或将 agents/ 加入 .gitignore），否则会把 ≈3.0GB 克隆带入 work4ai"
   ]
 }
