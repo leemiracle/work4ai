@@ -97,3 +97,7 @@ updated: 2026-08-15
 ```
 
 📌 **下一步**：执行合并清单 Top10（建议顺序：1 数据安全 → 2/5 桥接 → 3/4/10 内容合并 → 6/7/8/9 借鉴互链）
+
+## 6. 增补：2026-12-01 GitHub 生态索引（`GitHub生态索引/`）
+
+> 非 C:\workspace 外部仓，是本仓库**新建**的生成型资产：13 个 GitHub topic 种子抓取 → 47 赛道归类 → 对接 55 讲透宇宙覆盖实测 → agent 查询 CLI。入口 [`GitHub生态索引/README.md`](GitHub生态索引/README.md)；设计 [`spec`](docs/superpowers/specs/2026-12-01-GitHub生态索引-design.md)。
