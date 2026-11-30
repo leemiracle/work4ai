@@ -1,0 +1,120 @@
+# Workspace Project Documentation
+
+> Generated: 2026-06-06 | Projects: 49 entries | Git Repos: 11
+
+## Overview
+
+A multi-domain research and development workspace spanning AI/ML, systems programming, Android OS, mathematics, and open-source analysis. Organized into 6 major domains with 49 subdirectories.
+
+---
+
+## Domain 1: AI Platform (ai-os/)
+
+The core AI platform with 11 sub-projects, each with its own research report.
+
+| Project | Description | Tech Stack | Key Innovation |
+|---------|-------------|------------|----------------|
+| **agent/** | LLM Agent Memory Management (AgentMem) | Python, SGLang, PyTorch | KV Cache eviction with Radix Tree, 45-65% memory savings |
+| **face/** | Face Recognition & Analysis | Python, C++, PyTorch, TensorRT | 9 repos, 500+ papers, ArcFace/SCRFD/YOLOv8-face |
+| **firecrawl/** | LLM-native Web Data Platform | TypeScript, Rust, Python | 96% web coverage, P95 latency 3.4s, 34 API controllers |
+| **inference-engine/** | Android On-Device AI (AiKit) | Kotlin 2.1, LiteRT, Gradle | Unified abstraction over multiple inference backends |
+| **jiuyuan/** | China Sovereign AI Stack (九源) | C++, Python, Scala | 8+ domestic hardware accelerators, Kylin OS |
+| **llama.cpp/** | LLM Inference in C/C++ | C, C++, Python | 1.5-8bit quantization, CPU+GPU hybrid |
+| **ocr/** | OCR & Document AI | Python, C++, Kotlin, PaddlePaddle | PP-OCRv5, GOT-OCR2.0, 111 languages |
+| **aiplugin-starkylin/** | Android AI Plugin System | Kotlin, AIDL, LiteRT | Dynamic APK plugin loading, cross-process inference |
+| **sglang/** | LLM Serving Framework | Python, CUDA, Rust | RadixAttention, 193 models, 400K+ GPUs |
+| **vllm/** | LLM Inference & Serving | Python, C++/CUDA, Rust | PagedAttention, 200+ architectures |
+| **phytium-device-perf-kit/** | Phytium NPU Benchmarking | C/C++, Kotlin, ArkTS | GPU/NPU benchmarks for D3000M on OpenHarmony |
+
+---
+
+## Domain 2: Systems Programming
+
+| Project | Description | Tech Stack |
+|---------|-------------|------------|
+| **linux/** | Linux kernel 6.19.0-rc6 + tools (gdb-17.1, glibc-2.11, systemtap-5.4, valgrind-3.26.0) | C, C++, Rust |
+| **llvm/** | Full LLVM compiler infrastructure monorepo (clang, lld, lldb, mlir, flang) | C++, CMake |
+| **kylinos/** | Kylin OS 114+ projects (OpenStack + containers + desktop) | Python, Go, JavaScript |
+| **android-os/** | AOSP NNAPI/ML modules (hvxservice, interfaces, ml/nn, ndk) | C++, Java |
+| **phytium/** | Phytium ARM platform (armnn, NPU docs, embedded docs) | C++, Python |
+| **rust-work/** | Rust learning workspace | Rust |
+| **tvm-test/** | Apache TVM experiment (broken - NumPy 2.0 compat) | Python |
+
+---
+
+## Domain 3: Learning & Research
+
+| Project | Description | Tech Stack |
+|---------|-------------|------------|
+| **Foundations-of-LLMs/** | ZJU LLM textbook (6 chapters, 987-line paper list) | PDF, Markdown |
+| **math/** | Mathematics: Lean4, Mathlib4, awesome-math, roadmaps | Lean4, Python |
+| **leemiracle/** | ML Systems tutorials (RLHF, SGLang, distributed training) | Python |
+| **cracking-the-data-science-interview/** | Data science interview prep | Markdown, Python |
+| **Machine-Learning-Interviews/** | ML interview materials | Markdown |
+| **master-equivalent/** | Self-study (English + CS) | Markdown |
+| **learning/** | (Empty placeholder) | - |
+
+---
+
+## Domain 4: Open Source Analysis
+
+| Project | Description |
+|---------|-------------|
+| **trending-repos/** | 17 GitHub trending projects analyzed (2026-01-28) |
+| Key repos: | FlashMLA, AionUi, UltraRAG, beads, claude-code, goose, UI-TARS-desktop, opencode, vibe-kanban, memos, web-check |
+| Reports: | SUMMARY_REPORT.md, ALL_PROJECTS_ANALYSIS.md, CTO_COMPREHENSIVE_ANALYSIS_REPORT.md |
+
+---
+
+## Domain 5: Android Development
+
+| Project | Description | Tech Stack |
+|---------|-------------|------------|
+| **SatellinkALG/** | Satellite comms + ML vision (panoramic, depth, segmentation) | Kotlin, ONNX Runtime, OpenCV |
+| **ai-os/inference-engine/** | On-device AI inference engine (AiKit) | Kotlin, LiteRT |
+| **ai-os/aiplugin-starkylin/** | AI plugin framework for Kylin OS | Kotlin, AIDL |
+| **android-battery/logs/performance/screenshots/** | (Empty placeholders for device analysis) | - |
+
+---
+
+## Domain 6: Other Projects
+
+| Project | Description |
+|---------|-------------|
+| **CNTK/** | Microsoft Cognitive Toolkit (C++ deep learning framework) |
+| **earthly/** | Go-based build automation tool |
+| **gluon-api/** | Apache MXNet Gluon API documentation |
+| **fastisslow/** | Investment philosophy (段永平) |
+| **qiubaiying.github.io/** | iOS dev blog (Jekyll) |
+| **script-tools/** | Math articles + scientific computing scripts |
+| **图形学/** | Computer graphics (gltut, stb) |
+| **彭于斌/** | OpenGL slides |
+
+---
+
+## Statistics
+
+| Metric | Count |
+|--------|-------|
+| Total subdirectories | 49 |
+| Git repositories | 11 |
+| Languages used | Python, C++, Kotlin, TypeScript, Rust, Go, Java, Lean4, C, Lua, Scala, ArkTS |
+| AI/LLM projects | 14 |
+| Android projects | 5 |
+| System-level projects | 7 |
+| Learning/research | 8 |
+| Research reports | 10+ |
+| Analysis reports | 5+ |
+
+## Cross-Domain Connections
+
+- agent/ KV cache <-> sglang/ RadixAttention (AgentMem builds on SGLang)
+- inference-engine/ (AiKit) <-> aiplugin-starkylin/ (shared Kotlin + LiteRT)
+- face/ <-> ocr/ (document processing, edge deployment)
+- phytium-device-perf-kit/ <-> inference-engine/ + aiplugin-starkylin/ (NPU testing)
+- jiuyuan/ InfiniLM <-> sglang/ + vllm/ (LLM serving comparison)
+- firecrawl/ <-> all domains (web data extraction)
+- llama.cpp/ <-> sglang/ + vllm/ (inference engines: C++ vs Python ecosystem)
+- kylinos/ <-> jiuyuan/ (Kylin OS ecosystem)
+- leemiracle/ <-> sglang/ (ML-SYS tutorials)
+- math/lean4ai/ <-> Foundations-of-LLMs/ (AI theory)
