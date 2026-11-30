@@ -323,13 +323,40 @@ def test_tuning_round2_no_generic_hijacks():
 
 
 def test_resolve_priority_order():
+    """R23 加权评分：overrides 绝对优先；关键词（名 +5 / 描述 +3）胜过单个 topic(+2)；两个被拥有的 topic 平分 → priority 先者；无信号 → other。"""
     rules = classify.load_rules()
-    assert classify.resolve_track({"full_name": "sindresorhus/awesome", "topics": []}, rules) == "meta"      # 1 overrides
-    r = {"full_name": "x/awesome-foo", "topics": ["pytorch", "agent"], "description": ""}
-    assert classify.resolve_track(r, rules) == "agent"                                                       # 2 topics 按 priority（agent 先于 dl-framework）
-    r = {"full_name": "x/y", "topics": [], "description": "A curated list of CUDA kernels"}
-    assert classify.resolve_track(r, rules) == "dl-framework"                                                # 3 关键词
-    assert classify.resolve_track({"full_name": "x/z", "topics": [], "description": "zzz qqq"}, rules) == "other"  # 4 兜底
+    assert classify.resolve_track({"full_name": "sindresorhus/awesome", "topics": []}, rules) == "meta"       # 1 overrides 绝对优先
+    r = {"full_name": "x/awesome-relay", "topics": ["web3", "security"], "description": "restaking protocol"}
+    assert classify.resolve_track(r, rules) == "web3"                                                       # 2 描述关键词(+3)+自有 topic(+2)=5 胜过单个 topic(+2)
+    r = {"full_name": "x/y", "topics": ["pytorch", "agent"], "description": ""}
+    assert classify.resolve_track(r, rules) == "agent"                                                       # 3 两个被拥有的 topic 各 +2 平分 → priority 先者(agent)
+    assert classify.resolve_track({"full_name": "x/awesome-cuda-kernels", "topics": [], "description": ""}, rules) == "dl-framework"  # 4 仓库名命中关键词 +5
+    assert classify.resolve_track({"full_name": "x/z", "topics": [], "description": "zzz qqq"}, rules) == "other"  # 5 兜底
+
+
+AUDIT = [  # Task 9 独立审计（seed 7）30 抽样中的 9 例误判 + 4 例预期迁移；记录取自 repos.jsonl.gz（描述/topics 原样），期望 = 审计员答案
+    ("ChampyTech/github-profile-dashboard", "📝 A collection of useful links for exploring and managing your GitHub profile.", ["collection", "dashboard", "github", "github-profile", "github-profile-info", "links", "list", "lists", "management", "profile", "profile-management", "resources", "useful"], "productivity-tools"),
+    ("xandie985/data-scientist-roadmap2024", "Here lies the resources and topics necessary for the role of Data Scientist and Machine Learning", ["data-science", "data-visualization", "devops", "docker", "grind75", "huggingface", "interview-preparation", "interview-questions", "leetcode", "llm", "machine-learning", "mlops", "python", "pytorch", "r", "resources", "sql", "statistics", "transformers"], "ml"),
+    ("symbioticfi/awesome-relay", "Awesome symbiotic relay", ["awesome", "decentralized", "p2p", "security", "web3"], "web3"),
+    ("ishandutta2007/Awesome-Environment-Variable-Managers", "Top Environment Variable Managers (Opensource)  Star if you like it! ", ["awesome-list", "configuration-management", "curated-list", "devops-tools", "dotenv", "environment-variables", "secrets-management"], "devops-cloud"),
+    ("Mr-DS-ML-85/Awesome-Camera-Guide", "Camera Choice for Vlogging and Photography", ["awesome", "awesome-readme", "blog", "blogging", "camera", "camera-image", "canon", "guides", "help", "lens"], "media-creative"),
+    ("MohamedAbdallah-14/awesome-claude-hooks", "Production-ready Claude Code hooks: security guards, quality gates, automation, context injection, and starter packs. Tested, auditable, copy-paste installable.", ["ai-coding", "anthropic", "automation", "awesome-list", "claude", "claude-code", "developer-tools", "devtools", "hooks", "security", "shell"], "agent"),
+    ("parkjui92/awesome-research-stages", "연구 단계별 오픈소스 도구 모음 — 주제설정·선행연구·분석틀·데이터 분석·결론 (social science & policy research)", ["awesome-list", "causal-inference", "korean", "literature-review", "policy-research", "qualitative-research", "research-tools", "social-science"], "edu-learning"),
+    ("tinyhref/firebase-alternatives", "A curated collection of the best alternatives to Firebase", ["alternative", "awesome", "firebase", "tinyhref"], "business-product"),
+    ("CodesbyFebin/awesome-real-time-ai", "Real-time AI resources", ["awesome", "real-time-systems", "streaming"], "ai-llm"),
+    ("Snailclimb/JavaGuide", "Java 面试 & 后端通用面试指南，覆盖计算机基础、数据库、分布式、高并发、系统设计与 AI 应用开发", ["agent", "ai", "context-engineering", "deepseek", "interview", "java", "mcp", "mysql", "redis", "redisson", "skills", "springai", "system-design"], "lang-jvm"),
+    ("thedaviddias/Front-End-Checklist", "🗂 The essential checklist for modern web development, for humans and AI agents", ["ai-agent", "ai-agents", "checklist", "css", "front-end-developer-tool", "front-end-development", "frontend", "guidelines", "html", "javascript", "lists", "reference", "resources", "rules", "web-development"], "frontend"),
+    ("analysis-tools-dev/static-analysis", "⚙️ A curated list of static analysis (SAST) tools and linters for all programming languages, config files, build tools, and more. The focus is on tools which improve code quality.", ["analysis", "awesome-list", "code-quality", "hacktoberfest", "linter", "sast", "static-analysis", "static-analyzers", "static-code-analysis"], "security"),
+    ("kuchin/awesome-cto", "A curated and opinionated list of resources for Chief Technology Officers, with the emphasis on startups", ["architecture", "awesome", "awesome-list", "cto", "decision-making", "engineering-management", "hiring", "interviewing", "leadership", "management", "principles", "roadmap", "software-engineering", "startups"], "business-product"),
+]
+
+
+def test_audit_sample_routes():
+    """R24：Task 9 独立审计（seed 7）的 9 例误判 + 4 例预期迁移，在加权评分 + 定向关键词下全部归位（awesome-relay 由 override 兜底：其真实描述无关键词，web3/security/p2p 三个 topic 平分）。"""
+    rules = classify.load_rules()
+    for fn, desc, topics, want in AUDIT:
+        got = classify.resolve_track({"full_name": fn, "topics": topics, "description": desc}, rules)
+        assert got == want, f"{fn}: → {got}, want {want}"
 
 
 def test_topic_match_is_case_insensitive():
