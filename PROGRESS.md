@@ -8,7 +8,7 @@
 
 | 战役 | spec | 状态 | 下一步 | 完成证据 |
 |---|---|---|---|---|
-| **智能体感知层 ②** | [2026-12-01-智能体感知层](docs/superpowers/specs/2026-12-01-智能体感知层-design.md) | L0+L1 ✅ 在 main；P3 PROGRESS/DECISIONS 本文件；P4 `ai/` 构成、P5 ③ 收编安全子集、P6 L2 铺开 **进行中（本会话）** | L2：93 讲透 README 幂等插入智能体清单 → 跑一会话周期后看智能体实际索取再调 | `python .research/agent-map/verify_l0.py` exit 0（67=67 双向）；linkcheck 0 死链；md5 `L0-AGENTS.md` = 根 AGENTS.md |
+| **智能体感知层 ② + 收编 ③** | [感知层](docs/superpowers/specs/2026-12-01-智能体感知层-design.md) · [收编](docs/superpowers/specs/2026-12-01-物理收编-design.md) | ✅ **本会话全部落地**：L0 根 AGENTS.md（55 条目）· L1 本仓 AGENTS.md · L2 93 讲透 README 智能体清单 · PROGRESS/DECISIONS · `ai/` 查明 · ③ Tier S（67→55，9 空目录 + 4 散文件隔离） | 跑一会话周期后按智能体实际索取调 L2 冷热；③ Tier V 七项待用户裁定（账本） | `verify_l0.py` exit 0（55=55）· `l2_manifest.py --check` 93/0 stale · 收编账本 `consolidation-ledger.md` md5 四对 |
 | workspace 全景 v2 ① | [2026-12-01-workspace全景v2刷新](docs/superpowers/specs/2026-12-01-workspace全景v2刷新-design.md) | P0 ✅（`build_inventory.py` + `inventory-meta.yaml` + `ghosts-2026-12.tsv`）；P1 outline/fields v2、P2 分批深读（results 仍 20 张 v1 卡）、P3 全景重写 **未动** | P1 升 v2 + 重建验证器 → P2 12-13 批 → P3 全景重写（csdiy 已合 main，阻塞解除） | `validate_cards.py` exit 0；inventory 78 行 = 67 磁盘 + 11 墓碑 |
 | csdiy 全站双向桥 | [2026-12-01-csdiy全站双向桥](docs/superpowers/specs/2026-12-01-csdiy全站双向桥-design.md) | ✅ 完成（128/131 课有落点，59 家族反向行，独立评估者四门过） | 改映射只编辑 `bridge-map.json` 重跑 `build_bridge.py` | 见 spec 验证门 |
 | GitHub 生态索引 | [2026-12-01-GitHub生态索引](docs/superpowers/specs/2026-12-01-GitHub生态索引-design.md) | 🟡 骨架 + 种子 + 部分数据落地（`GitHub生态索引/{README,data,scripts,seeds.yaml}`）；抓取受未认证限额（~500 次调用） | 五层产物 L1-L5 → 挂网四处 → 链检 | 三重校验（切片行数 == total_count == 唯一数） |
@@ -32,6 +32,9 @@
 | 五幕矿脉缺幕（`.agent/audit/problems/five_act_gaps.md`） | 2026-08 快照：12 宇宙缺幕 | 快照已过期，需重跑 `mine_problems.py` 才可信 |
 | `讲透人工智能理论/` 等 7 支为占位种子 | README 自述「内容逐支后批」 | AIMA Part II/III（搜索/CSP/规划/决策理论）无正主——候选新宇宙，未立 spec |
 | `.agent/remote13.env` 不存在；`复杂系统迭代work4ai.md` 已删 | AGENTS.md 已改指 `remote/README.md` / `前沿与媒体/55` | ✅ 2026-12-01 清零 |
+| **93 讲透 README 预存死链 59 条**（L2 铺开时 linkcheck 实测，块内新增 0） | 讲透高性能计算 20（子目录不在盘）/ 形式化验证 6 / 神经符号 5 / 数据 5 / Lean4数学 4 / 视频 3 / 符号主义 3 / AI产品经理 3（指向 `.opencode/` 本地文件）… | 未动；按八规则修复器（`.agent/audit/problems/fix_links.py`）独立任务 |
+| `讲透高性能计算/` 为骨架：`.gitignore:118` 用户令排除公开仓，盘上仅 README | 20 死链 | 用户定：回填内容或改「仅骨架」声明 |
+| 根级 10 个无 README `讲透*/`（7 个 deepwiki 转储 ~1,184 md + 2 残片 + 1 空壳） | 未挂网 | 收编账本 Tier V 补充 |
 
 ## 验证速查（智能体自检用，全部只读）
 
