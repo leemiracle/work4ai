@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import datetime as dt
 import math
-import os
 import sys
 import time
 import urllib.parse
@@ -15,7 +14,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gh_common import (CALLS, DATA, SHARDS, RateLimited, interval, iter_repos, load_yaml, log,  # noqa: E402
+from gh_common import (CALLS, DATA, SHARDS, QueryInvalid, RateLimited, interval, iter_repos, load_yaml, log,  # noqa: E402
                        mode, now_iso, read_json, search_repositories, setup_stdout, write_json, write_repos)
 import gh_common  # noqa: E402
 
@@ -70,11 +69,11 @@ def split_by_dates(s: Slice, today: dt.date | None = None) -> list[Slice] | None
     return [replace(s, d1=d1, d2=mid), replace(s, d1=mid + dt.timedelta(days=1), d2=d2)]
 
 
-def next_split(s: Slice) -> list[Slice] | None:
-    """给定 >CAP 的切片：无 star 界 → star 桶；否则 → 日期二分。"""
+def next_split(s: Slice, today: dt.date | None = None) -> list[Slice] | None:
+    """给定 >CAP 的切片：无 star 界 → star 桶；否则 → 日期二分。today 由调用方固化自 ledger（跨午夜重启子片 key 稳定），None = 当天。"""
     if s.lo is None and s.hi is None:
         return split_by_stars(s)
-    return split_by_dates(s)
+    return split_by_dates(s, today)
 
 
 def slim(item: dict) -> dict:
@@ -137,7 +136,9 @@ def write_shard(s_key: str, seed: str, kind: str, total: int, items: list[dict])
                shard_path(s_key))
 
 
-def run_list_seed(seed: str, led: dict) -> None:
+def run_list_seed(seed: str, led: dict, today: dt.date | None = None) -> None:
+    today = today or dt.date.today()
+    # 栈 LIFO：13 个 star 桶按 STAR_BUCKETS 逆序出栈（0★ 桶先、10000+ 桶最后）；日期子片同样后半段先出
     stack = [Slice(seed, None, None, None, None)]
     while stack:
         s = stack.pop()
@@ -145,12 +146,12 @@ def run_list_seed(seed: str, led: dict) -> None:
             continue
         items, total = harvest_slice(s)
         if s.is_root:
-            led["declared"][seed] = total                      # 根探针 = 该种子的 A 声称
+            led["declared"].setdefault(seed, total)             # 根探针 = 该种子的 A 声称；根永不进 completed、每次重启都重测，B 已冻结故 A 只取首次
             log(f"[{seed}] 根探针 total_count={total}")
         if total <= CAP:
             complete = len(items) == total
             if not complete and total and abs(len(items) - total) / total >= 0.01:
-                raise RuntimeError(f"什么错: 切片 {s.key} 行数 {len(items)} ≠ total_count {total} 为什么: 翻页漂移 ≥1% 怎么修: 删除该 shard 后重跑续传")
+                raise RuntimeError(f"什么错: 切片 {s.key} 行数 {len(items)} ≠ total_count {total} 为什么: 翻页漂移 ≥1% 怎么修: 直接重跑 fetch_awesome.py 续传该切片")
             elif len(items) != total:
                 log(f"警告: 切片 {s.key} 行数 {len(items)} ≠ total_count {total} (漂移 <1%, 容忍)")
             write_shard(s.key, seed, "list", total, items)
@@ -158,7 +159,7 @@ def run_list_seed(seed: str, led: dict) -> None:
             log(f"完成 {s.key} rows={len(items)}")
             save_ledger(led)
         else:
-            subs = next_split(s)
+            subs = next_split(s, today)
             if subs is None:                                   # 单日窗口仍 >1000：R10 后只拿到首页（≤100 条），标 oversize 如实记录
                 write_shard(s.key, seed, "list", total, items)
                 led["completed"][s.key] = {"rows": len(items), "total": total, "oversize": True}
@@ -183,6 +184,49 @@ def run_subject_seed(topic: str, top_k: int, led: dict) -> None:
     led["completed"][key] = {"rows": len(items), "total": len(items), "github_total": total, "kind": "subject"}
     log(f"完成 {key} rows={len(items)} (topic 总数 {total})")
     save_ledger(led)
+    time.sleep(interval())                                     # 主题种子之间同样守间隔（实跑 fetch.log:298 曾 403）
+
+
+def parse_slice_key(key: str) -> tuple[str, int | None, int | None, dt.date | None, dt.date | None] | None:
+    """`seed|lo-hi|d1-d2` → (seed, lo, hi, d1, d2)，`*` = 无界；非清单型 key（如主题型 `agent|subject|top150`）返回 None。"""
+    try:
+        seed, stars, dates = key.split("|")
+        lo_s, hi_s = stars.split("-")
+        lo, hi = (None if lo_s == "*" else int(lo_s)), (None if hi_s == "*" else int(hi_s))
+        if dates in ("*", "*-*"):
+            d1 = d2 = None
+        elif dates.startswith("*-"):
+            d1, d2 = None, dt.date.fromisoformat(dates[2:])
+        elif dates.endswith("-*"):
+            d1, d2 = dt.date.fromisoformat(dates[:-2]), None
+        else:
+            d1, d2 = dt.date.fromisoformat(dates[:10]), dt.date.fromisoformat(dates[11:])
+        return seed, lo, hi, d1, d2
+    except ValueError:
+        return None
+
+
+def overlapping_slices(completed: dict) -> list[str]:
+    """门2 辅助：同一种子的清单型切片，star 区间与 created 区间同时相交即重叠。
+    today 漂移导致重切时，旧 shard 仍在 completed → build_outputs 把 B 重复计数；这里把重叠对列为门禁理由。"""
+    leaves: dict[str, list[tuple]] = {}
+    for key, m in completed.items():
+        if m.get("kind") == "subject":
+            continue
+        parsed = parse_slice_key(key)
+        if parsed is None:
+            continue
+        seed, lo, hi, d1, d2 = parsed
+        leaves.setdefault(seed, []).append((key, lo if lo is not None else 0, hi if hi is not None else math.inf,
+                                            d1 or dt.date.min, d2 or dt.date.max))
+    hits = []
+    for items in leaves.values():
+        for i in range(len(items)):
+            for j in range(i + 1, len(items)):
+                a, b = items[i], items[j]
+                if a[1] <= b[2] and b[1] <= a[2] and a[3] <= b[4] and b[3] <= a[4]:
+                    hits.append(f"{a[0]} ∩ {b[0]}")
+    return hits
 
 
 def check_gates(m: dict, file_rows: int) -> tuple[bool, list[str]]:
@@ -203,11 +247,14 @@ def build_outputs(cfg: dict, elapsed_s: int) -> int:
     repos: dict[int, dict] = {}
     B = 0
     overlap: dict[str, int] = {}
-    for key, meta in led["completed"].items():
-        shard = read_json(shard_path(key))
+    for key in led["completed"]:
+        p = shard_path(key)
+        if not p.exists():                                    # 登记 completed 却无分片 → 三要素报错，不让 FileNotFoundError 裸栈
+            raise RuntimeError(f"什么错: 切片 {key} 已登记 completed 但分片缺失 {p.name} 为什么: data/raw/shards 被删/移动而 progress.json 未同步 怎么修: 删除 progress.json 中该键后重跑续传")
+        shard = read_json(p)
         B += len(shard["items"])
+        kind = shard["kind"]                                  # 整片同 kind，提到行循环外
         for i, raw in enumerate(shard["items"]):
-            kind = shard["kind"]
             rec = to_record(raw, shard["seed"], kind, rank=(i + 1 if kind == "subject" else None))
             repos[raw["id"]] = merge(repos[raw["id"]], rec) if raw["id"] in repos else rec
     for r in repos.values():                                   # 种子交叉表：两两共同命中数
@@ -241,6 +288,10 @@ def build_outputs(cfg: dict, elapsed_s: int) -> int:
         "oversize": led.get("oversize", []), "api_calls": CALLS["n"], "elapsed_s": elapsed_s,
     }
     manifest["gates_ok"], manifest["gate_reasons"] = check_gates(manifest, file_rows)
+    overlapped = overlapping_slices(led["completed"])          # 跨午夜重切会让旧 shard 与新叶子范围重叠 → B 重复计数，按门2 拦
+    if overlapped:
+        manifest["gate_reasons"].append(f"门2: 切片范围重叠 {len(overlapped)} 对: {overlapped[:3]}")
+        manifest["gates_ok"] = False
     write_json(manifest, DATA / "fetch_manifest.json")
     log(f"manifest: A={A} B={B} C={C} drift={manifest['drift_ratio']:.3%} incomplete={len(manifest['incomplete'])} "
         f"oversize={len(manifest['oversize'])} calls={CALLS['n']} elapsed={elapsed_s}s gates_ok={manifest['gates_ok']}")
@@ -257,15 +308,23 @@ def main() -> int:
     SHARDS.mkdir(parents=True, exist_ok=True)
     log(f"模式: {mode()} 间隔 {interval()}s 已完成切片: {len(load_ledger()['completed'])}")
     led = load_ledger()
+    today = dt.date.today()
+    led.setdefault("today", today.isoformat())                  # R18-1：today 固化进 ledger——日期二分中点随 today 变，跨午夜重启会重切出不同 key
+    today = dt.date.fromisoformat(led["today"])
+    save_ledger(led)
     try:
         for seed in cfg["list_seeds"]:
-            run_list_seed(seed, led)
+            run_list_seed(seed, led, today)
         for t in cfg["subject_seeds"]:
             run_subject_seed(t, int(cfg["subject_top_k"]), led)
     except RateLimited as e:
         save_ledger(led)
         log(str(e))
         return 2
+    except (QueryInvalid, RuntimeError) as e:                    # 422/漂移≥1%/分片缺失等三要素错误 → 保账本、打消息、exit 1（不裸栈）
+        save_ledger(led)
+        log(str(e))
+        return 1
     save_ledger(led)
     return build_outputs(cfg, int(time.time() - t0))
 
