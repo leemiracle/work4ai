@@ -23,6 +23,11 @@ updated: 2026-08-13
 ---
 # 🐝 讲透群体智能：从蚁群到 LLM Swarm 的涌现
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 6 篇 md（目录共 6 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **User Story**：作为一个被 emergent behavior 迷住的人，我想理解从蚂蚁到 LLM swarm 的统一原理，以便设计自组织系统。
 
 ## 🎭 戏剧张力

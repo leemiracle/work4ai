@@ -1,5 +1,10 @@
 # 讲透分析进阶 · 从 Fourier 到泛函（基于 Stein-Shakarchi 4 卷）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-分析进阶是什么.md](00-分析进阶是什么.md)。
+> 🌤 正文 4 篇 md（目录共 4 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 用「直觉 → 数学 → 实验」讲透 Elias Stein & Rami Shakarchi 的 Princeton Lectures in Analysis 4 卷——公认的现代分析最优讲义。
 
 ---

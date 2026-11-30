@@ -1,5 +1,10 @@
 # 讲透 RelationalStore · OpenHarmony 关系型数据库部件全量知识库
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 56 篇 md（目录共 57 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **openharmony/distributeddatamgr_relational_store** @ commit `cce98de98` · 建成 2026-09-20
 > 三步流水线：DeepWiki 全量镜像 → understand 中文知识图谱 → onboard + explain 精讲
 

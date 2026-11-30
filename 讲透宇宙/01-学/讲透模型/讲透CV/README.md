@@ -25,6 +25,11 @@ updated: 2026-08-13
 
 # 👁️ 讲透 CV：视觉的三次范式更迭
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 7 篇 md（目录共 7 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **User Story**：作为一个想看懂机器怎么「看」的人，我想从 CNN 一路走到 SAM/Diffusion/VLM，以便做视觉应用。
 
 ## 🎭 戏剧张力

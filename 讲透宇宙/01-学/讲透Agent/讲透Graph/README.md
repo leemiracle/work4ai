@@ -1,5 +1,10 @@
 # 讲透 Graph：从个体智能到系统智能（Graph Engineering）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-从Loop到Graph-五环谱系收口.md](00-从Loop到Graph-五环谱系收口.md)。
+> 🌤 正文 16 篇 md（目录共 34 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 6 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 知识卡宇宙：`讲透X` 系列 | 三层宪法：**直觉 → 公式 → 代码（bash 跑通）** | 五幕：直觉→数学→代码→不足→应用
 > 定位：`讲透Prompt` `讲透Context` `讲透Harness` `讲透Loop` 四个姊妹篇的**收口环**——前四环优化"一次调用/一个 agent"，本单元讲"怎么用图把多个智能组件组织成一个系统"。
 > 谱系依据：arXiv 2608.21156（2026-08-21，35 位作者大联盟）官方分层：**Prompt 引出能力 → Context 管理信息 → Harness 组织工具 → Loop 持续反思 → Graph 组织系统**。

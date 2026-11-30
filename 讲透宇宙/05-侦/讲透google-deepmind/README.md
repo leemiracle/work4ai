@@ -1,5 +1,10 @@
 # 讲透google-deepmind · DeepWiki 批量抓取（2026-10-26）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 4034 篇 md（目录共 4356 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 范围：/usr-data/data1/agent 下 google-deepmind 组 · 收录 110 仓 · 真一百分 110 · 有缺口 0
 
 | 仓 | 状态 | 页数 | 结构外 | 明细 |

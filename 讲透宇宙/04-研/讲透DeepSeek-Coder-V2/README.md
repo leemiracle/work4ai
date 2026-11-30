@@ -1,5 +1,10 @@
 # 讲透 DeepSeek-Coder-V2
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 28 篇 md（目录共 30 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 首个 MoE 化代码模型：236B 总参/21B 激活，338 语言 6T tokens 续训（V2 中间 checkpoint），把开源代码与数学模型首次推到 GPT-4-Turbo 同档。commit `a2b4e0a`（2025-11-11）· 生成 2026-09-05
 
 ## 产物清单

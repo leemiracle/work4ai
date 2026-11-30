@@ -1,5 +1,10 @@
 # 讲透 Local Deep Research · 本地深度研究引擎全量知识库
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 60 篇 md（目录共 60 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **LearningCircuit/local-deep-research** @ commit `2915dc05`（2026-09-03）· 收官补齐 2026-09-21
 > 三步流水线：DeepWiki 全量镜像（09-05 已抓）→ understand 中文知识图谱（本轮）→ onboard + explain 精讲（本轮）
 

@@ -1,5 +1,10 @@
 # 讲透 A2A
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 47 篇 md（目录共 48 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > a2aproject/A2A —— Agent2Agent 协议（AAIF/Linux Foundation 托管）：agent 间互操作开放标准（AgentCard 发现 / JSON-RPC 消息 / 任务生命周期 / 流式与推送）。
 > 本地仓：/usr-data/data2/repos/aaif-projects/repos/A2A（HEAD 98279d62，2026-10-21 聚合）
 

@@ -1,5 +1,10 @@
 # 讲透 RLBaselines3Zoo
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 43 篇 md（目录共 44 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DLR-RM/rl-baselines3-zoo —— SB3 官方训练基建：超参 YAML 体系 + Optuna 调参 + CLI（train/enjoy）+ 基准复现。
 > 本地仓：/usr-data/data1/workspace/rl/rl-baselines3-zoo（commit 3ef9b46，2026-10-01）
 

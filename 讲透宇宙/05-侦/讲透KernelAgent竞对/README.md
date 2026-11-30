@@ -1,5 +1,10 @@
 # 讲透 KernelAgent 竞对四仓 · 深度知识库
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 73 篇 md（目录共 77 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 基于 DeepWiki 关联快照 + understand-anything 中文知识图谱 + 新人指南 + 核心文件深解 + 数据集审计的四仓知识库。
 > 生成于 2026-09-03，对应各仓 git 快照（见各 knowledge-graph/GRAPH-SUMMARY.md 的 commit 钉版）。
 

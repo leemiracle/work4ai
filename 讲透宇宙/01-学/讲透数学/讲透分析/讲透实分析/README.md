@@ -1,5 +1,10 @@
 # 讲透实分析 · 从 ε-δ 到 Lebesgue（配 Lean 形式化）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-实分析是什么.md](00-实分析是什么.md)。
+> 🌤 正文 9 篇 md（目录共 15 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 5 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 用「直觉 → ε-δ 数学 → Python 数值实验 → Lean 机械证明 → 不足 → 应用」的方式，把实分析从零讲透。
 >
 > 主教材：**Tao《Analysis I》** + **Tao 的 Lean companion**（2025-05 发布，把整本教材 Lean 化）。

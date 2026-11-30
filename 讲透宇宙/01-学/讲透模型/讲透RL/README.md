@@ -1,5 +1,10 @@
 # 讲透 RL（强化学习）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-为什么RL与MDP.md](00-为什么RL与MDP.md) / [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 13 篇 md（目录共 15 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 2 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 强化学习是 AI 的"**决策维度**"——监督学习学"是什么"，RL 学"**怎么做才能拿最多奖励**"。从 AlphaGo 到 ChatGPT 的 RLHF，RL 是让 AI 从"懂"到"会做"的关键。
 >
 > 2024-2026 RL 重新成为显学：DeepSeek-R1 用 GRPO 训出 reasoning、所有 LLM 后训练都用 RLHF/DPO、AlphaProof 拿 IMO 银牌、AlphaEvolve 上线 Google Borg。**本系列从 MDP 地基讲到 2026 最新前沿**，把 RL 在 LLM 时代的方法论钻透。

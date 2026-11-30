@@ -66,12 +66,35 @@ def upsert(text: str, block: str) -> str:
         while i < len(lines) and not lines[i].startswith("---"):
             i += 1
         i += 1
+    after_fm = i                      # frontmatter 之后的位置（无 H1 时的插入点）
     while i < len(lines) and not lines[i].startswith("# "):
         i += 1
     if i >= len(lines):
-        raise ValueError("no H1")
+        lines[after_fm:after_fm] = [block, ""]
+        return "\n".join(lines)
     lines[i + 1:i + 1] = ["", block]
     return "\n".join(lines)
+
+
+EXCLUDE_PARTS = {".git", ".claude", "code领域", "code-projects", ".research", "node_modules", "top-cs-projects"}
+STUB_MD = 2   # md ≤ 2 且无 00 章 = 骨架占位，不插块（父家族 README 已列；插了只是样板）
+
+
+def discover():
+    """结构无关：任何父目录名以「讲透」开头的 README.md（兼容根级 讲透X/ 与 讲透宇宙/0X/讲透X/ 两种布局）。"""
+    out = []
+    for p in ROOT.rglob("README.md"):
+        parts = p.relative_to(ROOT).parts   # 相对路径：worktree 本身位于 .claude/worktrees/ 下，绝对路径会误触排除
+        if len(parts) < 2 or not parts[-2].startswith("讲透"):
+            continue
+        if any(x in EXCLUDE_PARTS for x in parts[:-1]):
+            continue
+        out.append(p)
+    return sorted(out)
+
+
+def is_stub(m) -> bool:
+    return m["md"] <= STUB_MD and not m["ch00"]
 
 
 def main():
@@ -82,10 +105,11 @@ def main():
     g.add_argument("--check", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
-    readmes = sorted(ROOT.glob("讲透*/README.md"))
+    readmes = discover()
     if a.limit:
         readmes = readmes[: a.limit]
     stale, written, errors = [], 0, []
+    stubs = 0
     for rm in readmes:
         try:
             m = measure(rm.parent)
@@ -96,25 +120,44 @@ def main():
             continue
         if a.dry_run:
             print(f"=== {rm.parent.name}: md={m['md']} total={m['total']} ch00={len(m['ch00'])} subs={len(m['subs'])} exp_py={m['exp_py']}")
-            print(upsert(text, block).split("\n")[0])
-            print(block, "\n")
+            try:
+                print(upsert(text, block).split("\n")[0])
+                print(block, "\n")
+            except Exception as e:  # noqa: BLE001
+                errors.append((rm, str(e)))
+            continue
+        if is_stub(m):
+            stubs += 1
+            if a.dry_run:
+                print(f"=== {rm.parent.name}: STUB (md={m['md']}) skip\n")
+                continue
+            if PAT.search(text):          # 骨架不应带块（曾是非骨架后缩水）→ 摘除
+                if a.check:
+                    stale.append(rm.parent.name + " (stub has block)")
+                    continue
+                rm.write_text(PAT.sub("", text).replace("\n\n\n", "\n\n"), encoding="utf-8")
+                written += 1
             continue
         if a.check:
             cur = PAT.search(text)
             if not cur or cur.group(0) != block:
                 stale.append(rm.parent.name)
             continue
-        new = upsert(text, block)
+        try:
+            new = upsert(text, block)
+        except Exception as e:  # noqa: BLE001
+            errors.append((rm, str(e)))
+            continue
         if new != text:
             rm.write_text(new, encoding="utf-8")
             written += 1
     if errors:
         print("ERRORS:", errors)
     if a.check:
-        print(f"checked={len(readmes)} stale={len(stale)}", stale[:10])
+        print(f"checked={len(readmes)} stubs={stubs} stale={len(stale)}", stale[:10])
         return 1 if stale or errors else 0
     if a.apply:
-        print(f"apply: readmes={len(readmes)} written={written} errors={len(errors)}")
+        print(f"apply: readmes={len(readmes)} stubs={stubs} written={written} errors={len(errors)}")
     return 1 if errors else 0
 
 

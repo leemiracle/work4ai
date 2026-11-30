@@ -1,5 +1,10 @@
 # 讲透browser-use · 知识库状态表（2026-10-30 deepwiki 全量轮 · 2026-11-01 understand 七仓全链收官）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 1262 篇 md（目录共 1322 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > star>1k 七仓（browser-use/video-use/jev-ultrafast/browser-harness/web-ui/workflow-use/macOS-use）understand 全链完成：图谱 7 份 2111n/4230e（validator 0 issues + fingerprints 基线）+ ONBOARDING 7×~6000字 + explain 84 篇 392,191 字；台账见仓群 deepwiki-batch/understand-7.md。其余仓 understand 未排期。
 
 来源：GitHub org browser-use 全部 60 公开仓克隆于 /usr-data/data2/repos/browser-use/（8 并发三源轮转）；DeepWiki MCP 通道 10 并发抓取（dw_fetch_mcp.py + dw_reconcile_dir.py 终判）。

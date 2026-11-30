@@ -1,5 +1,10 @@
 # 讲透Artin抽代 · 群/环/域/Galois（基于 Artin Algebra 2e）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-Artin抽代是什么.md](00-Artin抽代是什么.md)。
+> 🌤 正文 3 篇 md（目录共 3 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 用「直觉 → 数学 → Python → Lean」讲透 Michael Artin《Algebra》2e（MIT 18.701/702 教材，代数方向全球标准）。
 >
 > Artin 是 Emmy Noether 徒孙——抽象代数最现代、最几何的入门。

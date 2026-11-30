@@ -1,5 +1,10 @@
 # 讲透ai-trending · DeepWiki 状态表（2026-10-30 批量轮）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 1588 篇 md（目录共 1617 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 4（各读其 README）：CopilotKit、andrej-karpathy-skills、mattpocock-skills、taste-skill。
+<!-- L2-MANIFEST:END -->
+
 来源：全量清单分层（stars>1k 走 deepwiki；dw_fetch_mcp.py 抓取 + dw_reconcile_dir.py 终判）
 
 | 仓 | stars | 层 | 终判 | understand |

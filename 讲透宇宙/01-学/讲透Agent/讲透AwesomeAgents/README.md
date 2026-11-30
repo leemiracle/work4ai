@@ -1,5 +1,10 @@
 # 讲透AwesomeAgents — awesome-agents 138 git 仓 DeepWiki 批量轮
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 5424 篇 md（目录共 5551 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 135（各读其 README）：ADAS、AI-Scientist、Agent-LLM、AgentDock、AgentGPT、AgentK 等 135 个。
+<!-- L2-MANIFEST:END -->
+
 > 源：/usr-data/data1/agent/repo/agent/awesome-agents/repos（138 git 仓）· 批量日 2026-10-26
 > 通道：mcp.deepwiki.com MCP（dw_fetch_mcp.py）· 4 并发 ~3min 跑完 + 改名解析复抓轮
 

@@ -1,5 +1,10 @@
 # 讲透 Llamafile
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 64 篇 md（目录共 64 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 llamafile（Mozilla）——单文件 LLM 分发系统：Cosmopolitan Libc + APE 把模型权重、推理引擎、Web UI 打包成一个跨平台可执行文件。知识库基于源码 v0.10.x 与知识图谱（1994 节点/3051 边/14 层/15 步导览）构建。
 
 ## 资产目录

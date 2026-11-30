@@ -1,5 +1,10 @@
 # 讲透 Claude Code（REA 逆向全链）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-逆向方法论.md](00-逆向方法论.md)。
+> 🌤 正文 17 篇 md（目录共 19 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 目标：用自研 REA 工具链**完美逆向** `/home/lwz/.nvm/versions/node/v22.23.2/bin/claude`
 > （Claude Code **v2.1.261**，215MB Bun 单文件可执行），产出全方位文档 +
 > RL/Agent 专题（含可运行的手搓简化版）。

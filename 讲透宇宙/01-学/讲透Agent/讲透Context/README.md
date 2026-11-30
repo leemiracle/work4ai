@@ -1,5 +1,10 @@
 # 讲透 Context：有限窗口里的信息设计学（Context Engineering）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-开场白.md](00-开场白.md)。
+> 🌤 正文 16 篇 md（目录共 46 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 9 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 知识卡宇宙：`讲透X` 系列 | 三层宪法：**直觉 → 公式 → 代码（bash 跑通）** | 五幕：直觉→数学→代码→不足→应用
 > 定位：`../../../../讲透宇宙/01-学/讲透Prompt//` 的姊妹篇与升维——Prompt 研究**单次调用里一句话怎么写**，Context 研究**整个窗口里放什么、怎么放、何时换**。
 > 🌱 2026-08-26 谱系升级：vanja.io 判断"决定什么进窗口的越来越是**图**"（The Next Layer After Context）——本单元的上一楼层见 `讲透Graph/`（五环谱系：Prompt→Context→Harness→Loop→Graph）。

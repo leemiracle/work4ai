@@ -1,5 +1,10 @@
 # 讲透 Transformer
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-Transformer全景.md](00-Transformer全景.md) / [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 19 篇 md（目录共 23 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 2 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 从 Self-Attention 基础到 2026 前沿 (DeepSeek MLA / Llama 4 iRoPE / mHC), 配合 Stanford CS25 讲座体系。
 > 实验驱动: 全部结论用 Python 实跑验证。
 

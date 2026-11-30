@@ -1,5 +1,10 @@
 # 讲透 StableBaselines3
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 57 篇 md（目录共 58 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DLR-RM/stable-baselines3 —— PyTorch 单文件可读 RL 算法库：PPO/A2C/DQN/SAC/TD3/DDPG + HER + Policy/Buffer/VecEnv 三层体系。
 > 本地仓：/usr-data/data1/workspace/rl/stable-baselines3（commit b2878f4，v2.9.2a0，2026-10-13）
 

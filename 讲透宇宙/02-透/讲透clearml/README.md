@@ -1,5 +1,10 @@
 # 讲透 clearml（MLOps 实验追踪 SDK）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 15 篇 md（目录共 15 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：explain。
+<!-- L2-MANIFEST:END -->
+
 > 2026-10-22 全链收官。DeepWiki 未索引 → understand 图谱是唯一知识源。本地仓 /usr-data/data2/repos/pytorch-landscape/repos/clearml @df0d7477（v2.1.3 系）。
 
 | 产物 | 状态 | 规模 |

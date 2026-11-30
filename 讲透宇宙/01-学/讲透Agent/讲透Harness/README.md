@@ -1,5 +1,10 @@
 # 讲透 Harness：让聪明模型变可靠的运行环境学（Harness Engineering）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-开场白.md](00-开场白.md)。
+> 🌤 正文 17 篇 md（目录共 40 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 9 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 知识卡宇宙：`讲透X` 系列 | 三层宪法：**直觉 → 公式 → 代码（bash 跑通）** | 五幕：直觉→数学→代码→不足→应用
 > 定位：工程四部曲（`讲透Prompt`→`讲透Context`→`讲透Loop`→本单元）的**运行环境层收官**——Prompt 研究**单次调用里一句话怎么说**，Context 研究**一个窗口里放什么**，Loop 研究**循环怎么设计**，Harness 研究**这一切怎么组装成可靠长期运行的系统**。walkinglabs 四层栈 prompt→context→loop→graph，harness 是装下全部四层的那辆车。
 > 本章证据标准：**每个知识点配一个真实可跑的实验**（`experiments/` 下 py + 结果 json/png），绝不停留在"教程说"。

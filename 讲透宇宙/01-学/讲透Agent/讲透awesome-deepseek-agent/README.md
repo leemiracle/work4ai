@@ -1,5 +1,10 @@
 # 讲透 Awesome DeepSeek Agent
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 38 篇 md（目录共 40 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek Agent 生态资源清单仓的中文知识库：收录把 DeepSeek 模型接入各类 Agent 框架/终端/IDE 的项目与用法，是选型 coding agent 与聊天平台的横向对比地图。
 
 ## 内容（deepwiki/ 32 页）

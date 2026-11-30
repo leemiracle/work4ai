@@ -1,5 +1,10 @@
 # 讲透 Vide
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 78 篇 md（目录共 80 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 [pascal-lab/vide](https://github.com/pascal-lab/vide)——南京大学 PASCAL Research Group 开源的 **Verilog/SystemVerilog Coding IDE**（MIT）。目标是让硬件设计拥有软件级流畅度：精确补全/注释诊断/自动重构/语义高亮等十余项传统硬件 IDE 缺失的分析能力。架构 = rust-analyzer 范式在 HDL 上的复刻：Rust workspace 多 crate（`base-db`/`vfs`/`project-model`/`syntax`/`slang-sys`/`preproc`/`hir-def`/`hir-semantics`/`hir-ty`/`ide`/`vide-lsp-runtime`/`vide-lsp-wasm`），Salsa 增量查询数据库（RootDb）+ VFS + HIR 三层 IR；前端解析/诊断复用 [MikePopoloski/slang](https://github.com/MikePopoloski/slang)（SystemVerilog 编译器，非着色语言同名物），格式化可选调 Verible。交付面：LSP server + VS Code/Zed 扩展 + WASM 浏览器 Playground + 官网文档站。本地仓 `/usr-data/data1/repos/vide`（commit `e44d7f0f`，2026-10-12 快照，master）。
 
 ## 产物

@@ -1,5 +1,10 @@
 # 讲透 DRL-robot-navigation-IR-SIM
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 30 篇 md（目录共 77 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：code-annotated。
+<!-- L2-MANIFEST:END -->
+
 > [reiniscimurs/DRL-robot-navigation-IR-SIM](https://github.com/reiniscimurs/DRL-robot-navigation-IR-SIM)：基于红外（IR）仿真的机器人导航深度强化学习——PyTorch 实现 TD3/DDPG/CNNTD3/RCPG/SAC/PPO 单智能体 + attention-marlTD3 多智能体，含 Max Upper Bound Loss（Q 高估正则）与预训练/离线学习。
 >
 > 本地仓：`/usr-data/data1/workspace/rl/DRL-robot-navigation-IR-SIM` @ 31e1a4d（45 py 文件，工作区干净）。

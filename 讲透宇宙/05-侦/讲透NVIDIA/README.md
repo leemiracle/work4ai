@@ -1,5 +1,10 @@
 # 讲透NVIDIA · NVIDIA org 全量知识库（2026-10-26 首轮 / 2026-11-04 补抓轮收官）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 16065 篇 md（目录共 16721 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 152（各读其 README）：3DObjectReconstruction、5t5g、ACE、AI-Factory-Operations-Agent、AMGX、Audio2Face-3D-SDK 等 152 个。
+<!-- L2-MANIFEST:END -->
+
 范围：NVIDIA org 645 仓（本地克隆 /usr-data/data2/repos/agent-repos/NVIDIA/）· **收录 282 仓 TRUE_100 · 未收录 363**（放弃清单见 deepwiki-batch/放弃清单-nv.txt，DeepWiki 后台收录决定权钉版）· 有缺口 0
 
 **2026-11-04 补抓轮**：对 365 个无产物仓 MCP 全量重探（10 并发 ~10min）——新增 2 仓（physicsnemo 3306★ 79 页 TRUE_100 终判回写、halos-outside-in-safety 36 页），363 仓确证 NOT_INDEXED（与 10-26 轮收录集合零变化，再证收录决定权在后台）。understand 队列：A 层(≥10k★) 12 仓中 11 仓待图谱（见 L1）；横切深讲系列见 `深讲/`。

@@ -17,6 +17,11 @@ refs: ["Anderson, More Is Different, Science 1972", "Mitchell, Complexity, 2009"
 
 # 🌀 讲透复杂系统：从涌现到混沌边缘
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 6 篇 md（目录共 6 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **User Story**：作为一个被「整体≠部分之和」困扰的人，我想从物理/数学/网络一路看到 AI 里的复杂系统，以便治理整体而非拆解零件。
 
 ## 🎭 戏剧张力

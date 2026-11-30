@@ -1,5 +1,10 @@
 # 讲透 eBPF
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 48 篇 md（目录共 48 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：docs。
+<!-- L2-MANIFEST:END -->
+
 > 基于 github.com/qmonnet/awesome-ebpf 清单（@dc0c2065，2026-09-14）**288 条资源全量消化**产出的 eBPF 知识库 · 语料快照 2026-11-06/07 · 归档 2026-11-07
 > 真源（活体，含 2.7G 克隆仓与每日跟踪）：`/usr-data/data2/kylin/network/awesome-ebpf/`——本目录是知识产物快照，引用数字以真源为准
 

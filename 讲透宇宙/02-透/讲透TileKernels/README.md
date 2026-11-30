@@ -1,5 +1,10 @@
 # 讲透 TileKernels
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 64 篇 md（目录共 66 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：explain。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 基于 TileLang DSL 的 LLM GPU 内核库：MoE 门控/topk-sum 等算子逼近硬件算力与带宽极限，部分已用于内部训练推理 · commit `36d9e45`（2026-04-23）· 产物生成 2026-09-04/05
 
 ## 产物清单

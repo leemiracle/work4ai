@@ -1,5 +1,10 @@
 # 讲透国产 GPU 栈逆向（第八轮·通信库主线 2026-11-11）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 5 篇 md（目录共 5 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 工作区：/usr-data/data1/reverse/cuda-stack（PROGRESS.md 台账 + samples/ 四厂商全量样本 + reports/ + tools/）。
 > 任务书：TASK-vendor.md（2026-11-11 用户令）。前置：CUDA-Stack-RE 第一~七轮（fatbin/libcuda/NCCL SASS/devcode 等，见 ../讲透CUDA-Stack-RE/）。
 

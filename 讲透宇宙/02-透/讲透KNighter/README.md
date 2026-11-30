@@ -1,5 +1,10 @@
 # 讲透 KNighter
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 4 篇 md（目录共 49 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > KNighter: Transforming Static Analysis with LLM-Synthesized Checkers（arXiv:2503.09002v3，SOSP'25，UIUC ise-uiuc）
 > 上游仓库 clone：/usr-data/data2/aios/KNighter（基准 f4e834b3，原仓零改动）· 生成于 2026-10-15/16
 

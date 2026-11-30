@@ -1,5 +1,10 @@
 # 讲透 Prompt：一门实验科学（Prompt Engineering）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-开场白.md](00-开场白.md)。
+> 🌤 正文 17 篇 md（目录共 112 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 17 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 知识卡宇宙：`讲透X` 系列 | 三层宪法：**直觉 → 公式 → 代码（bash 跑通）** | 五幕：直觉→数学→代码→不足→应用
 > 源站：[Prompt Engineering Guide 中文版](https://www.promptingguide.ai/zh)（44 页源文存档 `_source/`）+ [Google Cloud: What is prompt engineering](https://cloud.google.com/discover/what-is-prompt-engineering)
 > 本章证据标准：**每个知识点配一个真实可跑的实验**（`experiments/` 下 py + 结果 json/png），绝不停留在"指南说"。

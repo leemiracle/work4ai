@@ -1,5 +1,10 @@
 # 讲透 torchio（PyTorch 医学影像 IO/预处理库）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 15 篇 md（目录共 15 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：explain。
+<!-- L2-MANIFEST:END -->
+
 > 2026-10-21 全链收官。DeepWiki 未索引 → understand 图谱是唯一知识源。本地仓 /usr-data/data2/repos/pytorch-landscape/repos/torchio @9b1be950（v2.0.0a2）。
 
 | 产物 | 状态 | 规模 |

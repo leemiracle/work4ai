@@ -1,5 +1,10 @@
 # 讲透 DeepChat
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 72 篇 md（目录共 72 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 [ThinkInAIXYZ/DeepChat](https://github.com/thinkinaixyz/deepchat)——跨平台 AI 聊天客户端（Electron + Vue3 + Pinia），多 provider 接入、MCP、知识库 RAG、多窗口。本地仓 `/usr-data/data1/browser/deepchat`（v1.1.3-beta.6，dev 分支）。
 
 ## 产物

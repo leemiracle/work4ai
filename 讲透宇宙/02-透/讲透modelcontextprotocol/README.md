@@ -1,5 +1,10 @@
 # 讲透 modelcontextprotocol
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 62 篇 md（目录共 63 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > modelcontextprotocol/modelcontextprotocol —— MCP（Model Context Protocol）协议规范+SDK 仓（Anthropic 发起，AAIF 托管）：JSON-RPC 消息/传输层/连接生命周期/能力协商的权威源。
 > 本地仓：/usr-data/data2/repos/aaif-projects/repos/modelcontextprotocol（HEAD 80041ab0，2026-10-21 聚合）
 

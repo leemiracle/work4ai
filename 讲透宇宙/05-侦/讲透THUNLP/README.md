@@ -1,5 +1,10 @@
 # 讲透THUNLP · paper 仓知识基座（2026-11-02）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 387 篇 md（目录共 427 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 来源：THUNLP org paper 关键词规则命中 115 仓，按用户令裁至 top40（star 降序，截断线第 40 名 56★）。
 通道：dw_fetch_mcp.py（MCP）@10 并发 + dw_reconcile_dir.py 终判；未收录仓走 repo-docs 兜底
 （repo_docs_harvest.sh；小写 thunlp / 大写 THUNLP 双探测均未收录）。

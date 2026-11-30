@@ -1,5 +1,10 @@
 # 讲透 DeepSeek Harness（dsh）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 162 篇 md（目录共 531 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：explain。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 开源 Agent Harness 全量知识库——DeepWiki 39 页全量 + 中文知识图谱（3368 节点/5160 边/12 层架构/16 步导览）+ 新人上手指南 + 14 篇重要文件精讲。
 > 生成于 2026-09-04，仓库 commit `76fda729`（v0.1.2-rc.1，master）。
 >

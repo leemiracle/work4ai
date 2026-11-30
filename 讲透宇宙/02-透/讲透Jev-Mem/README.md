@@ -1,5 +1,10 @@
 # 讲透 Jev-Mem
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 70 篇 md（目录共 71 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > [libingzheren/Jev-Mem](https://github.com/libingzheren/Jev-Mem) · System-One-Controlled
 > Agentic Memory（arXiv [2609.23986](https://arxiv.org/abs/2609.23986)，2026-09-21 开源）
 > 本地仓：/usr-data/data1/agent/Jev-Mem（main @7ab0c73c）

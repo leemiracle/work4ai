@@ -1,5 +1,10 @@
 # 讲透NLP (Speech and Language Processing, 透) · 完整版
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-开场.md](00-开场.md) / [00-算法经验库总枢纽.md](00-算法经验库总枢纽.md)。
+> 🌤 正文 51 篇 md（目录共 89 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 34 个 py / 五幕「直觉」节。 子家族 1（各读其 README）：math。
+<!-- L2-MANIFEST:END -->
+
 > 用「直觉 → 数学 → 代码跑通 → 不足 → 应用」的方式，基于 **Jurafsky & Martin《Speech and Language Processing》3rd edition**（2026-01-06 release, https://web.stanford.edu/~jurafsky/slp3/），把 NLP/语音从第一性原理讲透。
 >
 > 不写广度综述（教材本身已经是 NLP 领域 25 年来最好的综述），只往**底层和本质**钻。每一篇配一个能跑出反直觉结论的 Python 实验。

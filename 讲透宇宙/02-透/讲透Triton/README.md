@@ -1,5 +1,10 @@
 # 讲透 Triton · GPU Kernel 语言与编译器全量知识库
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 62 篇 md（目录共 62 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **triton-lang/triton（NVIDIA 维护）** @ commit `e08ec196`（2026-09-02）· 收官补齐 2026-09-20
 > 三步流水线：DeepWiki 全量镜像（09-05 已抓）→ understand 中文知识图谱（本轮）→ onboard + explain 精讲（本轮）
 

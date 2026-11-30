@@ -1,5 +1,10 @@
 # 讲透 DeepSeek-OCR-2
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 38 篇 md（目录共 40 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > Visual Causal Flow：把 encoder 里的 CLIP 换成 0.5B LLM（Qwen2-0.5B），用"视觉 token 双向注意力 + 可学习 query 因果注意力"混合掩码让 encoder 按语义因果顺序重排视觉 token，OmniDocBench v1.5 以最少 token 上限（1120）拿 91.09。commit `2f3699e`（2026-02-03）· 生成 2026-09-05
 
 ## 产物清单

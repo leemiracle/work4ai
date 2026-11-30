@@ -1,5 +1,10 @@
 # 讲透RDMA · RDMA/网络栈 42 仓知识库（2026-11-11 建组）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 1079 篇 md（目录共 1124 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 6（各读其 README）：RDMA-Tutorial、gpu_direct_rdma_access、infinity、qperf、rdma-example、softiwarp。
+<!-- L2-MANIFEST:END -->
+
 范围：/usr-data/data2/kylin/network/rdma/ 下 42 仓（24 真目录 + 19 symlink→agent-repos/NVIDIA 真身 + nccl 同）。
 两线流水线：**deepwiki 全量**（本组 `<仓>/deepwiki/`）+ **understand 全链图谱**（图谱在仓内 `.understand-anything/knowledge-graph.json`，onboarding/explain 在本组 `<仓>/`）。
 台账：/usr-data/data2/kylin/network/rdma/PROGRESS.md；deepwiki 批次：该仓 `deepwiki-batch/`。

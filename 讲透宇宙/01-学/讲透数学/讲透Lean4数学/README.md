@@ -1,5 +1,10 @@
 # 讲透Lean4数学 · 把你的 Lean 经验升级为数学武器
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-为什么用Lean做数学.md](00-为什么用Lean做数学.md)。
+> 🌤 正文 5 篇 md（目录共 6 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 1 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 用「直觉 → 数学 → Lean 代码跑通 → 不足 → 应用」的方式，把 Lean 4 从**软件验证工具**升级为**数学研究武器**。
 >
 > 这不是又一本 Lean 入门教程——你已经在 `ai-os-dd`（28 模块/155 定理）+ `law`（民法典/刑法 4 定理 0 sorry）+ `neo-os`（Raft ElectionSafety）里写过几千行 Lean。本系列只补**数学 Lean** 特有的东西：Mathlib 生态、数学 tactic、定理证明范式、给 mathlib 提 PR、跟 AI/AlphaProof 协作。

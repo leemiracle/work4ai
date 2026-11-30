@@ -1,5 +1,10 @@
 # 讲透 agentgateway
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 123 篇 md（目录共 124 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > agentgateway/agentgateway —— agent 流量网关（Envoy 系，Rust）：A2A/MCP/LiveKit 等 agent 协议的反向代理+策略+可观测，K8s Controller 带态。
 > 本地仓：/usr-data/data2/repos/aaif-projects/repos/agentgateway（HEAD f51a7fbc，2026-10-21 聚合）
 

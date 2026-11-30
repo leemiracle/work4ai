@@ -1,5 +1,10 @@
 # 讲透 agents.md
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 36 篇 md（目录共 37 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > agentsmd/agents.md —— agents.md 标准官网仓（Next.js）：为网站定义给 AI agent 的说明文件标准（类比 robots.txt 之于爬虫）。
 > 本地仓：/usr-data/data2/repos/aaif-projects/repos/agents.md（HEAD d001185d，2026-10-21 聚合）
 

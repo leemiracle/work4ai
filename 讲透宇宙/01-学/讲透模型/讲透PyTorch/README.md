@@ -1,5 +1,10 @@
 # 讲透 PyTorch
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-Tensor基础.md](00-Tensor基础.md) / [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 16 篇 md（目录共 49 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 22 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 从「跑过教程、但没独立搭过模型」到「独立搭模型 + 懂底层机制 + 跟上 2.x 现代特性」。这份教程不教你抄代码，而是讲透 **Tensor → Autograd → Module → 训练工程 → 编译/部署 → 2.x 现代特性** 的完整链路，每个结论都用 bash 跑通的实验验证。
 >
 > 环境是 torch **2.10.0**（2026-01 GA）。本教程**特别覆盖 PyTorch 2.x 的现代特性**（torch.compile / torch.export / SDPA / FlexAttention / DTensor-FSDP2 / torchao），因为这是大多数"经典教程"漏掉、却又是今天 PyTorch 主体的部分。

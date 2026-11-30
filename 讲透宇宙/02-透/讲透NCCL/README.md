@@ -1,5 +1,10 @@
 # 讲透 NCCL（NVIDIA/nccl）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 79 篇 md（目录共 85 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：verify-deepseek。
+<!-- L2-MANIFEST:END -->
+
 > 上游知识基座，服务于 [讲透KCCL](讲透宇宙/03-查/讲透KCCL)（/usr-data/data2/kylin/kccl，
 > 基于 NCCL API 生态的麒麟跨厂商集合通信库二次开发）。
 > 本地仓：/usr-data/data2/kylin/nccl（官方 clone，v2.32.3-1-6-g3e46c089，2026-10-28 同步）。

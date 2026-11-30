@@ -1,5 +1,10 @@
 # 讲透AgentEco — agent 仓 DeepWiki 知识库（2026-10-27）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 9054 篇 md（目录共 9518 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 2（各读其 README）：blader_humanizer、ibelick_ui-skills。
+<!-- L2-MANIFEST:END -->
+
 扫描 `/usr-data/data1/agent/repo/agent` 全部 271 个含 `.git` 子目录 → 269 个唯一 GitHub org/name（镜像域名已归一化；1 重复、1 非 GitHub 托管）。
 通道 `mcp.deepwiki.com/mcp`（dw_fetch_mcp.py，10 并发，全程 ~8 分钟）；30 个 exit-1 假阴性经 dw_reconcile_dir.py 全层级对账终判全部 TRUE_100。
 

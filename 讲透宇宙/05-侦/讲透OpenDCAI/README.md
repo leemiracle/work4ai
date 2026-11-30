@@ -1,5 +1,10 @@
 # 讲透 OpenDCAI（2026-11-02）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 780 篇 md（目录共 795 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 GitHub org [OpenDCAI](https://github.com/OpenDCAI)（数据为中心 AI：DataFlow 数据清洗流水线家族 + 评测 + 数据合成）。用户令：①org 仓确认克隆并走 deepwiki 流水线；②**>100★ 才处理**（15/46 仓入选，31 仓 ≤100★ 仅存档清单 `manifest-dc.txt`）。
 
 ## 状态表（15/15 收官）
