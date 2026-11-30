@@ -1,4 +1,5 @@
 import importlib.util
+import re
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "render_prompt.py"
@@ -29,3 +30,12 @@ def test_render_unknown_name_raises(tmp_path: Path):
         assert False, "应抛 StopIteration"
     except StopIteration:
         pass
+
+
+def test_real_templates_only_use_whitelisted_placeholders():
+    allowed = {"{name}", "{path}", "{tier}", "{layer_desc}", "{scale}", "{status}", "{out_path}",
+               "{fields_path}", "{work4ai_root}", "{example_path}", "{v1_json}", "{fate_hint}"}
+    prompts = Path(rp.R) / "prompts"
+    for kind in ("full", "diff", "tombstone"):
+        found = set(re.findall(r"\{[^{}]*\}", (prompts / f"{kind}.md").read_text(encoding="utf-8")))
+        assert found <= allowed, f"{kind}.md 含非白名单占位符：{sorted(found - allowed)}"

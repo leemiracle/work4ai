@@ -13,7 +13,7 @@
 3. 抽样深读 2–3 个核心文件（最大的 md / 入口脚本 / 配置），每个只读开头 150 行。
 4. 写 JSON 到 {out_path}（UTF-8，ensure_ascii=False）。顶层键恰为 8 个、顺序固定：
    基本信息、目录结构与知识形态、核心资产、代码维度、活跃度与质量、与work4ai关系、证据锚点、uncertain
-   各组内字段严格按 {fields_path}（v2）。基本信息 必含 name tier kind status depth_tier scale 一句话本质，fate 留空串。kind ∈ git-repo / dir / file。
+   各组内字段严格按 {fields_path}（v2）。基本信息 必含 name tier kind status depth_tier scale 一句话本质，其中 status 写 "{status}"、depth_tier 写 "full"、fate 留空串。kind ∈ git-repo / dir / file。
 5. 全部用中文；文件与目录名保留原文；每个论断尽量带相对路径或 file:line。
 6. 不确定的写 [不确定] 并汇总到 uncertain 数组（可为空数组）。
 7. 与work4ai关系 三字段：先 ls {work4ai_root} 看有哪些 讲透*、前沿与媒体、用例库、code-projects、code领域 目录，再给 重叠度（高/中/低 + 与哪些单元）、可合并资产（源相对路径→建议目标）、建议动作（合并/桥接互链/仅索引/考古参考/跳过，五选一或组合，给理由）。
