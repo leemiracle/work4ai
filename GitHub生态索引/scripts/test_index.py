@@ -260,6 +260,11 @@ def test_tracks_yaml_invariants():
     assert len(rules.priority) == len(rules.tracks) == len({t["id"] for t in rules.tracks.values()}), "priority/id 不得重复"
     assert rules.default == "other" and rules.default in rules.tracks
     assert set(rules.overrides.values()) <= set(rules.tracks), "overrides 只能指向已有赛道"
+    dup_t = {t["id"]: [k for k, n in __import__("collections").Counter(t.get("topics") or []).items() if n > 1] for t in rules.tracks.values()}
+    dup_k = {t["id"]: [k for k, n in __import__("collections").Counter(t.get("keywords") or []).items() if n > 1] for t in rules.tracks.values()}
+    assert not {k: v for k, v in dup_t.items() if v}, f"topics 含重复标签（每个都会重复计分）: {dup_t}"
+    assert not {k: v for k, v in dup_k.items() if v}, f"keywords 含重复模式: {dup_k}"
+    assert rules.farm_track in rules.tracks, "farm_track 必须是已有赛道"
     seeds = gh_common.load_yaml(gh_common.BASE / "seeds.yaml")
     banned = set(seeds["list_seeds"]) | {"awesome-list"}
     offenders = {t["id"]: sorted(banned & set(t.get("topics") or [])) for t in rules.tracks.values()}
@@ -355,6 +360,44 @@ def test_audit_sample_routes():
     """R24：Task 9 独立审计（seed 7）的 9 例误判 + 4 例预期迁移，在加权评分 + 定向关键词下全部归位（awesome-relay 由 override 兜底：其真实描述无关键词，web3/security/p2p 三个 topic 平分）。"""
     rules = classify.load_rules()
     for fn, desc, topics, want in AUDIT:
+        got = classify.resolve_track({"full_name": fn, "topics": topics, "description": desc}, rules)
+        assert got == want, f"{fn}: → {got}, want {want}"
+
+
+def test_farm_signatures_fallback_only():
+    """R26：内容农场签名只在无任何 topic/关键词得分时兜底——带主题 topic 的农场仓按主题归类，无 topic 的才进 farm_track。"""
+    rules = classify.load_rules()
+    farm_desc = "Top Vision Language AI (Opensource)  Star if you like it! "
+    assert classify.resolve_track({"full_name": "ishandutta2007/Awesome-Vision-Language-AI", "topics": ["computer-vision"], "description": farm_desc}, rules) == "cv"
+    assert classify.resolve_track({"full_name": "ishandutta2007/Awesome-Restaurant-POS", "topics": [], "description": farm_desc}, rules) == "business-product"
+    assert classify.resolve_track({"full_name": "ishandutta2007/Awesome-X", "topics": [], "description": "Top Construction Takeoff 🌟 Star if you like it! 🌟"}, rules) == "business-product"
+    assert classify.resolve_track({"full_name": "x/y", "topics": [], "description": "nothing here"}, rules) == "other"
+
+
+def test_topic_cap_three():
+    """R26：每赛道最多计 3 个 topic——5 个 ai-llm 标签对 3 个 agent 标签是 6–6 平局（而非 10–6），按 priority → ai-llm；头部仓靠 override 到 agent。"""
+    rules = classify.load_rules()
+    r = {"full_name": "x/y", "topics": ["llm", "chatgpt", "gpt-4", "openai", "claude", "agent", "ai-agent", "mcp"], "description": ""}
+    assert classify.resolve_track(r, rules) == "ai-llm"
+    assert classify.resolve_track({"full_name": "Significant-Gravitas/AutoGPT", "topics": [], "description": ""}, rules) == "agent"
+
+
+AUDIT2 = [  # Task 9 二轮审计（seed 7 补 3 例 + seed 99 5 例）；记录取自 repos.jsonl.gz（描述/topics 原样），期望 = 审计员答案（二选一时取首项）
+    ("Machine-Learning-Tokyo/Deep_Reinforcement_Learning", "Resources, papers, tutorials", ["deep-reinforcement-learning", "reinforcement-learning", "resources"], "ml"),
+    ("oskar-j/awesome-image-coloring", "A curated list of awesome AI-powered image coloring frameworks, libraries and software.", ["awesome-list", "deep-learning", "deep-neural-networks", "image-colorization"], "cv"),
+    ("ishandutta2007/Awesome-Vaccine-Administration-Management", "Top Vaccine Administration Management (Opensource)  Star if you like it! ", ["awesome-list", "curated-list", "digital-adoption-platform", "digital-health", "fhir", "healthcare", "product-analytics", "usage-analytics", "user-adoption", "vaccine-management"], "bio-med"),
+    ("ishandutta2007/Awesome-Vision-Language-AI", "Top Vision Language AI (Opensource)  Star if you like it! ", ["awesome-list", "computer-vision", "curated-list", "multimodal-ai", "multimodal-llm", "vision-language", "vision-language-models"], "ai-llm"),
+    ("SecretFoundation/awesome-secret", "Curated list of Secret Network resources, both official and unofficial", ["awesome-list", "secret-network"], "web3"),
+    ("ishandutta2007/Awesome-Workflow-Ai-Automation", "Top Workflow Ai Automation 🌟 Star if you like it! 🌟", ["ai-agents", "applied-ai", "automation", "awesome-list", "curated-list", "workflow-automation"], "agent"),
+    ("Alan-8-bits/Age-of-Empires", "Game inspired by Age of Empires", ["interface", "list", "qtcreator", "vector"], "game-dev"),
+    ("pieterjanscheir/awesome-belgian-law", "A curated list of websites, databases and tools for the Belgian legal and judicial sector", ["awesome", "awesome-list", "belgium", "courts", "justice", "law", "legal", "legal-tech"], "business-product"),
+]
+
+
+def test_audit_round2_routes():
+    """R26：Task 9 二轮审计的 8 例（seed 7：3 / seed 99：5）在去重 + 农场兜底 + topic 上限 + 定向规则下全部归位。"""
+    rules = classify.load_rules()
+    for fn, desc, topics, want in AUDIT2:
         got = classify.resolve_track({"full_name": fn, "topics": topics, "description": desc}, rules)
         assert got == want, f"{fn}: → {got}, want {want}"
 
