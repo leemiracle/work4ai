@@ -8,7 +8,7 @@
 
 | 冷热 | 内容 | 进入方式 |
 |---|---|---|
-| 🔥 | 根 `README.md` 一~四节（目录/规模/学习路径）· 本文件 · `.agent/MEMORY.md` · `.agent/audit/`（审计脚本）· `.research/linkcheck.py` · `docs/superpowers/specs/`（设计决策）· `code-projects/*/README.md`（项目清单） | 先读 |
+| 🔥 | [PROGRESS.md](PROGRESS.md)（战役状态/下一步）· [DECISIONS.md](DECISIONS.md)（裁定日志，改结构前先扫）· 根 `README.md` 一~四节（目录/规模/学习路径）· 本文件 · `.agent/MEMORY.md` · `.agent/audit/`（审计脚本）· `.research/linkcheck.py` · `docs/superpowers/specs/`（设计决策）· `code-projects/*/README.md`（项目清单） | 先读 |
 | 🌤 | 讲透各宇宙 README + 00 章 · `用例库/` 深读卡 · `前沿与媒体/` 专题清单 · `讲透Agent/*案例` · `top-*-courses/` 课程地图 · `code-projects/` 正文 | 任务命中该宇宙时进 |
 | ❄️ | `视角库/` 237 张哲学视角卡（仅 `00-问题索引.md` 引用的 ~60 张有问题指向）· 五幕的「直觉」节 · `*/experiments/dashboard.html` 等看板 · `.agent/audit/problems/` 过程报告 · `top-*-courses/` 英文镜像 · `已看完/` `output/` `log/` | 显式要求才读 |
 
