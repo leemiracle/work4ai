@@ -1,0 +1,120 @@
+{
+  "基本信息": {
+    "name": "qiubaiying.github.io",
+    "tier": "C",
+    "kind": "git-repo",
+    "scale": "盘点 19.2 MB / 193 文件（实测 git 追踪 160 文件 + 未追踪 .idea/ 5 文件，差额见 uncertain）；155 commits（git rev-list --count HEAD）；首提交 2017-02-10『BY Blog init』，末次提交 2022-03-30『Delete CNAME』；远程 origin=https://github.com/qiubaiying/qiubaiying.github.io.git",
+    "一句话本质": "第三方个人博客『柏荧的博客 / BY Blog』（qiubaiying）的 GitHub Pages 源码：基于 Hux 主题二次改造的 Jekyll 博客模板 v1.7.0（MIT，README.md:13），正文是 2016-2021 年 56 篇以 iOS/ObjC/Swift 为主的中文技术博文——对 work4ai 而言价值不在内容，而在『Jekyll + Grunt/Less + Travis + PWA Service Worker』这条 2017 年主流静态博客工程链的完整考古样本。",
+    "status": "冻结(有未提交)",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md / LICENSE / _config.yml — 模板使用教程（README.md:13 自述『博客的搭建教程修改自 Hux』）+ MIT 许可（LICENSE:1-3，Copyright (c) 2017 BY）+ Jekyll 站点总配置（标题/SNS/Gitalk 评论/百度+GA 统计/Featured Tags/PWA 开关/友链，全部集中于此一文件）",
+      "_posts/ — 56 篇博文（634 KB），YYYY-MM-DD-标题.md 命名；按年 2016 14 / 2017 36 / 2018 3 / 2020 2 / 2021 1；主题以 iOS 为主（ObjC Runtime/RunLoop/Category/KVO/Tagged Pointer、ReactiveCocoa、AsyncDisplayKit 译文、CocoaPods 公有/私有仓库、Xcode 调试与打包），夹少量 Git/Mac 终端技巧与体能训练/柔术随笔",
+      "_layouts/ — 4 个 Liquid 模板：default / page / post / keynote（keynote 用 frontmatter iframe 字段把 HTML5 幻灯片嵌进文章头图区，keynote.html:32）",
+      "_includes/ — 3 个复用片段：head.html / nav.html / footer.html",
+      "less/ → css/ — Hux 主题样式源 5 个 .less（hux-blog/variables/mixins/sidebar/side-catalog）经 Grunt 编译为 css/hux-blog.css 与 .min.css；另有 bootstrap 3 全量 css 与 syntax.css",
+      "js/ — 10 个脚本：自有 hux-blog.js(+min) + 第三方 bootstrap/jquery/jquery.nav/jquery.tagcloud/animatescroll/md5（468 KB，jQuery/bootstrap 占大头）",
+      "img/ — 54 文件 5.4 MB（仓体积大头）：首页/文章头图、头像、favicon、Logo 等",
+      "fonts/ — bootstrap glyphicons 5 种格式（224 KB）",
+      "pwa/ + sw.js + offline.html — PWA 三件套：manifest.json（standalone/黑主题）+ Service Worker + 离线兜底页，由 _config.yml:93-95 `service-worker: true` 开关控制注入",
+      "index.html / about.html / tags.html / 404.html / feed.xml — Jekyll 页面与 RSS",
+      "Gruntfile.js / package.json — 前端构建：uglify + less(expanded/minified) + banner + watch（Gruntfile.js:6-61），npm scripts 串起三进程预览（package.json:15-22）",
+      ".travis.yml / codecov.yml — CI：gem install jekyll → jekyll build → codecov 上报（.travis.yml:1-9）",
+      ".idea/ — 未追踪的 JetBrains 工程目录（5 文件），即 status『有未提交』的全部来源（git status 仅 `?? .idea/`）",
+      ".gitignore — macOS 模板 + `_site` 构建产物"
+    ],
+    "知识形态": "代码/配置为主、内容为辅：博文 md 56（约 29%）/ 图片 54（约 28%）/ JS 10 / HTML 9 / LESS 5 / CSS 5 / 字体 5 / 配置与元数据约 8（_config.yml、package.json、Gruntfile.js、.travis.yml、codecov.yml、pwa/manifest.json、.gitignore、LICENSE）；无数据文件、无测试目录；博文为传统中文技术博客单篇（frontmatter + 正文），不是知识卡体系，博文间无互链网络",
+    "组织约定": "博文文件名 `YYYY-MM-DD-标题.md`（含中文与全角标点；两篇日期未零填充：2017-2-9-Mac快速调出终端.md / 2017-3-07-文件目录树状(tree)显示.md）；frontmatter 字段 layout/title/subtitle/date/author/header-img/catalog/tags（_posts/2016-11-28-Objective-C-RunLoop.md:1-11）；标签由 tags.html 聚合，首页 Featured Tags 按标签文章数阈值推荐（_config.yml:88-89 `featured-condition-size: 1`）；分页 paginate 10、permalink pretty、kramdown+GFM+rouge（_config.yml:33-54）；模板通过 site.* 变量读配置（site.gitalk.enable / site.anchorjs）实现『改配置不改模板』；构建产物 .min.js/.min.css 与源码同仓提交；博文按 tags 聚合、无编号体系、无索引文件"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "sw.js",
+        "价值": "Hux 主题传承的 Service Worker 范本：precache offline.html + stale-while-revalidate 竞速策略（sw.js:123-146）+ 针对 GitHub Pages 的 cache-busting 与 `repo?blah` 404 手动 302 修复（sw.js:20-69），注释详尽，是静态站 PWA 工程的教科书式小样本"
+      },
+      {
+        "路径": "_posts/2016-11-28-Objective-C-RunLoop.md（及 _posts/ 其余 55 篇）",
+        "价值": "2016-2017 年国内 iOS 博客时代样本：ObjC Runtime/RunLoop/Category/Tagged Pointer/KVO、ReactiveCocoa 基础与进阶、AsyncDisplayKit 与 Swift 3.1 译文、CocoaPods 公有/私有仓库创建——深度中等的入门到进阶博文"
+      },
+      {
+        "路径": "_config.yml",
+        "价值": "Jekyll 博客单文件配置全集：站点/SNS/Gitalk 评论（:63-70）/百度+Google 统计（:77-81）/Featured Tags/PWA 开关/友链，是『GitHub Pages 快速搭博客』的最小配置样板"
+      },
+      {
+        "路径": "Gruntfile.js + less/hux-blog.less",
+        "价值": "Less→CSS 编译 + JS 压缩 + banner 注入 + watch 的传统前端构建链（Gruntfile.js:6-71），代表 2016-2018 年 GitHub Pages 博客的主流工程化方式"
+      },
+      {
+        "路径": "_layouts/keynote.html",
+        "价值": "HTML5 演示文档布局：通过 frontmatter iframe 字段把幻灯片嵌入文章头图区（keynote.html:32），博客正文里直接挂 slide 的少见设计，继承自 default（keynote.html:1-3）"
+      }
+    ],
+    "亮点发现": [
+      "sw.js:53-69 注释记录了 GitHub Pages 对 `repo?blah` 形式 URL 返回 404 的历史 bug 及其 SW 内手动重定向修复，并附 Hux 的 Twitter 溯源链接——静态站 Service Worker 的实战坑位记录",
+      "_posts/2017-12-19-为博客添加-Gitalk-评论插件.md 与 commit 76f037a『Fix \"Error: Validation Failed.\", fixes #143』互证：作者为 Gitalk 在 GitHub Pages 上的 issue 校验问题打过补丁，功能与文档闭环",
+      "_posts/2017-03-23-AsyncDisplayKit-2.0-教程：入门「译」.md、2017-03-30-Swift 3.1-的新变化「译」.md、2018-01-04-柔术最大的谎言「译」.md：译文带「译」标记与原创混排，作者有意识区分来源",
+      "_posts/2017-07-10 三篇『体能训练理论』（功能性/动力链/金字塔）+ img/post-bg-BJJ.jpg：技术博客里的巴西柔术与体能专栏，个人博客的杂食性",
+      "_config.yml:65-66 明文提交 Gitalk 的 clientID/clientSecret——静态站 OAuth 应用密钥只能公开，属 Gitalk 模式的已知取舍而非失误，但对 work4ai 自身的密钥管理是一个反例提醒"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Jekyll 3（Ruby，kramdown + rouge，_config.yml:51-52）+ Liquid 模板；前端 Less→CSS、ES5 JavaScript（bootstrap 3 / jQuery）；构建 Grunt（grunt-contrib-less/uglify/watch + grunt-banner，package.json:15-20）；CI Travis CI + codecov（.travis.yml）；PWA Service Worker（原生，无框架）",
+    "架构模式": "经典 Jekyll 三层：①内容层 _posts/*.md（带 frontmatter 的 Markdown）→ ②模板层 _layouts（default→page/post/keynote 继承）+ _includes 片段复用 → ③站点层 index/about/tags/404/feed 由 Jekyll 生成到 _site；样式与脚本独立于内容：less/ 源 → Grunt → css/ 产物同仓提交；所有可调参数集中在 _config.yml，模板以 site.* 变量读取（site.gitalk.enable、site.anchorjs），实现『改配置不改模板』；PWA 层（sw.js + pwa/manifest.json + offline.html）完全外挂，由 _config.yml:93-95 一个开关控制注入；无分层代码、无模块系统，js/hux-blog.js 为单文件页面脚本",
+    "关键机制": [
+      "Stale-while-revalidate 竞速缓存：sw.js:123-146 用 Promise.race([fetched.catch(→cached), cached]) 先响应再后台更新 RUNTIME 缓存，失败兜底 offline.html；配合 sw.js:20-37 的 cache-bust 查询串绕开 GitHub Pages 的 Cache-Control max-age=600 缓存",
+      "GitHub Pages 404 手动修复：sw.js:60 判定『导航请求 && pathname 不以 / 结尾 && 无扩展名』即为目录请求，sw.js:65-69 在 SW 内 Response.redirect 补斜杠，绕开 GitHub Pages 对带 query 的目录 URL 返回 404 的历史 bug",
+      "评论系统模板注入：_layouts/post.html:86-96 与 _layouts/keynote.html:92-107 按 site.gitalk.enable 条件渲染 Gitalk 容器并用 Liquid 注入 clientID/owner/admin；anchorjs 由 _layouts/keynote.html:204 同样按配置开关注入",
+      "构建-预览脚本链：package.json:15-22 用 npm scripts 并行起 grunt watch & python -m SimpleHTTPServer 8020 & jekyll serve -w 三进程预览，另有 `boil`（推 boilerplate 分支）与 `push`（带 tag）脚本——内容仓与模板仓分离的早期实践"
+    ],
+    "工程质量": "无单元测试、无 lint；CI 仅做 jekyll build 冒烟 + codecov 上报（.travis.yml:1-9，codecov 对纯静态站意义有限）；文档密度高（README 11 KB 逐项讲侧边栏/Mini About/Featured Tags/SEO 等自定义项）；依赖陈旧（grunt-contrib-less ~0.11、bootstrap 3、全量 jQuery、Travis-ci.org 已停服）；密钥明文入库（_config.yml:65-66，Gitalk 模式固有）；总体为『可用但停更』的模板工程质量"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "155 commits 跨 2017-02 → 2022-03（约 5 年）：峰值 2017-02/03 各 27、2017-04 20、2017-07 15、2017-12 10、2018-08 15；2019 起每年 ≤2（2019-05 1 / 2020-02 1 / 2020-11 2 / 2021-03 2 / 2021-12 1 / 2022-03 1）；博文同步衰减 2017 年 36 篇 → 2021 年 1 篇；作者名四种写法（BY 109 / BaiYingQiu 32 / qiubaiying 13 / 邱柏荧 1）实为同一人；末次提交 2022-03-30 仅删 CNAME；本地 .idea/ 5 文件未提交",
+    "完成度": "归档/成熟模板：package.json 版本 1.7.0；README 功能清单全部在配置中落地（侧边栏/标签/Gitalk/PWA 均 enable）；README.md:5 Travis badge 指向已停服的 travis-ci.org；commit 信息以 Add post / Update README 为主，无未完成分支痕迹；2022 后零提交，内容与工程均已定型——冻结的成熟模板 + 个人博客存档（inventory 记 冻结(有未提交)，未提交项为 .idea/ IDE 元数据而非内容，不构成未完成工作）"
+  },
+  "与work4ai关系": {
+    "重叠度": "低。work4ai 无 iOS/Apple 平台开发单元（讲透* 104 个家族均为 AI/数学/物理/人文社科；code领域 9 区中仅 02-编译器与LLVM 把 Swift 作为 LLVM 前端提及，见 code领域/02-编译器与LLVM/LLVM项目研究/Expert_17_Governance_License/README.md:115，非 iOS 开发）；唯二弱触点：①_posts 的 3 篇 Git 博文（2017-02-15-Git指令整理 / 2017-02-16-Git-代码回滚 / 2017-02-22-使用-.gitignore-忽略-git-仓库中的文件）↔ top-cs-projects/CS必学工具箱.md 的 Git 章（入门级，work4ai 已覆盖且更深）；②Jekyll/GitHub Pages 建站话题 ↔ GitHub生态索引（仅 data/explore_topics.json:8402-8413 的 jekyll topic 元数据，无知识卡）；博文正文与 work4ai 任何单元无重叠；在 实例/前沿与媒体/notes/code-projects/README.md/根README 中 grep qiubaiying|柏荧|BY Blog 零命中",
+    "可合并资产": [
+      {
+        "源": "sw.js",
+        "目标": "work4ai\\GitHub生态索引\\（新增『GitHub Pages 静态站工程样板』卡：Service Worker stale-while-revalidate + GH Pages 404 修复 + cache-busting 三机制摘录，仅摘机制与注释，不搬整文件）"
+      },
+      {
+        "源": "_config.yml + .travis.yml + Gruntfile.js（合为一张『Jekyll 博客最小工程链』卡）",
+        "目标": "work4ai\\GitHub生态索引\\（同上卡第二、三节：Liquid 模板继承与 site.* 配置注入 / Grunt Less 构建 / Travis jekyll build 冒烟）"
+      },
+      {
+        "源": "_posts/2017-12-19-为博客添加-Gitalk-评论插件.md",
+        "目标": "work4ai\\GitHub生态索引\\（Gitalk 接入要点 5 行摘要，作为静态站评论方案对比条目）"
+      },
+      {
+        "源": "_posts/ 其余 55 篇 iOS 博文",
+        "目标": "不合并（ObjC 时代入门级内容，与 work4ai AI 主线无关；如未来设『移动端/端侧开发』单元再评估）"
+      }
+    ],
+    "建议动作": "仅索引 + 考古参考（组合）。理由：①内容层（iOS/ObjC/Swift 博文）与 work4ai 的 AI/LLM 知识体系零交集，且多为 2016-2017 入门级，合并只会稀释；②工程层有一处真正值得留档的考古样本——sw.js 对 GitHub Pages 的 404 重定向修复与 stale-while-revalidate 实现，注释质量高、坑位真实，work4ai 日后若发布 GitHub Pages 站点可直接借鉴；③Jekyll+Grunt+Travis 这条 2017 年主流链路已过时（Travis-ci.org 停服、Grunt 让位 Vite/Actions），只需在 GitHub生态索引 挂一张『历史样板』指针卡，不做桥接互链（外部个人博客、非知识库，互链价值低）；④不入 code-projects 收编（非可运行项目、无算法资产），不删（MIT 许可、体积小、含外部 URL 的本地唯一存档）"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\qiubaiying.github.io\\README.md",
+      "C:\\workspace\\qiubaiying.github.io\\_config.yml",
+      "C:\\workspace\\qiubaiying.github.io\\sw.js",
+      "C:\\workspace\\qiubaiying.github.io\\Gruntfile.js",
+      "C:\\workspace\\qiubaiying.github.io\\package.json",
+      "C:\\workspace\\qiubaiying.github.io\\.travis.yml",
+      "C:\\workspace\\qiubaiying.github.io\\_layouts\\keynote.html",
+      "C:\\workspace\\qiubaiying.github.io\\_posts\\2016-11-28-Objective-C-RunLoop.md",
+      "C:\\workspace\\qiubaiying.github.io\\LICENSE"
+    ]
+  },
+  "uncertain": [
+    "盘点表 commit 数列为 0，实测 git rev-list --count HEAD = 155（首 2017-02-10、末 2022-03-30），本卡按实测填写 [不确定：盘点口径]",
+    "盘点 193 文件 vs 实测 git 追踪 160 + 未追踪 .idea/ 5 = 165，差额 28 文件来源不明（可能为盘点口径计入 .git 内部分对象）[不确定]",
+    "博文版权：LICENSE 为 MIT（LICENSE:1-3），但博文为作者个人作品，是否同样按 MIT 授权未单独声明；若摘录博文内容（非代码）需谨慎，本卡建议仅摘 sw.js/配置等代码机制 [不确定]",
+    "_config.yml:65-66 Gitalk clientSecret 明文：Gitalk 官方模式即如此（GitHub OAuth App 公开客户端），是否存在被滥用的实际风险未验证",
+    "2017-2-9 与 2017-3-07 两篇博文日期未零填充，Jekyll 能否正确解析其 permalink 未实测（可能依赖 Jekyll 版本）"
+  ]
+}

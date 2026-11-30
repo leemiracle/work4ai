@@ -1,0 +1,97 @@
+{
+  "基本信息": {
+    "name": "tvm-test",
+    "tier": "C",
+    "kind": "dir",
+    "scale": "15.4 KB（15738 B）/ 2 文件：tvm-exp.ipynb 15666 B + .ipynb_checkpoints/tvm-exp-checkpoint.ipynb 72 B；非 git 目录，无提交；全部时间戳 2025-02-14（检查点 17:08:53 → 主文件最后保存 17:19:31），此后 655 天（至 2026-12-01）零修改",
+    "一句话本质": "一个 11 分钟即夭折的 TVM Relax 上手实验：唯一 notebook 在第 1 行 `import tvm` 就因 TVM 自身 FFI 绑定引用已被 NumPy 2.0 移除的 `np.float_` 而崩溃，手写的 784→256→10 PyTorch 风格 MLP 类从未被执行——零知识产出，只剩一条环境不兼容的报错栈。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "tvm-exp.ipynb — 唯一实质文件：Jupyter notebook（nbformat 4.5，kernelspec python3 / language_info Python 3.10.12），共 3 个代码单元：cell 0 含 17 行源码 + 1 条 AttributeError 报错输出（execution_count=2）；cell 1、cell 2 为空单元（无 execution_count）",
+      ".ipynb_checkpoints/tvm-exp-checkpoint.ipynb — Jupyter 自动检查点，72 B 空壳（cells: []，metadata: {}），为 notebook 刚创建尚无单元时的快照",
+      "无 README、无 .git、无 requirements/pyproject、无任何 md"
+    ],
+    "知识形态": "100% 代码（notebook 形式），0 md / 0 数据 / 0 配置 / 0 教材；且代码本身是半成品——仅 17 行类定义，无导出/编译/运行段；15.6 KB 体积中绝大部分是带 ANSI 转义的报错栈文本而非源码",
+    "组织约定": "无任何约定可言：Jupyter 默认命名（tvm-exp）+ 自动 .ipynb_checkpoints；无 frontmatter、无编号体系、无索引文件、无交叉引用；环境信息仅存于 notebook metadata（language_info.version 3.10.12，与 traceback 中 ~/.local/lib/python3.10 用户站点路径一致）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "tvm-exp.ipynb cell 0 第 6-17 行",
+        "价值": "TVM Relax 的 PyTorch 风格 nn.Module 建模最小示例：继承 tvm.relax.frontend.nn.Module，__init__ 内声明 nn.Linear(784,256)/nn.ReLU()/nn.Linear(256,10) 子模块，forward 串联——MNIST 规模两层 MLP；写法对应 TVM 源码 python/tvm/relax/frontend/nn/core.py（讲透TVM/deepwiki/4.4-nn.module-frontend.md 所述 API），导入路径在当前 TVM 主干仍有效"
+      },
+      {
+        "路径": "tvm-exp.ipynb cell 0 outputs[0]（error）",
+        "价值": "完整报错栈，是『NumPy 2.0 破坏性变更如何击穿旧编译器栈』的真实标本：精确落点 tvm/_ffi/runtime_ctypes.py:88 的 NUMPY2STR 字典构造 np.dtype(np.float_) → numpy/__init__.py:400 抛 AttributeError；发生在 import 期类体执行而非运行期，故整包不可用"
+      },
+      {
+        "路径": "tvm-exp.ipynb metadata.language_info / traceback 路径",
+        "价值": "环境指纹：Python 3.10.12（Ubuntu 22.04 系统 Python 版本）、TVM 以 pip --user 装于 ~/.local/lib/python3.10/site-packages/tvm/、含 Cython 扩展 _cy3（packed_func.pxi）——可判定当时在 Linux 环境（非本机 Windows）运行"
+      },
+      {
+        "路径": "（无）",
+        "价值": "全库仅上述 3 项可称资产，不足 5 项；.ipynb_checkpoints/tvm-exp-checkpoint.ipynb 为空壳无价值，如实不补凑"
+      }
+    ],
+    "亮点发现": [
+      "报错栈本身是意外宝藏：它是『上游依赖破坏性变更 → 下游编译器 FFI 层在 import 期崩溃』的完整可复现证据链（tvm/__init__.py:28 → _ffi/__init__.py:29 → _ffi/registry.py:29 → _cy3/core 初始化回调 runtime_ctypes.py:64-88 → numpy/__init__.py:400），且故障点在 TVM 自身 dtype 注册表而非用户代码——对讲透TVM 这类 DeepWiki 快照库而言是稀缺的真实踩坑记录",
+      "cell 0 第 2 行 `from tvm import relax` 导入后从未使用 + 两个空单元，可推断作者原计划继续写 export/compile 段但被 import 失败阻断（推断，非实证）"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 3.10.12 / Jupyter ipykernel / Apache TVM（Relax 前端 tvm.relax.frontend.nn，版本未知）/ 运行时 NumPy 2.x；无构建工具、无依赖声明、无虚拟环境记录",
+    "架构模式": "单文件 notebook，无分层无模块。代码意图为 TVM Relax 的 PyTorch 风格声明式建模：class MLPModel(nn.Module) 以子模块属性注册（fc1/relu1/fc2）+ forward 串联；采用旧式 super(MLPModel, self).__init__() 写法；无 tvm.relax 的 export_tvm / mod.transform / VirtualMachine 等编译运行环节，停留在『定义模型类』第一步",
+    "关键机制": [
+      "Relax nn.Module 声明式建模：tvm-exp.ipynb cell 0 第 6-17 行，nn.Linear/nn.ReLU 子模块在 __init__ 注册、forward 内顺序调用，与 PyTorch 语义对齐（TVM 侧实现见 python/tvm/relax/frontend/nn/core.py，讲透TVM/deepwiki/4.4-nn.module-frontend.md）",
+      "崩溃机制（全库唯一可学的『机制』）：cell 0 第 1 行 import tvm → tvm/__init__.py:28 from ._ffi.runtime_ctypes import DataType → _ffi/__init__.py:29 → _ffi/registry.py:29 导入 Cython 扩展 _cy3.core → 其初始化（packed_func.pxi:23）回调纯 Python 的 runtime_ctypes.py:64 class DataType 类体 → 第 88 行 NUMPY2STR 字典求值 np.dtype(np.float_) → NumPy 2.0 __getattr__ 对已删除别名抛 AttributeError（numpy/__init__.py:400，消息『Use np.float64 instead』）；因在类体导入期触发，整个 tvm 包不可加载",
+      "可修性（推断，未实测）：报错消息自带修复方向——升级到已将 np.float_ 改为 np.float64 的 TVM 版本，或将 numpy 降至 <2；二者选一即可让 import 通过，但后续 Relax 流程是否仍兼容未知"
+    ],
+    "工程质量": "无测试、无 CI、无文档、无依赖锁、无版本管理；17 行代码 + 2 个空单元；唯一『执行结果』是失败栈——工程质量无从谈起，属未启动即废弃的实验残片"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "非 git，以时间戳计：全部集中于 2025-02-14，检查点 17:08:53（空 notebook 创建）→ 主文件 17:19:31（最后保存，含报错），会话跨度约 11 分钟（推断，仅凭两个时间戳）；此后 655 天零修改，无任何二次尝试痕迹",
+    "完成度": "夭折/未启动，证据充分：唯一执行单元（execution_count=2）在第 1 行 import 失败（traceback『Cell In[2], line 1』），MLP 类定义虽写入但从未执行；另两单元为空且无 execution_count；检查点为空壳。project-doc（.research/agent-map/backup/project-doc.md.2026-12-01.bak:41）标『Apache TVM experiment (broken - NumPy 2.0 compat)』、L0-AGENTS.md:96 标『TVM 实验（2 文件，NumPy 2.0 不兼容）❄️ 冻结 2025-02』——三要素（TVM 实验 / 坏 / NumPy 2.0）与 notebook 实测全部一致，核实无异议；inventory 记『冻结』亦与实测一致"
+  },
+  "与work4ai关系": {
+    "重叠度": "主题中/体量低。①与 讲透TVM（46 篇 DeepWiki 快照，2026-12-01 入库）直接重叠：tvm-test 用的 tvm.relax.frontend.nn 正对应 讲透TVM/deepwiki/4.4-nn.module-frontend.md 与 2.2-relax-ir.md，但 tvm-test 只有 17 行未运行示例，知识体量可忽略；②与 讲透MLC-LLM（『基于 Apache TVM 的通用 LLM 部署引擎』，README 自述）、讲透WebLLM（基于 MLC-LLM）、端侧AI压缩技术 同属 TVM 生态相邻；③work4ai 内无任何知识页引用 tvm-test：grep tvm-test 仅命中账本/设计文档（L0-AGENTS.md:96、inventory-2026-12.tsv:49、docs/superpowers/specs/2026-12-01-物理收编-design.md:38 将其列入『C 层冷仓…物理删除=用户逐项决定』）；根 README.md 无 TVM 字样，讲透TVM 亦未见根级挂载",
+    "可合并资产": [
+      {
+        "源": "tvm-exp.ipynb cell 0 outputs[0] 报错栈",
+        "目标": "work4ai\\讲透TVM\\deepwiki\\INDEX.md 勘误区追加一行（『旧版 TVM 遇 NumPy 2.0：import 即崩于 tvm/_ffi/runtime_ctypes.py:88 np.float_，修法升级 TVM 或 numpy<2』）或新建踩坑卡——唯一有真实价值的资产，因 DeepWiki 快照缺真实环境踩坑"
+      },
+      {
+        "源": "tvm-exp.ipynb cell 0 第 6-17 行 MLP 类定义",
+        "目标": "work4ai\\讲透TVM\\deepwiki\\4.4-nn.module-frontend.md 最小示例（可选，价值极低，该页已有更完整的官方示例）"
+      },
+      {
+        "源": ".ipynb_checkpoints/tvm-exp-checkpoint.ipynb",
+        "目标": "不合并（空壳）"
+      }
+    ],
+    "建议动作": "跳过（主）+ 仅索引（次）。理由：零知识产出（代码从未运行、无文档、无数据），不具备合并或桥接互链的价值——桥接互链需要双侧可挂的 md，而 tvm-test 是 notebook 无处挂链；唯一值得做的是把报错栈作为一行踩坑记录索引进 讲透TVM 的勘误区（仅索引），其余留在账本（L0-AGENTS/inventory）即可。不建议物理合并任何文件；源目录是否删除属用户逐项决定（docs/superpowers/specs/2026-12-01-物理收编-design.md:38 已列待决），本卡不作删除建议"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\tvm-test\\tvm-exp.ipynb",
+      "C:\\workspace\\tvm-test\\.ipynb_checkpoints\\tvm-exp-checkpoint.ipynb",
+      "C:\\workspace\\work4ai\\.research\\agent-map\\backup\\project-doc.md.2026-12-01.bak",
+      "C:\\workspace\\work4ai\\.research\\agent-map\\L0-AGENTS.md",
+      "C:\\workspace\\work4ai\\.research\\workspace-repos\\inventory-2026-12.tsv",
+      "C:\\workspace\\work4ai\\讲透TVM\\deepwiki\\INDEX.md",
+      "C:\\workspace\\work4ai\\讲透TVM\\deepwiki\\4.4-nn.module-frontend.md",
+      "C:\\workspace\\work4ai\\讲透MLC-LLM\\README.md"
+    ]
+  },
+  "uncertain": [
+    "[核实] project-doc（backup/project-doc.md.2026-12-01.bak:41）『Apache TVM experiment (broken - NumPy 2.0 compat)』三要素与 tvm-exp.ipynb 实测全部一致，无异议；补充细节：故障点在 TVM 自身 FFI 代码（runtime_ctypes.py:88）而非用户代码，用户代码本身写法正确",
+    "TVM 具体版本未知：notebook 无 __version__ 输出，安装路径 ~/.local/lib/python3.10/site-packages/tvm/ 仅表明 pip --user 安装（含 _cy3 Cython 扩展，wheel 与源码编译皆可能），版本号、是否含 NumPy 2.0 适配修复均无记录 [不确定]",
+    "运行机器推断：traceback 路径 ~/.local/lib/python3.10 为 Linux 用户站点布局（Python 3.10.12 对应 Ubuntu 22.04），而文件现存于 Windows——推断当时在 Linux（远程服务器或 WSL）运行后同步至本机，未核实 [不确定]",
+    "修复路径（升级 TVM 或 numpy<2）为基于报错消息的推断，未实际安装验证；import 通过后 Relax 流程能否跑通亦未知 [不确定]",
+    "『11 分钟会话』仅凭检查点创建（17:08:53）与最后保存（17:19:31）两个时间戳推断，不代表实际编码时长 [不确定]",
+    "status『冻结』照抄 inventory，与实测一致，无异议"
+  ]
+}

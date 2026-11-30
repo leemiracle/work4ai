@@ -1,0 +1,129 @@
+{
+  "基本信息": {
+    "name": "k8s",
+    "tier": "D",
+    "kind": "git-repo",
+    "scale": "inventory 记 15.9G / 200000 文件（FILE_CAP 封顶值，真实文件数 ≥20 万）/ 末次提交 2026-09-29；实测 git 86 commits（全部落在 2026-09-24~09-29）/ 无 remote / 21 个未跟踪项；自报构成：repos/ 139 浅克隆 ≈3-4GB、docs/ 436MB、books/ ≈42MB、specs/ 35MB、landscape/ 3.8MB、projects/laya checkpoints 2.3GB（README.md:105-114、.gitignore:17-18）；git 实际跟踪的自产内容估 <10MB",
+    "一句话本质": "一个自建的『CNCF Landscape 知识库本地镜像』：把 139 个云原生经典仓库浅克隆 + kubernetes.io 全量文档（en/zh-cn）+ 免费经典书（SRE/SWE at Google 合订本+EPUB）+ 规范性文件采集 + Landscape 2,428 条目数据落盘，再用自写的 12 章知识体系、6 份源码串联图谱、43 篇顶会论文种群解读和一个可运行的 laya 驱动事件分诊 sidecar 串起来——镜像层可重建不入 git，真正入库的是自产的地图/索引/论文解读/代码与账本（86 commits 集中在 6 天内完成，此后冻结）。",
+    "status": "冻结(有未提交)",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md / PROGRESS.md / DECISIONS.md — 账本三件套：总纲（四大件 + 目录树 + 各分区规模表 + 版权诚实声明）/ P0-P13 阶段台账（含子项目 A/B 与论文种群，关键数字表标注『均已外部化验证』）/ D1-D19 决策记录（版权边界、克隆策略、合并口径及理由）",
+      "knowledge/ — 自产知识体系（15 文件）：README.md 四层金字塔总纲 + 01-12 领域章节（容器运行时/编排调度/网络网格/存储/应用交付/可观测/安全供应链/Serverless/Wasm/AI Native/平台工程/规范总览）+ learning-paths.md 四条角色路径 + repo-map/G1-G6（6 并行 agent 产出的 34 仓源码串联图谱，1577 行/150KB）",
+      "repos/ — 139 个 CNCF 仓库 --depth 1 浅克隆（.gitignore 排除，可由 clone.sh 重建），按 CNCF 分类落盘，一级/二级分类混用（observability/prometheus/ 与 provisioning/automation/terraform/ 并存）；入库仅 clone.sh / repos.tsv / additions.tsv / manifest.log / errors.log / 00-REPO-GUIDE.md",
+      "docs/ — kubernetes-website（嵌套 git，origin=github.com/kubernetes/website，sparse-checkout content/en 2,513 md + content/zh-cn 2,040 md，blog 774 篇，.gitignore 排除）+ superpowers/（SDD 规格文档，入库，含 2026-09-25-k8s-event-triage-design.md）",
+      "specs/ — 规范性文件专区：harvest.py 从 repos/ 幂等采集，55 仓库 / 2,935 文件 / 35MB（OCI 三规范/CNI/CSI/CRI/CDI/WASI/CloudEvents/OTel/KEP 1,809/GEP 134/TUF/in-toto/SPDX/CycloneDX/SPIFFE）；入库仅 00-SPEC-INDEX.md + harvest.py",
+      "books/ — 免费书籍镜像（.gitignore 部分排除）：SRE Book 43 章 / SRE Workbook 28 章 / SWE at Google 34 章 HTML + 单文件合订本 + EPUB 三册（build_singlefile.py / fetch_free_books.sh 可重建）+ CNCF 安全白皮书 5 份 PDF（含中文版）+ Serverless 白皮书 + Wasm Core Spec 2.0；按 ai-native/appdef/observability/sre/swe-google/wasm 等分类；00-INDEX.md 入库",
+      "landscape/ — CNCF Landscape 全量数据 full.json（2,428 条目，2026-09 抓取）+ guide.json + 3 个分析脚本（gap_analysis.py / top_report.py / repo_guide.py）+ report-top-projects.md（各分类 Top10 + 本地覆盖率）",
+      "papers/ — 论文子项目：k8s-topvenue-papers.md（39 篇 2021-2026 顶会/顶刊索引，A-G 七簇 + 诚实边界节）/ pdf/（41 份 arXiv 官方 PDF）/ pop/（种群解读：population.jsonl 43 篇 + gaps.md 缺口矩阵 + research/ + draft/{synthesis,interpretations}.md + agents/ 44 个 paper2agent 工作目录）",
+      "projects/ — k8s-event-triage/（laya 驱动事件/告警分诊 sidecar，v1 合并@8b9c9f5）/ laya/（嵌套 git 克隆 + 2.3G checkpoints，.gitignore 排除）/ laya-analysis.md + smoke_laya_k8s.py（P9 深度分析）",
+      "tools/ — pandoc-3.11 便携版（264MB，.gitignore 排除）+ epub.css",
+      "C:/Program Files/Git/home — Windows 路径伪影：某脚本把绝对路径当相对路径创建的空目录链（C: → Program Files → Git → home），非内容",
+      ".claude/（scheduled_tasks.json + worktrees/ 空）/ .superpowers/sdd/ / .playwright-mcp/ / .pytest_cache/ — 工具工作区；根级 5 张图片（p4-view.jpg / sheet1-test.png / stack-p06-p07.jpg / zoom*-p07-table3.*）与 selftune.log 为第三波论文解读的截图证据，未提交"
+    ],
+    "知识形态": "四类：①可重建镜像层（repos/ 139 仓 + docs/ 436MB + books/ + specs/ + laya 权重）——上游代码/官方文档/规范原文，占体积 >99%，全部 .gitignore 排除；②自产 markdown 知识层（knowledge/ 15 + landscape/ 报告 + README/PROGRESS/DECISIONS + papers/ 索引与解读）——地图与导读型，入库；③数据层（landscape/full.json 3.7MB、repos/repos.tsv、papers/pop/population.jsonl、manifest.log 追加式台账）；④代码层（landscape/ 3 py + specs/harvest.py + books/ 2 脚本 + repos/clone.sh + projects/k8s-event-triage triage/ 9 模块 + 56 tests）。git 跟踪的实质是 ②③④",
+    "组织约定": "账本驱动：PROGRESS.md 为状态真值源（P0-P13 复选框 + 关键数字表 + 问题修复表 + 复原命令），DECISIONS.md D1-D19 表格记录每个边界决策及理由；分区各有 00-INDEX / 00-REPO-GUIDE / 00-SPEC-INDEX 索引文件；knowledge/ 章节两位数编号 01-12 + learning-paths.md，repo-map 按 G1-G6 编号；论文按簇编号（A 控制器/B 调度/C 伸缩/D Serverless/E ML/F 安全/G Go 并发/H 新增 + T 综述），agents/<id>/REPORT.md 每篇一份；证据标注 [V-fulltext]/[V-api]/[R]/[W] 分级；『可重建即不入 git』原则贯穿 .gitignore（镜像排除、脚本+台账用否定模式 ! 保留）；commit message 以分区前缀 papers:/knowledge: 起、超长单行含验证 exit code 与诚实边界；章节文件只做地图不复制内容，真值源永远在 books/docs/repos 原处（knowledge/README.md:78）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "knowledge/README.md + knowledge/01-12-*.md + learning-paths.md",
+        "价值": "自产云原生知识体系：四层金字塔（基础设施→平台治理→应用工作负载→方法论）+ 12 领域章节（每章心智模型/本地资源映射/深入顺序）+ 4 条角色学习路径 + 5 条贯穿性主线（Pod 生命周期/代码到生产/信任链/容器到 Wasm/K8s 到 AI 基础设施）；三条使用原则（概念优先于工具/官方文档优先/代码验证理解）（knowledge/README.md:6-78）"
+      },
+      {
+        "路径": "papers/pop/draft/synthesis.md + draft/interpretations.md + gaps.md + population.jsonl",
+        "价值": "43 篇 k8s 顶会论文（OSDI/SOSP/SoCC/ATC/EuroSys/INFOCOM 等 2021-2026）种群解读：36 篇全文级 + 3 降源级 + 4 摘要级（审计后精确分级），gaps.md 跨簇缺口矩阵（『k8s 决策无校准不确定性闭环』），RQ1-RQ5 预注册，synthesis v1.1 过独立评审 5 维 PASS；interpretations.md 43 篇阅读伴侣合订本 62 项数字抽查 95% 一致（papers/pop/PROGRESS.md:14-25）"
+      },
+      {
+        "路径": "projects/k8s-event-triage/",
+        "价值": "可运行的 laya 驱动 K8s 事件/告警分诊 sidecar v1：watch Warning 事件 + Alertmanager webhook → 非自回归 Router（~33ms/条）输出 severity/urgency/needs_human/team 四类型化决策 → 去重聚合 → webhook/Slack + Prometheus 指标；triage/ 9 模块 + deploy/（RBAC 最小权限 + ClusterIP Service）+ 56 tests + e2e；SDD T0-T10 + opus 终审 0C/3I 修复全 ADDRESSED 后合 main（PROGRESS.md:32-38）"
+      },
+      {
+        "路径": "knowledge/repo-map/G1-G6 + README.md",
+        "价值": "6 并行 agent 产出的 34 仓源码串联图谱（1577 行/150KB，源码实证 + deepwiki 交叉验证）：控制面/容器运行时/网络存储/可观测/应用交付/调度-边缘-AI 六组；G4 接入点分析反哺 C1 spec（fingerprint 去重），G6 给出 C2 三档接入点；Tier-2 复用 00-REPO-GUIDE.md 不重复分析（PROGRESS.md:28-31）"
+      },
+      {
+        "路径": "landscape/full.json + report-top-projects.md + gap_analysis.py / top_report.py / repo_guide.py",
+        "价值": "CNCF Landscape 2,428 条目结构化数据（分类/成熟度/crunchbase/github star）+ 各分类 Top10 与本地覆盖率报告（CNCF 托管 Top10 覆盖 13/19）+ 3 个可重跑分析脚本；数据驱动定位 graduated/incubating 缺口并补齐 42 仓；分类已扩展 AI Agent 48 / AI Native Infra 34 / Inference 15 / Training 18（README.md:85-95）"
+      }
+    ],
+    "亮点发现": [
+      "papers/k8s-topvenue-papers.md:86-94『诚实边界』节：明示 39 条仅 7 条有 arXiv 官方版、非 arXiv 源一律未下载（不绕付费墙）、两个近匹配 arXiv ID 按题名门槛拒绝、引用数为 2026-09-26 当日快照、未扫描 venue 与零命中 venue 逐项列出——可作论文索引卡的版权与可复现性范本",
+      "papers/pop/PROGRESS.md:17 自我审计教训：首轮合并把 3 篇降源级误计入『40 篇全文』，grep 来源层级字段后纠正为 36——『完成判定必须外部化核点，不采信自述』的实证案例；另有 10 处库级勘误回写（E28 Faro 实为 EuroSys'25、E30 AAAI'22→AAAI-23 DOI 双源核实、D22 开源声明与 artifact 不符）",
+      "DECISIONS.md D8/D9/D10/D16：四个 Windows 大仓实操坑的实证解法——clone.sh `: > LOG` 覆盖台账改追加式、十万级小文件 du >13min 改 manifest 逐仓汇总、cloud-custodian 超 MAX_PATH=260 需 core.longpaths=true、oam-dev/spec 与 open-feature/spec 同名互覆改用 tsv 目录名命名",
+      "books/ 版权边界与书单核验漏斗：README.md:44『诚实声明』商业书不下载、BSRS 在线版 404 不镜像；P11a 三并行簇核验 ~70 条书单→10 下载/6 gated/49 commercial-only/11 疑虚构实锤（PROGRESS.md:39-40）；DECISIONS.md D18 三层漏斗『官方免费全本＞官方试读章＞开源等价书；疑虚构实锤不硬凑；gated 只记录不硬闯』——llm 生成书单混有虚构条目的防御性流程",
+      "papers/pop/agents/ 下 A3 Anvil 为最高完成度样本：skill 15 文件 verify exit 0 + fresh verifier recheck PASS + MCP 4 工具 complete 门 exit 0 + 478 文件 ZIP 交付验收 ACCEPTED（首版开发者路径缺陷被交付验证者捕获→修复重打包），commit 05ff84d7；同时暴露了 429/1302/1308 额度熔断下多代理并行的断点/接管/复活纪律（RESUME.md 含零上下文接管模板）"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 3（≥3.10）：landscape/ 3 脚本、specs/harvest.py、books/build_singlefile.py、projects/k8s-event-triage（pyproject.toml，依赖锁 laya==0.3.20，pytest）；Bash（repos/clone.sh、books/fetch_free_books.sh）；pandoc 3.11 便携版（HTML→EPUB）；镜像层为 Go 为主的 139 个上游仓库（非自有代码，.gitignore 排除）；论文子项目产出为 markdown + jsonl",
+    "架构模式": "四层：①镜像层（repos/docs/books/specs/laya，.gitignore 排除、脚本可重建）②采集/分析层（clone.sh / harvest.py / gap_analysis.py / repo_guide.py，幂等、台账追加式）③知识层（knowledge/ 地图与导读、landscape/ 报告、papers/ 索引与解读，只引用不复制）④应用层（projects/k8s-event-triage）。k8s-event-triage 为典型 sidecar 管道架构：sources（K8s watch + Alertmanager HTTP）→ TriageEngine（StateBuilder 把事件转 state 文本 → 进程内 laya Router 单次前向 → QuestionSchema 四类型化决策）→ DedupWindow（Event 按 ns+kind+name+reason、Alert 按 fingerprint，TTL 聚合）→ sinks（webhook/Slack 卡片，失败 3 次 dead-letter.jsonl）+ Prometheus 指标（projects/k8s-event-triage/README.md:86-99）",
+    "关键机制": [
+      "类型化决策 + 去重窗口：projects/k8s-event-triage/README.md:3-7, 97-98 —— Router 对每条事件输出 severity/urgency/needs_human/team 四个决策，DedupWindow 按事件指纹 TTL 聚合；决策仅『建议』不自动执行，日志留痕供 v2 微调采集",
+      "最小权限部署与冷启动：README.md:47-66 —— ServiceAccount 仅授 events get/list/watch；checkpoint 经 HF_ENDPOINT=hf-mirror.com 下载到 emptyDir（冒烟实证 ~6 分钟，startupProbe 给足 10 分钟）；单副本 + Recreate 避免双副本重复决策；ConfigMap 与仓库 config.yaml 需手动同步并给出 kubectl --dry-run 重建命令；laya Router fp32 单实例 ~1.6GB，minikube 节点需 ≥3GB",
+      "幂等采集与台账纪律：DECISIONS.md:12-13, 19-21（D8/D9/D15-D17）—— clone.sh 跳过已完成断点续传、manifest.log 追加式去重统计；harvest.py 按标准目录名正则（spec/specs/specification(s)/proposals/keps/geps）+ 定点补充 + proto 白名单采集，正则 match→search 锚定缺陷已修（PROGRESS.md:24-25）",
+      "论文种群五阶段与外部化验证：papers/pop/PROGRESS.md:2-9 —— A 种群构建+T0 深读 → B gaps 缺口矩阵 → C RQ 预注册（全本地可跑）→ D 写作+独立评审（评估者≠生成者）→ E paper2agent 化；完成判据 population.jsonl≥15 且 T0 全有五要素表、每 cluster ≥1 核证格点、draft 过一轮独立评审"
+    ],
+    "工程质量": "k8s-event-triage：56 tests（test_engine/dedup/config/events/main/questions/sinks/sinks_lock/alert_receiver 共 10 文件）+ tests/e2e_minikube.py（真 e2e 待 minikube，本机 SKIP-77 如实记 pending 不伪造）+ pyproject.toml + deploy/（rbac.yaml + deployment.yaml + ClusterIP Service）；SDD T0-T10 三轮修复环（T7 410 自我 DoS / T8 日志行+Router 本地槽 / T10 匹配器泄漏+context 钉定）+ opus 终审 0C/3I。landscape/ 3 脚本 + specs/harvest.py + books/ 2 脚本均可重跑。文档密度极高：README/PROGRESS/DECISIONS + 三份分区索引 + 每篇论文 REPORT.md 含验证 exit code/3 示例问答/诚实边界。无 CI（根级无 .github/）；PROGRESS.md:49 标题即『关键数字（均已外部化验证）』"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "86 commits 全部落在 2026-09-24~2026-09-29 六天内（首 2026-09-24『账本/索引/清单/白皮书入库』，末 2026-09-29『papers: T12 CSUR'22 综述收官』）；09-24~09-26 为 P0-P8 知识库建设（单日数十 commit），09-26~09-29 转入 papers 子项目多波并行 agent 冲刺（commit message 充满 1308 团灭/接管#N/断点复活记录）；2026-09-29 后零提交，至 2026-12-01 已 63 天。21 个未跟踪项（11 个 papers/pop/agents/ 工作目录 + 3 份 arXiv PDF（H1/H2/H3）+ 5 张截图 + selftune.log + .playwright-mcp/）为末波未提交产出，与 inventory『冻结(有未提交)』一致",
+    "完成度": "知识库主体（P0-P8）完成且自洽：README 目录树、三份分区索引、12 章知识体系、139 仓、55 仓规范采集、合订本+EPUB 均已落地；子项目 A（k8s-event-triage v1）合 main 完成，真 e2e 待 minikube；子项目 B（laya 分析）冒烟 GO；P12 C2 调度画像排队未启动；论文子项目 43/43 解读完成、E 阶段 paper2agent 终局判定（每篇 REPORT.md 在位）尚未补终局 commit（papers/pop/PROGRESS.md:33-34）。整体为『高强度冲刺后冻结』型：无弃坑声明、PROGRESS 有复原命令、.claude/scheduled_tasks.json 曾配置 03:33 cron 自动续跑——冻结原因疑为额度熔断（429/1308）后未再恢复 [不确定]"
+  },
+  "与work4ai关系": {
+    "重叠度": "中。①knowledge/10-ai-native.md（Kubeflow/Ray/Kueue/KServe/vLLM/GPU Operator/HAMi）+ knowledge/repo-map/G6-scheduling-edge-ai.md ↔ 讲透分布式AI系统、讲透vLLM、讲透SGLang、讲透GPU与系统级：AI Native 基础设施主题重叠，本库是云原生调度/编排视角、讲透是模型服务内核视角，互补；②papers/（OSDI/SOSP/SoCC/ATC 等 k8s 系统顶会论文种群）↔ 高效AI前沿-2025-2026顶会精选.md / 讲透高性能计算：venue 不同（系统会 vs AI 会），但『论文种群→缺口矩阵→RQ 预注册→独立评审→paper2agent』方法论同构；③books/ SRE Book + SWE at Google ↔ 工程化手册库、讲透工程与技术科学基础：软件工程/SRE 方法论重叠；④landscape/full.json + report-top-projects.md ↔ GitHub生态索引/、透视GitHub-AI高星仓库全景.md：生态全景数据视角同类；⑤projects/k8s-event-triage ↔ code-projects/（可运行项目收录区）；⑥repos/ 139 仓与 docs/ ↔ code领域/（九区宇宙）和 code-projects/ 的收录原则直接相关（csdiy 收编时 github-repos 21G / books PDF 已被用户豁免）。与 讲透Agent / 讲透模型 等主流单元无重叠",
+    "可合并资产": [
+      {
+        "源": "knowledge/（README.md + 01-12-*.md + learning-paths.md + repo-map/G1-G6）",
+        "目标": "work4ai\\讲透分布式AI系统\\ 新增『云原生基础设施地图』子目录，或 code领域\\ 新建 讲透云原生\\ 单元（15 文件约 300KB，纯自产地图与导读，无版权问题）"
+      },
+      {
+        "源": "papers/k8s-topvenue-papers.md + papers/pop/{population.jsonl, gaps.md, draft/synthesis.md, draft/interpretations.md, research/deep-reads/}",
+        "目标": "work4ai\\高效AI前沿-2025-2026顶会精选.md 旁新增『k8s 系统顶会论文种群（2021-2026）』子页，或 前沿与媒体\\；population/gaps/RQ 预注册模板可反哺 papers2agent skill"
+      },
+      {
+        "源": "landscape/report-top-projects.md + gap_analysis.py + top_report.py + repo_guide.py + full.json（3.7MB）",
+        "目标": "work4ai\\GitHub生态索引\\ 新增 CNCF 全景分区（数据 + 可重跑脚本）"
+      },
+      {
+        "源": "projects/k8s-event-triage/（triage/ + tests/ + deploy/ + config.yaml + pyproject.toml + README.md，剔 .pytest_cache/__pycache__）",
+        "目标": "work4ai\\code-projects\\k8s-event-triage\\（三档原则『全量』候选：体积小、56 tests 可跑、有 SDD 规格与账本）"
+      },
+      {
+        "源": "books/00-INDEX.md + README.md 书单表 + DECISIONS.md D1/D5/D18 版权边界与书单核验漏斗",
+        "目标": "work4ai\\top-cs-projects\\ 或 讲透高性能计算\\ 作『云原生免费合法书单指针卡』（只收索引与方法，不收书体/EPUB/PDF）"
+      },
+      {
+        "源": "PROGRESS.md + DECISIONS.md（Windows 大仓实操坑 D8-D10/D16、合并口径 D19、外部化验证教训）",
+        "目标": "work4ai\\工程化手册库\\（Windows 十万级文件仓管理与克隆台账实践卡）"
+      }
+    ],
+    "建议动作": "桥接互链 + 精选合并（组合），不整体收编。理由：①15.9G 中 >99% 是可重建镜像（139 浅克隆 + docs 436MB + books + specs 采集 + laya 2.3G 权重），与 csdiy 收编时『github-repos 21G / books PDF 用户豁免』同一原则，入 work4ai 会直接撞 FILE_CAP 且无增量价值——留在原位，work4ai 侧建索引卡指向；②真正自产且不可从外部重建的是 knowledge/ 地图、repo-map 图谱、papers/ 解读与索引、landscape 报告、k8s-event-triage 代码、PROGRESS/DECISIONS 账本，合计 <10MB，按上表六项选择性合并；③合并前必须先在原仓 commit 一次固化 21 个未跟踪项（否则合并的是半成品，且 papers/pop/agents/ 下工作目录含 env/克隆需按其 .gitignore 规则剔除）；④tier 标 D 但实质是自有研究/知识库（见 uncertain），合并目标应按 A/B 层单元（讲透分布式AI系统 / 高效AI前沿 / code-projects / GitHub生态索引）而非 D 层处理"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\k8s\\README.md",
+      "C:\\workspace\\k8s\\PROGRESS.md",
+      "C:\\workspace\\k8s\\DECISIONS.md",
+      "C:\\workspace\\k8s\\knowledge\\README.md",
+      "C:\\workspace\\k8s\\papers\\k8s-topvenue-papers.md",
+      "C:\\workspace\\k8s\\papers\\pop\\PROGRESS.md",
+      "C:\\workspace\\k8s\\projects\\k8s-event-triage\\README.md",
+      "C:\\workspace\\k8s\\.gitignore"
+    ]
+  },
+  "uncertain": [
+    "[分层异议] inventory 定 tier=D（基建/工具/工作目录），但实测为自建研究/知识库：自产 12 章知识体系、43 篇论文种群解读、可运行 sidecar 代码、完整 PROGRESS/DECISIONS 账本，性质更接近 A（自有研究项目）或 B（自有知识库）；按指令不改判，tier 照写 D，异议记此",
+    "文件数 200000 为 FILE_CAP 封顶值而非实测，真实文件数未知（禁止全量遍历，未复核）",
+    "repos/ 仓数三处不一致：README.md:15/46 写 110 或 138，PROGRESS.md:41/52 写 139；本次固定深度 ls 核得 .git 36（repos/分类/仓库）+ 103（repos/分类/子类/仓库）= 139，与 PROGRESS 吻合，README 数字为陈旧中间值；一级/二级分类混用的具体归属未逐一核验",
+    "README.md:22 与 :26 重复列出 specs/ 两条且数字不同（55 仓/2,935 文件 vs 48 仓/2,884 文件），knowledge/README.md:65 亦用旧数 48/2,884；以 PROGRESS.md:21-23 的 55/2,935 为准",
+    "C:/Program Files/Git/home 目录链为 Windows 路径伪影（某脚本把绝对路径当相对路径创建），仅核到深度 3，内容与来源脚本未深究",
+    "两个残留分支 worktree-agent-a3fa6d233af54b27d / worktree-agent-aa85fa77f14d2ab7a：git worktree list 仅显示 main，.claude/worktrees/ 为空，对应工作区已删（SDD 工作区删除后遗留引用），未核实是否含未合并提交",
+    "21 个未跟踪项中 11 个 papers/pop/agents/<id>/ 工作目录是否已达『REPORT.md 在位』终局标准未逐一核验；.claude/scheduled_tasks.json 中 03:33 cron 自动续跑是否仍有效未读",
+    "冻结原因（额度熔断 429/1308 后未恢复 / 用户主动停止 / 其他）无直接声明，仅由 commit message 与 papers/pop/PROGRESS.md:24-33 推断",
+    "projects/laya/ 为嵌套 git 克隆且 .gitignore 排除，其上游 remote 与 2.3G checkpoints 现状未核；inventory 15.9G 的构成为 README 自报估算（repos/『≈3-4GB』口径 README.md:109 自注未重测），非 du 实测"
+  ]
+}

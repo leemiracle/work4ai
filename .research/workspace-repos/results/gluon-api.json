@@ -1,0 +1,111 @@
+{
+  "基本信息": {
+    "name": "gluon-api",
+    "tier": "C",
+    "kind": "git-repo",
+    "scale": "369.1K / 42 文件（盘点口径，2026-12-01 复核一致：377,930 字节 = 工作树 14 文件 256 KB（262,367 B）+ .git 28 文件 113 KB）/ 13 commits / 首 commit 2017-10-06（f0a6087）→ 末 commit 1d4e021 2018-02-26（本地 master 与本地 origin/master 同指 1d4e021，git status --short 为空）/ 本地克隆时间戳 2024-12-16（工作树全文件统一 mtime，按此推断）",
+    "一句话本质": "2017 年 10 月一次性公开发布的 Gluon 深度学习 API『纯规范、零实现』文档包——9 份 reStructuredText 接口参考 + 1 份 30 函数的 C 后端头文件，定义了 Block/HybridBlock『命令式定义、符号式加速（hybridize）』双模架构；唯一实现落在 Apache MXNet（README.md:23），规范本身 2018-02 后再无功能提交，是第一代框架大战里『规范先于生态』策略的冻结标本",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md — 总纲：四大卖点（:4-8 简洁/灵活命令式/动态图/高性能）+ 10 项 API 参考索引（:10-20，均用绝对 GitHub URL 指向自家 docs/）+ MNIST 两层 MLP 端到端示例（:22-91：DataLoader→Dense×3→name_scope→initialize→SoftmaxCrossEntropyLoss→Trainer→autograd.record 训练环）",
+      "LICENSE — Apache License 2.0（LICENSE:1-3）",
+      "docs/ — 10 份规范正文，按 API 子包一文件：gluon.rst（核心 Parameter/Block/HybridBlock/Trainer，846 行）、nn.rst（25 个网络层，1081 行/46 KB，全仓最大）、rnn.rst（RNN/LSTM/GRU + 11 种 Cell 类，731 行）、model_zoo.rst（8 族视觉模型 46 条目，1006 行）、data.rst（15 条目）、autograd.rst（13 条目）、loss.rst（6 个损失类）、sparse.rst（CSRNDArray/RowSparseNDArray）、ndarray.rst（95 行：NDArray 本体指回 MXNet 文档，仅新增 RaggedNDArray）、gluon_api.h（后端 C API，30 个 GL* 函数，308 行）",
+      "tutorials/ — mnist-gluon-example.ipynb（README 示例的 notebook 版，nbformat 4，2 个 code cell、无输出）",
+      "_static/ — gluon_logo_horizontal_small.png（31.9 KB logo，README.md:1 引用）"
+    ],
+    "知识形态": "纯 API 规范文档：reStructuredText 9/14 + C 头文件 1/14 + README 1 + LICENSE 1 + 示例 notebook 1 + logo 1；无实现代码、无测试、无数据、无配置、无 frontmatter、无构建脚本；全部 rst 采用『Overview 概览表（RST grid table：类名 | 一句话职责）+ API Reference（**class gluon.xxx(...)** 签名 + 缩进 docstring 风格 :Parameters: / Input shape / Output shape）』两段式固定模板（nn.rst:1-138 为典型）",
+    "组织约定": "文件名 = API 子包名（gluon/nn/rnn/loss/data/autograd/ndarray/sparse/model_zoo.rst ↔ gluon.* 各子包）；无编号体系、无独立索引文件（README.md:10-20 即索引）；仓内无相对互链，交叉引用全部外链——52 处指向 mxnet.incubator.apache.org、13 处 github.com、4 处 cs.toronto.edu、2 处 yann.lecun.com、arxiv.org / thestraightdope.mxnet.io / jupyter.readthedocs.io / gluon.mxnet.io 各 1 处（rst+README 外链主机统计）；README.md:10-20 用绝对 GitHub URL 而非相对路径指向自家 docs/；C 头文件用 Doxygen /*! \\brief ... \\param ... \\return */ 注释块，按全大写注释行分节（gluon_api.h:1,18,151,211,281）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "docs/gluon.rst",
+        "价值": "Gluon 核心抽象规范：Block 为所有层/模型基类，树状嵌套注册（:62-89）、name_scope() 命名空间（:73-77,92-95）、ParameterDict 跨 Block 权重共享（:97-106）、HybridBlock 同时支持 Symbol 与 NDArray 前向（:26）、hybridize() 递归开关（:133-140）、Trainer 把 Optimizer 作用到 ParameterDict（:36）、collect_params() 递归收集（:120-123）——『命令式定义、符号式加速』双模架构的规范源头，与 torch.nn.Module 几乎逐条同构"
+      },
+      {
+        "路径": "docs/gluon_api.h",
+        "价值": "全仓唯一『后端无关』C 层接口规范：30 个 GL* 函数分 5 节（LIST OPERATORS :1 / NDARRAY :18 / AUTOGRAD :151 / SYMBOLIC GRAPH :211 / CACHED GRAPH EXECUTION :281），GLImperativeInvoke（:54-61）+ GLSymbolCreate/GLSymbolCompose（:221,:246）+ GLCreateCachedOp/GLInvokeCachedOp（:287,:304）构成 hybridize 的底层闭环；头文件曾内嵌双方设计对话（见 commit cc1a0c9 版 349 行），经 Mu Li 移入 issues（commit 7dc82d3，-38 行）与 Haibin Lin 清理（commit a5df608，-3 行）后定稿为 308 行"
+      },
+      {
+        "路径": "docs/nn.rst",
+        "价值": "25 个网络层（Basic 7 / Conv 6 / Pooling 12 三组概览表 :15-75）的完整签名、参数语义与 Input/Output shape 公式（如 AvgPool1D 的 out_width 公式 :131-138），全仓最大文件 46 KB；每层文档格式与 PyTorch torch.nn 高度同构，可作两框架 2017 年 API 对照的基准文本"
+      },
+      {
+        "路径": "docs/model_zoo.rst",
+        "价值": "8 族视觉模型（AlexNet/DenseNet/Inception V3/ResNet V1/V2/SqueezeNet/VGG/MobileNet，:30-37）46 个构造函数；明言『除 ResNet V2 外全部提供预训练』（:50）且『预训练权重从 torchvision 转换而来』（:59）——框架战争早期权重互转的一手证据"
+      },
+      {
+        "路径": "docs/autograd.rst",
+        "价值": "autograd 规范：record()/pause() 录制开关（:14-35）、train/predict 模式切换（:39 起）、attach_grad()+backward() 范式（:23-33）——与 PyTorch autograd 的 record/pause/train 模式几乎一一对应，是『Gluon≈MXNet 版 PyTorch 语法』的直接证据"
+      }
+    ],
+    "亮点发现": [
+      "docs/gluon_api.h 的『设计对话化石』：2017-10-11 bulk 提交版（commit cc1a0c9，349 行）把双方争论直接写成头文件注释，如『MS: How do we get the storage_type set in the first place? … Mu: Yes, we need to have new functions to create Sparse and Ragged arrays.』（见 commit a5df608 的 diff）；Mu Li 次日以『Move conversations in gluon_api.h into issues』移走 38 行（commit 7dc82d3），Haibin Lin 2018-02-26 清掉最后 3 行——一份规范从起草到定稿的过程罕见地可逐 commit 追溯",
+      "docs/ndarray.rst:15-19『We will also support ragged ndarray』+ RaggedNDArray 类：2017 年就把不规则张量写进公开规范，与 gluon_api.h:119 的 kDense/kSparse/kRagged 存储类型三态相呼应，但对应创建函数当时尚在争论（见上条）——前瞻设计与落地缺口并存",
+      "docs/model_zoo.rst:59『Pretrained models are converted from torchvision』：MXNet 官方模型库预训练权重源自 torchvision 转换，与 work4ai 讲透模型/讲透PyTorch/HISTORY.md 的框架战争叙事互证",
+      "docs/gluon_api.h:43 注释『invoke a nnvm op』：NNVM 即 MXNet 图 IR、TVM 前身——本仓与 work4ai 讲透TVM 存在历史血缘（讲透TVM/deepwiki/4-frontend-systems.md:97 记 TVM 至今保留 MXNet 导入器）",
+      "README.md:48-51 的 with net.name_scope(): 包裹 net.add()：命名空间是 Gluon 独有概念（PyTorch 无对应物），服务于参数共享与序列化命名唯一性（gluon.rst:92-95）",
+      "命名冲突警示：work4ai 内 10 处 md 命中『gluon』，其中 9 处（讲透Triton/deepwiki/2.6-gluon-experimental-frontend.md、2.6.1-gluon-type-system-and-memory-descriptors.md 等）指 OpenAI Triton 的实验性 GPU 前端 Gluon（python/triton/experimental/gluon），与本仓 2017 年 MXNet Gluon API 毫无关系；仅 讲透模型/讲透PyTorch/HISTORY.md:599 一处与本仓同指"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "无实现代码。规范正文为 reStructuredText（Sphinx 风格，9 份）+ C 头文件（Doxygen 注释，1 份）；示例为 Python 3（import mxnet as mx / from mxnet import gluon, autograd, ndarray，README.md:28-30）的 Jupyter notebook；无 setup.py/CMake/Makefile/CI/lint 配置",
+    "架构模式": "规范分三层：①用户层 Python API——gluon.Block/nn/rnn/loss/data/autograd/ndarray/sparse/model_zoo 九个子包各一份 rst；②后端抽象层——gluon_api.h 的 30 个 C 函数：NDArray 创建/释放/拷贝/同步/查询（:30-148）、Autograd 录制开关与反传（:158-208）、Symbol 创建/组合/查询（:221-278）、CachedOp 创建/调用/释放（:287-308）；③引擎层——不在本仓，由 MXNet 等实现（README.md:23）。核心抽象 Block：树状嵌套注册（gluon.rst:62-89）、name_scope 命名空间（:73-77）、ParameterDict 共享（:97-106）、HybridBlock 双模前向（:26）、Trainer 作用于 collect_params()（:36,120-123）——与 PyTorch nn.Module.parameters()/optimizer 的同构关系一眼可辨",
+    "关键机制": [
+      "命令式-符号式双模（hybridize）：HybridBlock 同时支持 Symbol 与 NDArray 前向（gluon.rst:26），用户以 Python 原生控制流写动态图（README.md:7），需提速时调用 hybridize() 把子图编译为 cached op（gluon.rst:133-140）；底层路径为 GLSymbolCreate/GLSymbolCompose（gluon_api.h:221,246）→ GLCreateCachedOp（:287）→ GLInvokeCachedOp（:304）——与 TorchScript script/trace 同一思路，规范发布（2017-10）早于 PyTorch 1.0（2018）",
+      "参数自动注册与递归收集：Block.__setattr__ 注册参数（gluon.rst:112-114），collect_params() 递归收集子 Block 参数（:120-123），Trainer 直接接收 collect_params() 返回值（README.md:66）——torch.nn.Module.parameters() 的同构物",
+      "权重共享经 ParameterDict：nn.Dense(20, params=dense0.collect_params())（gluon.rst:97-106），靠 name_scope 保证命名唯一（:92-95）",
+      "Autograd 录制/训练双态开关：GLAutogradSetIsRecording / GLAutogradSetIsTraining 各带 set/get 对（gluon_api.h:158-177），Python 层对应 autograd.record()/pause()（autograd.rst:14-35,:161）与 train/predict 模式（:39）；GLAutogradBackward 支持 retain_graph/create_graph（:199-208），即可求高阶梯度"
+    ],
+    "工程质量": "无测试、无 CI、无构建、无 lint；文档密度极高（14 文件中 10 份规范 + README + notebook，正文 5,876 行一次性提交）；13 commits 中 7 条为社区 typo/安装说明修复 PR（#3/#8/#14/#16 等，见 git log），功能性改动仅 2 条（设计对话迁移、头文件清理）；API 稳定性差是 work4ai 归纳的 MXNet 失败原因之一（讲透模型/讲透PyTorch/HISTORY.md:599）"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "git log 取证（2026-12-01）：13 commits 集中于 3 个月——2017-10（9）/ 2017-11（2）/ 2018-02（2）；2017-10-06 Steffen Rochel 建 README（f0a6087）→ 2017-10-11 bulk 提交 14 文件 5,876 行（cc1a0c9，规范一次成型）→ 2017-10-12 Mu Li 移走设计对话（7dc82d3，-38 行）→ 此后 7 次 PR 全为 typo/安装说明/头文件清理 → 2018-02-26 Haibin Lin 最后清理（a5df608，-3 行）+ Hagay Lupesko 合并 PR #16（1d4e021）；作者 6 人：Steffen Rochel 6 / Ziyaddin Sadigov 2 / Hagay Lupesko 2 / Mu Li 1 / Konstantin Veretennicov 1 / Haibin Lin 1；自 2018-02-26 至今 8 年 10 个月零提交，工作树干净（git status --short 为空），本地 master = 本地 origin/master = 1d4e021",
+    "完成度": "归档化石而非半途：规范本身一次成型且完整（九大子包 + C 后端接口全覆盖，README.md:10-20 十项索引无一缺失），此后零功能演进；但『规范』从未独立于 MXNet 存在（README.md:23 自述『已由 Apache MXNet 实现』，ndarray.rst:14 把 NDArray 本体指回 MXNet 文档），随宿主退役而失去可运行性；README.md:23,:91 的安装与教程外链（mxnet.incubator.apache.org/versions/master、gluon.mxnet.io、thestraightdope.mxnet.io）大概率已失效 [不确定]"
+  },
+  "与work4ai关系": {
+    "重叠度": "低。①讲透模型/讲透PyTorch/HISTORY.md §12.1『MXNet——性能最好的失败者』（:583-603）点名『gluon API 变来变去』（:599）——本仓正是该论断唯一的一手规范原件；且讲透PyTorch 的 nn.Module/autograd/jit 深读与 gluon.Block/autograd/HybridBlock 是同期同构设计，可做『前世今生对照盒』；②讲透TVM/deepwiki/4-frontend-systems.md:97 记 TVM 保留 MXNet 导入器，gluon_api.h:43 注释提 nnvm op——历史血缘弱关联；③前沿与媒体/01-AI顶级信息源实时清单.md 与 讲透公开课/01-前沿课实时清单.md 各 1 处 MXNet 仅作信息源/课程列举，无实质重叠；④本地仓库全景-Cworkspace迭代索引.md 当前 0 处 gluon，本卡属 v2 刷新新增；⑤命名冲突：work4ai 内 10 处『gluon』命中 9 处指 Triton Gluon（讲透Triton/deepwiki/2.6-gluon-experimental-frontend.md 等），与本仓无关，索引必须消歧；⑥实例/用例库、code-projects、code领域 均无 Gluon/MXNet 规范相关内容（rg 全库 md 仅 best-of-ml-python 周报与 mmdetection 配置提及 mxnet）",
+    "可合并资产": [
+      {
+        "源": "docs/gluon_api.h（30 函数 C 后端规范）+ commit cc1a0c9→7dc82d3→a5df608 的设计对话迁移史",
+        "目标": "讲透模型/讲透PyTorch/HISTORY.md §12.1 作『一手证据』脚注：Gluon 规范 2017-10 一次成型、2018-02 后冻结，印证『API 不稳定 + 规范先于生态』的败因叙事"
+      },
+      {
+        "源": "docs/gluon.rst:26,133-140（HybridBlock/hybridize 双模机制）+ gluon_api.h:221-308（Symbol→CachedOp 底层路径）",
+        "目标": "讲透模型/讲透PyTorch 的 torch.jit.script/trace 章节：『2017 年 Gluon hybridize 与 TorchScript 同一思路』对照盒"
+      },
+      {
+        "源": "docs/model_zoo.rst:50-59（预训练权重从 torchvision 转换）",
+        "目标": "讲透模型/讲透PyTorch/HISTORY.md 框架战争叙事佐证（早期权重互转证据）"
+      },
+      {
+        "源": "本卡 JSON（含 Gluon 消歧注记）",
+        "目标": "本地仓库全景-Cworkspace迭代索引.md §1 总表 C 层新增一行；讲透Triton/deepwiki/2.6-gluon-experimental-frontend.md 头部加一行『非 MXNet Gluon』消歧互链（可选）"
+      }
+    ],
+    "建议动作": "考古参考 + 仅索引（组合）。理由：①无代码可跑、无可合并的实质知识——九份 rst 是 MXNet 已退役 API 的逐条参考，合并进 work4ai 任何单元都是死文档；②但作为『MXNet/Gluon 为何失败』叙事的一手原件有考古价值：HISTORY.md §12.1 的『gluon API 变来变去』论断目前零一手来源，本仓 13 commits 的 typo-only 尾巴与设计对话化石恰可补强；③必须做消歧：Triton Gluon（GPU kernel 前端）与 MXNet Gluon（DL 框架 API）同名异物，索引与任何互链都要标注『MXNet Gluon API 规范 2017，非 Triton Gluon』；④不建议桥接互链到讲透Triton（主题无关，仅消歧注记即可）、不建议跳过（一线史料价值仍在）、不建议合并（无可运行/可复用内容）"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\gluon-api\\README.md（:4-8 四大卖点、:10-20 API 索引、:22-91 MNIST 示例、:48-51 name_scope；tutorials/mnist-gluon-example.ipynb 为其 notebook 版）",
+      "C:\\workspace\\gluon-api\\docs\\gluon.rst（:26 HybridBlock、:36 Trainer、:57-150 Block 规范、:97-106 ParameterDict 共享、:112-123 __setattr__/collect_params、:133-140 hybridize）",
+      "C:\\workspace\\gluon-api\\docs\\gluon_api.h（:1,18,151,211,281 五节分隔、:43 nnvm、:54-61 GLImperativeInvoke、:119 kRagged、:158-208 Autograd、:221-278 Symbol、:287-308 CachedOp）",
+      "C:\\workspace\\gluon-api\\docs\\model_zoo.rst（:30-37 八族模型、:50 预训练范围、:59 torchvision 转换）",
+      "C:\\workspace\\gluon-api\\docs\\autograd.rst、nn.rst、rnn.rst、loss.rst、data.rst、sparse.rst、ndarray.rst（其余七份子包规范，同一两段式模板；autograd.rst:14-35 record/pause、:39 train/predict；nn.rst:131-138 shape 公式；ndarray.rst:15-19 RaggedNDArray）",
+      "C:\\workspace\\gluon-api\\.git（2026-12-01 取证：rev-list 13 / 月度 2017-10:9, 2017-11:2, 2018-02:2 / status --short 为空 / HEAD=origin/master=1d4e021 / cc1a0c9 +5876 行 / 7dc82d3 -38 行 / a5df608 -3 行）",
+      "C:\\workspace\\work4ai\\讲透模型\\讲透PyTorch\\HISTORY.md（:583-603 §12.1 MXNet 失败叙事，:599 点名 gluon API 不稳定）",
+      "C:\\workspace\\work4ai\\讲透Triton\\deepwiki\\2.6-gluon-experimental-frontend.md（Triton Gluon 命名冲突对照：python/triton/experimental/gluon）"
+    ]
+  },
+  "uncertain": [
+    "『AWS 与微软 2017-10 联合发布 Gluon』与『Apache MXNet 2023 年进入 Apache Attic』均为背景知识，仓内无直接证据；仓内仅有间接线索——头文件已删除的『MS:』注释（commit a5df608 diff）、AWS 侧作者群（Steffen Rochel/Hagay Lupesko/Mu Li/Haibin Lin）与 Mu Li 2017-10-12 迁移设计对话的 commit [不确定]",
+    "[不确定] README.md:23,:91 与各 rst 共 52 处 mxnet.incubator.apache.org 及 gluon.mxnet.io / thestraightdope.mxnet.io 外链的当前可达性未验证（随 MXNet 退役大概率失效或迁移）",
+    "[不确定] 本地克隆日期 2024-12-16 系按工作树全文件统一时间戳推断，.git 内无 clone 记录可直接证明",
+    "上游 github.com/gluon-api/gluon-api 远端在 2018-02-26 后是否有新提交未核实（本次未 fetch；本地 master 与本地 origin/master 同指 1d4e021）",
+    "文件数口径说明：inventory 记 42 文件/369.1K 含 .git（28 文件 113 KB）；工作树实为 14 文件 256 KB，深读与合并判断均按工作树口径"
+  ]
+}
