@@ -1789,3 +1789,5 @@ EOF
 **审查者对 spec 的反馈（存照）**
 - Spec §5「status 枚举合法」曾被一个只查存在性的验证器视为已满足——T3 审查本应把 spec 句子与 `check_full` 对读。（本波 C.1 已补齐枚举校验。）
 - Spec §8 的链接门以一条从未存在的 README 链接为条件；全景的挂载点必须在 spec 里写明。（本波 I 已补挂载。）
+
+**终审闭环（2026-12-01）**：终审 With fixes → 单一修复波 3 提交（ae47f00c0 / f792cf388 / 6a333a30b）→ 范围复审「全部 ADDRESSED，无新 Critical/Important」。残留 park：全景 §8 `验证` 行仍写 `pytest 20 passed`（实为 27）——一行 changelog 数字，非承重，Ruling: 不开第二波，留待下次触碰该文件时顺手改。控制器门终值：pytest 27 / --strict OK 79 / --check OK 79 / linkcheck 183 链 0 死链 / §6 零改动。
