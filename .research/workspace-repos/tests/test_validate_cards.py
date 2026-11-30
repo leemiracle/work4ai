@@ -69,3 +69,21 @@ def test_v1_compat_ignores_new_fields(env):
     for f in ("y", "t", "t2", "ap", "orphan"):
         (res / f"{f}.json").unlink()
     assert vc.validate({"items": [{"name": "x"}]}, res, strict=True, v1_compat=True) == []
+
+
+def test_non_dict_and_bad_encoding_are_reported_not_crashes(env):
+    outline, res = env
+    (res / "x.json").write_text("[]", encoding="utf-8")
+    (res / "t.json").write_text("null", encoding="utf-8")
+    (res / "y.json").write_bytes('{"基本信息": {}}'.encode("gbk"))
+    errs = vc.validate(outline, res, strict=False, v1_compat=False)
+    joined = "\n".join(errs)
+    assert "x: 顶层须为 JSON 对象，实得 list" in joined
+    assert "t: 顶层须为 JSON 对象，实得 NoneType" in joined
+    assert "y: JSON 解析失败" in joined or "y: " in joined  # 任一报错行即可，不得抛异常
+
+
+def test_only_unknown_name_errors(env):
+    outline, res = env
+    errs = vc.validate(outline, res, strict=False, v1_compat=False, only={"nope"})
+    assert errs == ["--only 含 outline 未定义的条目：['nope']"]

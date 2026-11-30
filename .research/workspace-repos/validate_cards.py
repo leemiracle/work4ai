@@ -68,6 +68,10 @@ def validate(outline: dict, results: Path, strict: bool, v1_compat: bool,
     names = [i["name"] for i in items]
     if len(names) != len(set(names)):
         errs.append("outline 存在重名条目")
+    if only is not None:
+        unknown = only - {i["name"] for i in items}
+        if unknown:
+            return [f"--only 含 outline 未定义的条目：{sorted(unknown)}"]
     for it in items:
         name = it["name"]
         if only is not None and name not in only:
@@ -84,8 +88,11 @@ def validate(outline: dict, results: Path, strict: bool, v1_compat: bool,
             continue
         try:
             card = json.loads(p.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as e:
+        except (json.JSONDecodeError, UnicodeDecodeError) as e:
             errs.append(f"{name}: JSON 解析失败 {e}")
+            continue
+        if not isinstance(card, dict):
+            errs.append(f"{name}: 顶层须为 JSON 对象，实得 {type(card).__name__}")
             continue
         if depth == "tombstone":
             errs += check_tombstone(card, name)
@@ -107,7 +114,7 @@ def main() -> int:
     ap.add_argument("--only", default="", help="逗号分隔，只校验这些条目（批内门）；跳过孤儿检查")
     a = ap.parse_args()
     outline = yaml.safe_load(a.outline.read_text(encoding="utf-8"))
-    only = set(filter(None, a.only.split(","))) or None
+    only = set(s.strip() for s in a.only.split(",") if s.strip()) or None
     errs = validate(outline, a.results, a.strict, a.v1_compat, only)
     if errs:
         print(f"FAIL {len(errs)} 项：")
