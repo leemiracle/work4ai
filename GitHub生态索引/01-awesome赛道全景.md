@@ -7,7 +7,29 @@
 
 按 47 个赛道归类（规则见 [`tracks.yaml`](tracks.yaml)：加权评分——仓库名关键词 +5 / 描述关键词 +3 / 每个被赛道拥有的 topic +2；overrides 绝对优先；平分按 priority；无信号 → other）。
 
-## 开源替代/独立开发/产品与行业应用 `business-product` —— 3,186 仓（清单 3,185）· 总星 376,482 · 近一年活跃 2,997 · 对接 ✅
+## AI Agent 与编排 `agent` —— 2,864 仓（清单 2,639）· 总星 5,565,266 · 近一年活跃 2,746 · 对接 ✅
+
+对接：[`讲透Agent`](../讲透Agent) · [`讲透Agent/Agent框架案例`](../讲透Agent/Agent框架案例) · [`讲透Agent/讲透RAG`](../讲透Agent/讲透RAG) · [`讲透Agent/讲透Harness`](../讲透Agent/讲透Harness) · [`前沿与媒体/08-AIAgent框架与工具调用专题.md`](../前沿与媒体/08-AIAgent框架与工具调用专题.md) · [`前沿与媒体/103-AgentSkills开放标准深度解析.md`](../前沿与媒体/103-AgentSkills开放标准深度解析.md) · [`透视GitHub-AI高星仓库全景.md`](../透视GitHub-AI高星仓库全景.md) · [`透视GitHub-Harness高星仓库全景.md`](../透视GitHub-Harness高星仓库全景.md)
+
+| # | 仓库 | ★ | 最近 push | 一句话 |
+|---:|---|---:|---|---|
+| 1 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 212,613 | 2026-11-30 | Fair-code workflow automation platform with native AI capabilities. Combine visual buildin |
+| 2 | [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | 188,233 | 2026-11-30 | AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission i |
+| 3 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | 150,197 | 2026-11-30 | The agent engineering platform. |
+| 4 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 129,977 | 2026-10-28 | A collection of DESIGN.md files analysis by popular brand design systems. Drop one into yo |
+| 5 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 94,624 | 2026-11-30 | 🙌 OpenHands: AI-Driven Development |
+| 6 | [koala73/worldmonitor](https://github.com/koala73/worldmonitor) | 91,360 | 2026-11-30 | Real-time global intelligence dashboard. AI-powered news aggregation, geopolitical monitor |
+| 7 | [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents) | 88,284 | 2026-11-13 | 📚 《从零开始构建智能体》——从零开始的智能体原理与实践教程 |
+| 8 | [lobehub/lobehub](https://github.com/lobehub/lobehub) | 86,292 | 2026-11-30 | 🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already use |
+| 9 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 86,006 | 2026-11-30 | An open-source long-horizon SuperAgent harness that researches, codes, and creates. With t |
+| 10 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | 84,950 | 2026-11-30 | The best way to control Claude Code, Codex and more from any computer or phone |
+| 11 | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 84,568 | 2026-11-16 | World's first open-source, agentic video production system. 12 production pipelines, 100+  |
+| 12 | [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) | 81,114 | 2026-11-15 | Bash is all you need -  A nano claude code–like 「agent harness」, built from 0 to 1 |
+| 13 | [FoundationAgents/MetaGPT](https://github.com/FoundationAgents/MetaGPT) | 71,532 | 2026-01-21 | 🌟 The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programmi |
+| 14 | [mem0ai/mem0](https://github.com/mem0ai/mem0) | 69,735 | 2026-11-27 | The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Con |
+| 15 | [vectorize-io/hindsight](https://github.com/vectorize-io/hindsight) | 64,269 | 2026-11-30 | Hindsight: Agent Memory That Learns |
+
+## 开源替代/独立开发/产品与行业应用 `business-product` —— 2,442 仓（清单 2,441）· 总星 377,520 · 近一年活跃 2,253 · 对接 ✅
 
 对接：[`前沿与媒体/09-AI商业产品与ToC应用专题.md`](../前沿与媒体/09-AI商业产品与ToC应用专题.md) · [`前沿与媒体/35-AI创业投资生态专题.md`](../前沿与媒体/35-AI创业投资生态专题.md) · [`讲透管理学`](../讲透管理学)
 
@@ -29,29 +51,7 @@
 | 14 | [Anil-matcha/awesome-open-source-saas-alternatives](https://github.com/Anil-matcha/awesome-open-source-saas-alternatives) | 3,509 | 2026-11-30 | Open source alternatives to paid SaaS apps: Notion, Slack, Auth0, Vercel and more. Curated |
 | 15 | [gdcmarinho/awesome-project](https://github.com/gdcmarinho/awesome-project) | 3,327 | 2024-06-10 | A curated list of awesome project development links |
 
-## AI Agent 与编排 `agent` —— 2,814 仓（清单 2,600）· 总星 5,055,391 · 近一年活跃 2,695 · 对接 ✅
-
-对接：[`讲透Agent`](../讲透Agent) · [`讲透Agent/Agent框架案例`](../讲透Agent/Agent框架案例) · [`讲透Agent/讲透RAG`](../讲透Agent/讲透RAG) · [`讲透Agent/讲透Harness`](../讲透Agent/讲透Harness) · [`前沿与媒体/08-AIAgent框架与工具调用专题.md`](../前沿与媒体/08-AIAgent框架与工具调用专题.md) · [`前沿与媒体/103-AgentSkills开放标准深度解析.md`](../前沿与媒体/103-AgentSkills开放标准深度解析.md) · [`透视GitHub-AI高星仓库全景.md`](../透视GitHub-AI高星仓库全景.md) · [`透视GitHub-Harness高星仓库全景.md`](../透视GitHub-Harness高星仓库全景.md)
-
-| # | 仓库 | ★ | 最近 push | 一句话 |
-|---:|---|---:|---|---|
-| 1 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 212,613 | 2026-11-30 | Fair-code workflow automation platform with native AI capabilities. Combine visual buildin |
-| 2 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | 150,197 | 2026-11-30 | The agent engineering platform. |
-| 3 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 129,977 | 2026-10-28 | A collection of DESIGN.md files analysis by popular brand design systems. Drop one into yo |
-| 4 | [koala73/worldmonitor](https://github.com/koala73/worldmonitor) | 91,360 | 2026-11-30 | Real-time global intelligence dashboard. AI-powered news aggregation, geopolitical monitor |
-| 5 | [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents) | 88,284 | 2026-11-13 | 📚 《从零开始构建智能体》——从零开始的智能体原理与实践教程 |
-| 6 | [lobehub/lobehub](https://github.com/lobehub/lobehub) | 86,292 | 2026-11-30 | 🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already use |
-| 7 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 86,006 | 2026-11-30 | An open-source long-horizon SuperAgent harness that researches, codes, and creates. With t |
-| 8 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | 84,950 | 2026-11-30 | The best way to control Claude Code, Codex and more from any computer or phone |
-| 9 | [rohitg00/ai-engineering-from-scratch](https://github.com/rohitg00/ai-engineering-from-scratch) | 81,262 | 2026-11-30 | Learn AI Engineering! Learn it. Build it. Ship it for others. |
-| 10 | [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) | 81,114 | 2026-11-15 | Bash is all you need -  A nano claude code–like 「agent harness」, built from 0 to 1 |
-| 11 | [FoundationAgents/MetaGPT](https://github.com/FoundationAgents/MetaGPT) | 71,532 | 2026-01-21 | 🌟 The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programmi |
-| 12 | [vectorize-io/hindsight](https://github.com/vectorize-io/hindsight) | 64,269 | 2026-11-30 | Hindsight: Agent Memory That Learns |
-| 13 | [microsoft/autogen](https://github.com/microsoft/autogen) | 61,962 | 2026-11-12 | A programming framework for agentic AI |
-| 14 | [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | 61,387 | 2026-11-30 | Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative |
-| 15 | [bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book) | 60,428 | 2026-11-29 | 《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码 |
-
-## 前端与 Web UI `frontend` —— 2,157 仓（清单 2,138）· 总星 860,693 · 近一年活跃 660 · 对接 ✅
+## 前端与 Web UI `frontend` —— 2,159 仓（清单 2,141）· 总星 852,069 · 近一年活跃 667 · 对接 ✅
 
 对接：[`讲透AI应用全景`](../讲透AI应用全景)
 
@@ -73,51 +73,51 @@
 | 14 | [vitejs/awesome-vite](https://github.com/vitejs/awesome-vite) | 17,299 | 2026-02-04 | ⚡️ A curated list of awesome things related to Vite.js |
 | 15 | [aniftyco/awesome-tailwindcss](https://github.com/aniftyco/awesome-tailwindcss) | 15,240 | 2026-10-27 | 😎 Awesome things related to Tailwind CSS |
 
-## LLM 与生成式 AI `ai-llm` —— 1,998 仓（清单 1,852）· 总星 3,116,874 · 近一年活跃 1,689 · 对接 ✅
+## LLM 与生成式 AI `ai-llm` —— 1,946 仓（清单 1,808）· 总星 2,605,590 · 近一年活跃 1,635 · 对接 ✅
 
 对接：[`讲透模型`](../讲透模型) · [`讲透模型/讲透PyTorch`](../讲透模型/讲透PyTorch) · [`讲透模型/讲透微调`](../讲透模型/讲透微调) · [`Karpathy经典代码精读`](../Karpathy经典代码精读) · [`前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md`](../前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md) · [`前沿与媒体/102-HuggingFace生态全景.md`](../前沿与媒体/102-HuggingFace生态全景.md) · [`透视GitHub-LLM高星仓库全景.md`](../透视GitHub-LLM高星仓库全景.md)
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
 |---:|---|---:|---|---|
-| 1 | [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | 188,233 | 2026-11-30 | AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission i |
-| 2 | [f/prompts.chat](https://github.com/f/prompts.chat) | 178,957 | 2026-11-30 | f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. F |
-| 3 | [langgenius/dify](https://github.com/langgenius/dify) | 162,172 | 2026-11-30 | Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collabo |
-| 4 | [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | 157,039 | 2026-11-30 | Langflow is a powerful tool for building and deploying AI-powered agents and workflows. |
-| 5 | [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | 146,397 | 2026-11-29 | 100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source. |
-| 6 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 94,624 | 2026-11-30 | 🙌 OpenHands: AI-Driven Development |
-| 7 | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 84,568 | 2026-11-16 | World's first open-source, agentic video production system. 12 production pipelines, 100+  |
-| 8 | [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) | 81,203 | 2026-11-30 | Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer to |
-| 9 | [unslothai/unsloth](https://github.com/unslothai/unsloth) | 80,553 | 2026-11-30 | Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen3.8, DeepSeek |
-| 10 | [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) | 80,473 | 2026-03-11 | 🐙 Guides, papers, lessons, notebooks and resources for prompt engineering, context enginee |
-| 11 | [hiyouga/LlamaFactory](https://github.com/hiyouga/LlamaFactory) | 76,331 | 2026-11-28 | Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024) |
-| 12 | [mem0ai/mem0](https://github.com/mem0ai/mem0) | 69,735 | 2026-11-27 | The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Con |
-| 13 | [elder-plinius/CL4R1T4S](https://github.com/elder-plinius/CL4R1T4S) | 53,900 | 2026-11-09 | LEAKED SYSTEM PROMPTS FOR CHATGPT, CLAUDE, GEMINI, GROK, PERPLEXITY, CURSOR, LOVABLE, REPL |
-| 14 | [mudler/LocalAI](https://github.com/mudler/LocalAI) | 50,631 | 2026-11-30 | LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video -  |
-| 15 | [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | 47,776 | 2026-11-30 | AI Agent Assistant & development framework that integrates lots of IM platforms, LLMs, plu |
+| 1 | [f/prompts.chat](https://github.com/f/prompts.chat) | 178,957 | 2026-11-30 | f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. F |
+| 2 | [langgenius/dify](https://github.com/langgenius/dify) | 162,172 | 2026-11-30 | Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collabo |
+| 3 | [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | 157,039 | 2026-11-30 | Langflow is a powerful tool for building and deploying AI-powered agents and workflows. |
+| 4 | [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | 146,397 | 2026-11-29 | 100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source. |
+| 5 | [rohitg00/ai-engineering-from-scratch](https://github.com/rohitg00/ai-engineering-from-scratch) | 81,262 | 2026-11-30 | Learn AI Engineering! Learn it. Build it. Ship it for others. |
+| 6 | [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) | 81,203 | 2026-11-30 | Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer to |
+| 7 | [unslothai/unsloth](https://github.com/unslothai/unsloth) | 80,553 | 2026-11-30 | Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen3.8, DeepSeek |
+| 8 | [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) | 80,473 | 2026-03-11 | 🐙 Guides, papers, lessons, notebooks and resources for prompt engineering, context enginee |
+| 9 | [hiyouga/LlamaFactory](https://github.com/hiyouga/LlamaFactory) | 76,331 | 2026-11-28 | Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024) |
+| 10 | [elder-plinius/CL4R1T4S](https://github.com/elder-plinius/CL4R1T4S) | 53,900 | 2026-11-09 | LEAKED SYSTEM PROMPTS FOR CHATGPT, CLAUDE, GEMINI, GROK, PERPLEXITY, CURSOR, LOVABLE, REPL |
+| 11 | [mudler/LocalAI](https://github.com/mudler/LocalAI) | 50,631 | 2026-11-30 | LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video -  |
+| 12 | [patchy631/ai-engineering-hub](https://github.com/patchy631/ai-engineering-hub) | 42,198 | 2026-11-01 | In-depth tutorials on LLMs, RAGs and real-world AI agent applications. |
+| 13 | [HKUDS/LightRAG](https://github.com/HKUDS/LightRAG) | 40,959 | 2026-11-30 | [EMNLP2025] LightRAG: Simple and Fast Retrieval-Augmented Generation |
+| 14 | [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex) | 40,847 | 2026-11-30 | 📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG |
+| 15 | [Tencent/WeKnora](https://github.com/Tencent/WeKnora) | 38,514 | 2026-11-30 | Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous |
 
-## 工具与效率 `productivity-tools` —— 1,707 仓（清单 1,680）· 总星 797,531 · 近一年活跃 931 · 对接 ✅
+## 工具与效率 `productivity-tools` —— 1,729 仓（清单 1,701）· 总星 853,149 · 近一年活跃 956 · 对接 ✅
 
 对接：[`工程化手册库`](../工程化手册库) · [`讲透Context`](../讲透Context)
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
 |---:|---|---:|---|---|
 | 1 | [tiimgreen/github-cheat-sheet](https://github.com/tiimgreen/github-cheat-sheet) | 60,705 | 2024-04-15 | A list of cool features of Git and GitHub. |
-| 2 | [dylanaraps/pure-bash-bible](https://github.com/dylanaraps/pure-bash-bible) | 41,705 | 2023-11-28 | 📖 A collection of pure bash alternatives to external processes. |
-| 3 | [alebcay/awesome-shell](https://github.com/alebcay/awesome-shell) | 38,047 | 2025-08-28 | A curated list of awesome command-line frameworks, toolkits, guides and gizmos. Inspired b |
-| 4 | [ibraheemdev/modern-unix](https://github.com/ibraheemdev/modern-unix) | 33,043 | 2024-09-10 | A collection of modern/faster/saner alternatives to common unix commands. |
-| 5 | [abhisheknaiidu/awesome-github-profile-readme](https://github.com/abhisheknaiidu/awesome-github-profile-readme) | 31,702 | 2026-09-11 | 😎 A curated list of awesome GitHub Profile which updates in real time |
-| 6 | [herrbischoff/awesome-macos-command-line](https://github.com/herrbischoff/awesome-macos-command-line) | 31,147 | 2026-03-04 | Use your macOS terminal shell to do awesome things. |
-| 7 | [viatsko/awesome-vscode](https://github.com/viatsko/awesome-vscode) | 29,283 | 2026-06-21 | 🎨 A curated list of delightful VS Code packages and resources. |
-| 8 | [sdras/awesome-actions](https://github.com/sdras/awesome-actions) | 28,478 | 2024-09-01 | A curated list of awesome actions to use on GitHub |
-| 9 | [conwnet/github1s](https://github.com/conwnet/github1s) | 23,314 | 2026-11-17 | One second to read GitHub code with VS Code. |
-| 10 | [matiassingers/awesome-readme](https://github.com/matiassingers/awesome-readme) | 21,786 | 2026-11-23 | A curated list of awesome READMEs |
-| 11 | [rockerBOO/awesome-neovim](https://github.com/rockerBOO/awesome-neovim) | 21,624 | 2026-11-29 | Collections of awesome neovim plugins. |
-| 12 | [agarrharr/awesome-cli-apps](https://github.com/agarrharr/awesome-cli-apps) | 20,667 | 2026-10-12 | 🖥 📊 🕹 🛠 A curated list of command line apps |
-| 13 | [unixorn/awesome-zsh-plugins](https://github.com/unixorn/awesome-zsh-plugins) | 18,160 | 2026-11-27 | A collection of ZSH frameworks, plugins, themes and tutorials. |
-| 14 | [mhinz/vim-galore](https://github.com/mhinz/vim-galore) | 18,072 | 2023-12-22 | :mortar_board: All things Vim! |
-| 15 | [coder/coder](https://github.com/coder/coder) | 17,516 | 2026-11-30 | Secure environments for developers and their agents |
+| 2 | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 55,317 | 2026-11-26 | Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas. |
+| 3 | [dylanaraps/pure-bash-bible](https://github.com/dylanaraps/pure-bash-bible) | 41,705 | 2023-11-28 | 📖 A collection of pure bash alternatives to external processes. |
+| 4 | [alebcay/awesome-shell](https://github.com/alebcay/awesome-shell) | 38,047 | 2025-08-28 | A curated list of awesome command-line frameworks, toolkits, guides and gizmos. Inspired b |
+| 5 | [ibraheemdev/modern-unix](https://github.com/ibraheemdev/modern-unix) | 33,043 | 2024-09-10 | A collection of modern/faster/saner alternatives to common unix commands. |
+| 6 | [abhisheknaiidu/awesome-github-profile-readme](https://github.com/abhisheknaiidu/awesome-github-profile-readme) | 31,702 | 2026-09-11 | 😎 A curated list of awesome GitHub Profile which updates in real time |
+| 7 | [herrbischoff/awesome-macos-command-line](https://github.com/herrbischoff/awesome-macos-command-line) | 31,147 | 2026-03-04 | Use your macOS terminal shell to do awesome things. |
+| 8 | [viatsko/awesome-vscode](https://github.com/viatsko/awesome-vscode) | 29,283 | 2026-06-21 | 🎨 A curated list of delightful VS Code packages and resources. |
+| 9 | [sdras/awesome-actions](https://github.com/sdras/awesome-actions) | 28,478 | 2024-09-01 | A curated list of awesome actions to use on GitHub |
+| 10 | [conwnet/github1s](https://github.com/conwnet/github1s) | 23,314 | 2026-11-17 | One second to read GitHub code with VS Code. |
+| 11 | [matiassingers/awesome-readme](https://github.com/matiassingers/awesome-readme) | 21,786 | 2026-11-23 | A curated list of awesome READMEs |
+| 12 | [rockerBOO/awesome-neovim](https://github.com/rockerBOO/awesome-neovim) | 21,624 | 2026-11-29 | Collections of awesome neovim plugins. |
+| 13 | [agarrharr/awesome-cli-apps](https://github.com/agarrharr/awesome-cli-apps) | 20,667 | 2026-10-12 | 🖥 📊 🕹 🛠 A curated list of command line apps |
+| 14 | [unixorn/awesome-zsh-plugins](https://github.com/unixorn/awesome-zsh-plugins) | 18,160 | 2026-11-27 | A collection of ZSH frameworks, plugins, themes and tutorials. |
+| 15 | [mhinz/vim-galore](https://github.com/mhinz/vim-galore) | 18,072 | 2023-12-22 | :mortar_board: All things Vim! |
 
-## 算法与数据结构/面试题库 `algorithms` —— 1,533 仓（清单 1,529）· 总星 621,621 · 近一年活跃 385 · 对接 ✅
+## 算法与数据结构/面试题库 `algorithms` —— 1,508 仓（清单 1,504）· 总星 617,471 · 近一年活跃 377 · 对接 ✅
 
 对接：[`algorithms`](../algorithms) · [`top-cs-projects`](../top-cs-projects)
 
@@ -139,51 +139,51 @@
 | 14 | [mehdihadeli/awesome-software-architecture](https://github.com/mehdihadeli/awesome-software-architecture) | 11,853 | 2026-11-25 | 📚 A curated list of awesome articles, videos, and other resources to learn and practice so |
 | 15 | [mhadidg/software-architecture-books](https://github.com/mhadidg/software-architecture-books) | 11,455 | 2023-03-15 | A comprehensive list of books on Software Architecture. |
 
-## DevOps 与云原生 `devops-cloud` —— 1,379 仓（清单 1,357）· 总星 508,053 · 近一年活跃 882 · 对接 ✅
+## DevOps 与云原生 `devops-cloud` —— 1,440 仓（清单 1,418）· 总星 452,459 · 近一年活跃 946 · 对接 ✅
 
 对接：[`工程化手册库`](../工程化手册库) · [`remote`](../remote) · [`前沿与媒体/37-AI MLOps与工程化专题.md`](../前沿与媒体/37-AI%20MLOps与工程化专题.md)
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
 |---:|---|---:|---|---|
 | 1 | [docker/awesome-compose](https://github.com/docker/awesome-compose) | 46,791 | 2026-11-30 | Awesome Docker Compose samples |
-| 2 | [Kong/kong](https://github.com/Kong/kong) | 44,433 | 2026-11-23 | 🦍 The API and AI Gateway |
-| 3 | [veggiemonk/awesome-docker](https://github.com/veggiemonk/awesome-docker) | 37,318 | 2026-11-26 | :whale: A curated list of Docker resources and projects |
-| 4 | [awesome-foss/awesome-sysadmin](https://github.com/awesome-foss/awesome-sysadmin) | 35,865 | 2026-10-22 | A curated list of amazingly awesome open-source sysadmin resources. |
-| 5 | [alibaba/nacos](https://github.com/alibaba/nacos) | 33,548 | 2026-11-27 | an easy-to-use dynamic service discovery, configuration and service management platform fo |
-| 6 | [vectordotdev/vector](https://github.com/vectordotdev/vector) | 23,020 | 2026-11-30 | A high-performance observability data pipeline. |
-| 7 | [dagger/dagger](https://github.com/dagger/dagger) | 16,662 | 2026-11-30 | Automation engine to build, test and ship any codebase. Runs locally, in CI, or directly i |
-| 8 | [mfornos/awesome-microservices](https://github.com/mfornos/awesome-microservices) | 14,597 | 2026-08-20 | A curated list of Microservice Architecture related principles and technologies. |
-| 9 | [pinpoint-apm/pinpoint](https://github.com/pinpoint-apm/pinpoint) | 13,875 | 2026-11-30 | APM, (Application Performance Management) tool for large-scale distributed systems. |
-| 10 | [dastergon/awesome-sre](https://github.com/dastergon/awesome-sre) | 13,800 | 2025-08-28 | A curated list of Site Reliability and Production Engineering resources. |
-| 11 | [PipedreamHQ/pipedream](https://github.com/PipedreamHQ/pipedream) | 11,803 | 2026-11-30 | Connect APIs, remarkably fast.  Free for developers. |
-| 12 | [Netflix/metaflow](https://github.com/Netflix/metaflow) | 10,371 | 2026-11-19 | Build, Manage and Deploy AI/ML Systems |
-| 13 | [samber/awesome-prometheus-alerts](https://github.com/samber/awesome-prometheus-alerts) | 8,275 | 2026-11-14 | 🚨 Collection of Prometheus alerting rules |
-| 14 | [apache/hertzbeat](https://github.com/apache/hertzbeat) | 7,481 | 2026-11-25 | An AI-powered next-generation open source real-time observability system. |
-| 15 | [Haxxnet/Compose-Examples](https://github.com/Haxxnet/Compose-Examples) | 7,420 | 2026-11-26 | Various Docker Compose examples of selfhosted FOSS and proprietary projects. |
+| 2 | [veggiemonk/awesome-docker](https://github.com/veggiemonk/awesome-docker) | 37,318 | 2026-11-26 | :whale: A curated list of Docker resources and projects |
+| 3 | [awesome-foss/awesome-sysadmin](https://github.com/awesome-foss/awesome-sysadmin) | 35,865 | 2026-10-22 | A curated list of amazingly awesome open-source sysadmin resources. |
+| 4 | [alibaba/nacos](https://github.com/alibaba/nacos) | 33,548 | 2026-11-27 | an easy-to-use dynamic service discovery, configuration and service management platform fo |
+| 5 | [vectordotdev/vector](https://github.com/vectordotdev/vector) | 23,020 | 2026-11-30 | A high-performance observability data pipeline. |
+| 6 | [dagger/dagger](https://github.com/dagger/dagger) | 16,662 | 2026-11-30 | Automation engine to build, test and ship any codebase. Runs locally, in CI, or directly i |
+| 7 | [mfornos/awesome-microservices](https://github.com/mfornos/awesome-microservices) | 14,597 | 2026-08-20 | A curated list of Microservice Architecture related principles and technologies. |
+| 8 | [pinpoint-apm/pinpoint](https://github.com/pinpoint-apm/pinpoint) | 13,875 | 2026-11-30 | APM, (Application Performance Management) tool for large-scale distributed systems. |
+| 9 | [dastergon/awesome-sre](https://github.com/dastergon/awesome-sre) | 13,800 | 2025-08-28 | A curated list of Site Reliability and Production Engineering resources. |
+| 10 | [PipedreamHQ/pipedream](https://github.com/PipedreamHQ/pipedream) | 11,803 | 2026-11-30 | Connect APIs, remarkably fast.  Free for developers. |
+| 11 | [samber/awesome-prometheus-alerts](https://github.com/samber/awesome-prometheus-alerts) | 8,275 | 2026-11-14 | 🚨 Collection of Prometheus alerting rules |
+| 12 | [apache/hertzbeat](https://github.com/apache/hertzbeat) | 7,481 | 2026-11-25 | An AI-powered next-generation open source real-time observability system. |
+| 13 | [Haxxnet/Compose-Examples](https://github.com/Haxxnet/Compose-Examples) | 7,420 | 2026-11-26 | Various Docker Compose examples of selfhosted FOSS and proprietary projects. |
+| 14 | [atinfo/awesome-test-automation](https://github.com/atinfo/awesome-test-automation) | 7,236 | 2025-11-28 | A curated list of awesome test automation frameworks, tools, libraries, and software for d |
+| 15 | [dastergon/awesome-chaos-engineering](https://github.com/dastergon/awesome-chaos-engineering) | 6,707 | 2023-12-28 | A curated list of Chaos Engineering resources. |
 
-## API 与开放接口 `api` —— 1,278 仓（清单 1,267）· 总星 799,611 · 近一年活跃 640 · 对接 ✅
+## API 与开放接口 `api` —— 1,331 仓（清单 1,320）· 总星 863,053 · 近一年活跃 691 · 对接 ✅
 
 对接：[`讲透计算机科学技术`](../讲透计算机科学技术) · [`network-systems`](../network-systems)
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
 |---:|---|---:|---|---|
 | 1 | [public-apis/public-apis](https://github.com/public-apis/public-apis) | 502,255 | 2026-11-30 | A collective list of free APIs |
-| 2 | [deepseek-ai/awesome-deepseek-integration](https://github.com/deepseek-ai/awesome-deepseek-integration) | 40,087 | 2026-11-13 | Integrate the DeepSeek API into popular software |
-| 3 | [OAI/OpenAPI-Specification](https://github.com/OAI/OpenAPI-Specification) | 31,344 | 2026-11-12 | The OpenAPI Specification Repository |
-| 4 | [Binaryify/NeteaseCloudMusicApi](https://github.com/Binaryify/NeteaseCloudMusicApi) | 30,216 | 2024-02-28 | 网易云音乐 Node.js API service |
-| 5 | [getmaxun/maxun](https://github.com/getmaxun/maxun) | 18,597 | 2026-11-30 | Turn any website into a structured API. Extract, automate, search and monitor the web. |
-| 6 | [public-api-lists/public-api-lists](https://github.com/public-api-lists/public-api-lists) | 16,495 | 2026-09-14 | A curated list of free public APIs — searchable, community-maintained, with a free JSON AP |
-| 7 | [chentsulin/awesome-graphql](https://github.com/chentsulin/awesome-graphql) | 15,177 | 2026-11-27 | Awesome list of GraphQL |
-| 8 | [NangoHQ/nango](https://github.com/NangoHQ/nango) | 13,355 | 2026-11-30 | Connect your agents to 1,600+ APIs. |
-| 9 | [TonnyL/Awesome_APIs](https://github.com/TonnyL/Awesome_APIs) | 13,227 | 2020-02-29 | :octocat: A collection of APIs |
-| 10 | [255kb/stack-on-a-budget](https://github.com/255kb/stack-on-a-budget) | 12,498 | 2026-11-30 | A collection of services with great free tiers for developers on a budget. Sponsored by Mo |
-| 11 | [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) | 9,797 | 2026-11-30 | A collaborative list of public APIs for developers |
-| 12 | [cporter202/API-mega-list](https://github.com/cporter202/API-mega-list) | 8,471 | 2026-11-27 | This GitHub repo is a powerhouse collection of APIs you can start using immediately to bui |
-| 13 | [grpc-ecosystem/awesome-grpc](https://github.com/grpc-ecosystem/awesome-grpc) | 8,382 | 2025-10-28 | A curated list of useful resources for gRPC |
-| 14 | [luraproject/lura](https://github.com/luraproject/lura) | 6,808 | 2026-11-10 | Ultra performant API Gateway with middlewares. A project hosted at The Linux Foundation |
-| 15 | [imsyy/DailyHotApi](https://github.com/imsyy/DailyHotApi) | 4,113 | 2026-03-11 | 🔥 今日热榜 API，一个聚合热门数据的 API 接口，支持 RSS 模式 及 Vercel 部署 \| 前端页面：https://github.com/imsyy/DailyHo |
+| 2 | [Kong/kong](https://github.com/Kong/kong) | 44,433 | 2026-11-23 | 🦍 The API and AI Gateway |
+| 3 | [deepseek-ai/awesome-deepseek-integration](https://github.com/deepseek-ai/awesome-deepseek-integration) | 40,087 | 2026-11-13 | Integrate the DeepSeek API into popular software |
+| 4 | [OAI/OpenAPI-Specification](https://github.com/OAI/OpenAPI-Specification) | 31,344 | 2026-11-12 | The OpenAPI Specification Repository |
+| 5 | [Binaryify/NeteaseCloudMusicApi](https://github.com/Binaryify/NeteaseCloudMusicApi) | 30,216 | 2024-02-28 | 网易云音乐 Node.js API service |
+| 6 | [getmaxun/maxun](https://github.com/getmaxun/maxun) | 18,597 | 2026-11-30 | Turn any website into a structured API. Extract, automate, search and monitor the web. |
+| 7 | [Evolink-AI/awesome-gpt-image-2-API-Prompts](https://github.com/Evolink-AI/awesome-gpt-image-2-API-Prompts) | 17,434 | 2026-07-18 | GPT-Image-2 API and Prompts |
+| 8 | [public-api-lists/public-api-lists](https://github.com/public-api-lists/public-api-lists) | 16,495 | 2026-09-14 | A curated list of free public APIs — searchable, community-maintained, with a free JSON AP |
+| 9 | [chentsulin/awesome-graphql](https://github.com/chentsulin/awesome-graphql) | 15,177 | 2026-11-27 | Awesome list of GraphQL |
+| 10 | [NangoHQ/nango](https://github.com/NangoHQ/nango) | 13,355 | 2026-11-30 | Connect your agents to 1,600+ APIs. |
+| 11 | [TonnyL/Awesome_APIs](https://github.com/TonnyL/Awesome_APIs) | 13,227 | 2020-02-29 | :octocat: A collection of APIs |
+| 12 | [255kb/stack-on-a-budget](https://github.com/255kb/stack-on-a-budget) | 12,498 | 2026-11-30 | A collection of services with great free tiers for developers on a budget. Sponsored by Mo |
+| 13 | [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) | 9,797 | 2026-11-30 | A collaborative list of public APIs for developers |
+| 14 | [cporter202/API-mega-list](https://github.com/cporter202/API-mega-list) | 8,471 | 2026-11-27 | This GitHub repo is a powerhouse collection of APIs you can start using immediately to bui |
+| 15 | [grpc-ecosystem/awesome-grpc](https://github.com/grpc-ecosystem/awesome-grpc) | 8,382 | 2025-10-28 | A curated list of useful resources for gRPC |
 
-## 教育与学习资源 `edu-learning` —— 1,261 仓（清单 1,257）· 总星 1,507,633 · 近一年活跃 563 · 对接 ✅
+## 教育与学习资源 `edu-learning` —— 1,278 仓（清单 1,274）· 总星 1,519,930 · 近一年活跃 580 · 对接 ✅
 
 对接：[`top-education-courses`](../top-education-courses) · [`费曼学习法`](../费曼学习法) · [`故事化学习法`](../故事化学习法) · [`前沿与媒体/23-AI教育与学习路径专题.md`](../前沿与媒体/23-AI教育与学习路径专题.md)
 
@@ -196,16 +196,16 @@
 | 5 | [MunGell/awesome-for-beginners](https://github.com/MunGell/awesome-for-beginners) | 91,950 | 2026-11-24 | A list of awesome beginners-friendly projects. |
 | 6 | [prakhar1989/awesome-courses](https://github.com/prakhar1989/awesome-courses) | 73,277 | 2023-05-04 | :books: List of awesome university courses for learning Computer Science! |
 | 7 | [Universidade-Livre/ciencia-da-computacao](https://github.com/Universidade-Livre/ciencia-da-computacao) | 21,101 | 2026-05-20 | 🎓 Um caminho para a educação autodidata em Ciência da Computação! |
-| 8 | [carpedm20/awesome-hacking](https://github.com/carpedm20/awesome-hacking) | 17,612 | 2024-06-02 | A curated list of awesome Hacking tutorials, tools and resources |
-| 9 | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | 13,946 | 2026-11-23 | 将博导十年科研经验炼化为可直接调用的 AI 技能。从 Idea 构思到论文投稿，你的 AI 科研副导师。 |
-| 10 | [LAMDA-NeSy/Research-Starter-Kit](https://github.com/LAMDA-NeSy/Research-Starter-Kit) | 10,636 | 2026-09-01 | 从0开始，掌握做科研、写论文的基本流程。 |
-| 11 | [xiaoyang111222/cn-math-taxonomy](https://github.com/xiaoyang111222/cn-math-taxonomy) | 9,664 | 2026-11-30 | 中小学 11 学科知识图谱数据集（JSON）：4,234 知识点、6,671 条先修关系、17,104 道题；对齐国家课程标准与人教版/统编版教材，含沪教版等版本映射。CC BY- |
+| 8 | [datawhalechina/easy-vibe](https://github.com/datawhalechina/easy-vibe) | 20,553 | 2026-11-27 | 💻  Vibe Coding 101｜Your First Course For AI Product Builders. |
+| 9 | [carpedm20/awesome-hacking](https://github.com/carpedm20/awesome-hacking) | 17,612 | 2024-06-02 | A curated list of awesome Hacking tutorials, tools and resources |
+| 10 | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | 13,946 | 2026-11-23 | 将博导十年科研经验炼化为可直接调用的 AI 技能。从 Idea 构思到论文投稿，你的 AI 科研副导师。 |
+| 11 | [LAMDA-NeSy/Research-Starter-Kit](https://github.com/LAMDA-NeSy/Research-Starter-Kit) | 10,636 | 2026-09-01 | 从0开始，掌握做科研、写论文的基本流程。 |
 | 12 | [liuchong/awesome-roadmaps](https://github.com/liuchong/awesome-roadmaps) | 7,517 | 2026-11-21 | A curated list of roadmaps. |
 | 13 | [shekhargulati/52-technologies-in-2016](https://github.com/shekhargulati/52-technologies-in-2016) | 7,341 | 2022-10-18 | Let's learn a new technology every week. A new technology blog every Sunday in 2016. |
 | 14 | [PanXProject/awesome-certificates](https://github.com/PanXProject/awesome-certificates) | 6,036 | 2026-11-25 | Curated list of 20,000+ hours and 200+ free courses with certificates in IT, CS, Design an |
 | 15 | [lauragift21/awesome-learning-resources](https://github.com/lauragift21/awesome-learning-resources) | 5,791 | 2025-07-16 | 🔥 Awesome list of resources on Web Development. |
 
-## 媒体与创意生成 `media-creative` —— 1,200 仓（清单 1,194）· 总星 389,352 · 近一年活跃 663 · 对接 ✅
+## 媒体与创意生成 `media-creative` —— 1,215 仓（清单 1,209）· 总星 395,377 · 近一年活跃 685 · 对接 ✅
 
 对接：[`前沿与媒体/07-AI创意生成专题.md`](../前沿与媒体/07-AI创意生成专题.md) · [`前沿与媒体/20-AI艺术与创意社区专题.md`](../前沿与媒体/20-AI艺术与创意社区专题.md) · [`讲透视频`](../讲透视频)
 
@@ -227,7 +227,7 @@
 | 14 | [agmmnn/awesome-blender](https://github.com/agmmnn/awesome-blender) | 7,797 | 2026-11-30 | 🪐 A curated list of awesome Blender add-ons, AI/MCP tools, tutorials, and 3D resources. |
 | 15 | [souzatharsis/podcastfy](https://github.com/souzatharsis/podcastfy) | 6,872 | 2026-05-04 | An Open Source Python alternative to NotebookLM's podcast feature: Transforming Multimodal |
 
-## 安全与对抗 `security` —— 1,141 仓（清单 1,130）· 总星 823,358 · 近一年活跃 808 · 对接 ✅
+## 安全与对抗 `security` —— 1,201 仓（清单 1,192）· 总星 804,219 · 近一年活跃 870 · 对接 ✅
 
 对接：[`前沿与媒体/19-AI网络安全与对抗专题.md`](../前沿与媒体/19-AI网络安全与对抗专题.md) · [`omega-guard`](../omega-guard)
 
@@ -240,16 +240,38 @@
 | 5 | [enaqx/awesome-pentest](https://github.com/enaqx/awesome-pentest) | 27,883 | 2026-07-25 | A collection of awesome penetration testing resources and tools |
 | 6 | [lissy93/personal-security-checklist](https://github.com/lissy93/personal-security-checklist) | 22,923 | 2026-11-01 | 🔒 A compiled checklist of 300+ tips for protecting digital security and privacy in 2026 |
 | 7 | [sbilly/awesome-security](https://github.com/sbilly/awesome-security) | 15,191 | 2026-01-11 | A collection of awesome software, libraries, documents, books, resources and cools stuffs  |
-| 8 | [casdoor/casdoor](https://github.com/casdoor/casdoor) | 14,991 | 2026-11-30 | An open-source Agent-first Identity and Access Management (IAM) /LLM MCP & agent gateway a |
-| 9 | [analysis-tools-dev/static-analysis](https://github.com/analysis-tools-dev/static-analysis) | 14,936 | 2026-11-30 | ⚙️ A curated list of static analysis (SAST) tools and linters for all programming language |
-| 10 | [rshipp/awesome-malware-analysis](https://github.com/rshipp/awesome-malware-analysis) | 14,478 | 2024-06-07 | Defund the Police. |
-| 11 | [qazbnm456/awesome-web-security](https://github.com/qazbnm456/awesome-web-security) | 14,120 | 2026-11-02 | 🐶 A curated list of Web Security materials and resources. |
-| 12 | [apsdehal/awesome-ctf](https://github.com/apsdehal/awesome-ctf) | 12,040 | 2024-07-22 | A curated list of CTF frameworks, libraries, resources and softwares |
-| 13 | [edoardottt/awesome-hacker-search-engines](https://github.com/edoardottt/awesome-hacker-search-engines) | 11,585 | 2026-11-13 | A curated list of awesome search engines useful during Penetration testing, Vulnerability  |
-| 14 | [hslatman/awesome-threat-intelligence](https://github.com/hslatman/awesome-threat-intelligence) | 10,910 | 2026-10-30 | A curated list of Awesome Threat Intelligence resources |
-| 15 | [paralax/awesome-honeypots](https://github.com/paralax/awesome-honeypots) | 10,697 | 2026-06-01 | an awesome list of honeypot resources |
+| 8 | [analysis-tools-dev/static-analysis](https://github.com/analysis-tools-dev/static-analysis) | 14,936 | 2026-11-30 | ⚙️ A curated list of static analysis (SAST) tools and linters for all programming language |
+| 9 | [rshipp/awesome-malware-analysis](https://github.com/rshipp/awesome-malware-analysis) | 14,478 | 2024-06-07 | Defund the Police. |
+| 10 | [qazbnm456/awesome-web-security](https://github.com/qazbnm456/awesome-web-security) | 14,120 | 2026-11-02 | 🐶 A curated list of Web Security materials and resources. |
+| 11 | [apsdehal/awesome-ctf](https://github.com/apsdehal/awesome-ctf) | 12,040 | 2024-07-22 | A curated list of CTF frameworks, libraries, resources and softwares |
+| 12 | [edoardottt/awesome-hacker-search-engines](https://github.com/edoardottt/awesome-hacker-search-engines) | 11,585 | 2026-11-13 | A curated list of awesome search engines useful during Penetration testing, Vulnerability  |
+| 13 | [hslatman/awesome-threat-intelligence](https://github.com/hslatman/awesome-threat-intelligence) | 10,910 | 2026-10-30 | A curated list of Awesome Threat Intelligence resources |
+| 14 | [paralax/awesome-honeypots](https://github.com/paralax/awesome-honeypots) | 10,697 | 2026-06-01 | an awesome list of honeypot resources |
+| 15 | [A-poc/RedTeam-Tools](https://github.com/A-poc/RedTeam-Tools) | 10,621 | 2026-04-18 | Tools and Techniques for Red Team / Penetration Testing |
 
-## 移动开发 `mobile` —— 1,134 仓（清单 1,124）· 总星 579,658 · 近一年活跃 377 · 对接 ✅
+## 数据与数据集 `data-dataset` —— 1,145 仓（清单 1,085）· 总星 391,786 · 近一年活跃 761 · 对接 ✅
+
+对接：[`讲透数据`](../讲透数据) · [`前沿与媒体/36-AI数据标注与RLHF数据专题.md`](../前沿与媒体/36-AI数据标注与RLHF数据专题.md) · [`前沿与媒体/52-AI数据可视化与BI专题.md`](../前沿与媒体/52-AI数据可视化与BI专题.md)
+
+| # | 仓库 | ★ | 最近 push | 一句话 |
+|---:|---|---:|---|---|
+| 1 | [DataExpert-io/data-engineer-handbook](https://github.com/DataExpert-io/data-engineer-handbook) | 45,335 | 2026-11-29 | This is a repo with links to everything you'd ever want to learn about data engineering |
+| 2 | [hasaneyldrm/exercises-dataset](https://github.com/hasaneyldrm/exercises-dataset) | 24,235 | 2026-07-16 | 1,324-exercise fitness dataset — animation GIFs, 180×180 thumbnails, muscle-group & equipm |
+| 3 | [qax-os/excelize](https://github.com/qax-os/excelize) | 21,160 | 2026-11-30 | Go language library for reading and writing Microsoft Excel™ (XLAM / XLSM / XLSX / XLTM /  |
+| 4 | [ConardLi/easy-dataset](https://github.com/ConardLi/easy-dataset) | 15,150 | 2026-05-01 | A powerful tool for creating datasets for LLM fine-tuning 、RAG and Eval |
+| 5 | [oxnr/awesome-bigdata](https://github.com/oxnr/awesome-bigdata) | 14,753 | 2026-11-13 | A curated list of awesome big data frameworks, ressources and other awesomeness. |
+| 6 | [gristlabs/grist-core](https://github.com/gristlabs/grist-core) | 12,150 | 2026-11-30 | Grist is the evolution of spreadsheets. |
+| 7 | [igorbarinov/awesome-data-engineering](https://github.com/igorbarinov/awesome-data-engineering) | 9,303 | 2026-11-25 | A curated list of data engineering tools for software developers |
+| 8 | [BruceDone/awesome-crawler](https://github.com/BruceDone/awesome-crawler) | 7,376 | 2024-06-16 | A collection of awesome web crawler,spider in different languages |
+| 9 | [googlecreativelab/quickdraw-dataset](https://github.com/googlecreativelab/quickdraw-dataset) | 6,795 | 2025-03-11 | Documentation on how to access and use the Quick, Draw! Dataset. |
+| 10 | [faridrashidi/kaggle-solutions](https://github.com/faridrashidi/kaggle-solutions) | 6,560 | 2026-11-06 | 🏅 Collection of Kaggle Solutions and Ideas 🏅 |
+| 11 | [qinwf/awesome-R](https://github.com/qinwf/awesome-R) | 6,547 | 2025-09-18 | A curated list of awesome R packages, frameworks and software. |
+| 12 | [mdn/browser-compat-data](https://github.com/mdn/browser-compat-data) | 5,795 | 2026-11-30 | Browser compatibility data for Web technologies as displayed on MDN |
+| 13 | [mgramin/awesome-db-tools](https://github.com/mgramin/awesome-db-tools) | 5,375 | 2026-10-03 | Everything that makes working with databases easier |
+| 14 | [mlabonne/llm-datasets](https://github.com/mlabonne/llm-datasets) | 4,843 | 2026-04-29 | Curated list of datasets and tools for post-training. |
+| 15 | [nikolaydubina/go-recipes](https://github.com/nikolaydubina/go-recipes) | 4,811 | 2026-11-26 | 🦩 Tools for Go projects |
+
+## 移动开发 `mobile` —— 1,130 仓（清单 1,120）· 总星 588,142 · 近一年活跃 376 · 对接 ✅
 
 对接：[`端侧AI压缩技术`](../端侧AI压缩技术) · [`端侧AI架构参考.md`](../端侧AI架构参考.md) · [`前沿与媒体/51-AI端侧智能与移动设备专题.md`](../前沿与媒体/51-AI端侧智能与移动设备专题.md)
 
@@ -268,10 +290,32 @@
 | 11 | [mac-cain13/R.swift](https://github.com/mac-cain13/R.swift) | 9,546 | 2025-04-01 | Strong typed, autocompleted resources like images, fonts and segues in Swift projects |
 | 12 | [X-PLUG/MobileAgent](https://github.com/X-PLUG/MobileAgent) | 9,417 | 2026-11-03 | Mobile-Agent: The Powerful GUI Agent Family |
 | 13 | [Freelander/Android_Data](https://github.com/Freelander/Android_Data) | 8,970 | 2024-01-15 | Some Android learning materials, hoping to help you learn Android development. |
-| 14 | [Axorax/awesome-free-apps](https://github.com/Axorax/awesome-free-apps) | 8,128 | 2026-11-11 | Curated list of the best free apps for PC and mobile |
-| 15 | [likedan/Awesome-CoreML-Models](https://github.com/likedan/Awesome-CoreML-Models) | 7,081 | 2025-06-17 | Largest list of models for Core ML (for iOS 11+) |
+| 14 | [amitshekhariitbhu/Android-Debug-Database](https://github.com/amitshekhariitbhu/Android-Debug-Database) | 8,717 | 2026-02-05 | A library for debugging android databases and shared preferences - Make Debugging Great Ag |
+| 15 | [Axorax/awesome-free-apps](https://github.com/Axorax/awesome-free-apps) | 8,128 | 2026-11-11 | Curated list of the best free apps for PC and mobile |
 
-## Python 生态 `lang-python` —— 1,097 仓（清单 1,090）· 总星 463,125 · 近一年活跃 263 · 对接 ✅
+## 机器学习（通用/经典） `ml` —— 1,111 仓（清单 1,089）· 总星 424,008 · 近一年活跃 624 · 对接 ✅
+
+对接：[`讲透模型`](../讲透模型) · [`讲透统计学`](../讲透统计学) · [`讲透数学`](../讲透数学) · [`讲透模型/讲透可解释性`](../讲透模型/讲透可解释性) · [`高效AI前沿-2025-2026顶会精选.md`](../高效AI前沿-2025-2026顶会精选.md) · [`前沿与媒体/53-AI因果推断与统计学习理论专题.md`](../前沿与媒体/53-AI因果推断与统计学习理论专题.md) · [`前沿与媒体/49-AI神经网络可解释性深化专题.md`](../前沿与媒体/49-AI神经网络可解释性深化专题.md)
+
+| # | 仓库 | ★ | 最近 push | 一句话 |
+|---:|---|---:|---|---|
+| 1 | [ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code](https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code) | 37,955 | 2026-09-26 | 500 AI Machine learning Deep learning Computer vision NLP Projects with code |
+| 2 | [academic/awesome-datascience](https://github.com/academic/awesome-datascience) | 30,385 | 2026-11-27 | :memo: An awesome Data Science repository to learn and apply for real world problems. |
+| 3 | [ChristosChristofidis/awesome-deep-learning](https://github.com/ChristosChristofidis/awesome-deep-learning) | 29,248 | 2025-05-26 | A curated list of awesome Deep Learning tutorials, projects and communities. |
+| 4 | [EthicalML/awesome-production-machine-learning](https://github.com/EthicalML/awesome-production-machine-learning) | 21,128 | 2026-11-24 | A curated list of awesome open source libraries to deploy, monitor, version and scale your |
+| 5 | [ujjwalkarn/Machine-Learning-Tutorials](https://github.com/ujjwalkarn/Machine-Learning-Tutorials) | 18,397 | 2024-06-12 | machine learning and deep learning tutorials, articles and other resources |
+| 6 | [zalandoresearch/fashion-mnist](https://github.com/zalandoresearch/fashion-mnist) | 12,908 | 2022-06-13 | A MNIST-like fashion product database. Benchmark :point_down: |
+| 7 | [yzhao062/anomaly-detection-resources](https://github.com/yzhao062/anomaly-detection-resources) | 9,462 | 2026-03-02 | Anomaly detection related books, papers, videos, and toolboxes. Last update late 2025 for  |
+| 8 | [NirantK/awesome-project-ideas](https://github.com/NirantK/awesome-project-ideas) | 9,396 | 2023-03-13 | Curated list of Machine Learning, NLP, Vision, Recommender Systems Project Ideas |
+| 9 | [JoseDeFreitas/awesome-youtubers](https://github.com/JoseDeFreitas/awesome-youtubers) | 7,967 | 2026-10-19 | An awesome list of awesome YouTubers that teach about technology. Tutorials about web deve |
+| 10 | [src-d/awesome-machine-learning-on-source-code](https://github.com/src-d/awesome-machine-learning-on-source-code) | 6,683 | 2020-12-03 | Cool links & research papers related to Machine Learning applied to source code (MLonCode) |
+| 11 | [mahseema/awesome-ai-tools](https://github.com/mahseema/awesome-ai-tools) | 6,663 | 2025-12-31 | A curated list of Artificial Intelligence Top Tools |
+| 12 | [business-science/ai-data-science-team](https://github.com/business-science/ai-data-science-team) | 5,522 | 2026-01-28 | An AI-powered data science team of agents to help you perform common data science tasks 10 |
+| 13 | [zhaoxin94/awesome-domain-adaptation](https://github.com/zhaoxin94/awesome-domain-adaptation) | 5,461 | 2025-12-08 | A collection of AWESOME things about domain adaptation |
+| 14 | [r0f1/datascience](https://github.com/r0f1/datascience) | 4,699 | 2026-11-25 | Curated list of Python resources for data science. |
+| 15 | [instillai/deep-learning-roadmap](https://github.com/instillai/deep-learning-roadmap) | 4,635 | 2022-12-22 | :satellite: All You Need to Know About Deep Learning - A kick-starter |
+
+## Python 生态 `lang-python` —— 1,089 仓（清单 1,081）· 总星 469,983 · 近一年活跃 271 · 对接 ✅
 
 对接：[`top-cs-projects`](../top-cs-projects) · [`讲透模型/讲透PyTorch`](../讲透模型/讲透PyTorch)
 
@@ -284,60 +328,16 @@
 | 5 | [lukasmasuch/best-of-python](https://github.com/lukasmasuch/best-of-python) | 4,665 | 2026-11-26 | 🏆 A ranked list of awesome Python open-source libraries and tools. Updated weekly. |
 | 6 | [grantjenks/python-sortedcontainers](https://github.com/grantjenks/python-sortedcontainers) | 3,982 | 2024-03-08 | Python Sorted Container Types: Sorted List, Sorted Dict, and Sorted Set |
 | 7 | [kirang89/pycrumbs](https://github.com/kirang89/pycrumbs) | 3,242 | 2023-07-04 | Bits and bytes of Python from the Internet |
-| 8 | [rdbende/Sun-Valley-ttk-theme](https://github.com/rdbende/Sun-Valley-ttk-theme) | 2,584 | 2025-06-08 | A gorgeous theme for Tkinter/ttk, based on the Sun Valley visual style ✨ |
-| 9 | [sfermigier/awesome-functional-python](https://github.com/sfermigier/awesome-functional-python) | 2,566 | 2026-11-30 | A curated list of awesome things related to functional programming in Python. |
-| 10 | [ucg8j/awesome-dash](https://github.com/ucg8j/awesome-dash) | 2,274 | 2024-12-30 | A curated list of awesome Dash (plotly) resources |
-| 11 | [typeddjango/awesome-python-typing](https://github.com/typeddjango/awesome-python-typing) | 1,993 | 2026-11-27 | Collection of awesome Python types, stubs, plugins, and tools to work with them. |
-| 12 | [florimondmanca/awesome-asgi](https://github.com/florimondmanca/awesome-asgi) | 1,850 | 2026-05-02 | A curated list of awesome ASGI servers, frameworks, apps, libraries, and other resources |
-| 13 | [garimasingh128/awesome-python-projects](https://github.com/garimasingh128/awesome-python-projects) | 1,535 | 2024-07-31 | 📱 ✅ Some awesome projects in python! 📱 ✅ |
-| 14 | [quandl/quandl-python](https://github.com/quandl/quandl-python) | 1,429 | 2022-04-29 |  |
-| 15 | [ml-tooling/best-of-python-dev](https://github.com/ml-tooling/best-of-python-dev) | 1,322 | 2026-11-26 | 🏆 A ranked list of awesome python developer tools and libraries. Updated weekly. |
+| 8 | [ml-tooling/best-of-web-python](https://github.com/ml-tooling/best-of-web-python) | 2,784 | 2026-11-27 | 🏆  A ranked list of awesome python libraries for web development. Updated weekly. |
+| 9 | [rdbende/Sun-Valley-ttk-theme](https://github.com/rdbende/Sun-Valley-ttk-theme) | 2,584 | 2025-06-08 | A gorgeous theme for Tkinter/ttk, based on the Sun Valley visual style ✨ |
+| 10 | [sfermigier/awesome-functional-python](https://github.com/sfermigier/awesome-functional-python) | 2,566 | 2026-11-30 | A curated list of awesome things related to functional programming in Python. |
+| 11 | [ucg8j/awesome-dash](https://github.com/ucg8j/awesome-dash) | 2,274 | 2024-12-30 | A curated list of awesome Dash (plotly) resources |
+| 12 | [google-gemini/genai-processors](https://github.com/google-gemini/genai-processors) | 2,126 | 2026-11-10 | GenAI Processors is a lightweight Python library that enables efficient, parallel content  |
+| 13 | [typeddjango/awesome-python-typing](https://github.com/typeddjango/awesome-python-typing) | 1,993 | 2026-11-27 | Collection of awesome Python types, stubs, plugins, and tools to work with them. |
+| 14 | [florimondmanca/awesome-asgi](https://github.com/florimondmanca/awesome-asgi) | 1,850 | 2026-05-02 | A curated list of awesome ASGI servers, frameworks, apps, libraries, and other resources |
+| 15 | [garimasingh128/awesome-python-projects](https://github.com/garimasingh128/awesome-python-projects) | 1,535 | 2024-07-31 | 📱 ✅ Some awesome projects in python! 📱 ✅ |
 
-## 机器学习（通用/经典） `ml` —— 1,075 仓（清单 1,052）· 总星 443,403 · 近一年活跃 592 · 对接 ✅
-
-对接：[`讲透模型`](../讲透模型) · [`讲透统计学`](../讲透统计学) · [`讲透数学`](../讲透数学) · [`讲透模型/讲透可解释性`](../讲透模型/讲透可解释性) · [`高效AI前沿-2025-2026顶会精选.md`](../高效AI前沿-2025-2026顶会精选.md) · [`前沿与媒体/53-AI因果推断与统计学习理论专题.md`](../前沿与媒体/53-AI因果推断与统计学习理论专题.md) · [`前沿与媒体/49-AI神经网络可解释性深化专题.md`](../前沿与媒体/49-AI神经网络可解释性深化专题.md)
-
-| # | 仓库 | ★ | 最近 push | 一句话 |
-|---:|---|---:|---|---|
-| 1 | [ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code](https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code) | 37,955 | 2026-09-26 | 500 AI Machine learning Deep learning Computer vision NLP Projects with code |
-| 2 | [academic/awesome-datascience](https://github.com/academic/awesome-datascience) | 30,385 | 2026-11-27 | :memo: An awesome Data Science repository to learn and apply for real world problems. |
-| 3 | [ChristosChristofidis/awesome-deep-learning](https://github.com/ChristosChristofidis/awesome-deep-learning) | 29,248 | 2025-05-26 | A curated list of awesome Deep Learning tutorials, projects and communities. |
-| 4 | [EthicalML/awesome-production-machine-learning](https://github.com/EthicalML/awesome-production-machine-learning) | 21,128 | 2026-11-24 | A curated list of awesome open source libraries to deploy, monitor, version and scale your |
-| 5 | [ujjwalkarn/Machine-Learning-Tutorials](https://github.com/ujjwalkarn/Machine-Learning-Tutorials) | 18,397 | 2024-06-12 | machine learning and deep learning tutorials, articles and other resources |
-| 6 | [bharathgs/Awesome-pytorch-list](https://github.com/bharathgs/Awesome-pytorch-list) | 16,774 | 2026-09-22 | A comprehensive list of pytorch related content on github,such as different models,impleme |
-| 7 | [zalandoresearch/fashion-mnist](https://github.com/zalandoresearch/fashion-mnist) | 12,908 | 2022-06-13 | A MNIST-like fashion product database. Benchmark :point_down: |
-| 8 | [yzhao062/anomaly-detection-resources](https://github.com/yzhao062/anomaly-detection-resources) | 9,462 | 2026-03-02 | Anomaly detection related books, papers, videos, and toolboxes. Last update late 2025 for  |
-| 9 | [NirantK/awesome-project-ideas](https://github.com/NirantK/awesome-project-ideas) | 9,396 | 2023-03-13 | Curated list of Machine Learning, NLP, Vision, Recommender Systems Project Ideas |
-| 10 | [JoseDeFreitas/awesome-youtubers](https://github.com/JoseDeFreitas/awesome-youtubers) | 7,967 | 2026-10-19 | An awesome list of awesome YouTubers that teach about technology. Tutorials about web deve |
-| 11 | [src-d/awesome-machine-learning-on-source-code](https://github.com/src-d/awesome-machine-learning-on-source-code) | 6,683 | 2020-12-03 | Cool links & research papers related to Machine Learning applied to source code (MLonCode) |
-| 12 | [mahseema/awesome-ai-tools](https://github.com/mahseema/awesome-ai-tools) | 6,663 | 2025-12-31 | A curated list of Artificial Intelligence Top Tools |
-| 13 | [zenml-io/zenml](https://github.com/zenml-io/zenml) | 5,644 | 2026-11-30 | ZenML 🙏: One AI Platform from Pipelines to Agents. https://zenml.io. |
-| 14 | [business-science/ai-data-science-team](https://github.com/business-science/ai-data-science-team) | 5,522 | 2026-01-28 | An AI-powered data science team of agents to help you perform common data science tasks 10 |
-| 15 | [zhaoxin94/awesome-domain-adaptation](https://github.com/zhaoxin94/awesome-domain-adaptation) | 5,461 | 2025-12-08 | A collection of AWESOME things about domain adaptation |
-
-## 数据与数据集 `data-dataset` —— 1,073 仓（清单 1,014）· 总星 389,588 · 近一年活跃 690 · 对接 ✅
-
-对接：[`讲透数据`](../讲透数据) · [`前沿与媒体/36-AI数据标注与RLHF数据专题.md`](../前沿与媒体/36-AI数据标注与RLHF数据专题.md) · [`前沿与媒体/52-AI数据可视化与BI专题.md`](../前沿与媒体/52-AI数据可视化与BI专题.md)
-
-| # | 仓库 | ★ | 最近 push | 一句话 |
-|---:|---|---:|---|---|
-| 1 | [DataExpert-io/data-engineer-handbook](https://github.com/DataExpert-io/data-engineer-handbook) | 45,335 | 2026-11-29 | This is a repo with links to everything you'd ever want to learn about data engineering |
-| 2 | [hasaneyldrm/exercises-dataset](https://github.com/hasaneyldrm/exercises-dataset) | 24,235 | 2026-07-16 | 1,324-exercise fitness dataset — animation GIFs, 180×180 thumbnails, muscle-group & equipm |
-| 3 | [qax-os/excelize](https://github.com/qax-os/excelize) | 21,160 | 2026-11-30 | Go language library for reading and writing Microsoft Excel™ (XLAM / XLSM / XLSX / XLTM /  |
-| 4 | [ConardLi/easy-dataset](https://github.com/ConardLi/easy-dataset) | 15,150 | 2026-05-01 | A powerful tool for creating datasets for LLM fine-tuning 、RAG and Eval |
-| 5 | [oxnr/awesome-bigdata](https://github.com/oxnr/awesome-bigdata) | 14,753 | 2026-11-13 | A curated list of awesome big data frameworks, ressources and other awesomeness. |
-| 6 | [gristlabs/grist-core](https://github.com/gristlabs/grist-core) | 12,150 | 2026-11-30 | Grist is the evolution of spreadsheets. |
-| 7 | [igorbarinov/awesome-data-engineering](https://github.com/igorbarinov/awesome-data-engineering) | 9,303 | 2026-11-25 | A curated list of data engineering tools for software developers |
-| 8 | [BruceDone/awesome-crawler](https://github.com/BruceDone/awesome-crawler) | 7,376 | 2024-06-16 | A collection of awesome web crawler,spider in different languages |
-| 9 | [googlecreativelab/quickdraw-dataset](https://github.com/googlecreativelab/quickdraw-dataset) | 6,795 | 2025-03-11 | Documentation on how to access and use the Quick, Draw! Dataset. |
-| 10 | [faridrashidi/kaggle-solutions](https://github.com/faridrashidi/kaggle-solutions) | 6,560 | 2026-11-06 | 🏅 Collection of Kaggle Solutions and Ideas 🏅 |
-| 11 | [qinwf/awesome-R](https://github.com/qinwf/awesome-R) | 6,547 | 2025-09-18 | A curated list of awesome R packages, frameworks and software. |
-| 12 | [mdn/browser-compat-data](https://github.com/mdn/browser-compat-data) | 5,795 | 2026-11-30 | Browser compatibility data for Web technologies as displayed on MDN |
-| 13 | [mlabonne/llm-datasets](https://github.com/mlabonne/llm-datasets) | 4,843 | 2026-04-29 | Curated list of datasets and tools for post-training. |
-| 14 | [nikolaydubina/go-recipes](https://github.com/nikolaydubina/go-recipes) | 4,811 | 2026-11-26 | 🦩 Tools for Go projects |
-| 15 | [markusschanta/awesome-jupyter](https://github.com/markusschanta/awesome-jupyter) | 4,704 | 2026-11-30 | A curated list of awesome Jupyter projects, libraries and resources |
-
-## 书籍与文档 `books-docs` —— 1,022 仓（清单 1,018）· 总星 1,111,959 · 近一年活跃 442 · 对接 ✅
+## 书籍与文档 `books-docs` —— 1,030 仓（清单 1,026）· 总星 1,128,247 · 近一年活跃 449 · 对接 ✅
 
 对接：[`已看完`](../已看完) · [`访谈及其他`](../访谈及其他)
 
@@ -352,14 +352,14 @@
 | 7 | [jordan-cutler/path-to-senior-engineer-handbook](https://github.com/jordan-cutler/path-to-senior-engineer-handbook) | 18,488 | 2026-09-12 | All the resources you need to get to Senior Engineer and beyond |
 | 8 | [hackerkid/Mind-Expanding-Books](https://github.com/hackerkid/Mind-Expanding-Books) | 14,631 | 2024-11-09 | :books: Find your next book to read! |
 | 9 | [skywind3000/awesome-cheatsheets](https://github.com/skywind3000/awesome-cheatsheets) | 12,633 | 2026-09-02 | 超级速查表 - 编程语言、框架和开发工具的速查表，单个文件包含一切你需要知道的东西 :zap: |
-| 10 | [matheusfelipeog/beautiful-docs](https://github.com/matheusfelipeog/beautiful-docs) | 9,552 | 2026-11-05 | Pointers to useful, well-written, and otherwise beautiful documentation. |
-| 11 | [detailyang/awesome-cheatsheet](https://github.com/detailyang/awesome-cheatsheet) | 8,709 | 2026-11-05 | :beers: awesome cheatsheet |
-| 12 | [XiaomingX/ai-money-maker-handbook](https://github.com/XiaomingX/ai-money-maker-handbook) | 8,406 | 2026-11-30 | ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles |
-| 13 | [gendotnew/books](https://github.com/gendotnew/books) | 7,812 | 2026-03-04 | Awesome Books |
-| 14 | [dylanaraps/pure-sh-bible](https://github.com/dylanaraps/pure-sh-bible) | 7,730 | 2023-12-31 | 📖 A collection of pure POSIX sh alternatives to external processes. |
-| 15 | [hellerve/programming-talks](https://github.com/hellerve/programming-talks) | 7,370 | 2026-10-15 | Awesome & interesting talks about programming |
+| 10 | [pingcap/awesome-database-learning](https://github.com/pingcap/awesome-database-learning) | 11,274 | 2024-08-29 | A list of learning materials to understand databases internals |
+| 11 | [matheusfelipeog/beautiful-docs](https://github.com/matheusfelipeog/beautiful-docs) | 9,552 | 2026-11-05 | Pointers to useful, well-written, and otherwise beautiful documentation. |
+| 12 | [detailyang/awesome-cheatsheet](https://github.com/detailyang/awesome-cheatsheet) | 8,709 | 2026-11-05 | :beers: awesome cheatsheet |
+| 13 | [XiaomingX/ai-money-maker-handbook](https://github.com/XiaomingX/ai-money-maker-handbook) | 8,406 | 2026-11-30 | ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles |
+| 14 | [gendotnew/books](https://github.com/gendotnew/books) | 7,812 | 2026-03-04 | Awesome Books |
+| 15 | [dylanaraps/pure-sh-bible](https://github.com/dylanaraps/pure-sh-bible) | 7,730 | 2023-12-31 | 📖 A collection of pure POSIX sh alternatives to external processes. |
 
-## Java/Scala/Clojure/JVM 生态 `lang-jvm` —— 844 仓（清单 839）· 总星 304,210 · 近一年活跃 270 · 对接 ✅
+## Java/Scala/Clojure/JVM 生态 `lang-jvm` —— 858 仓（清单 852）· 总星 305,047 · 近一年活跃 276 · 对接 ✅
 
 对接：[`讲透工程与技术科学基础`](../讲透工程与技术科学基础)
 
@@ -381,7 +381,29 @@
 | 14 | [shekhargulati/30-seconds-of-java](https://github.com/shekhargulati/30-seconds-of-java) | 1,057 | 2022-09-26 | Curated collection of useful little Java functions that you can understand quickly |
 | 15 | [leventov/Koloboke](https://github.com/leventov/Koloboke) | 1,015 | 2017-02-01 | Java Collections till the last breadcrumb of memory and performance |
 
-## 函数式编程（Haskell/OCaml/Lisp/Erlang…） `lang-functional` —— 769 仓（清单 762）· 总星 230,750 · 近一年活跃 290 · 对接 ✅
+## 游戏开发 `game-dev` —— 820 仓（清单 817）· 总星 177,092 · 近一年活跃 442 · 对接 🟡
+
+对接：[`前沿与媒体/26-AI游戏与互动娱乐专题.md`](../前沿与媒体/26-AI游戏与互动娱乐专题.md)
+
+| # | 仓库 | ★ | 最近 push | 一句话 |
+|---:|---|---:|---|---|
+| 1 | [bobeff/open-source-games](https://github.com/bobeff/open-source-games) | 18,787 | 2026-02-25 | A list of open source games. |
+| 2 | [ellisonleao/magictools](https://github.com/ellisonleao/magictools) | 17,908 | 2026-11-30 | :video_game: :pencil: A list of Game Development resources to make magic happen. |
+| 3 | [Calinou/awesome-godot](https://github.com/Calinou/awesome-godot) | 11,051 | 2026-11-09 | A curated list of free/libre plugins, scripts and add-ons for Godot |
+| 4 | [RyanNielson/awesome-unity](https://github.com/RyanNielson/awesome-unity) | 7,084 | 2025-01-22 | A curated list of awesome Unity assets, resources, and more. |
+| 5 | [love2d-community/awesome-love2d](https://github.com/love2d-community/awesome-love2d) | 4,575 | 2026-09-26 | A curated list of amazingly awesome LÖVE libraries, resources and shiny things. |
+| 6 | [gbdev/awesome-gbdev](https://github.com/gbdev/awesome-gbdev) | 4,559 | 2026-11-19 | A curated list of Game Boy development resources such as tools, docs, emulators, related p |
+| 7 | [baba-s/awesome-unity-open-source-on-github](https://github.com/baba-s/awesome-unity-open-source-on-github) | 4,488 | 2026-02-02 | A categorized collection of awesome Unity open source on GitHub (800+) |
+| 8 | [QianMo/Awesome-Unity-Shader](https://github.com/QianMo/Awesome-Unity-Shader) | 4,362 | 2021-10-14 | :boat: 关于炫酷的Unity3D Shader \| About Cool Unity3D Shaders |
+| 9 | [killop/anything_about_game](https://github.com/killop/anything_about_game) | 4,229 | 2026-11-25 | A wonderful list of Game Development resources. |
+| 10 | [gmh5225/awesome-game-security](https://github.com/gmh5225/awesome-game-security) | 3,794 | 2026-11-30 | awesome game security [Welcome to PR] |
+| 11 | [mhxion/awesome-discord-communities](https://github.com/mhxion/awesome-discord-communities) | 3,644 | 2026-04-25 | A curated list of awesome Discord communities for programmers |
+| 12 | [dawdle-deer/awesome-learn-gamedev](https://github.com/dawdle-deer/awesome-learn-gamedev) | 3,624 | 2026-06-01 | A curated collection of game development learning resources |
+| 13 | [michelpereira/awesome-open-source-games](https://github.com/michelpereira/awesome-open-source-games) | 3,460 | 2026-11-16 | Collection of Games that have the source code available on GitHub |
+| 14 | [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games) | 3,256 | 2026-11-30 | Rated, auto-refreshed list of decompiled, recompiled & reverse-engineered games: decomps,  |
+| 15 | [Calinou/awesome-gamedev](https://github.com/Calinou/awesome-gamedev) | 3,241 | 2026-08-25 | A collection of free software and free culture resources for making amazing games. (mirror |
+
+## 函数式编程（Haskell/OCaml/Lisp/Erlang…） `lang-functional` —— 769 仓（清单 762）· 总星 231,061 · 近一年活跃 292 · 对接 ✅
 
 对接：[`讲透形式化验证`](../讲透形式化验证)
 
@@ -403,7 +425,7 @@
 | 14 | [jsuarezruiz/awesome-dotnet-maui](https://github.com/jsuarezruiz/awesome-dotnet-maui) | 2,671 | 2025-10-20 | A curated list of awesome .NET MAUI libraries and resources. |
 | 15 | [phptodayorg/php-must-watch](https://github.com/phptodayorg/php-must-watch) | 2,606 | 2018-10-18 | list of interesting conference talks and videos on PHP - |
 
-## 后端与 Web 框架 `backend` —— 629 仓（清单 625）· 总星 137,946 · 近一年活跃 233 · 对接 ✅
+## 后端与 Web 框架 `backend` —— 646 仓（清单 641）· 总星 137,456 · 近一年活跃 248 · 对接 ✅
 
 对接：[`讲透计算机科学技术`](../讲透计算机科学技术) · [`network-systems`](../network-systems)
 
@@ -421,11 +443,11 @@
 | 10 | [Dylan-Israel/ultimate-coding-resources](https://github.com/Dylan-Israel/ultimate-coding-resources) | 3,832 | 2026-06-09 | A collection of the best resources for programming, web development, computer science and  |
 | 11 | [zhashkevych/awesome-backend](https://github.com/zhashkevych/awesome-backend) | 3,505 | 2026-04-17 | 🚀 A curated and opinionated list of resources (English & Russian) for Backend developers \ |
 | 12 | [postlight/awesome-cms](https://github.com/postlight/awesome-cms) | 3,136 | 2026-03-27 | 📚 A collection of open and closed source Content Management Systems (CMS) for your perusal |
-| 13 | [ml-tooling/best-of-web-python](https://github.com/ml-tooling/best-of-web-python) | 2,784 | 2026-11-27 | 🏆  A ranked list of awesome python libraries for web development. Updated weekly. |
-| 14 | [zualex/devmap](https://github.com/zualex/devmap) | 2,252 | 2021-09-06 | Карта развития веб-разработчика |
-| 15 | [wagtail/awesome-wagtail](https://github.com/wagtail/awesome-wagtail) | 2,193 | 2026-11-27 | A curated list of awesome packages, articles, and other cool resources from the Wagtail co |
+| 13 | [zualex/devmap](https://github.com/zualex/devmap) | 2,252 | 2021-09-06 | Карта развития веб-разработчика |
+| 14 | [wagtail/awesome-wagtail](https://github.com/wagtail/awesome-wagtail) | 2,193 | 2026-11-27 | A curated list of awesome packages, articles, and other cool resources from the Wagtail co |
+| 15 | [shahraizali/awesome-django](https://github.com/shahraizali/awesome-django) | 1,921 | 2026-03-22 | The Best Django Resource, Awesome Django for mature packages. |
 
-## JavaScript/TypeScript/Node 生态 `lang-js-ts` —— 603 仓（清单 601）· 总星 184,358 · 近一年活跃 171 · 对接 ✅
+## JavaScript/TypeScript/Node 生态 `lang-js-ts` —— 605 仓（清单 603）· 总星 184,592 · 近一年活跃 175 · 对接 ✅
 
 对接：[`top-cs-projects`](../top-cs-projects)
 
@@ -447,29 +469,7 @@
 | 14 | [bnb/awesome-awesome-nodejs](https://github.com/bnb/awesome-awesome-nodejs) | 1,638 | 2023-02-07 | 🐢🚀 An Awesome list of Awesome lists related to Node.js. |
 | 15 | [jest-community/awesome-jest](https://github.com/jest-community/awesome-jest) | 1,549 | 2026-09-22 | 🕶 Awesome Jest packages and resources |
 
-## 游戏开发 `game-dev` —— 567 仓（清单 564）· 总星 166,232 · 近一年活跃 289 · 对接 🟡
-
-对接：[`前沿与媒体/26-AI游戏与互动娱乐专题.md`](../前沿与媒体/26-AI游戏与互动娱乐专题.md)
-
-| # | 仓库 | ★ | 最近 push | 一句话 |
-|---:|---|---:|---|---|
-| 1 | [bobeff/open-source-games](https://github.com/bobeff/open-source-games) | 18,787 | 2026-02-25 | A list of open source games. |
-| 2 | [ellisonleao/magictools](https://github.com/ellisonleao/magictools) | 17,908 | 2026-11-30 | :video_game: :pencil: A list of Game Development resources to make magic happen. |
-| 3 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | 12,464 | 2026-11-30 | Make games with your AI coding agent: 79 game-dev skills and a router for Godot, Unity, Un |
-| 4 | [Calinou/awesome-godot](https://github.com/Calinou/awesome-godot) | 11,051 | 2026-11-09 | A curated list of free/libre plugins, scripts and add-ons for Godot |
-| 5 | [RyanNielson/awesome-unity](https://github.com/RyanNielson/awesome-unity) | 7,084 | 2025-01-22 | A curated list of awesome Unity assets, resources, and more. |
-| 6 | [love2d-community/awesome-love2d](https://github.com/love2d-community/awesome-love2d) | 4,575 | 2026-09-26 | A curated list of amazingly awesome LÖVE libraries, resources and shiny things. |
-| 7 | [gbdev/awesome-gbdev](https://github.com/gbdev/awesome-gbdev) | 4,559 | 2026-11-19 | A curated list of Game Boy development resources such as tools, docs, emulators, related p |
-| 8 | [baba-s/awesome-unity-open-source-on-github](https://github.com/baba-s/awesome-unity-open-source-on-github) | 4,488 | 2026-02-02 | A categorized collection of awesome Unity open source on GitHub (800+) |
-| 9 | [QianMo/Awesome-Unity-Shader](https://github.com/QianMo/Awesome-Unity-Shader) | 4,362 | 2021-10-14 | :boat: 关于炫酷的Unity3D Shader \| About Cool Unity3D Shaders |
-| 10 | [killop/anything_about_game](https://github.com/killop/anything_about_game) | 4,229 | 2026-11-25 | A wonderful list of Game Development resources. |
-| 11 | [mhxion/awesome-discord-communities](https://github.com/mhxion/awesome-discord-communities) | 3,644 | 2026-04-25 | A curated list of awesome Discord communities for programmers |
-| 12 | [dawdle-deer/awesome-learn-gamedev](https://github.com/dawdle-deer/awesome-learn-gamedev) | 3,624 | 2026-06-01 | A curated collection of game development learning resources |
-| 13 | [michelpereira/awesome-open-source-games](https://github.com/michelpereira/awesome-open-source-games) | 3,460 | 2026-11-16 | Collection of Games that have the source code available on GitHub |
-| 14 | [Calinou/awesome-gamedev](https://github.com/Calinou/awesome-gamedev) | 3,241 | 2026-08-25 | A collection of free software and free culture resources for making amazing games. (mirror |
-| 15 | [pico-8/awesome-PICO-8](https://github.com/pico-8/awesome-PICO-8) | 3,095 | 2026-11-28 | A curated list of awesome PICO-8 resources, carts, tools and more |
-
-## 机器人与嵌入式 `robotics-embedded` —— 535 仓（清单 533）· 总星 172,967 · 近一年活跃 356 · 对接 ✅
+## 机器人与嵌入式 `robotics-embedded` —— 550 仓（清单 548）· 总星 172,963 · 近一年活跃 371 · 对接 ✅
 
 对接：[`讲透机器人`](../讲透机器人) · [`前沿与媒体/18-AI自动驾驶与具身机器人专题.md`](../前沿与媒体/18-AI自动驾驶与具身机器人专题.md) · [`前沿与媒体/17-AI芯片设计与电子研发专题.md`](../前沿与媒体/17-AI芯片设计与电子研发专题.md)
 
@@ -491,7 +491,7 @@
 | 14 | [agucova/awesome-esp](https://github.com/agucova/awesome-esp) | 2,839 | 2026-05-09 | 📶 A curated list of awesome ESP8266/32 projects and code |
 | 15 | [fkie-cad/awesome-embedded-and-iot-security](https://github.com/fkie-cad/awesome-embedded-and-iot-security) | 2,544 | 2023-10-17 | A curated list of awesome embedded and IoT security resources. |
 
-## 元清单（awesome 的 awesome / 索引的索引） `meta` —— 523 仓（清单 523）· 总星 606,175 · 近一年活跃 320 · 对接 ✅
+## 元清单（awesome 的 awesome / 索引的索引） `meta` —— 528 仓（清单 528）· 总星 607,849 · 近一年活跃 325 · 对接 ✅
 
 对接：[`实例`](../实例) · [`透视GitHub-AI高星仓库全景.md`](../透视GitHub-AI高星仓库全景.md) · [`code-projects/GitHub热门仓分析`](../code-projects/GitHub热门仓分析)
 
@@ -513,7 +513,7 @@
 | 14 | [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 1,116 | 2026-11-12 | A verified, community-maintained catalog of 997 open-source projects built with Jev. |
 | 15 | [appwrite/awesome-appwrite](https://github.com/appwrite/awesome-appwrite) | 1,091 | 2024-10-15 | Carefully curated list of awesome Appwrite resources 💪 |
 
-## Web3 与区块链 `web3` —— 499 仓（清单 496）· 总星 82,208 · 近一年活跃 214 · 对接 🟡
+## Web3 与区块链 `web3` —— 500 仓（清单 497）· 总星 82,259 · 近一年活跃 213 · 对接 🟡
 
 对接：[`前沿与媒体/31-AI与Web3区块链专题.md`](../前沿与媒体/31-AI与Web3区块链专题.md)
 
@@ -535,29 +535,7 @@
 | 14 | [BytomDAO/bytom](https://github.com/BytomDAO/bytom) | 1,266 | 2024-01-02 | Official Go implementation of the Bytom protocol |
 | 15 | [0xisk/awesome-solidity-gas-optimization](https://github.com/0xisk/awesome-solidity-gas-optimization) | 1,188 | 2023-05-12 | Best resources for Solidity gas optimizations ⛽ |
 
-## 数据库与存储 `database` —— 480 仓（清单 470）· 总星 228,265 · 近一年活跃 256 · 对接 ✅
-
-对接：[`database-systems`](../database-systems) · [`讲透数据`](../讲透数据)
-
-| # | 仓库 | ★ | 最近 push | 一句话 |
-|---:|---|---:|---|---|
-| 1 | [pingcap/tidb](https://github.com/pingcap/tidb) | 40,796 | 2026-11-30 | TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and nati |
-| 2 | [Dokploy/dokploy](https://github.com/Dokploy/dokploy) | 38,799 | 2026-11-30 | Open Source Alternative to Vercel, Netlify and Heroku. |
-| 3 | [cube-js/cube](https://github.com/cube-js/cube) | 21,322 | 2026-11-30 | 📊 Cube Core is open-source semantic layer for AI, BI and embedded analytics |
-| 4 | [googleapis/mcp-toolbox](https://github.com/googleapis/mcp-toolbox) | 17,022 | 2026-11-30 | MCP Toolbox for Databases is an open source MCP server for databases. |
-| 5 | [apache/doris](https://github.com/apache/doris) | 16,279 | 2026-11-30 | Apache Doris is a real-time analytics and hybrid search database for AI agents. |
-| 6 | [ty4z2008/Qix](https://github.com/ty4z2008/Qix) | 15,252 | 2026-09-06 | Machine Learning、Deep Learning、PostgreSQL、Distributed System、Node.Js、Golang |
-| 7 | [pingcap/awesome-database-learning](https://github.com/pingcap/awesome-database-learning) | 11,274 | 2024-08-29 | A list of learning materials to understand databases internals |
-| 8 | [amitshekhariitbhu/Android-Debug-Database](https://github.com/amitshekhariitbhu/Android-Debug-Database) | 8,717 | 2026-02-05 | A library for debugging android databases and shared preferences - Make Debugging Great Ag |
-| 9 | [tconbeer/harlequin](https://github.com/tconbeer/harlequin) | 6,542 | 2026-11-30 | The SQL IDE for Your Terminal. Now with hsql, your agent's favorite sql client. |
-| 10 | [mgramin/awesome-db-tools](https://github.com/mgramin/awesome-db-tools) | 5,375 | 2026-10-03 | Everything that makes working with databases easier |
-| 11 | [dzharii/awesome-elasticsearch](https://github.com/dzharii/awesome-elasticsearch) | 5,068 | 2025-05-07 | A curated list of the most important and useful resources about elasticsearch: articles, v |
-| 12 | [whoiskatrin/sql-translator](https://github.com/whoiskatrin/sql-translator) | 4,319 | 2025-07-06 | SQL Translator is a tool for converting natural language queries into SQL code using artif |
-| 13 | [dahlia/awesome-sqlalchemy](https://github.com/dahlia/awesome-sqlalchemy) | 3,073 | 2026-06-08 | A curated list of awesome tools for SQLAlchemy |
-| 14 | [ramnes/awesome-mongodb](https://github.com/ramnes/awesome-mongodb) | 2,684 | 2026-11-06 | :leaves: A curated list of awesome MongoDB resources, libraries, tools and applications |
-| 15 | [davidgasquez/awesome-duckdb](https://github.com/davidgasquez/awesome-duckdb) | 2,552 | 2026-11-24 | 🦆 A curated list of awesome DuckDB resources |
-
-## 网络与协议 `networking` —— 474 仓（清单 468）· 总星 153,482 · 近一年活跃 312 · 对接 ✅
+## 网络与协议 `networking` —— 487 仓（清单 481）· 总星 153,414 · 近一年活跃 326 · 对接 ✅
 
 对接：[`network-systems`](../network-systems) · [`讲透分布式AI系统`](../讲透分布式AI系统)
 
@@ -579,29 +557,29 @@
 | 14 | [awesome-mqtt/awesome-mqtt](https://github.com/awesome-mqtt/awesome-mqtt) | 2,416 | 2026-11-29 | Curated list of MQTT brokers, clients, tools, resources and more. |
 | 15 | [blanboom/awesome-home-networking-cn](https://github.com/blanboom/awesome-home-networking-cn) | 1,860 | 2025-10-28 | 家庭网络知识整理 |
 
-## 系统与体系结构 `systems-arch` —— 340 仓（清单 340）· 总星 105,143 · 近一年活跃 173 · 对接 ✅
+## 数据库与存储 `database` —— 391 仓（清单 385）· 总星 139,783 · 近一年活跃 198 · 对接 ✅
 
-对接：[`讲透计算机科学技术`](../讲透计算机科学技术) · [`讲透工程与技术科学基础`](../讲透工程与技术科学基础) · [`code-projects/体系结构实验室`](../code-projects/体系结构实验室) · [`top-cs-projects`](../top-cs-projects)
+对接：[`database-systems`](../database-systems) · [`讲透数据`](../讲透数据)
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
 |---:|---|---:|---|---|
-| 1 | [luong-komorebi/Awesome-Linux-Software](https://github.com/luong-komorebi/Awesome-Linux-Software) | 25,674 | 2026-05-03 | 🐧 A list of awesome Linux softwares |
-| 2 | [trimstray/test-your-sysadmin-skills](https://github.com/trimstray/test-your-sysadmin-skills) | 11,913 | 2024-11-19 | A collection of Linux Sysadmin Test Questions and Answers. Test your knowledge and skills  |
-| 3 | [sirredbeard/awesome-wsl](https://github.com/sirredbeard/awesome-wsl) | 6,627 | 2026-11-21 | Awesome list dedicated to Windows Subsystem for Linux |
-| 4 | [nix-community/awesome-nix](https://github.com/nix-community/awesome-nix) | 5,565 | 2026-11-24 | 😎 A curated list of the best resources in the Nix community [maintainer=@cyntheticfox] |
-| 5 | [hyprland-community/awesome-hyprland](https://github.com/hyprland-community/awesome-hyprland) | 5,417 | 2026-10-30 | Awesome list for Hyprland [maintainer=@yavko] |
-| 6 | [inputsh/awesome-linux](https://github.com/inputsh/awesome-linux) | 5,218 | 2023-02-04 | :penguin: A list of awesome projects and resources that make Linux even more awesome. :pen |
-| 7 | [qmonnet/awesome-ebpf](https://github.com/qmonnet/awesome-ebpf) | 5,208 | 2026-11-11 | A curated list of awesome projects related to eBPF. |
-| 8 | [fosslife/awesome-ricing](https://github.com/fosslife/awesome-ricing) | 4,621 | 2026-09-28 | A curated list of awesome tools and technology to help you out with ricing on linux |
-| 9 | [jubalh/awesome-os](https://github.com/jubalh/awesome-os) | 2,329 | 2026-11-11 | A list of operating systems and stuff |
-| 10 | [syxanash/awesome-web-desktops](https://github.com/syxanash/awesome-web-desktops) | 2,165 | 2026-11-29 | Websites, web apps, portfolios that look like desktop operating systems |
-| 11 | [milabs/awesome-linux-rootkits](https://github.com/milabs/awesome-linux-rootkits) | 2,118 | 2026-02-15 | awesome-linux-rootkits |
-| 12 | [Friz-zy/awesome-linux-containers](https://github.com/Friz-zy/awesome-linux-containers) | 2,114 | 2024-04-09 | A curated list of awesome Linux Containers frameworks, libraries and software |
-| 13 | [sirredbeard/awesome-unix](https://github.com/sirredbeard/awesome-unix) | 1,792 | 2026-07-29 | All the UNIX and UNIX-Like: Linux, BSD, macOS, Illumos, 9front, and more. |
-| 14 | [rcalixte/awesome-wayland](https://github.com/rcalixte/awesome-wayland) | 1,652 | 2026-11-29 | A curated list of Wayland resources |
-| 15 | [Kazhnuz/awesome-gnome](https://github.com/Kazhnuz/awesome-gnome) | 1,645 | 2025-12-27 | A curated list of awesome apps, extensions, modules, themes and tools for the Gnome Deskto |
+| 1 | [Dokploy/dokploy](https://github.com/Dokploy/dokploy) | 38,799 | 2026-11-30 | Open Source Alternative to Vercel, Netlify and Heroku. |
+| 2 | [cube-js/cube](https://github.com/cube-js/cube) | 21,322 | 2026-11-30 | 📊 Cube Core is open-source semantic layer for AI, BI and embedded analytics |
+| 3 | [apache/doris](https://github.com/apache/doris) | 16,279 | 2026-11-30 | Apache Doris is a real-time analytics and hybrid search database for AI agents. |
+| 4 | [ty4z2008/Qix](https://github.com/ty4z2008/Qix) | 15,252 | 2026-09-06 | Machine Learning、Deep Learning、PostgreSQL、Distributed System、Node.Js、Golang |
+| 5 | [tconbeer/harlequin](https://github.com/tconbeer/harlequin) | 6,542 | 2026-11-30 | The SQL IDE for Your Terminal. Now with hsql, your agent's favorite sql client. |
+| 6 | [dzharii/awesome-elasticsearch](https://github.com/dzharii/awesome-elasticsearch) | 5,068 | 2025-05-07 | A curated list of the most important and useful resources about elasticsearch: articles, v |
+| 7 | [whoiskatrin/sql-translator](https://github.com/whoiskatrin/sql-translator) | 4,319 | 2025-07-06 | SQL Translator is a tool for converting natural language queries into SQL code using artif |
+| 8 | [dahlia/awesome-sqlalchemy](https://github.com/dahlia/awesome-sqlalchemy) | 3,073 | 2026-06-08 | A curated list of awesome tools for SQLAlchemy |
+| 9 | [ramnes/awesome-mongodb](https://github.com/ramnes/awesome-mongodb) | 2,684 | 2026-11-06 | :leaves: A curated list of awesome MongoDB resources, libraries, tools and applications |
+| 10 | [davidgasquez/awesome-duckdb](https://github.com/davidgasquez/awesome-duckdb) | 2,552 | 2026-11-24 | 🦆 A curated list of awesome DuckDB resources |
+| 11 | [ktaranov/sqlserver-kit](https://github.com/ktaranov/sqlserver-kit) | 2,411 | 2026-10-31 | Useful links, scripts, tools and best practice for Microsoft SQL Server Database |
+| 12 | [dgryski/awesome-consensus](https://github.com/dgryski/awesome-consensus) | 2,152 | 2024-05-29 | Awesome list for Paxos and friends |
+| 13 | [opsre/awesome-ops](https://github.com/opsre/awesome-ops) | 2,115 | 2026-10-24 | 🧰 记录每一个与运维相关的优秀项目，⚗️ 项目内表格通过 GitHub Action 自动生成，📥 当前收录项目 656 个。 |
+| 14 | [huachaohuang/awesome-dbdev](https://github.com/huachaohuang/awesome-dbdev) | 1,646 | 2026-11-08 | Awesome materials about database development. |
+| 15 | [rShetty/awesome-distributed-systems](https://github.com/rShetty/awesome-distributed-systems) | 1,642 | 2025-07-23 | Awesome list of distributed systems resources |
 
-## 生物医学与健康 `bio-med` —— 338 仓（清单 331）· 总星 37,592 · 近一年活跃 195 · 对接 🟡
+## 生物医学与健康 `bio-med` —— 374 仓（清单 366）· 总星 39,274 · 近一年活跃 230 · 对接 🟡
 
 对接：[`前沿与媒体/43-AI神经科学与脑机接口专题.md`](../前沿与媒体/43-AI神经科学与脑机接口专题.md) · [`前沿与媒体/15-AI for Science 专题.md`](../前沿与媒体/15-AI%20for%20Science%20专题.md)
 
@@ -614,38 +592,16 @@
 | 5 | [GanjinZero/awesome_Chinese_medical_NLP](https://github.com/GanjinZero/awesome_Chinese_medical_NLP) | 2,666 | 2024-01-17 | 中文医学NLP公开资源整理：术语集/语料库/词向量/预训练模型/知识图谱/命名实体识别/QA/信息抽取/模型/论文/etc |
 | 6 | [analyticalmonk/awesome-neuroscience](https://github.com/analyticalmonk/awesome-neuroscience) | 1,750 | 2026-06-24 | A curated list of awesome neuroscience libraries, software and any content related to the  |
 | 7 | [soroushchehresa/awesome-coronavirus](https://github.com/soroushchehresa/awesome-coronavirus) | 1,574 | 2024-05-02 | 🦠  Huge collection of useful projects and resources for COVID-19 (2019 novel Coronavirus) |
-| 8 | [fahadshamshad/awesome-transformers-in-medical-imaging](https://github.com/fahadshamshad/awesome-transformers-in-medical-imaging) | 1,299 | 2026-11-26 | A collection of resources on applications of Transformers in Medical Imaging. |
-| 9 | [pomber/covid19](https://github.com/pomber/covid19) | 1,218 | 2023-03-10 | JSON time-series of coronavirus cases (confirmed, deaths and recovered) per country - upda |
-| 10 | [datasets/covid-19](https://github.com/datasets/covid-19) | 1,167 | 2026-11-28 | Novel Coronavirus 2019 time series data on cases |
-| 11 | [eselkin/awesome-computational-neuroscience](https://github.com/eselkin/awesome-computational-neuroscience) | 1,016 | 2024-08-02 | A list of schools and researchers in computational neuroscience |
-| 12 | [adalca/medical-datasets](https://github.com/adalca/medical-datasets) | 934 | 2026-10-16 | tracking medical datasets, with a focus on medical imaging |
-| 13 | [aqlaboratory/proteinnet](https://github.com/aqlaboratory/proteinnet) | 922 | 2020-11-18 | Standardized data set for machine learning of protein structure |
-| 14 | [songlab-cal/tape](https://github.com/songlab-cal/tape) | 746 | 2022-12-11 | Tasks Assessing Protein Embeddings (TAPE), a set of five biologically relevant semi-superv |
-| 15 | [asoplata/open-computational-neuroscience-resources](https://github.com/asoplata/open-computational-neuroscience-resources) | 726 | 2026-03-15 | A publicly-editable collection of open computational neuroscience resources |
+| 8 | [MedMNIST/MedMNIST](https://github.com/MedMNIST/MedMNIST) | 1,427 | 2025-01-11 | [pip install medmnist] 18x Standardized Datasets for 2D and 3D Biomedical Image Classifica |
+| 9 | [fahadshamshad/awesome-transformers-in-medical-imaging](https://github.com/fahadshamshad/awesome-transformers-in-medical-imaging) | 1,299 | 2026-11-26 | A collection of resources on applications of Transformers in Medical Imaging. |
+| 10 | [pomber/covid19](https://github.com/pomber/covid19) | 1,218 | 2023-03-10 | JSON time-series of coronavirus cases (confirmed, deaths and recovered) per country - upda |
+| 11 | [datasets/covid-19](https://github.com/datasets/covid-19) | 1,167 | 2026-11-28 | Novel Coronavirus 2019 time series data on cases |
+| 12 | [eselkin/awesome-computational-neuroscience](https://github.com/eselkin/awesome-computational-neuroscience) | 1,016 | 2024-08-02 | A list of schools and researchers in computational neuroscience |
+| 13 | [adalca/medical-datasets](https://github.com/adalca/medical-datasets) | 934 | 2026-10-16 | tracking medical datasets, with a focus on medical imaging |
+| 14 | [aqlaboratory/proteinnet](https://github.com/aqlaboratory/proteinnet) | 922 | 2020-11-18 | Standardized data set for machine learning of protein structure |
+| 15 | [songlab-cal/tape](https://github.com/songlab-cal/tape) | 746 | 2022-12-11 | Tasks Assessing Protein Embeddings (TAPE), a set of five biologically relevant semi-superv |
 
-## 数学与科学计算 `math-sci-comp` —— 319 仓（清单 316）· 总星 42,453 · 近一年活跃 182 · 对接 ✅
-
-对接：[`讲透数学`](../讲透数学) · [`讲透物理学`](../讲透物理学) · [`讲透统计学`](../讲透统计学) · [`top-math-courses`](../top-math-courses) · [`top-physics-courses`](../top-physics-courses) · [`前沿与媒体/54-AI优化理论深化专题.md`](../前沿与媒体/54-AI优化理论深化专题.md)
-
-| # | 仓库 | ★ | 最近 push | 一句话 |
-|---:|---|---:|---|---|
-| 1 | [rossant/awesome-math](https://github.com/rossant/awesome-math) | 17,025 | 2026-11-23 | A curated list of awesome mathematics resources |
-| 2 | [desireevl/awesome-quantum-computing](https://github.com/desireevl/awesome-quantum-computing) | 3,313 | 2024-07-24 | A curated list of awesome quantum computing learning and developing resources. |
-| 3 | [orbitalindex/awesome-space](https://github.com/orbitalindex/awesome-space) | 2,266 | 2026-11-29 | 🛰️🚀A list of awesome space-related packages and resources maintained by The Orbital Index |
-| 4 | [bobeff/programming-math-science](https://github.com/bobeff/programming-math-science) | 1,929 | 2026-11-10 | This is a list of links to different freely available learning resources about computer pr |
-| 5 | [uhub/awesome-matlab](https://github.com/uhub/awesome-matlab) | 1,773 | 2026-11-27 | A curated list of awesome MATLAB frameworks, libraries and software. |
-| 6 | [nschloe/awesome-scientific-computing](https://github.com/nschloe/awesome-scientific-computing) | 1,607 | 2026-07-20 | :sunglasses: Curated list of awesome software for numerical analysis and scientific comput |
-| 7 | [mostafatouny/awesome-theoretical-computer-science](https://github.com/mostafatouny/awesome-theoretical-computer-science) | 1,247 | 2026-11-16 | Math & CS awesome List, distinguished by proof and logic technique |
-| 8 | [madnight/githut](https://github.com/madnight/githut) | 1,003 | 2024-04-03 | Github Language Statistics |
-| 9 | [hsiaoyi0504/awesome-cheminformatics](https://github.com/hsiaoyi0504/awesome-cheminformatics) | 900 | 2024-03-15 | A curated list of Cheminformatics libraries and software. |
-| 10 | [mathworks/awesome-matlab-students](https://github.com/mathworks/awesome-matlab-students) | 781 | 2026-11-17 | An awesome list of helpful resources for students learning MATLAB & Simulink. List include |
-| 11 | [ebrahimpichka/awesome-optimization](https://github.com/ebrahimpichka/awesome-optimization) | 757 | 2026-10-19 | A curated list of mathematical optimization courses, lectures, books, notes, libraries, fr |
-| 12 | [wbierbower/awesome-physics](https://github.com/wbierbower/awesome-physics) | 663 | 2026-11-05 | 🌌 A collaborative list of awesome software for exploring Physics concepts |
-| 13 | [amitshekhariitbhu/GlideBitmapPool](https://github.com/amitshekhariitbhu/GlideBitmapPool) | 601 | 2024-08-18 | Glide Bitmap Pool is a memory management library for reusing the bitmap memory |
-| 14 | [ai4co/awesome-fm4co](https://github.com/ai4co/awesome-fm4co) | 599 | 2026-11-17 | Recent research papers about Foundation Models for Combinatorial Optimization |
-| 15 | [qijianpeng/awesome-edge-computing](https://github.com/qijianpeng/awesome-edge-computing) | 535 | 2026-11-13 | A curated list of awesome edge computing, including Frameworks, Simulators, Tools, etc. |
-
-## 金融科技与量化 `fintech` —— 308 仓（清单 304）· 总星 248,187 · 近一年活跃 266 · 对接 ✅
+## 金融科技与量化 `fintech` —— 369 仓（清单 365）· 总星 248,195 · 近一年活跃 327 · 对接 ✅
 
 对接：[`讲透经济学`](../讲透经济学) · [`top-economics-finance-courses`](../top-economics-finance-courses) · [`前沿与媒体/30-AI金融科技深化专题.md`](../前沿与媒体/30-AI金融科技深化专题.md)
 
@@ -667,7 +623,51 @@
 | 14 | [kdeldycke/awesome-billing](https://github.com/kdeldycke/awesome-billing) | 1,388 | 2026-11-30 | 💰 Billing & Payments knowledge for cloud platforms |
 | 15 | [bwjoke/BTC-Trading-Since-2020](https://github.com/bwjoke/BTC-Trading-Since-2020) | 1,225 | 2026-09-11 | Public BTC trading context since 2020. |
 
-## 语音与多模态 `speech-multimodal` —— 289 仓（清单 283）· 总星 70,320 · 近一年活跃 216 · 对接 ✅
+## 数学与科学计算 `math-sci-comp` —— 337 仓（清单 333）· 总星 52,705 · 近一年活跃 200 · 对接 ✅
+
+对接：[`讲透数学`](../讲透数学) · [`讲透物理学`](../讲透物理学) · [`讲透统计学`](../讲透统计学) · [`top-math-courses`](../top-math-courses) · [`top-physics-courses`](../top-physics-courses) · [`前沿与媒体/54-AI优化理论深化专题.md`](../前沿与媒体/54-AI优化理论深化专题.md)
+
+| # | 仓库 | ★ | 最近 push | 一句话 |
+|---:|---|---:|---|---|
+| 1 | [rossant/awesome-math](https://github.com/rossant/awesome-math) | 17,025 | 2026-11-23 | A curated list of awesome mathematics resources |
+| 2 | [xiaoyang111222/cn-math-taxonomy](https://github.com/xiaoyang111222/cn-math-taxonomy) | 9,664 | 2026-11-30 | 中小学 11 学科知识图谱数据集（JSON）：4,234 知识点、6,671 条先修关系、17,104 道题；对齐国家课程标准与人教版/统编版教材，含沪教版等版本映射。CC BY- |
+| 3 | [desireevl/awesome-quantum-computing](https://github.com/desireevl/awesome-quantum-computing) | 3,313 | 2024-07-24 | A curated list of awesome quantum computing learning and developing resources. |
+| 4 | [orbitalindex/awesome-space](https://github.com/orbitalindex/awesome-space) | 2,266 | 2026-11-29 | 🛰️🚀A list of awesome space-related packages and resources maintained by The Orbital Index |
+| 5 | [bobeff/programming-math-science](https://github.com/bobeff/programming-math-science) | 1,929 | 2026-11-10 | This is a list of links to different freely available learning resources about computer pr |
+| 6 | [uhub/awesome-matlab](https://github.com/uhub/awesome-matlab) | 1,773 | 2026-11-27 | A curated list of awesome MATLAB frameworks, libraries and software. |
+| 7 | [nschloe/awesome-scientific-computing](https://github.com/nschloe/awesome-scientific-computing) | 1,607 | 2026-07-20 | :sunglasses: Curated list of awesome software for numerical analysis and scientific comput |
+| 8 | [mostafatouny/awesome-theoretical-computer-science](https://github.com/mostafatouny/awesome-theoretical-computer-science) | 1,247 | 2026-11-16 | Math & CS awesome List, distinguished by proof and logic technique |
+| 9 | [madnight/githut](https://github.com/madnight/githut) | 1,003 | 2024-04-03 | Github Language Statistics |
+| 10 | [hsiaoyi0504/awesome-cheminformatics](https://github.com/hsiaoyi0504/awesome-cheminformatics) | 900 | 2024-03-15 | A curated list of Cheminformatics libraries and software. |
+| 11 | [mathworks/awesome-matlab-students](https://github.com/mathworks/awesome-matlab-students) | 781 | 2026-11-17 | An awesome list of helpful resources for students learning MATLAB & Simulink. List include |
+| 12 | [ebrahimpichka/awesome-optimization](https://github.com/ebrahimpichka/awesome-optimization) | 757 | 2026-10-19 | A curated list of mathematical optimization courses, lectures, books, notes, libraries, fr |
+| 13 | [wbierbower/awesome-physics](https://github.com/wbierbower/awesome-physics) | 663 | 2026-11-05 | 🌌 A collaborative list of awesome software for exploring Physics concepts |
+| 14 | [amitshekhariitbhu/GlideBitmapPool](https://github.com/amitshekhariitbhu/GlideBitmapPool) | 601 | 2024-08-18 | Glide Bitmap Pool is a memory management library for reusing the bitmap memory |
+| 15 | [ai4co/awesome-fm4co](https://github.com/ai4co/awesome-fm4co) | 599 | 2026-11-17 | Recent research papers about Foundation Models for Combinatorial Optimization |
+
+## 系统与体系结构 `systems-arch` —— 336 仓（清单 336）· 总星 104,803 · 近一年活跃 171 · 对接 ✅
+
+对接：[`讲透计算机科学技术`](../讲透计算机科学技术) · [`讲透工程与技术科学基础`](../讲透工程与技术科学基础) · [`code-projects/体系结构实验室`](../code-projects/体系结构实验室) · [`top-cs-projects`](../top-cs-projects)
+
+| # | 仓库 | ★ | 最近 push | 一句话 |
+|---:|---|---:|---|---|
+| 1 | [luong-komorebi/Awesome-Linux-Software](https://github.com/luong-komorebi/Awesome-Linux-Software) | 25,674 | 2026-05-03 | 🐧 A list of awesome Linux softwares |
+| 2 | [trimstray/test-your-sysadmin-skills](https://github.com/trimstray/test-your-sysadmin-skills) | 11,913 | 2024-11-19 | A collection of Linux Sysadmin Test Questions and Answers. Test your knowledge and skills  |
+| 3 | [sirredbeard/awesome-wsl](https://github.com/sirredbeard/awesome-wsl) | 6,627 | 2026-11-21 | Awesome list dedicated to Windows Subsystem for Linux |
+| 4 | [nix-community/awesome-nix](https://github.com/nix-community/awesome-nix) | 5,565 | 2026-11-24 | 😎 A curated list of the best resources in the Nix community [maintainer=@cyntheticfox] |
+| 5 | [hyprland-community/awesome-hyprland](https://github.com/hyprland-community/awesome-hyprland) | 5,417 | 2026-10-30 | Awesome list for Hyprland [maintainer=@yavko] |
+| 6 | [inputsh/awesome-linux](https://github.com/inputsh/awesome-linux) | 5,218 | 2023-02-04 | :penguin: A list of awesome projects and resources that make Linux even more awesome. :pen |
+| 7 | [qmonnet/awesome-ebpf](https://github.com/qmonnet/awesome-ebpf) | 5,208 | 2026-11-11 | A curated list of awesome projects related to eBPF. |
+| 8 | [fosslife/awesome-ricing](https://github.com/fosslife/awesome-ricing) | 4,621 | 2026-09-28 | A curated list of awesome tools and technology to help you out with ricing on linux |
+| 9 | [jubalh/awesome-os](https://github.com/jubalh/awesome-os) | 2,329 | 2026-11-11 | A list of operating systems and stuff |
+| 10 | [syxanash/awesome-web-desktops](https://github.com/syxanash/awesome-web-desktops) | 2,165 | 2026-11-29 | Websites, web apps, portfolios that look like desktop operating systems |
+| 11 | [milabs/awesome-linux-rootkits](https://github.com/milabs/awesome-linux-rootkits) | 2,118 | 2026-02-15 | awesome-linux-rootkits |
+| 12 | [Friz-zy/awesome-linux-containers](https://github.com/Friz-zy/awesome-linux-containers) | 2,114 | 2024-04-09 | A curated list of awesome Linux Containers frameworks, libraries and software |
+| 13 | [sirredbeard/awesome-unix](https://github.com/sirredbeard/awesome-unix) | 1,792 | 2026-07-29 | All the UNIX and UNIX-Like: Linux, BSD, macOS, Illumos, 9front, and more. |
+| 14 | [rcalixte/awesome-wayland](https://github.com/rcalixte/awesome-wayland) | 1,652 | 2026-11-29 | A curated list of Wayland resources |
+| 15 | [Kazhnuz/awesome-gnome](https://github.com/Kazhnuz/awesome-gnome) | 1,645 | 2025-12-27 | A curated list of awesome apps, extensions, modules, themes and tools for the Gnome Deskto |
+
+## 语音与多模态 `speech-multimodal` —— 292 仓（清单 286）· 总星 70,317 · 近一年活跃 219 · 对接 ✅
 
 对接：[`讲透模型/讲透多模态`](../讲透模型/讲透多模态) · [`讲透视频`](../讲透视频) · [`前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md`](../前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md)
 
@@ -689,7 +689,7 @@
 | 14 | [thorstenMueller/Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice) | 749 | 2026-08-04 | Thorsten-Voice: A free to use, offline working, high quality german TTS voice should be av |
 | 15 | [rtzr/Awesome-Korean-Speech-Recognition](https://github.com/rtzr/Awesome-Korean-Speech-Recognition) | 558 | 2025-08-15 | 한국어 음성인식 STT API 리스트. 각 성능 벤치마크. |
 
-## C/C++ 生态 `lang-cpp` —— 281 仓（清单 281）· 总星 166,555 · 近一年活跃 67 · 对接 ✅
+## C/C++ 生态 `lang-cpp` —— 283 仓（清单 283）· 总星 166,561 · 近一年活跃 70 · 对接 ✅
 
 对接：[`讲透高性能计算`](../讲透高性能计算) · [`code-projects/体系结构实验室`](../code-projects/体系结构实验室)
 
@@ -711,7 +711,7 @@
 | 14 | [karansaxena/STL_Cheat_Sheets](https://github.com/karansaxena/STL_Cheat_Sheets) | 594 | 2020-10-01 | C++ STL Cheat Sheets. |
 | 15 | [Bfgeshka/awesome-c](https://github.com/Bfgeshka/awesome-c) | 345 | 2020-11-28 | New changes are here: https://notabug.org/bfgeshka/awesome-c |
 
-## 地理/气候/遥感 `geo-climate` —— 265 仓（清单 264）· 总星 74,821 · 近一年活跃 156 · 对接 ✅
+## 地理/气候/遥感 `geo-climate` —— 277 仓（清单 276）· 总星 74,466 · 近一年活跃 168 · 对接 ✅
 
 对接：[`ecology`](../ecology) · [`前沿与媒体/59-AI与可持续发展SDG气候专题.md`](../前沿与媒体/59-AI与可持续发展SDG气候专题.md)
 
@@ -733,7 +733,7 @@
 | 14 | [ElaWorkshop/awesome-cn-cafe](https://github.com/ElaWorkshop/awesome-cn-cafe) | 859 | 2022-09-17 | A curated list of awesome coffee places for work in China. |
 | 15 | [Green-Software-Foundation/awesome-green-software](https://github.com/Green-Software-Foundation/awesome-green-software) | 700 | 2026-11-01 |  |
 
-## 职业与面试 `career-interview` —— 252 仓（清单 252）· 总星 33,668 · 近一年活跃 174 · 对接 🟡
+## 职业与面试 `career-interview` —— 270 仓（清单 270）· 总星 33,674 · 近一年活跃 191 · 对接 🟡
 
 对接：[`顶级专家之路-GAP_ANALYSIS.md`](../顶级专家之路-GAP_ANALYSIS.md) · [`横向打通-能力获取决策框架.md`](../横向打通-能力获取决策框架.md) · [`前沿与媒体/13-AI学术圈与PhD招聘专题.md`](../前沿与媒体/13-AI学术圈与PhD招聘专题.md)
 
@@ -755,7 +755,7 @@
 | 14 | [SansGuidon/bookmarks](https://github.com/SansGuidon/bookmarks) | 568 | 2026-06-14 | :warning: Mirrored from https://gitea.zoemp.be/sansguidon/bookmarks ! :bookmark: +5K aweso |
 | 15 | [Sjamilla/awesome-recruitment](https://github.com/Sjamilla/awesome-recruitment) | 546 | 2024-01-01 | List of my favourite recruitment things 💫 |
 
-## 桌面与跨平台应用 `desktop` —— 241 仓（清单 239）· 总星 230,551 · 近一年活跃 113 · 对接 🟡
+## 桌面与跨平台应用 `desktop` —— 248 仓（清单 246）· 总星 230,555 · 近一年活跃 119 · 对接 🟡
 
 对接：[`端侧AI架构参考.md`](../端侧AI架构参考.md)
 
@@ -777,7 +777,7 @@
 | 14 | [JesseTG/awesome-qt](https://github.com/JesseTG/awesome-qt) | 1,635 | 2024-08-12 | A curated list of awesome tools, libraries, and resources for the Qt framework. |
 | 15 | [haokaiyang/Mac-QuickLook](https://github.com/haokaiyang/Mac-QuickLook) | 1,478 | 2026-04-01 | QuickLook plugins and packages |
 
-## 计算机视觉 `cv` —— 215 仓（清单 208）· 总星 111,893 · 近一年活跃 125 · 对接 ✅
+## 计算机视觉 `cv` —— 237 仓（清单 230）· 总星 109,987 · 近一年活跃 147 · 对接 ✅
 
 对接：[`讲透模型/讲透CV`](../讲透模型/讲透CV) · [`前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md`](../前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md)
 
@@ -792,14 +792,14 @@
 | 7 | [3D-Vision-World/awesome-NeRF-and-3DGS-SLAM](https://github.com/3D-Vision-World/awesome-NeRF-and-3DGS-SLAM) | 2,168 | 2026-11-30 | A comprehensive list of Implicit Representations, NeRF and 3D Gaussian Splatting papers re |
 | 8 | [changh95/visual-slam-roadmap](https://github.com/changh95/visual-slam-roadmap) | 1,835 | 2026-07-19 | Roadmap to become a Visual-SLAM developer in 2026 |
 | 9 | [aerophile/awesome-deepfakes](https://github.com/aerophile/awesome-deepfakes) | 1,748 | 2023-01-14 | Everything Deepfakes |
-| 10 | [Hedlen/awesome-segment-anything](https://github.com/Hedlen/awesome-segment-anything) | 1,696 | 2026-04-26 | Tracking and collecting papers/projects/others related to Segment Anything. |
-| 11 | [kuanhungchen/awesome-tiny-object-detection](https://github.com/kuanhungchen/awesome-tiny-object-detection) | 1,631 | 2023-10-04 | 🕶 A curated list of Tiny Object Detection papers and related resources. |
-| 12 | [Awesome-Image-Registration-Organization/awesome-image-registration](https://github.com/Awesome-Image-Registration-Organization/awesome-image-registration) | 1,559 | 2026-10-17 | image registration related books, papers, videos, and toolboxes |
-| 13 | [szenergy/awesome-lidar](https://github.com/szenergy/awesome-lidar) | 1,379 | 2026-11-06 | 😎 Awesome LIDAR list. The list includes LIDAR manufacturers, datasets, point cloud-process |
-| 14 | [balavenkatesh3322/CV-pretrained-model](https://github.com/balavenkatesh3322/CV-pretrained-model) | 1,371 | 2021-03-03 | A collection of computer vision pre-trained models. |
-| 15 | [weihaox/awesome-image-translation](https://github.com/weihaox/awesome-image-translation) | 1,242 | 2025-09-20 | Collection of awesome resources on image-to-image translation. |
+| 10 | [kuanhungchen/awesome-tiny-object-detection](https://github.com/kuanhungchen/awesome-tiny-object-detection) | 1,631 | 2023-10-04 | 🕶 A curated list of Tiny Object Detection papers and related resources. |
+| 11 | [Awesome-Image-Registration-Organization/awesome-image-registration](https://github.com/Awesome-Image-Registration-Organization/awesome-image-registration) | 1,559 | 2026-10-17 | image registration related books, papers, videos, and toolboxes |
+| 12 | [szenergy/awesome-lidar](https://github.com/szenergy/awesome-lidar) | 1,379 | 2026-11-06 | 😎 Awesome LIDAR list. The list includes LIDAR manufacturers, datasets, point cloud-process |
+| 13 | [balavenkatesh3322/CV-pretrained-model](https://github.com/balavenkatesh3322/CV-pretrained-model) | 1,371 | 2021-03-03 | A collection of computer vision pre-trained models. |
+| 14 | [weihaox/awesome-image-translation](https://github.com/weihaox/awesome-image-translation) | 1,242 | 2025-09-20 | Collection of awesome resources on image-to-image translation. |
+| 15 | [weihaox/GAN-Inversion](https://github.com/weihaox/GAN-Inversion) | 1,124 | 2026-07-14 | [TPAMI 2022] GAN Inversion: A Survey |
 
-## NLP 与文本 `nlp` —— 204 仓（清单 188）· 总星 82,107 · 近一年活跃 75 · 对接 ✅
+## NLP 与文本 `nlp` —— 210 仓（清单 194）· 总星 82,044 · 近一年活跃 82 · 对接 ✅
 
 对接：[`讲透模型/讲透NLP`](../讲透模型/讲透NLP) · [`讲透模型/讲透Transformer`](../讲透模型/讲透Transformer) · [`前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md`](../前沿与媒体/03-模态专题（NLP+Vision+Speech+多模态）.md) · [`前沿与媒体/33-AI翻译与多语言专题.md`](../前沿与媒体/33-AI翻译与多语言专题.md)
 
@@ -821,7 +821,7 @@
 | 14 | [sindresorhus/amas](https://github.com/sindresorhus/amas) | 1,483 | 2024-12-01 | Awesome & Marvelous Amas |
 | 15 | [gunthercox/chatterbot-corpus](https://github.com/gunthercox/chatterbot-corpus) | 1,414 | 2026-03-24 | A multilingual dialog corpus |
 
-## 隐私与合规 `privacy` —— 195 仓（清单 195）· 总星 48,123 · 近一年活跃 127 · 对接 🟡
+## 隐私与合规 `privacy` —— 205 仓（清单 205）· 总星 48,125 · 近一年活跃 137 · 对接 🟡
 
 对接：[`前沿与媒体/25-AI隐私与生物特征专题.md`](../前沿与媒体/25-AI隐私与生物特征专题.md)
 
@@ -865,7 +865,7 @@
 | 14 | [benallfree/awesome-pocketbase](https://github.com/benallfree/awesome-pocketbase) | 1,214 | 2026-11-26 | A collection of PocketBase community resources. |
 | 15 | [golangci/awesome-go-linters](https://github.com/golangci/awesome-go-linters) | 1,089 | 2021-09-11 | A curated list of awesome Go linters. More than 60 linters and tools! |
 
-## 自托管与 Homelab `selfhosted-homelab` —— 154 仓（清单 153）· 总星 425,388 · 近一年活跃 120 · 对接 ✅
+## 自托管与 Homelab `selfhosted-homelab` —— 178 仓（清单 177）· 总星 425,354 · 近一年活跃 144 · 对接 ✅
 
 对接：[`remote`](../remote) · [`工程化手册库`](../工程化手册库)
 
@@ -887,7 +887,7 @@
 | 14 | [fishiatee/awesome-privateserver](https://github.com/fishiatee/awesome-privateserver) | 290 | 2026-11-09 | A non-exhaustive list of free custom server backend implementations for various games |
 | 15 | [homematic-community/awesome-homematic](https://github.com/homematic-community/awesome-homematic) | 213 | 2026-10-27 | A curated list of Homematic related links :sparkles: |
 
-## Rust 生态 `lang-rust` —— 151 仓（清单 151）· 总星 86,845 · 近一年活跃 73 · 对接 ✅
+## Rust 生态 `lang-rust` —— 154 仓（清单 154）· 总星 86,846 · 近一年活跃 75 · 对接 ✅
 
 对接：[`讲透工程与技术科学基础`](../讲透工程与技术科学基础)
 
@@ -909,29 +909,51 @@
 | 14 | [mcuking/Awesome-WebAssembly-Applications](https://github.com/mcuking/Awesome-WebAssembly-Applications) | 375 | 2026-11-30 | :star: A Curated List of Awesome WebAssembly Applications |
 | 15 | [theblazehen/awesome-tern](https://github.com/theblazehen/awesome-tern) | 329 | 2026-11-30 | A curated list of plugins, apps, tools and resources for Tern, Stencil's Rust-native neote |
 
-## 编程语言理论/形式化验证 `pl-theory-formal` —— 118 仓（清单 118）· 总星 23,643 · 近一年活跃 66 · 对接 ✅
+## MLOps 与 AI 工程/部署 `mlops-infra` —— 118 仓（清单 113）· 总星 106,142 · 近一年活跃 98 · 对接 ✅
+
+对接：[`讲透分布式AI系统`](../讲透分布式AI系统) · [`工程化手册库`](../工程化手册库) · [`前沿与媒体/37-AI MLOps与工程化专题.md`](../前沿与媒体/37-AI%20MLOps与工程化专题.md) · [`前沿与媒体/10-AI评测与基准大合集.md`](../前沿与媒体/10-AI评测与基准大合集.md)
+
+| # | 仓库 | ★ | 最近 push | 一句话 |
+|---:|---|---:|---|---|
+| 1 | [streamlit/streamlit](https://github.com/streamlit/streamlit) | 46,571 | 2026-11-30 | Streamlit — The agent-native framework for data apps and dashboards. |
+| 2 | [mlflow/mlflow](https://github.com/mlflow/mlflow) | 29,037 | 2026-11-30 | The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables te |
+| 3 | [kubeflow/kubeflow](https://github.com/kubeflow/kubeflow) | 15,985 | 2026-09-30 | The Cloud Native AI Platform |
+| 4 | [kelvins/awesome-mlops](https://github.com/kelvins/awesome-mlops) | 5,325 | 2026-10-30 | :sunglasses: A curated list of awesome MLOps tools |
+| 5 | [jghoman/awesome-apache-airflow](https://github.com/jghoman/awesome-apache-airflow) | 3,949 | 2026-11-25 | Curated list of resources about Apache Airflow |
+| 6 | [MarcSkovMadsen/awesome-streamlit](https://github.com/MarcSkovMadsen/awesome-streamlit) | 2,280 | 2023-05-25 | The purpose of this project is to share knowledge on how awesome Streamlit is and can be |
+| 7 | [xinxuxin/keystone-bench](https://github.com/xinxuxin/keystone-bench) | 1,130 | 2026-10-19 | A clinical decision-evidence benchmark: pull the one fact an answer rests on, and see whet |
+| 8 | [CBLUEbenchmark/CBLUE](https://github.com/CBLUEbenchmark/CBLUE) | 864 | 2023-05-03 | [CBLUE1] 中文医疗信息处理基准CBLUE: A Chinese Biomedical Language Understanding Evaluation Benchmark |
+| 9 | [terrytangyuan/awesome-kubeflow](https://github.com/terrytangyuan/awesome-kubeflow) | 232 | 2026-09-18 | A curated list of awesome projects and resources related to Kubeflow (a CNCF incubating pr |
+| 10 | [aporia-ai/mlops.toys](https://github.com/aporia-ai/mlops.toys) | 187 | 2024-04-22 | 🎲 A curated list of MLOps projects, tools and resources |
+| 11 | [awesome-mlops/awesome-ml-experiment-management](https://github.com/awesome-mlops/awesome-ml-experiment-management) | 163 | 2024-07-16 | A curated list of awesome open source tools and commercial products for ML Experiment Trac |
+| 12 | [awelist/awesome-ai-infrastructure](https://github.com/awelist/awesome-ai-infrastructure) | 78 | 2026-09-20 | A curated list of awesome tools, frameworks, platforms, and resources for building scalabl |
+| 13 | [talhaanwarch/awesome-llmops-platforms](https://github.com/talhaanwarch/awesome-llmops-platforms) | 41 | 2026-11-30 | Curated list of open-source LLMOps tools: tracing, evals, AI gateways, guardrails and prom |
+| 14 | [awesome-mlops/awesome-mlops-platforms](https://github.com/awesome-mlops/awesome-mlops-platforms) | 39 | 2022-04-20 | A curated list of awesome open source and commercial MLOps platforms 🚀 |
+| 15 | [ashishpatel26/Awesome-MLOps-Course-Outline](https://github.com/ashishpatel26/Awesome-MLOps-Course-Outline) | 37 | 2022-12-27 | Awesome MLOps Course Outline |
+
+## 编程语言理论/形式化验证 `pl-theory-formal` —— 117 仓（清单 117）· 总星 21,465 · 近一年活跃 66 · 对接 ✅
 
 对接：[`讲透形式化验证`](../讲透形式化验证) · [`讲透符号主义`](../讲透符号主义) · [`讲透数学`](../讲透数学) · [`讲透计算机科学技术`](../讲透计算机科学技术) · [`前沿与媒体/56-AI编程语言与生态专题.md`](../前沿与媒体/56-AI编程语言与生态专题.md)
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
 |---:|---|---:|---|---|
 | 1 | [aalhour/awesome-compilers](https://github.com/aalhour/awesome-compilers) | 9,975 | 2024-05-26 | :sunglasses: Curated list of awesome resources on Compilers, Interpreters and Runtimes |
-| 2 | [michelpereira/awesome-games-of-coding](https://github.com/michelpereira/awesome-games-of-coding) | 2,178 | 2026-11-11 | A curated list of games that can teach you how to learn a programming language. |
-| 3 | [felipefialho/awesome-made-by-brazilians](https://github.com/felipefialho/awesome-made-by-brazilians) | 1,894 | 2026-09-08 | 🇧🇷 A collection of amazing open source projects built by brazilian developers |
-| 4 | [ksluckow/awesome-symbolic-execution](https://github.com/ksluckow/awesome-symbolic-execution) | 1,507 | 2026-03-14 | A curated list of awesome symbolic execution resources including essential research papers |
-| 5 | [J2TEAM/awesome-AutoIt](https://github.com/J2TEAM/awesome-AutoIt) | 928 | 2022-08-21 | :star: A curated list of awesome UDFs, example scripts, tools and useful resources for Aut |
-| 6 | [ChessMax/awesome-programming-languages](https://github.com/ChessMax/awesome-programming-languages) | 848 | 2026-11-09 | The list of awesome programming languages that you might be interested in. |
-| 7 | [dbohdan/compilers-targeting-c](https://github.com/dbohdan/compilers-targeting-c) | 783 | 2023-11-16 | A list of compilers that can generate C code |
-| 8 | [ben-marshall/awesome-open-hardware-verification](https://github.com/ben-marshall/awesome-open-hardware-verification) | 641 | 2026-01-03 | A List of Free and Open Source Hardware Verification Tools and Frameworks |
-| 9 | [klaudiosinani/awesome-prolog](https://github.com/klaudiosinani/awesome-prolog) | 579 | 2025-09-24 | Curated list of Prolog packages and resources |
-| 10 | [rocq-community/awesome-coq](https://github.com/rocq-community/awesome-coq) | 396 | 2026-06-05 | A curated list of awesome Coq libraries, plugins, tools, verification projects, and resour |
-| 11 | [gendotnew/programming-languages](https://github.com/gendotnew/programming-languages) | 335 | 2024-07-09 | Awesome Programming Languages |
-| 12 | [HussainAther/awesome-philosophy](https://github.com/HussainAther/awesome-philosophy) | 297 | 2026-11-06 | A curated list of awesome philosophy |
-| 13 | [techgaun/awesome-programming-presentations](https://github.com/techgaun/awesome-programming-presentations) | 281 | 2023-11-28 | Presentations that programmers should watch |
-| 14 | [ego/awesome-mojo](https://github.com/ego/awesome-mojo) | 238 | 2026-08-19 | Awesome Mojo🔥 |
-| 15 | [uhub/awesome-coq](https://github.com/uhub/awesome-coq) | 236 | 2026-11-15 | A curated list of awesome Coq frameworks, libraries and software. |
+| 2 | [felipefialho/awesome-made-by-brazilians](https://github.com/felipefialho/awesome-made-by-brazilians) | 1,894 | 2026-09-08 | 🇧🇷 A collection of amazing open source projects built by brazilian developers |
+| 3 | [ksluckow/awesome-symbolic-execution](https://github.com/ksluckow/awesome-symbolic-execution) | 1,507 | 2026-03-14 | A curated list of awesome symbolic execution resources including essential research papers |
+| 4 | [J2TEAM/awesome-AutoIt](https://github.com/J2TEAM/awesome-AutoIt) | 928 | 2022-08-21 | :star: A curated list of awesome UDFs, example scripts, tools and useful resources for Aut |
+| 5 | [ChessMax/awesome-programming-languages](https://github.com/ChessMax/awesome-programming-languages) | 848 | 2026-11-09 | The list of awesome programming languages that you might be interested in. |
+| 6 | [dbohdan/compilers-targeting-c](https://github.com/dbohdan/compilers-targeting-c) | 783 | 2023-11-16 | A list of compilers that can generate C code |
+| 7 | [ben-marshall/awesome-open-hardware-verification](https://github.com/ben-marshall/awesome-open-hardware-verification) | 641 | 2026-01-03 | A List of Free and Open Source Hardware Verification Tools and Frameworks |
+| 8 | [klaudiosinani/awesome-prolog](https://github.com/klaudiosinani/awesome-prolog) | 579 | 2025-09-24 | Curated list of Prolog packages and resources |
+| 9 | [rocq-community/awesome-coq](https://github.com/rocq-community/awesome-coq) | 396 | 2026-06-05 | A curated list of awesome Coq libraries, plugins, tools, verification projects, and resour |
+| 10 | [gendotnew/programming-languages](https://github.com/gendotnew/programming-languages) | 335 | 2024-07-09 | Awesome Programming Languages |
+| 11 | [HussainAther/awesome-philosophy](https://github.com/HussainAther/awesome-philosophy) | 297 | 2026-11-06 | A curated list of awesome philosophy |
+| 12 | [techgaun/awesome-programming-presentations](https://github.com/techgaun/awesome-programming-presentations) | 281 | 2023-11-28 | Presentations that programmers should watch |
+| 13 | [ego/awesome-mojo](https://github.com/ego/awesome-mojo) | 238 | 2026-08-19 | Awesome Mojo🔥 |
+| 14 | [uhub/awesome-coq](https://github.com/uhub/awesome-coq) | 236 | 2026-11-15 | A curated list of awesome Coq frameworks, libraries and software. |
+| 15 | [tajmone/awesome-interactive-fiction](https://github.com/tajmone/awesome-interactive-fiction) | 228 | 2026-09-26 | A list of interactive fiction frameworks, tools, and resources |
 
-## 高性能计算与性能工程 `hpc-perf` —— 111 仓（清单 109）· 总星 17,160 · 近一年活跃 65 · 对接 ✅
+## 高性能计算与性能工程 `hpc-perf` —— 113 仓（清单 111）· 总星 17,162 · 近一年活跃 67 · 对接 ✅
 
 对接：[`讲透高性能计算`](../讲透高性能计算) · [`top-cs-projects`](../top-cs-projects) · [`code-projects/体系结构实验室`](../code-projects/体系结构实验室) · [`端侧AI压缩技术`](../端侧AI压缩技术) · [`前沿与媒体/12-AI硬件与算力专题.md`](../前沿与媒体/12-AI硬件与算力专题.md) · [`前沿与媒体/40-AI算力市场与集群调度专题.md`](../前沿与媒体/40-AI算力市场与集群调度专题.md) · [`前沿与媒体/50-AI模型压缩与加速专题.md`](../前沿与媒体/50-AI模型压缩与加速专题.md)
 
@@ -975,51 +997,29 @@
 | 14 | [StanimirIglev/awesome-xml](https://github.com/StanimirIglev/awesome-xml) | 46 | 2026-10-23 | A curated list of awesome XML standards, libraries and resources. |
 | 15 | [chrvadala/awesome-protocols](https://github.com/chrvadala/awesome-protocols) | 36 | 2022-09-24 | Curated list of awesome technology protocols with a reference to official RFCs |
 
-## 深度学习框架与算子 `dl-framework` —— 84 仓（清单 76）· 总星 36,559 · 近一年活跃 48 · 对接 ✅
+## 深度学习框架与算子 `dl-framework` —— 83 仓（清单 76）· 总星 51,339 · 近一年活跃 48 · 对接 ✅
 
 对接：[`讲透模型/讲透PyTorch`](../讲透模型/讲透PyTorch) · [`Karpathy经典代码精读`](../Karpathy经典代码精读) · [`讲透高性能计算`](../讲透高性能计算) · [`前沿与媒体/12-AI硬件与算力专题.md`](../前沿与媒体/12-AI硬件与算力专题.md)
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
 |---:|---|---:|---|---|
-| 1 | [INTERMT/Awesome-PyTorch-Chinese](https://github.com/INTERMT/Awesome-PyTorch-Chinese) | 4,789 | 2019-08-14 | 【干货】史上最全的PyTorch学习资源汇总 |
-| 2 | [ashvardanian/StringZilla](https://github.com/ashvardanian/StringZilla) | 3,599 | 2026-11-30 | SIMD, SWAR & GPU kernels for strings: search, hashing, sorting, edit distances, UTF-8 segm |
-| 3 | [pytorch/text](https://github.com/pytorch/text) | 3,551 | 2025-09-10 | Models, data loaders and abstractions for language processing, powered by PyTorch |
-| 4 | [GeorgeSeif/Semantic-Segmentation-Suite](https://github.com/GeorgeSeif/Semantic-Segmentation-Suite) | 2,515 | 2021-04-22 | Semantic Segmentation Suite in TensorFlow. Implement, train, and test new Semantic Segment |
-| 5 | [AI-Efficiency/Awesome-Model-Quantization](https://github.com/AI-Efficiency/Awesome-Model-Quantization) | 2,472 | 2026-11-16 | A curated collection of papers, benchmarks, surveys, and tools for model quantization, cov |
-| 6 | [n2cholas/awesome-jax](https://github.com/n2cholas/awesome-jax) | 2,182 | 2026-01-20 | JAX - A curated list of resources https://github.com/google/jax |
-| 7 | [mikbry/awesome-webgpu](https://github.com/mikbry/awesome-webgpu) | 2,024 | 2026-09-10 | 😎 Curated list of awesome things around WebGPU ecosystem. |
-| 8 | [margaretmz/awesome-tensorflow-lite](https://github.com/margaretmz/awesome-tensorflow-lite) | 1,397 | 2022-03-01 | An awesome list of TensorFlow Lite models, samples, tutorials, tools and learning resource |
-| 9 | [fendouai/Awesome-TensorFlow-Chinese](https://github.com/fendouai/Awesome-TensorFlow-Chinese) | 1,384 | 2026-07-28 | Awesome-TensorFlow-Chinese，TensorFlow 中文资源精选，官方网站，安装教程，入门教程，视频教程，实战项目，学习路径。QQ群：167122861，公 |
-| 10 | [jayleicn/animeGAN](https://github.com/jayleicn/animeGAN) | 1,280 | 2022-08-24 | A simple PyTorch Implementation of Generative Adversarial Networks, focusing on anime face |
-| 11 | [openvinotoolkit/nncf](https://github.com/openvinotoolkit/nncf) | 1,223 | 2026-11-30 | Neural Network Compression Framework for enhanced OpenVINO™ inference |
+| 1 | [bharathgs/Awesome-pytorch-list](https://github.com/bharathgs/Awesome-pytorch-list) | 16,774 | 2026-09-22 | A comprehensive list of pytorch related content on github,such as different models,impleme |
+| 2 | [INTERMT/Awesome-PyTorch-Chinese](https://github.com/INTERMT/Awesome-PyTorch-Chinese) | 4,789 | 2019-08-14 | 【干货】史上最全的PyTorch学习资源汇总 |
+| 3 | [ashvardanian/StringZilla](https://github.com/ashvardanian/StringZilla) | 3,599 | 2026-11-30 | SIMD, SWAR & GPU kernels for strings: search, hashing, sorting, edit distances, UTF-8 segm |
+| 4 | [pytorch/text](https://github.com/pytorch/text) | 3,551 | 2025-09-10 | Models, data loaders and abstractions for language processing, powered by PyTorch |
+| 5 | [GeorgeSeif/Semantic-Segmentation-Suite](https://github.com/GeorgeSeif/Semantic-Segmentation-Suite) | 2,515 | 2021-04-22 | Semantic Segmentation Suite in TensorFlow. Implement, train, and test new Semantic Segment |
+| 6 | [AI-Efficiency/Awesome-Model-Quantization](https://github.com/AI-Efficiency/Awesome-Model-Quantization) | 2,472 | 2026-11-16 | A curated collection of papers, benchmarks, surveys, and tools for model quantization, cov |
+| 7 | [n2cholas/awesome-jax](https://github.com/n2cholas/awesome-jax) | 2,182 | 2026-01-20 | JAX - A curated list of resources https://github.com/google/jax |
+| 8 | [mikbry/awesome-webgpu](https://github.com/mikbry/awesome-webgpu) | 2,024 | 2026-09-10 | 😎 Curated list of awesome things around WebGPU ecosystem. |
+| 9 | [margaretmz/awesome-tensorflow-lite](https://github.com/margaretmz/awesome-tensorflow-lite) | 1,397 | 2022-03-01 | An awesome list of TensorFlow Lite models, samples, tutorials, tools and learning resource |
+| 10 | [fendouai/Awesome-TensorFlow-Chinese](https://github.com/fendouai/Awesome-TensorFlow-Chinese) | 1,384 | 2026-07-28 | Awesome-TensorFlow-Chinese，TensorFlow 中文资源精选，官方网站，安装教程，入门教程，视频教程，实战项目，学习路径。QQ群：167122861，公 |
+| 11 | [jayleicn/animeGAN](https://github.com/jayleicn/animeGAN) | 1,280 | 2022-08-24 | A simple PyTorch Implementation of Generative Adversarial Networks, focusing on anime face |
 | 12 | [sithu31296/semantic-segmentation](https://github.com/sithu31296/semantic-segmentation) | 940 | 2024-03-20 | SOTA Semantic Segmentation Models in PyTorch |
 | 13 | [murufeng/awesome_lightweight_networks](https://github.com/murufeng/awesome_lightweight_networks) | 912 | 2022-05-16 | The implementation of various lightweight networks by using PyTorch. such as：MobileNetV2，M |
 | 14 | [vahidk/tfrecord](https://github.com/vahidk/tfrecord) | 901 | 2026-11-03 | Standalone TFRecord reader/writer with PyTorch data loaders |
 | 15 | [Zhen-Dong/Awesome-Quantization-Papers](https://github.com/Zhen-Dong/Awesome-Quantization-Papers) | 856 | 2025-03-27 | List of papers related to neural network quantization in recent AI conferences and journal |
 
-## MLOps 与 AI 工程/部署 `mlops-infra` —— 81 仓（清单 75）· 总星 112,409 · 近一年活跃 61 · 对接 ✅
-
-对接：[`讲透分布式AI系统`](../讲透分布式AI系统) · [`工程化手册库`](../工程化手册库) · [`前沿与媒体/37-AI MLOps与工程化专题.md`](../前沿与媒体/37-AI%20MLOps与工程化专题.md) · [`前沿与媒体/10-AI评测与基准大合集.md`](../前沿与媒体/10-AI评测与基准大合集.md)
-
-| # | 仓库 | ★ | 最近 push | 一句话 |
-|---:|---|---:|---|---|
-| 1 | [streamlit/streamlit](https://github.com/streamlit/streamlit) | 46,571 | 2026-11-30 | Streamlit — The agent-native framework for data apps and dashboards. |
-| 2 | [mlflow/mlflow](https://github.com/mlflow/mlflow) | 29,037 | 2026-11-30 | The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables te |
-| 3 | [kubeflow/kubeflow](https://github.com/kubeflow/kubeflow) | 15,985 | 2026-09-30 | The Cloud Native AI Platform |
-| 4 | [kserve/kserve](https://github.com/kserve/kserve) | 6,280 | 2026-11-30 | Standardized Distributed Generative and Predictive AI Inference Platform for Scalable, Mul |
-| 5 | [kelvins/awesome-mlops](https://github.com/kelvins/awesome-mlops) | 5,325 | 2026-10-30 | :sunglasses: A curated list of awesome MLOps tools |
-| 6 | [jghoman/awesome-apache-airflow](https://github.com/jghoman/awesome-apache-airflow) | 3,949 | 2026-11-25 | Curated list of resources about Apache Airflow |
-| 7 | [MarcSkovMadsen/awesome-streamlit](https://github.com/MarcSkovMadsen/awesome-streamlit) | 2,280 | 2023-05-25 | The purpose of this project is to share knowledge on how awesome Streamlit is and can be |
-| 8 | [xinxuxin/keystone-bench](https://github.com/xinxuxin/keystone-bench) | 1,130 | 2026-10-19 | A clinical decision-evidence benchmark: pull the one fact an answer rests on, and see whet |
-| 9 | [CBLUEbenchmark/CBLUE](https://github.com/CBLUEbenchmark/CBLUE) | 864 | 2023-05-03 | [CBLUE1] 中文医疗信息处理基准CBLUE: A Chinese Biomedical Language Understanding Evaluation Benchmark |
-| 10 | [terrytangyuan/awesome-kubeflow](https://github.com/terrytangyuan/awesome-kubeflow) | 232 | 2026-09-18 | A curated list of awesome projects and resources related to Kubeflow (a CNCF incubating pr |
-| 11 | [aporia-ai/mlops.toys](https://github.com/aporia-ai/mlops.toys) | 187 | 2024-04-22 | 🎲 A curated list of MLOps projects, tools and resources |
-| 12 | [awesome-mlops/awesome-ml-experiment-management](https://github.com/awesome-mlops/awesome-ml-experiment-management) | 163 | 2024-07-16 | A curated list of awesome open source tools and commercial products for ML Experiment Trac |
-| 13 | [awelist/awesome-ai-infrastructure](https://github.com/awelist/awesome-ai-infrastructure) | 78 | 2026-09-20 | A curated list of awesome tools, frameworks, platforms, and resources for building scalabl |
-| 14 | [talhaanwarch/awesome-llmops-platforms](https://github.com/talhaanwarch/awesome-llmops-platforms) | 41 | 2026-11-30 | Curated list of open-source LLMOps tools: tracing, evals, AI gateways, guardrails and prom |
-| 15 | [awesome-mlops/awesome-mlops-platforms](https://github.com/awesome-mlops/awesome-mlops-platforms) | 39 | 2022-04-20 | A curated list of awesome open source and commercial MLOps platforms 🚀 |
-
-## 其他/待归类 `other` —— 3,872 仓（清单 3,849）· 总星 285,331 · 近一年活跃 1,498 · 对接 ❌
+## 其他/待归类 `other` —— 3,823 仓（清单 3,800）· 总星 280,874 · 近一年活跃 1,476 · 对接 ❌
 
 
 | # | 仓库 | ★ | 最近 push | 一句话 |
