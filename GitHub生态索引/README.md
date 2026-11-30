@@ -12,7 +12,7 @@
 |---|---|---|
 | L0 数据 | [`data/repos.jsonl.gz`](data/) | 一仓一行：full_name/★/forks/desc/topics[]/language/archived/created/pushed/source_topics/seed_kind |
 | L1 topic | [`02-topic全景与共现.md`](02-topic全景与共现.md) · `data/topics.json` · `data/topic_cooccur.csv` · `data/explore_topics.json` | topic 聚合 + 共现簇 + github/explore 策展骨架 |
-| L2 赛道 | [`01-awesome赛道全景.md`](01-awesome赛道全景.md) | ~40 赛道 × Top15 列表 + 分布 |
+| L2 赛道 | [`01-awesome赛道全景.md`](01-awesome赛道全景.md) | 47 赛道 × Top15 列表 + 分布 |
 | L3 对接 | [`03-对接矩阵.md`](03-对接矩阵.md) | 赛道 → 讲透宇宙/前沿专题 的 ✅🟡❌ 实测覆盖 + 缺口 + 反向表 |
 | L4 角色 | [`04-角色学习路径.md`](04-角色学习路径.md) | 角色 → 赛道 → 列表 + 仓库篇目 + 能力检查点 |
 
