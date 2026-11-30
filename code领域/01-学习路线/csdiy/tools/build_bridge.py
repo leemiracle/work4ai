@@ -302,11 +302,12 @@ def render_hub(data: dict, m: dict) -> str:
         lines.append(f"| {i} | {s['name']} | {n} | {k} | {n - k} | [{s['name']}]({_rel(OUT, OUT / (s['name'] + '.md'))}) |")
     warn_ids = [c["id"] for s in secs for c in s["courses"] if not has_landing(c["id"], m)]
     warn_list = "、".join(f"`{w}`" for w in warn_ids) or "无"
+    only_secs = sorted({s["name"] for s in secs for c in s["courses"] if analysis_only(c["id"], m)})
     lines += [
         "", "## 覆盖判定", "",
         f"**{mapped} / {total} 门课有本仓落点，{total - mapped} 门 ⚠️ 待映射：{warn_list}。**",
         f"其中 {only} 门为「仅解析」——仓库只有 csdiy 智能化层的逐 session 解析，**没有**讲透家族或课程库内容"
-        "（Web 开发 4 门），读者不要误以为仓库有这些课的实现。",
+        f"（{' / '.join(only_secs) or '无'}），读者不要误以为仓库有这些课的实现。",
         "课程地图 §四的 6 个真缺口在本索引的实际状态：**Web 开发** → 仅解析；**电路（EE16）** → Berkeley supplementary "
         "里的基尔霍夫微型实现 + 解析，无专门家族；**信号与系统工程版** → 只有数学侧（讲透调和分析），工程侧仍缺；"
         "**CTF 实践 / 密码学专门课 / CS246** 不是 csdiy 独立课程页（散见于安全 / 数学板块资源列表），本索引不单列。"
