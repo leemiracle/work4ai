@@ -64,7 +64,7 @@ DESC_HEADINGS = ("课程简介", "Descriptions", "Course Introduction", "Course 
 CATALOG_JIANGTOU = ["讲透计算机科学技术", "讲透数学", "讲透模型", "讲透统计学", "讲透高性能计算",
                     "讲透GPU与系统级", "讲透vLLM", "讲透分布式AI系统", "讲透形式化验证",
                     "讲透信息科学与系统科学", "讲透工程与技术科学基础", "讲透复杂系统", "讲透Agent"]
-CATALOG_COURSES = ["top-cs-projects", "algorithms", "network-systems", "database-systems",
+CATALOG_COURSES = ["top-cs-projects", "top-math-courses", "algorithms", "network-systems", "database-systems",
                    "Karpathy经典代码精读", "code-projects/体系结构实验室", "cs224n"]
 CATALOG_CSDIY = ["notes", "labs", "source-reading", "paths", "cheatsheets", "projects"]
 
@@ -399,16 +399,35 @@ def cmd_catalog(_: argparse.Namespace) -> None:
                       "name": p.relative_to(CSDIY).as_posix() if kind == "csdiy_layer" else _display(rp),
                       "title": t.group(1).strip() if t else "", "lines": head.count("\n")})
 
+    def add_dir(p: Path, kind: str, scope: str) -> None:
+        """目录级条目 (九校 topic 目录: 无 README, 内含可跑 .py; 课程地图链的就是目录本身)。"""
+        if not p.is_dir():
+            return
+        mds, pys = sorted(p.glob("*.md")), sorted(p.glob("*.py"))
+        if not mds and not pys:
+            return
+        head = mds[0].read_text(encoding="utf-8", errors="replace") if mds else ""
+        t = re.search(r"^#\s+(.+?)\s*$", head, re.M)
+        rp = p.relative_to(REPO).as_posix() + "/"
+        items.append({"path": rp, "kind": kind, "scope": scope, "name": _display(rp),
+                      "title": t.group(1).strip() if t else (pys[0].name if pys else ""),
+                      "lines": head.count("\n")})
+
     for d in CATALOG_JIANGTOU:
         base = REPO / d
         if base.is_dir():
-            for p in sorted(base.glob("*/README.md")) + sorted(base.glob("*/*/README.md")):
+            # 宇宙自身 README (讲透GPU与系统级/ 等顶层即 README) + 子目录 README 两级
+            for p in [base / "README.md"] + sorted(base.glob("*/README.md")) + sorted(base.glob("*/*/README.md")):
                 add(p, "jiangtou", d)
     for d in CATALOG_COURSES:
         base = REPO / d
         if base.is_dir():
             for p in sorted(base.glob("*.md")) + sorted(base.glob("*/README.md")):
                 add(p, "courses", d)
+            # 九校库 topic 级目录: top-cs-projects/<校>-cs-projects/<topic>/
+            for school in sorted(base.glob("*-cs-projects")):
+                for topic in sorted(school.iterdir()):
+                    add_dir(topic, "courses", d)
     for d in CATALOG_CSDIY:
         base = CSDIY / d
         if base.is_dir():
