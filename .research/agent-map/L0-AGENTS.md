@@ -7,7 +7,7 @@
 ## PEAS（这个 workspace 对智能体意味着什么）
 
 - **P 性能度量**：用户目标达成 = 验证命令 exit 0（构建 / 测试 / 链检），不采信 agent 自述；知识须能在「本地图 + 一次检索」内定位。
-- **E 环境**：`C:\workspace` 67 条目（A 自有 AI/研究 16 · B 自有知识库 15 · C 外部参考 14 · D 基建 3 · E 非资产 19）+ **hub `work4ai/`** + 远端 13 节点（沐曦 MACA，资产库只读）+ 用户本人（多会话并行）。
+- **E 环境**：`C:\workspace` 55 条目（A 自有 AI/研究 16 · B 自有知识库 15 · C 外部参考 14 · D 基建 3 · E 非资产 7；2026-12-01 物理收编 ③ 后，原 67）+ **hub `work4ai/`** + 远端 13 节点（沐曦 MACA，资产库只读）+ 用户本人（多会话并行）。
 - **A 执行器**：文件读写 · git · shell（Git Bash；PS5.1 无 `&&`）· `work4ai/remote/` 脚本 · MCP（免费：context7 / arxiv / semantic-scholar / deepwiki / hf；zhipu-tools 兜底）。
 - **S 传感器**：文件读取 · AGENTS.md / CLAUDE.md 自动加载（本文件 = L0）· `<repo>/PROGRESS.md` → `DECISIONS.md` · `work4ai/.agent/MEMORY.md` · `git log` · 验证脚本输出。
 
@@ -37,7 +37,7 @@
 |---|---|---|---|
 | `work4ai/` | AI 学习知识库：64 讲透宇宙（五幕）+ 用例库 279 仓 + 前沿与媒体 + 视角库；方法论 hub，全 workspace 唯一在 git 公开仓 | 🔥 | `work4ai/AGENTS.md`（L1）→ `work4ai/README.md`（857 行目录，按节进） |
 
-## 67 条目表（2026-12-01 盘点 · 文件数为 git 跟踪+未跟踪或封顶抽样 · 状态按末次提交 ≤30 天活跃）
+## 55 条目表（2026-12-01 盘点 · 文件数为 git 跟踪+未跟踪或封顶抽样 · 状态按末次提交 ≤30 天活跃）
 
 ### A · 自有 AI / 研究项目（16）
 
@@ -107,17 +107,19 @@
 | `android-os/` | AOSP NNAPI/ML 源（环境，2 万+ 文件） | ❄️ | 冻结 2025-09 | — |
 | `gpu/` | 空目录 | ❄️ | 冻结 01-26 | — |
 
-### E · 非资产（19 · 默认不存在）
+### E · 非资产（7 · 默认不存在）
 
 | 条目 | 说明 |
 |---|---|
-| 空目录 ×9 | `analytics/` `collaboration/` `codegen/` `cache/` `custom-templates/` `android-battery/` `android-logs/` `android-performance/` `android-screenshots/`（后四者与 ai-os 内同名目录并存，顶层为空壳） |
+| `_archive-2026-12/` | 隔离区（2026-12-01 物理收编 ③ Tier S2）：内含 conda.html 66 MB · storyshi.ab · opencode-upgrade-2026-07-25.md · project-doc.md（过期旧档，另有 git 备份）+ README（含 md5 与恢复命令）；用户确认后 `rm -rf` |
 | 缓存 / 系统 ×3 | `.mcp-data/` `.pytest_cache/` `ProgramData/` |
-| 散文件 ×5 | `conda.html`（66 MB，2025-02）· `storyshi.ab`（0 KB）· `opencode-upgrade-2026-07-25.md` · `project-doc.md`（过期旧档）· `AGENTS.md`（本文件） |
-| 工作业务数据 ×1 | `诚泰--工程部/`（物资清单 xlsx 等，**不入库**） |
-| 散文件组 ×1 | `script-tools/`（2 篇数学文章 + 1 脚本） |
+| `AGENTS.md` | 本文件（L0） |
+| `诚泰--工程部/` | 工作业务数据（物资清单 xlsx 等，**不入库**） |
+| `script-tools/` | 3 散文件（2 篇数学文章 + 1 脚本） |
 
-## 已不存在（project-doc.md 幽灵清单）
+> 已清理（2026-12-01，账本 `work4ai/.research/agent-map/consolidation-ledger.md`）：9 个空目录 `analytics/ collaboration/ codegen/ cache/ custom-templates/ android-battery/ android-logs/ android-performance/ android-screenshots/`（2026-06-06 脚手架残骸，`rmdir`，恢复 = `mkdir`）。
+
+## 已不存在（旧档幽灵清单 · 旧档本身已入隔离区 `_archive-2026-12/project-doc.md`）
 
 `linux/` `llvm/` `rust-work/` `leemiracle/` `trending-repos/` `learning/` `Machine-Learning-Interviews/` `SatellinkALG/` `fastisslow/` 等 2026-06 旧档条目已不在顶层；已知 `trending-repos → work4ai/code-projects/GitHub热门仓分析/`，其余去向见 `work4ai/本地仓库全景` 附录（v2 待补，**查无实据标 [不确定]**）。
 

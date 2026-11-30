@@ -38,7 +38,8 @@ for n in "tools android-os gpu".split():
 for n in "analytics collaboration codegen cache custom-templates android-battery android-logs android-performance android-screenshots 诚泰--工程部 script-tools".split():
     LAYER[n] = "E"
 LAYER.update({".mcp-data": "E", ".pytest_cache": "E", "ProgramData": "E", "conda.html": "E",
-              "storyshi.ab": "E", "opencode-upgrade-2026-07-25.md": "E", "project-doc.md": "E", "AGENTS.md": "E"})
+              "storyshi.ab": "E", "opencode-upgrade-2026-07-25.md": "E", "project-doc.md": "E", "AGENTS.md": "E",
+              "_archive-2026-12": "E"})  # 2026-12-01 物理收编 ③ 隔离区
 
 
 def run(cmd, cwd=None, timeout=GIT_TIMEOUT):
