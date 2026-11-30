@@ -1,0 +1,42 @@
+# PROGRESS · work4ai 进度账本（智能体优先 · 每会话上班先读）
+
+> 更新：2026-12-01 · 分支实况：`main`=58ae725fc（含感知层 L0/L1 四提交）；工作树在 `feature/github-eco-index`（并行会话用，领先 main ≥1）。
+> 读法：先看「活跃战役」→ 找自己的战役行 → 点 spec → 看「下一步」。**完成 = 验证命令 exit 0**，本账本只记有证据的状态。
+> 决策见 [DECISIONS.md](DECISIONS.md) · 冷热与入口见 [AGENTS.md](AGENTS.md) · L0 全 workspace 地图见 `C:\workspace\AGENTS.md`。
+
+## 活跃战役（2026-12-01 四线并行，共用工作树，逐任务 scoped 提交）
+
+| 战役 | spec | 状态 | 下一步 | 完成证据 |
+|---|---|---|---|---|
+| **智能体感知层 ②** | [2026-12-01-智能体感知层](docs/superpowers/specs/2026-12-01-智能体感知层-design.md) | L0+L1 ✅ 在 main；P3 PROGRESS/DECISIONS 本文件；P4 `ai/` 构成、P5 ③ 收编安全子集、P6 L2 铺开 **进行中（本会话）** | L2：93 讲透 README 幂等插入智能体清单 → 跑一会话周期后看智能体实际索取再调 | `python .research/agent-map/verify_l0.py` exit 0（67=67 双向）；linkcheck 0 死链；md5 `L0-AGENTS.md` = 根 AGENTS.md |
+| workspace 全景 v2 ① | [2026-12-01-workspace全景v2刷新](docs/superpowers/specs/2026-12-01-workspace全景v2刷新-design.md) | P0 ✅（`build_inventory.py` + `inventory-meta.yaml` + `ghosts-2026-12.tsv`）；P1 outline/fields v2、P2 分批深读（results 仍 20 张 v1 卡）、P3 全景重写 **未动** | P1 升 v2 + 重建验证器 → P2 12-13 批 → P3 全景重写（csdiy 已合 main，阻塞解除） | `validate_cards.py` exit 0；inventory 78 行 = 67 磁盘 + 11 墓碑 |
+| csdiy 全站双向桥 | [2026-12-01-csdiy全站双向桥](docs/superpowers/specs/2026-12-01-csdiy全站双向桥-design.md) | ✅ 完成（128/131 课有落点，59 家族反向行，独立评估者四门过） | 改映射只编辑 `bridge-map.json` 重跑 `build_bridge.py` | 见 spec 验证门 |
+| GitHub 生态索引 | [2026-12-01-GitHub生态索引](docs/superpowers/specs/2026-12-01-GitHub生态索引-design.md) | 🟡 骨架 + 种子 + 部分数据落地（`GitHub生态索引/{README,data,scripts,seeds.yaml}`）；抓取受未认证限额（~500 次调用） | 五层产物 L1-L5 → 挂网四处 → 链检 | 三重校验（切片行数 == total_count == 唯一数） |
+
+## 已完成战役（2026-09 批，均有 spec 在 `docs/superpowers/specs/`）
+
+| 战役 | 完成日 | 证据 |
+|---|---|---|
+| 五学科 GB13745 扩展（法/军/413/410/科技史） | 2026-09-09 | 621 文件 5094 链 0 死链；根 README C 节 |
+| 七学科 GB13745 扩展（统计/新闻/哲学/管理/教育/社会/文学） | 2026-09-09 | 93 家族七宇宙 1014 文件 7451 链 0 死链；根 README D 节 |
+| code 领域 16 源收编（九区宇宙） | 2026-09-10 | 46,670 文件入库、16 原目录删、已合 main（b77bb377a） |
+| 六外部仓收编 → `code-projects/` | 2026-09-09 | 579 文件 5591 链 0 死链（44e435c2） |
+| 讲透模型树 454 死链清零 / 前沿与媒体 47 死链清零 | 2026-09 | c4e82ffd / edcc35b91；linkcheck 升级 CommonMark 语义 |
+| 讲透模型宇宙升维 | 2026-09-06~09 | 骨架 + 断链清欠完成；**仅剩 Task C 领域篇 01-15 未启动** |
+
+## 已知债（如实列，不硬凑）
+
+| 债 | 规模 | 处置 |
+|---|---|---|
+| 根 README「64 个讲透宇宙」口径过期 | 实测顶层 `讲透*/` 103 目录 / 93 有 README（含 GB13745 五七学科扩展） | 待 v2 全景重写时一并校准；L2 铺开以 93 为准 |
+| 五幕矿脉缺幕（`.agent/audit/problems/five_act_gaps.md`） | 2026-08 快照：12 宇宙缺幕 | 快照已过期，需重跑 `mine_problems.py` 才可信 |
+| `讲透人工智能理论/` 等 7 支为占位种子 | README 自述「内容逐支后批」 | AIMA Part II/III（搜索/CSP/规划/决策理论）无正主——候选新宇宙，未立 spec |
+| `.agent/remote13.env` 不存在；`复杂系统迭代work4ai.md` 已删 | AGENTS.md 已改指 `remote/README.md` / `前沿与媒体/55` | ✅ 2026-12-01 清零 |
+
+## 验证速查（智能体自检用，全部只读）
+
+```bash
+python .research/linkcheck.py <file-or-dir>            # 死链门（CommonMark 语义，剥反引号/数学式）
+python .research/agent-map/verify_l0.py                 # L0 根 AGENTS.md 与磁盘双向一致 + ≤150 行
+python .research/agent-map/inventory.py                 # 重盘 C:\workspace 67 条目 → inventory-2026-12.tsv（~10 min）
+```
