@@ -1,0 +1,127 @@
+{
+  "基本信息": {
+    "name": "sci-os",
+    "tier": "A",
+    "kind": "git-repo",
+    "scale": "盘点口径 98.5 MB / 3858 文件（实测 du 108M，含 .git 2.2M）；工作树非 .git 文件 3128，其中 tools/.venv 占 2844（98M）、lean/.lake 构建产物 71（4.3M）、tools/index.db 1.1M（派生层，gitignore）；实质内容=vault 74 文件（66 篇 md 共 1825 行）+ tools/sci 8 个 .py 884 行 + tests 16 文件 1723 行 + lean 6 个 .lean 83 行；70 commits（2026-10-21~2026-10-28）；末次提交 2026-10-28；分支 master，无 remote，工作树干净",
+    "一句话本质": "四层本体（数理化生）知识图谱的个人基础科学基础设施：vault/ 中 52 个 Markdown+YAML 节点以 depends_on 构成受层级偏序约束的 DAG（66 边、4 根），sci CLI 把三条本体假设（数学=通用语言→层级偏序检查 / 掌握度必须外部化→mastery 证据门禁 / 还原度可计算→依赖闭包最深层）落成机器可判的 exit code，再用 MCP server 让 agent 只读查询+提议习题（判定权留人）；P1-P6 六期在 2026-10-21~25 机械收官后，10-27/28 以 essence 三件套（费曼段/第一性原理/3b1b 五问）100% 富化 52 节点，但学习循环（mastery 全 0、exercises 空）尚未由用户启动。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md — 三层一核架构图（界面层 Obsidian/MCP/CLI → 派生层 DuckDB → 真值层 vault）+ 快速开始（tools/ 下 uv sync && uv run sci --vault ../vault check）+ agent 接入说明（README.md:5-29）",
+      "PROGRESS.md — P1-P6 六期状态全 [x]（2026-10-21 脚手架/schema/build/check/48 seed → 10-25 next/trace+exercises 循环 → lean 接入 → MCP 5 工具 → conjectures 生命周期 → 清债波），唯用户侧待续：日常学习与真实研究（PROGRESS.md:7-15）",
+      "DECISIONS.md — D1-D10 决策日志（新决策置顶）：依赖白名单/epistemic 必填范围/素材不进 DAG/fixture 是测试资产/封闭 schema/无 Mathlib 自包含/登记=提议制/猜想五态/P6 清债裁定/essence 三件套 body 节规范",
+      "LEARNING.md — 人侧学习循环五步（sci next → 学+trace → exercises 登记 → 改 mastery 0-4 → sci check exit 0 后 commit），诚实原则：judged_by 必须 human",
+      "RESEARCH.md — 人侧科研循环五步（登记猜想 → 推导 → 验证/Lean/refuted → writeup → ARS 对接），诚实条款：labels:[demo] 与研究级可区分、[V]/[R]/[W] 分级、负结果不删不藏",
+      ".mcp.json — agent 接入：mcpServers.sci-os = `uv --directory tools run sci-server`（stdio）；.gitignore 排除 tools/index.db、tools/.venv/、lean/.lake/、.superpowers/、.obsidian/ 等",
+      "vault/（74 文件）— 真值层：math/ 20 节点（algebra 4、analysis 8、logic 4、ode 1、probability 3）、physics/ 12（em 1、mechanics 3、quantum 3、statmech 1、thermodynamics 4）、chemistry/ 10（bond 3、molecule 1、reaction 5、solution 1）、biology/ 10（cell 1、evolution 1、metabolism 2、molecular 4、molecule 1、physiology 1）；materials/ 12 素材锚点；conjectures/ 2 猜想；exercises/ experiments/ 仅 .gitkeep（空区）",
+      "tools/（2912 文件，.venv 占 2844）— sci/ 8 模块（cli 97 行/schema 198/graph 220/server 167/vault 97/plan 45/index 40/frontmatter 19）、tests/ 16 文件 137 用例 + fixtures/vault_violations 9 类故意违规、pyproject.toml（uv 项目，运行依赖仅 duckdb/mcp/pyyaml）、index.db 1.1MB 派生层",
+      "lean/（81 文件，.lake 占 71）— Lean 4 v4.35.0 自包含形式化（无 Mathlib）：Sciosmath/{Group,Logic,OddSum,Basic}.lean + Main.lean，`-- @node:` 锚点标记；lean/README.md 说明布局",
+      "docs/superpowers/ — 空目录壳（0 文件）；spec 与 plan 实际落盘于兄弟仓 C:\\workspace\\ai\\docs\\superpowers\\specs\\2026-10-18-sci-os-design.md（PROGRESS.md:7 明示）",
+      ".superpowers/sdd/（54 文件，gitignore）— P1-P6 六期 SDD 评审 diff 存档（2026-10-18-sci-os-p1 … 2026-10-25-sci-os-p6-debt）"
+    ],
+    "知识形态": "vault 层近纯 markdown（66 篇 md + 8 .gitkeep，共 1825 行，节点均值 ~27 行）；代码层 Python 884 行 + Lean 83 行 + 测试 1723 行（测试:源码 ≈ 2:1）；派生数据 index.db 1.1MB（可由 vault 100% 重建）；配置 3 个小文件（pyproject/uv.lock/.mcp.json）。按文件数 .venv 占 91%，按实质内容以 vault md 与 Python 代码为主；无教材全文、无 PDF、无数据集",
+    "组织约定": "①节点=一个 md 文件，路径即 id（vault/math/analysis/derivative.md ↔ id: math/analysis/derivative），loader 强制 id==相对路径且 layer==顶层分区（tools/sci/vault.py:37-46）；②封闭 frontmatter schema：四类记录字段白名单 KNOWN_NODE_KEYS/EXERCISE/MATERIAL/CONJECTURE，未知键=error 防拼写静默（tools/sci/schema.py:22-29；DECISIONS D5）；③四层偏序 math<physics<chemistry<biology（schema.py:6-7 LAYER_RANK），depends_on 只准指向同层或更低层（graph.py:79-88 order.layer），related 不受限；④素材不进 DAG（D3）：知识节点 materials 字段→materials/ 区节点，悬空即违规；⑤节点 body 固定五段：一句话 → 直觉段 → `## 费曼段` → `## 第一性原理`（追问链/【类型】/压到底三段式）→ `## 3b1b`（什么在动/什么固定/镜头怎么拉/一帧画面/开场谜题 五问）；NEW 节点类型问句落费曼段、LEGACY 落第一性段（DECISIONS D10，真值源 essence/METHOD.md）；⑥猜想五态 open|deriving|verified|refuted|writeup 为快照枚举，转移史在 git 不做过场校验（schema.py:31-32）；⑦Lean 锚点：lean/ 源文件行首 `-- @node: <vault-id>` 与 vault 的 `lean:<id>` 引用双向核对（graph.py:186）；⑧纲领文件大写命名（PROGRESS/DECISIONS/LEARNING/RESEARCH），四层目录按 层/子领域/节点 三级"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "tools/sci/schema.py + tools/sci/graph.py",
+        "价值": "本体假设的可执行化核心（418 行）：层级偏序/三色 DFS 环检测/悬空引用/掌握度证据/还原度闭包/lean 双向核对/猜想检查 7 类规则全部落成 Violation(rule,node,message,severity)，零冗余依赖——『把世界观写成检查器』的范式样本"
+      },
+      {
+        "路径": "vault/{math,physics,chemistry,biology}/ 52 节点",
+        "价值": "52/52 节点 100% 覆盖 essence 三件套（grep 实测 费曼段/第一性原理/3b1b 各 52 命中）：每节点带追问链式第一性原理段与 3b1b 五问分镜，2026-10-27/28 以 20 批 commit 富化（git log 含『评估 3/3 过』『评估者双裁定』），是本仓最可直接复用的内容资产"
+      },
+      {
+        "路径": "vault/materials/ 12 素材锚点",
+        "价值": "3b1b-essence-of-calculus/linear-algebra、tao-analysis-i/ii、strang-linear-algebra、strogatz-infinite-powers/nonlinear-dynamics、courant-what-is-mathematics、polya-how-to-solve-it、feynman-lectures-v1/v3、khinchin-eight-lectures——每条带 author/type/url 结构化元数据，作为讲解渠道挂到节点而不污染 DAG（D3 裁定）"
+      },
+      {
+        "路径": "tools/sci/server.py",
+        "价值": "MCP 5 工具（sci_status/next/trace/query/register_exercise）167 行：登记=提议制（status 强制 open、judged_by 强制 human）、『新 error 才回滚』契约、文件名白名单+Windows 保留设备名（CON/COM1）+盘符逃逸（C:evil）三类守卫——agent 写路径安全的小型教科书"
+      },
+      {
+        "路径": "lean/Sciosmath/ + vault/conjectures/",
+        "价值": "猜想生命周期实证：odd-sum-square 以四 commit 走完 open→deriving→verified→writeup（feabc96/83cf946/4b92f77/7a7c5be）并配 Lean 归纳证明（OddSum.lean 21 行，omega 收尾）；euler-prime 在 n=40 反例 refuted 入库——负结果协议的首例；Group.lean 38 行自包含群论（left_identity_unique）"
+      }
+    ],
+    "亮点发现": [
+      "vault/math/analysis/derivative.md——essence 试点（commit d7db51f）：费曼段=『里程表/速度表』静态类比，3b1b 节明确『与费曼段分工：费曼段=仪表盘的静态映射，本节=h 连续收缩的动画过程』（derivative.md:30），第一性原理段用『好定义被定理倒逼』（链式法则/中值定理）论证定义必然性（derivative.md:25）——写法可直接移植到 work4ai 讲透系列",
+      "DECISIONS.md D9 教训入账：『并行实施者共仓两次竞态均自愈但违反守则——此后并行必分仓』——与用户全局元规则 R14（并行 agent 各守独立目录）同源，是规则的实证来源",
+      "tools/sci/graph.py:189-220 check_lean 静态双向核对不调 lake：引用→标记（lean.dangling / lean.no-marker）与标记→引用（lean.orphan）三向报错，把『形式化证明声称』与『源码标记』的一致性做进 check",
+      "测试策略 D4：tools/tests/fixtures/vault_violations/ 把 9 类故意违规（环 loop-b/upward、越层 upward→biology cell、幽灵引用 ghost、错 id wrong-id、过度声称 overclaim 等）入库，test_acceptance_fixture.py 逐条断言——检查器行为回归有底",
+      "plan.py:16-24 next_queue 按依赖闭包大小排序（先学闭包小的）而非固定课程序——一个 10 行的『最短依赖路径优先』学习规划器"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python ≥3.11（uv 项目，hatchling 构建；pyproject.toml）；运行依赖仅 duckdb≥1.0 / mcp≥2.0 / pyyaml≥6，开发依赖 pytest≥8（DECISIONS D1 依赖白名单『零冗余、自包含可重建』）；CLI 用标准库 argparse；Lean 4 v4.35.0（elan 工具链，lake + lakefile.toml，无 Mathlib）；MCP 用 mcp 2.x 的 MCPServer（FastMCP 更名，server.py:3-4 注明迁移）",
+    "架构模式": "三层一核（README.md:5-13，spec §2）：真值层 vault/ md+YAML → 加载期校验 vault.py（load_vault：分区白名单 ZONES / id==路径 / layer==分区 / 按 zone 分派到 LayerNode/Exercise/Material/Conjecture/Experiment 五个 dataclass，违规记 Violation 不中断）→ 图检查 graph.py（纯函数 list[Violation]，check_dangling/cycles/layer_order/mastery_evidence/exercise_links/conjectures + reduction_infos + check_lean）→ 派生层 index.py（DuckDB 三表 nodes/materials/edges，sci build 单向重建，永不手改）+ 规划 plan.py（next_queue/trace_closure/blocked_count 读内存对象不经索引，D5）。界面层 cli.py 与 server.py 共用同一校验集（cli.py:67-74 与 server.py:26-38 逐项对应），差异仅输出形态与脏 vault 策略（CLI 硬失败 / server 只读工具仍返回数据，D7 有意不对称）。核心抽象：Violation 统一错误载体（severity error/info），exit code 纪律 0=OK / 1=违规 / 2=vault 缺失（cli.py:14-23, 62-66）",
+    "关键机制": [
+      "掌握度外部化门禁（tools/sci/graph.py:105-123 check_mastery_evidence）：mastery≥3 必须存在 verified_by 引用以 exercises/ 开头、对应习题 status==passed 且 judged_by==human；mastery=4 额外要求正文含独占一行的 `## 费曼段` 且其后到下一 `^## ` 之间非空（FEYNMAN_HEADING_RE 整行锚定，graph.py:92-102）——把用户元规则『完成判定必须外部化，不采信自信陈述』落成检查器，agent 判卷不被接受",
+      "迭代化三色 DFS 与还原度（tools/sci/graph.py:47-73 check_cycles；126-161 reduction_depths/reduction_infos）：显式 path 栈+子迭代器模拟递归『深链不爆递归』；reduction_depths 先占位 memo 防环再自底向上取 min(LAYER_RANK)，对闭包未接地到 math 的节点发 info（当前 3 条：biology/cell/cell-theory、chemistry/reaction/chemical-equation、physics/thermodynamics/temperature，第 4 根 math/logic/set 天然接地）——本体假设『还原论』被计算成一张报告",
+      "提议制登记与回滚（tools/sci/server.py:112-150 sci_register_exercise）：name 白名单正则（字母数字/下划线/中文/连字符）+ 拒 Windows 保留设备名 + 拒 / \\ .. : 四类路径逃逸；写入后重新 _checked，仅『新 error』才 unlink 回滚（契约=不使 vault 变差，非拒绝脏 vault，D7）；PermissionError 时返回 ROLLED_BACK_PARTIAL 提示手删（Windows 文件锁）",
+      "Lean 双向锚点（tools/sci/graph.py:185-220 check_lean + lean/Sciosmath/Group.lean:30 `-- @node: math/algebra/group` + OddSum.lean:15 `-- @node: conjectures/odd-sum-square`）：MARKER_RE 以 ^-- 行首锚定扫描 lean/ 全部 *.lean，与 vault 节点 verified_by/formalized_by 及猜想 formalized_by 中的 `lean:<id>` 引用互查；`sci lean` 静态核对通过后 subprocess 透传 lake build 退出码（cli.py:85-92），lake 缺失给友好安装提示"
+    ],
+    "工程质量": "测试：本次实跑 `pytest -q -p no:cacheprovider` 137 passed（47s）；测试:源码行数 ≈ 2:1（1723 vs 884），16 个测试文件按模块一一对应，含 test_daily_loop 三日循环 e2e、test_conjecture_lifecycle 四态、test_server stdio e2e、test_reduction 混层 DAG 不变量（D9 种子化）。构建：`sci check` 本次实跑 exit 0（52 nodes / 66 edges / 12 materials / 2 conjectures，3 INFO）；`sci next` 4 可学/48 待解锁；lake build exit 0（PROGRESS.md:18 记 14 jobs，本次未重跑）。无 CI 配置、无 linter（D9 明示封账不做 E501/BOM）。文档密度高：6 份顶层/局部 md + 全部模块中文 docstring 带设计理由 + D1-D10 决策日志 + 54 份 SDD 评审 diff。git 卫生：工作树干净、commit 主题前缀规范（feat/fix/test/docs/chore）"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "70 commits 全部落在 2026-10（月度分布仅 2026-10 一档）：10-21 18 commit（P1 脚手架→schema→loader→7 类检查→DuckDB→fixture→四层 seed 收官）→ 10-25 34 commit（P2 next/trace + P3 lean + P4 MCP + P5 猜想 + P6 清债，一日完成五期）→ 10-27 10 commit + 10-28 8 commit（essence 批量富化 20 批，每批 3 节点）。末次提交 2026-10-28 22:20；此后至 2026-12-01 共 34 天零提交、工作树无未提交改动",
+    "完成度": "工具链成熟、内容骨架完整、使用循环未启动。证据：①机械收官——PROGRESS.md:15『P1-P6 全部完成，全部余债清零』，本次实跑 137 测试绿、check exit 0 佐证；②用户侧验收全空——52 节点 mastery 全为 0（grep 实测 52/52）、vault/exercises 与 experiments 仅 .gitkeep、2 条猜想均 labels:[demo]（odd-sum-square.md:8 / euler-prime.md:8），PROGRESS.md:10『真实跑通一周属用户侧验收余项』至今未动；③定性=冻结（inventory 口径）：不是弃坑（工具可跑、文档完整、退出五检已过），而是『系统建好等人来学』的待用状态；34 天无信号，不排除用户重启学习循环"
+  },
+  "与work4ai关系": {
+    "重叠度": "中。①math 层 20 节点 ↔ 讲透数学（讲透分析/讲透代数学/讲透群论/讲透概率论/讲透数理逻辑/讲透证明/讲透集合 子目录实测存在）：主题重叠但粒度互补——讲透=学科体系深讲，sci-os=单概念节点+依赖 DAG+三件套；②physics 12 节点 ↔ 讲透物理学（讲透热学/讲透热力学/讲透电磁学/讲透理论物理）+ top-physics-courses（PHYSICS_FEYNMAN_NARRATIVE.md）；③lean/ + conjectures ↔ 讲透Lean4数学（顶层及 讲透数学/讲透Lean4数学 两处）+ 讲透形式化验证 + top-math-courses（LEAN_MATH_TRACK.md / PROPOSAL-数学重发现系统/ / MATH_LOOP_ENGINE.md）：Lean 自包含证明与『猜想→验证→writeup』工作流主题重叠；④essence 三件套 ↔ code领域/08-世界本质/essence/（01-natural-sciences/biology,physics；02-formal-sciences/mathematics,logic）+ 费曼学习法/：同一方法论（DECISIONS D10 真值源 essence/METHOD.md，C:\\workspace\\essence\\METHOD.md 实测存在），sci-os 为 DAG 节点级、essence 库为概念级；⑤chemistry 10 + biology 10 节点：work4ai 顶层无 讲透化学/讲透生物（ls 实测），**无重叠**——sci-os 独有内容；⑥任务说明提到的 用例库 目录顶层不存在（有 实例/ 视角库/），重叠评估按实测目录进行",
+    "可合并资产": [
+      {
+        "源": "vault/chemistry/（10 节点）+ vault/biology/（10 节点）",
+        "目标": "work4ai\\讲透化学\\ / work4ai\\讲透生物\\（新建两宇宙，每节点自带三件套可直接成卡）；或先挂 code领域\\08-世界本质\\essence\\01-natural-sciences\\chemistry,biology 作为概念级补充"
+      },
+      {
+        "源": "tools/sci/（8 模块 884 行）+ tools/tests/（137 用例）+ lean/（6 个 .lean）+ vault/ 全量 + README/PROGRESS/DECISIONS/LEARNING/RESEARCH",
+        "目标": "work4ai\\code-projects\\sci-os\\（全量收编，按 code-projects/README 三档原则剔除 .venv 98M/2844 文件、lean/.lake 4.3M、index.db 1.1M、.superpowers 54 文件后约 1MB）——『知识图谱+检查器+MCP』范式对 work4ai 自身 linkcheck / essence check_enrichment.py 有直接参考价值"
+      },
+      {
+        "源": "vault/math + vault/physics 32 节点的 `## 第一性原理` 与 `## 3b1b` 段",
+        "目标": "讲透数学 / 讲透物理学 对应家族的『直觉三节』补充源（可选；需逐节点比对避免与既有 essence 富化重复）"
+      },
+      {
+        "源": "vault/materials/ 12 素材锚点（author/type/url 结构化）",
+        "目标": "top-math-courses/TEXTBOOK_LIBRARY.md、top-physics-courses/RESOURCES/ 的结构化条目补充"
+      },
+      {
+        "源": "RESEARCH.md 猜想五态循环 + DECISIONS.md D8/D3 + vault/conjectures/euler-prime.md（负结果协议首例）",
+        "目标": "top-math-courses/PROPOSAL-数学重发现系统/（猜想状态机 + refuted 入库协议的参考实现）"
+      },
+      {
+        "源": "LEARNING.md mastery 0-4 分级 + 习题证据门禁（graph.py:105-123）",
+        "目标": "费曼学习法/（『能教才算懂』的机器可查实现：mastery=4 必须有非空费曼段）"
+      }
+    ],
+    "建议动作": "精选合并 + 桥接互链 + 仅索引（组合）。理由：①精选合并——chemistry/biology 20 节点是 work4ai 唯一空白的两层基础科学概念三件套，内容质量经评估者裁定（git log『评估 3/3 过』），直接可用；②桥接互链——math/physics 32 节点不搬，在 讲透数学/讲透物理学 对应家族 README 加『概念级 DAG 节点+三件套』指针；lean/conjectures 与 讲透Lean4数学/讲透形式化验证 互链；essence 三件套写法（derivative.md 的费曼段/3b1b 分工声明）反向挂到 code领域/08-世界本质/essence 的 00-meta 模板；③仅索引——sci CLI + MCP server 作为『把本体假设写成检查器』的工程范例在 code-projects/README 立卡（选粹档），不必全量入库 98M。两点保留：①仓库冻结 34 天但工具链 exit 0 可跑，不是弃坑而是『待用户启动学习循环』，若用户重启则应保持原位演进，仅做互链；②spec/plan 真值在兄弟仓 C:\\workspace\\ai\\docs\\superpowers\\specs\\2026-10-18-sci-os-design.md，收编时需连同 ai 仓的 spec/plan 文件归属一并决定，否则卡在 ai 仓、实现在 sci-os 两处分离"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\sci-os\\README.md",
+      "C:\\workspace\\sci-os\\PROGRESS.md",
+      "C:\\workspace\\sci-os\\DECISIONS.md",
+      "C:\\workspace\\sci-os\\tools\\sci\\schema.py",
+      "C:\\workspace\\sci-os\\tools\\sci\\graph.py",
+      "C:\\workspace\\sci-os\\tools\\sci\\server.py",
+      "C:\\workspace\\sci-os\\vault\\math\\analysis\\derivative.md",
+      "C:\\workspace\\sci-os\\vault\\conjectures\\odd-sum-square.md",
+      "C:\\workspace\\ai\\docs\\superpowers\\specs\\2026-10-18-sci-os-design.md"
+    ]
+  },
+  "uncertain": [
+    "测试计数：本次实跑 137 passed，PROGRESS.md:14 记『pytest 136 passed』——差 1 的来源未追查（推测 essence 富化期新增一条测试）[不确定]",
+    "lake build 退出码：PROGRESS.md:18 记 exit 0（14 jobs），本次为避免写入 lean/.lake/ 构建产物未重跑 [不确定]",
+    "文件数口径：盘点 3858 vs 工作树非 .git 3128，差 730 推测为 .git 内部对象（loose/pack），未逐一核实 [不确定]",
+    "essence 批次计数：commit 标题『批量 50-52/53』与同条『vault 52/52 全富化完成』不一致（53 批 vs 52 节点），实测 52/52 节点均含三节，第 53 批可能为波 6 补修类（abb1722）[不确定]",
+    "tools/index.db 时间戳 2026-10-25 16:33 早于 P3 lean 接入（pyproject 17:31），内容可能不含最新边集；本次未执行 sci build 重建（会写文件）[不确定]",
+    "任务说明列出的 work4ai\\用例库 目录顶层实测不存在，重叠度评估改按 实例/ 视角库/ 等实测目录进行 [不确定]",
+    "用户是否计划重启学习循环（LEARNING.md 五步）无任何文件信号；『冻结』判定沿用 inventory，未改判"
+  ]
+}

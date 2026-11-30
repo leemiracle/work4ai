@@ -1,0 +1,136 @@
+{
+  "基本信息": {
+    "name": "model",
+    "tier": "A",
+    "kind": "git-repo",
+    "scale": "1.4 GB / 52,306 文件（盘点口径；git 跟踪 2,401（顶层）+ 6,848（嵌套 model-v2/.git）= 9,249，其余约 4.3 万推定为 .git 对象/__pycache__/.tmp pip 缓存等，未遍历核实）；顶层 git 9 commits（2026-09-28~09-29 两日，无 remote，main，工作树干净，.gitignore 排除 model-v2/）+ 嵌套 model-v2/ 独立 git 87 commits（全部 2026-09，末次 2026-09-29 87de795，无 remote，16 项未提交：scheduled.log + 15 个 autopilot json，最新 2026-11-27）；末次提交 2026-09-29",
+    "一句话本质": "模型域个人创新研究的『双主线作战账本』：A 线 Byte-Matryoshka（冻结嵌入模型每向量字节预算 B=d·b/8 下的维度×位宽联合选择，e01–e09 + D/O 系列全部在本机 4060 跑完，英文论文 draft v1.4 含双谱机制与三处预注册反转）+ 套件线 agentic-RL 证伪实验室（嵌套 model-v2/：E1–E67 实验 141 测试、Paper1–5、104,546 篇目标种群已深读 6,607 篇=6.32%），外加 1,443 篇 work4ai 讲透语料快照作参考底盘——研究纪律极强（预注册判据/DoD 缺口编号/负结果入库/verify.py 外部化完成判定），但 2026-09-29 后研究级提交归零。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md / INDEX.md / PROGRESS.md / DECISIONS.md — 账本四件套：v2 合流后总览（两条主线状态+约束，README.md:1-45）/ v2 本位导览（2026-09-22 建，头部标注 09-28 已反向合流，INDEX.md:3；含『已知命名陷阱』节 INDEX.md:50-54）/ 逐轮进度账（b52–b55 恢复、O3/O4 清偿、M-C0 收官，更新至 2026-09-29）/ 决策表（反向合流、git init、E64 预注册等 13 行 + 收编区 8 行）",
+      "research/ — 01-模型创新全景调研（33 篇一手核验 + §9 证据分级附录）+ 02-迭代版（dsh 独立抽查 + E64 对接），2 报告",
+      "innovations/ — 00-创新方向提案（A–E 五方向）+ e01-report + e02-e03 实测回填报告（其『预判』为可证伪先验非结论，INDEX.md:54）",
+      "experiments/ — A 线全部实验：e01–e09（含 b/c/d 变体）+ D5/D6/D7 + O1/O3/O4 共 20 py + npy/stdout 工件 + RUNBOOK.md + DEFINITION-OF-DONE.md（README.md:11 称全部本机已跑）",
+      "research-ideas-ledger.md — 12 机制线 × 17 可证伪假设（H-B1–H-B17）+ 成本×现状速查 + Top5 排序（2026-09-22 生成）",
+      "EXPERIMENT-BACKLOG.md / EXPERIMENT-ROUND1-RESULTS.md — 设计 D1–D7 + 优化 O1–O4 台账 / e07 正面·e08 负·e09 现象✅机理❌ 的父代理独立复判",
+      "papers/ + papers-drafts/ + paper-population/ — A 线论文三件套（ITERATION-PLAN/manuscript-revisions/EXPERIMENT-DESIGN v2）/ budget-elastic-grid 草稿 / 种群 24 篇 6 clusters + gaps.md + baai-ktree-map + draft v1→v1.4（README.md:15-17，33 行明示与套件线 papers-population 血统不同）",
+      "paper1-agent/ — Paper2Agent 双流交付（skill 27/27 + MCP 10 工具 38/38 + zip；434 个跟踪文件，含 draft-v2.pdf/html、review-phase6、run_bundle_win.py）",
+      "model-v2/ — 嵌套套件线（独立 git，被父仓 .gitignore 排除）：exp-suite/（exp_suite 核心 11 模块 + ext…ext12 按挖掘轮分包 + lab/ + configs + scripts + review；tests/ 17 文件 1,365 行）+ papers/（Paper1–5，paper1 目录含 draft-v1…v4/REVISIONS/review-phase6/submission-checklist）+ papers-population/（population.jsonl 104,546 行、deep-reads 6,607 篇、deep-reads-fulltext 25、batch-1…55.json、next_batch.py/ledger_settle.py/run_digest_batch.js）+ autopilot/（41 工件，daily.cmd 每日巡逻）+ llm-innovation-research/（14 份设计文档）+ MASTER-INDEX/FEATURE-LIST/N4-GRAPH-REPORT/mechanism_graph.json/features.json",
+      "reference/ — 18 专题 1,443 md 参考语料（1,839 个跟踪文件）：讲透MRL/前沿与媒体/讲透Agent/讲透Loop/讲透模型/端侧AI压缩技术/讲透神经符号/Karpathy经典代码精读/work4ai根文件 等——即 work4ai 子集快照（MASTER-INDEX.md:72 称『独立语料，非本程序产物』）",
+      "_session-output-2026-10/ — 灾后回迁存档（只读）：rl-v2/ 31 文件逐字幸存 + model-v2/ + harness-meta/ + paper-n2/ + BAAI-TREE-PAPER-PLAN（36 个跟踪文件）",
+      "_pre-merge-snapshot-2026-09-28/ — v2 线反向合流时被覆盖文件的 model 侧旧版快照（experiments/innovations/research 各 1 件）",
+      ".tmp/ — pip 构建/解包临时缓存 8 目录（未清理）；.claude/ — scheduled_tasks.lock；verify.py — 统一验证入口"
+    ],
+    "知识形态": "以 markdown 为主体的『研究账本 + 实验仓』：git 跟踪 9,249 文件中 md 约 9,200（papers-population deep-reads 6,607 + reference 1,443 + 论文/调研/设计/账本约 150），占 ≈ 90%；Python ≈ 1%（experiments 20 + exp-suite 51 + papers-population 脚本 3 + paper1-agent 2 ≈ 80 文件）；数据工件（npy 格点结果 / json 账本与 autopilot / stdout 判读）≈ 4%；pdf/html/zip（Paper2Agent 交付物）≈ 4%。无 frontmatter、无索引生成器，组织完全靠账本文件互链与 E/eNN 编号",
+    "组织约定": "①账本四件套为权威状态源，INDEX.md:3 头部声明『当前权威账本=PROGRESS.md』；②实验编号：A 线 eNN_描述.py（e01–e09 + 变体 b/c/d、D5–D7、O1–O4），套件线 E NN（ext/ext2…ext12 按语料挖掘轮次分包），每个实验 = 脚本 docstring 预注册判据（e07_task_effdim.py:9-13）+ npy/stdout 工件 + 账本回填判读；③论断强制标 [V]/[V-题录]/[R]/[W] 证据等级，负结果以 [证伪记录] 同构入库（README.md:45）；④完成判定外部化：python verify.py exit 0 + pytest 141/141，不采信 agent 自述（verify.py:3-7，README.md:42）；⑤commit 消息即账本（单条含判读/边界/仪器修正/累计百分比，如 0c6ba83）；⑥中断批恢复协议（b28/b42/b55 先例：保护性 commit→磁盘核验→补齐→结构校验→结算，PROGRESS.md:27）；⑦命名陷阱：顶层 model/model-v2/（活跃套件）≠ C:\\workspace\\model-v2（冻结存档）≠ INDEX.md 以 v2 本位写的『本目录』（INDEX.md:50-54）；⑧跨仓指针：../rl-v2/INDEX.md（姊妹 RL 域）、../harness-meta/meta-rules.md（README.md:4）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "paper-population/draft/paper-draft-v1.4.md",
+        "价值": "A 线英文论文（NeurIPS/ICLR style）：字节前沿 B=d·b/8 形式化、联合搜索必要性（真实模型 10 格 14–26pt 增益）、双谱机制（容量谱 τ90 定饱和维 d*、任务谱 r_task 中位 1.7%D 定预算下界，corr +0.563 vs −0.375）、五行部署协议；changelog 逐条记 e07/O1/O3/O4 边界，全部数字可溯源到 experiments/*.stdout"
+      },
+      {
+        "路径": "experiments/e07_task_effdim.py + e07_stdout.txt",
+        "价值": "解释 e02（toy 位宽先行）与 e04（真实模型维度先行）表面矛盾的机制实验：5 模型×2 任务 10 格，gold-CCA 任务谱 vs PCA 容量谱解耦（:60-65），预注册 H1–H3（:9-13）——A 线从『格点观察』升级为『双谱定律』的关键一跳"
+      },
+      {
+        "路径": "model-v2/papers/paper1-toy-falsification-lab/draft-v2.md（+ exp_suite/lab/__init__.py ToyAgent 292 行）",
+        "价值": "套件线可投稿 Paper1：toy 证伪实验室方法 + 三条规律（std 归一化吞没 σ² / γ 双效应 / 格式坍缩族）+ 证据驱动 GPU 队列；draft-v2:88 明确外推边界（不主张定量迁移到真实 LLM）；lab/__init__.py:22/68/201 的 ToyAgent+run_matrix+run_tournament 是可跑的最小复现"
+      },
+      {
+        "路径": "model-v2/papers-population/deep-reads/（6,607 篇）+ population.jsonl（104,546 行）",
+        "价值": "agentic-RL 对齐论文种群深读账本：每篇按 接口/类比/先例/无关 四档定级并挂到 E 编号/规律号，6.32% 排干（b55）；各批接口亮点汇总在 PROGRESS.md:44,57——独有的一手『文献→实验挂点』映射数据"
+      },
+      {
+        "路径": "research-ideas-ledger.md + EXPERIMENT-BACKLOG.md",
+        "价值": "12 机制线 × 17 可证伪假设（H-B1–H-B17）与 D1–D7/O1–O4 的成本×现状速查表，是整个模型域的研究地图；ledger:125 明确与嵌套套件线的分工边界（E64 线以 MASTER-INDEX 为准）"
+      }
+    ],
+    "亮点发现": [
+      "reference/讲透MRL/06-前沿综述-2022-2026论文谱系.md 被 research-ideas-ledger.md:14 点名为 A 线『谱系金矿』——即 work4ai 自己的讲透MRL 直接孕育了 Byte-Matryoshka 选题（ledger:25 张力：MRL 只做维度、PTQ 只做位宽、检索向量格点无人联合）",
+      "experiments/DEFINITION-OF-DONE.md + PROGRESS.md:43 的『DoD 缺口清偿三连』（e02b/e03b/e03c，commit 1d4707c）：每个实验离完成差什么都编号追踪，缺口 4 一直留到 e03d 才关——罕见的把『未完成』结构化的实践",
+      "O3 仪器修正链（PROGRESS.md:33）：transformers 5.17 × jina-v3 远端代码四层崩溃逐一归因（torch_dtype kwarg / einops 硬依赖 / HF modules 缓存失同步只增不删 / post_init 缺 all_tied_weights_keys 类级 property 兜底），判据零改动——可直接做 HF 源码级排错教材",
+      "DECISIONS.md:8『灾后恢复以会话导出逐字回迁优先于 review 级再生』+ _session-output-2026-10/rl-v2 31 文件逐字幸存：2026-09-24 rl-v2 清空事故的应急方法论样本",
+      "paper1-agent/：Paper2Agent 把 Paper1 转成 skill（27/27）+ MCP server（10 工具 38/38）的完整交付（README.md:18），上游为仓库外 C:\\workspace\\Paper2Agent"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python（NumPy 为主；sentence-transformers/datasets/scikit-learn/scipy 做真实模型实验；pytest 做单测；Triton 冒烟 scripts/fsm_mh_triton.py）；JS 仅 papers-population/run_digest_batch.js（Workflow 批调度）；无构建工具、无 CI；训练侧设计为 veRL/VerlTool 插件（exp-suite/README.md:64-68）",
+    "架构模式": "两条线并列、互不导入。①A 线 experiments/ 是『单文件自包含实验脚本』模式——每个 eNN_*.py 自带数据生成/模型加载/网格/落盘（e07 约 200 行内完成 10 格），共享范式（NO_PROXY 清洗、防泄漏切分、逐格落盘，e07:16）靠复制而非抽象；②套件线 model-v2/exp-suite/exp_suite/ 是『纯函数算法核 + 扩展包』——核心 11 模块（reward/masking/advantage/loss/discount/markovness/monitor/fsm_mh…）CPU 可测，ext–ext12 按语料挖掘轮次分包追加 E14–E67，lab/__init__.py 的 ToyAgent 把已实现机制插件拼进统一 toy 世界跑矩阵/锦标赛（run_matrix:68 / run_tournament:201）；configs/ 给 veRL 字段映射；tests/ 17 文件按 E 区段分文件。核心抽象：advantage 挂点（macro GRPO + micro GiGPO anchor-state，exp-suite/README.md:12）、observation token mask、『toy 先验→GPU 队列』传递（MASTER-INDEX.md:29-36）",
+    "关键机制": [
+      "预注册判据内嵌脚本头：experiments/e07_task_effdim.py:9-13 运行前固定 H1/H2/H3 与阈值，stdout 落盘后判读不改判据；O1/O3/O4 均按此得到负/半负结果并如实入稿（PROGRESS.md:32-34,38）",
+      "per-vector 非对称量化 + 嵌套维度网格：e07:33-43 nested_list(D) 取 {32,64,128,256,D} 与 quantize() 的 scale/zero-point 实现——Byte-Matryoshka 格点 (d,b) 的最小实现",
+      "任务有效维 gold-CCA 代理：e07:60-65 对 STS-B 句对做典型相关方向的奇异值谱，作为『任务谱』与 PCA『容量谱』对照——双谱解耦的核心构造",
+      "toy 证伪实验室：model-v2/exp-suite/exp_suite/lab/__init__.py:22 ToyAgent（3 动作/离散已知转移）× :68 run_matrix（22 项静态矩阵）× :201 run_tournament（8 机制锦标赛），passk_hybrid mix=0.5 为全场冠军（MASTER-INDEX.md:50）；对应 tests/test_lab.py"
+    ],
+    "工程质量": "测试：exp-suite 17 个测试文件 1,365 行、141 断言全过（2026-09-26 实测，PROGRESS.md:92）；A 线无单测，靠 verify.py 三项（py_compile + 13 关键工件 + 语料计数基线 1443，verify.py:31-47）；无 CI、无 remote、无 lint 配置；文档密度极高（每个实验有 stdout + 账本判读 + 边界声明）；临时工件未清（.tmp/ pip 缓存 8 目录、嵌套仓 16 项未提交 autopilot 工件）——与会话纪律『临时工件已清理』不符"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "顶层 git 9 commits 全部在 2026-09-28~09-29 两日（v2 反向合流后 git init，此前无版本化，DECISIONS.md:6）；嵌套 model-v2 87 commits 全部 2026-09（papers-population b43–b55 密集批提交，每日数条）；两仓末次提交均 2026-09-29。此后仅 autopilot 定时任务（daily.cmd）继续产出 experiments-2026-10-10 … 2026-11-27T11-49 共 15 个未提交 json（11-16→11-24→11-27 间隔不规则）；研究级活动（实验/论文/账本）2026-09-29 后归零，至 2026-12-01 约 63 天",
+    "完成度": "研究层面高度成熟而非半途：A 线 e01–e09 + D5–D7 + O1–O4 全部跑完并有判读（PROGRESS.md:88），论文 v1.4 含完整 abstract/related work/机制段；套件线 E1–E67 141/141 测试、Paper1 可投（draft-v2 经 Phase 6 Minor Revision 全闭环，PROGRESS.md:82）、Paper3–5 英文稿已成、种群排干 6.32% 且续跑入口明确（PROGRESS.md:85）。未竟项如实列账：Paper1 draft-v4 半成品未裁定（PROGRESS.md:28）、D2 压缩谱定律后置、GPU 队列（E23/M-C1）等远程算力、papers-population 93.7% 未排干。定性：冻结的成熟研究仓（inventory 记 冻结），重启成本低（入口/验证命令/下一步全在账本）"
+  },
+  "与work4ai关系": {
+    "重叠度": "双层判定。①参考语料层=高：model/reference/ 18 专题 1,443 md 是 work4ai 的子集快照——reference/讲透MRL 与 work4ai/讲透MRL 目录逐项一致（00–07 + README + exercises + experiments/），reference/前沿与媒体 112 项 = work4ai/前沿与媒体 112 项，另含 端侧AI压缩技术/讲透Agent/讲透Loop/讲透模型/讲透神经符号/Karpathy经典代码精读/work4ai根文件；对 work4ai 无内容增量，反而是陈旧副本风险。②原创研究层=低（互补）：A 线 Byte-Matryoshka 实验/论文、套件线 E1–E67 与三规律、6,607 篇 RL 对齐深读在 work4ai 均无对应（grep 虚假增益/passk/证伪实验室 于 work4ai 根级 md 与 讲透DeepRL生态 0 命中）；work4ai/本地仓库全景-Cworkspace迭代索引.md 对 model/ 0 提及（RL 研究域缺席，与 docs/superpowers/specs/2026-12-01-workspace全景v2刷新-design.md:16 的诊断一致）。接口单元：讲透MRL（A 线谱系源头，06 章）、讲透DeepRL生态（套件线 GRPO/优势估计主题，现为框架源码库）、强化学习视角-总入口/元迭代器（元研究视角同族）、前沿与媒体（论文深读卡）、端侧AI压缩技术（部署侧）",
+    "可合并资产": [
+      {
+        "源": "paper-population/draft/paper-draft-v1.4.md + experiments/e04~e07、o3/o4 的 .py 与 _stdout.txt",
+        "目标": "work4ai\\讲透MRL\\（新增「08-字节前沿：维度×位宽联合选择实验线」章 + experiments/ 下复现脚本；与 05-端侧部署工程 互链）"
+      },
+      {
+        "源": "research-ideas-ledger.md（12 机制线×H-B1–H-B17）+ innovations/00-创新方向提案.md",
+        "目标": "work4ai\\讲透MRL\\06 附录或 前沿与媒体\\（『可证伪假设台账』卡，给讲透MRL 读者一张研究缺口地图）"
+      },
+      {
+        "源": "model-v2/papers/paper1-toy-falsification-lab/draft-v2.md + exp_suite/lab/__init__.py（ToyAgent）+ llm-innovation-research/pivot-toy-falsification-lab.md",
+        "目标": "work4ai\\讲透DeepRL生态\\（『toy 证伪实验室』案例：std 归一化吞没 σ²、γ 双效应、格式坍缩三规律 + 可跑 toy 复现）或 强化学习视角-总入口.md 挂卡"
+      },
+      {
+        "源": "model-v2/llm-innovation-research/*.md（14 份 E1–E67 实验设计与语料挖掘笔记）",
+        "目标": "work4ai\\讲透DeepRL生态\\（LLM-RL 实验设计库，按 E 编号索引）"
+      },
+      {
+        "源": "model-v2/papers-population/deep-reads/ 中『接口』档（各批接口率约 13–22%，估 900–1,400 篇，需按 ledger 标签筛）",
+        "目标": "work4ai\\前沿与媒体\\（RL 对齐论文深读卡批次；『无关』档约一半不搬）"
+      },
+      {
+        "源": "experiments/DEFINITION-OF-DONE.md + RUNBOOK.md + 预注册/中断批恢复/磁盘核验纪律（PROGRESS.md:27,31）",
+        "目标": "work4ai\\工程化手册库（『个人研究实验纪律』手册：预注册判据 / DoD 缺口编号 / 负结果入库 / verify 外部化）"
+      },
+      {
+        "源": "paper1-agent/（Paper2Agent skill + MCP server + zip）",
+        "目标": "work4ai\\code-projects\\（与上游 C:\\workspace\\Paper2Agent 同档收录，作为『论文→skill+MCP』实例）"
+      },
+      {
+        "源": "reference/（1,443 md）",
+        "目标": "不合并——是 work4ai 的快照；建议在 model/INDEX.md 改为指针链回 work4ai 真值源，防止双向陈旧"
+      }
+    ],
+    "建议动作": "桥接互链为主 + 精选合并（组合），不整体收编。理由：①本仓是活跃度冻结但成熟度高的研究仓，带嵌套独立 git（硬约束 16 要求保持 git）与 104k 行种群账本，整体合并会破坏其 verify.py/相对路径体系，且 6,607 深读大半为『无关』档；②高价值增量集中在 A 线 v1.4 论文+双谱机制、套件线 Paper1 三规律+toy 实验室、假设台账、实验纪律四块——都是 work4ai 讲透MRL/讲透DeepRL生态 缺少的『研究前沿』层，值得精选合并并互链；③reference/ 应反向改为指针；④在 本地仓库全景 补 RL 研究域条目（rl/rl-v2/model/model-v2 四仓当前 0 提及），本卡为 model 侧接口；⑤合并前校准：论文引文 arXiv ID 以 research/01 §9 核验为准，Paper1 以 draft-v2（可投态）为准、不用 draft-v4 半成品"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\model\\README.md",
+      "C:\\workspace\\model\\PROGRESS.md",
+      "C:\\workspace\\model\\DECISIONS.md",
+      "C:\\workspace\\model\\research-ideas-ledger.md",
+      "C:\\workspace\\model\\experiments\\e07_task_effdim.py",
+      "C:\\workspace\\model\\paper-population\\draft\\paper-draft-v1.4.md",
+      "C:\\workspace\\model\\model-v2\\MASTER-INDEX.md",
+      "C:\\workspace\\model\\model-v2\\exp-suite\\exp_suite\\lab\\__init__.py"
+    ]
+  },
+  "uncertain": [
+    "52,306 文件的构成未全量遍历核实：git 跟踪 2,401（顶层）+ 6,848（嵌套）= 9,249，其余约 4.3 万推定为 .git 对象/__pycache__/.tmp pip 缓存/_session-output 等 [不确定]",
+    "『2026-10』标注双义：INDEX.md:53 称嵌套套件文档的 2026-10 标注系历史会话产物（git 实为 2026-09，如 c1_r2_*_2026-10.json），但 autopilot/experiments-2026-10/11-*.json 是定时任务的真实产出（最新 2026-11-27）；两类混用，引用时须区分",
+    "嵌套 Paper1 draft-v4 为半成品（摘要『31 格/24 读出』vs 正文『22 项』未对齐，PROGRESS.md:28 标『待复核』），最终版本未裁定；本卡以 draft-v2 为可投态依据",
+    "autopilot 定时任务（daily.cmd）是否仍在运行：最新工件 2026-11-27T11:49，距盘点日 4 天，但 11-16→11-24→11-27 间隔不规则，可能为开机触发而非严格每日 [不确定]",
+    "C:\\workspace\\model-v2（顶层兄弟目录）与本目录嵌套 model/model-v2/ 同名异物：DECISIONS.md:5 称前者为 09-28 反向合流后的冻结存档、后者为活跃套件仓库；本卡未读顶层 model-v2，二者内容重合度未核",
+    "status 按盘点写『冻结』不改判，但嵌套仓有 16 项未提交变更且定时任务至 2026-11-27 仍产出工件——『冻结』成立于研究提交层面（2026-09-29 后归零）而非文件写入层面",
+    "deep-reads『接口』档总数（估 900–1,400）系按各批 commit 消息的接口率外推，未逐篇统计 ledger 标签 [不确定]"
+  ]
+}

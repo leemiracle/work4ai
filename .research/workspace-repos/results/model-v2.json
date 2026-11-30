@@ -1,0 +1,147 @@
+{
+  "基本信息": {
+    "name": "model-v2",
+    "tier": "A",
+    "kind": "git-repo",
+    "scale": "盘点 903.7M / 37984 文件 / 3 commit / 末次提交 2026-09-28（fbdacbb 冻结 banner）；无 remote、master 单分支、工作树干净。du -sm 分解：paper1-agent 698M（其中 mcp/exp-suite-env 为 uv venv 含 torch 2.14.0+cpu，paper1-agent/mcp/USAGE.md:47）、reference 41M、.git 31M、嵌套 model-v2/ 2M、其余各 ≤1M；PROGRESS.md:6 自述 2026-09-22 从 C:\\workspace\\model 迁入时为 1961 文件/42M，体积与文件数主体为 venv 第三方包",
+    "一句话本质": "模型域个人研究工作区的 v2 本位（2026-09-22 从 C:\\workspace\\model 全量迁入）：把 work4ai 的 17 个讲透/前沿目录冻结为参考语料，围绕「Byte-Matryoshka——每向量字节 B=d·b/8 的维度×位宽联合预算 + 谱预测切换点」这一查新后确认无人占位的格点，叠加 33 篇一手核验调研、e01-e09 本机实验链、Paper E 英文全稿、Papers2Agent 种群线与嵌套 agentic RL 机制套件 E1-E63；2026-09-28 反向合流回 C:\\workspace\\model 后冻结存档，权威账本已移交主线。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md / INDEX.md / PROGRESS.md / DECISIONS.md / verify.py — 纲领四件套+验证脚本：README 为目录总览与 Byte-Matryoshka 核心成果/查新定位（README.md:1-56，叙述停在 2026-09-19 复核轮）；INDEX 为 v2 总导览含目录地图/验证命令/硬约束/命名陷阱（INDEX.md:1-57）；PROGRESS 顶部冻结 banner 宣告反向合流（PROGRESS.md:3）；DECISIONS 15 条决策均记「是什么/为什么/否决了什么」（DECISIONS.md:1-85）；verify.py 三段校验（verify.py:29-48）",
+      "reference/ — 从 work4ai 导入的 18 个专题目录快照（1443 md / 41M）：讲透MRL / 端侧AI压缩技术 / 讲透Transformer / 讲透vLLM / 讲透PyTorch源码 / 讲透GPU与系统级 / 讲透分布式AI系统 / 讲透AI系统逆向工程 / 讲透Context / 讲透Loop / 讲透模型 / 讲透AI历史 / 讲透Agent / 前沿与媒体 / Karpathy经典代码精读 / 讲透神经符号 / 讲透代码生成 + work4ai根文件（高效AI前沿×2、MITHANLab、透视GitHub-LLM、激活LLM能力、端侧架构参考、分词器创新、强化学习 共 8 个根级 md）（README.md:8-13）",
+      "research/ — 01-模型创新全景调研.md（Claude Code 重制版：33 篇一手核验 + §9 证据分级附录）+ 02-模型创新全景调研-迭代版.md（dsh 独立抽查 + E64 对接）（INDEX.md:11）",
+      "innovations/ — 00-创新方向提案.md（A Byte-Matryoshka / B 压缩谱定律 / C KV谱裁剪 / D 阈值机制 / E 自动化研究元研究 五方向 + §4 复核修订）+ e01-report.md + e02-e03-report-pending.md（INDEX.md:12）",
+      "experiments/ — Byte-Matryoshka 线 e01-e09 共 9 个 py（e01_byte_matryoshka / e02_switch_law / e03_real_model / e04_spectrum_map / e05_pca_large / e06_mhr_contrast / e07_task_effdim / e08_alpha_threshold / e09_passk_divergence）+ 各自 stdout.txt / .npy 实测工件 + RUNBOOK.md + DEFINITION-OF-DONE.md（README 仅记 e01-e03，README.md:22-26；目录实际已到 e09）",
+      "research-ideas-ledger.md — 12 机制线（M1-M12）× 17 条可证伪假设（H-B1~H-B17）+ 成本×现状速查 + Top5 排期（research-ideas-ledger.md:20-119）",
+      "EXPERIMENT-BACKLOG.md / EXPERIMENT-ROUND1-RESULTS.md — 第一轮 e07/e08/e09 的父代理独立复判（推翻脚本 verdict 方向标注错误，ROUND1:3）",
+      "paper-population/ — Papers2Agent 种群工作台：population.jsonl（19→24 篇，T0×7/T1×8/T2×4，6 clusters）、gaps.md、baai-ktree-map.md、draft/（outline → paper-draft-v1/v1.1/v1.2/v1.3/v1.4 + self-review.md + figures-spec.md）、research/research-questions.md、agents/、PROGRESS.md（paper-population/PROGRESS.md:8-15）",
+      "papers-drafts/ — paper-E-budget-elastic-grid.md：Paper E 完整稿 v1.0（中英摘要+引言+格点图景+PCA 预判证伪+可复现协议，papers-drafts:1-30）",
+      "papers/ — ITERATION-PLAN-v2.md / manuscript-revisions-v2.md / EXPERIMENT-DESIGN-v2.md：嵌套套件论文线的 v2 迭代三件套（PROGRESS.md:20）",
+      "paper1-agent/ — Paper2Agent 双流交付（698M）：skill/paper1-toy-falsification-lab-paper/（27/27 bundle 测试）+ mcp/（10 工具 FastMCP 服务器，pytest 38/38，含 exp-suite-env venv 与 repo/exp-suite 源码副本）+ paper1-agent-mcp.zip（250KB）+ outline/draft-v2/review-phase6 的 html/pdf + review/（paper-population/PROGRESS.md:31）",
+      "model-v2/ — 旧嵌套套件（INDEX 明示「并列资产，非父子关系」，INDEX.md:15）：MASTER-INDEX.md + exp-suite/（agentic RL 机制线 E1-E63+E64：exp_suite/ 9 核心模块 + ext~ext10 分轮扩展 + lab/ 玩具证伪实验室，46 py，15 测试文件，autopilot/ 每日实验 JSON）+ llm-innovation-research/（13 份挖掘/设计文档）+ papers/（paper1-toy-falsification-lab / paper2-taxonomy-agenda）",
+      "_session-output-2026-10/ — 历史会话输出存档（harness-meta / model-v2 / rl-v2 三域账本快照，只读）（INDEX.md:16）",
+      ".gitignore — __pycache__/ / *.pyc / .tmp/（.gitignore:1-3）"
+    ],
+    "知识形态": "混合形态，两层截然不同：①镜像层 reference/ 为 work4ai 讲透系列 md 快照（1443 md，占 md 数主体但零增量）；②原创层约 8M：研究 md 约 40 篇（2 调研报告 / 3 提案与报告 / 1 台账 / 2 复判 / Paper E 全稿 / paper-population draft 链 8 篇 / papers 三件套 / 嵌套 13 份研究文档 + 2 篇论文 v2）+ 实验 py（顶层 9 + 嵌套 46 + mcp/skill 若干）+ 实测数据工件（e0N_*.npy / *_stdout.txt / autopilot experiments-*.json）；③paper1-agent/mcp/exp-suite-env 为 uv venv 第三方包，占体积 698/903M 与文件数绝大多数，非知识资产。按自有内容计：md ≈ 60%、py ≈ 30%、数据工件 ≈ 10%",
+    "组织约定": "纲领文件全大写（INDEX/PROGRESS/DECISIONS/README）+ verify.py 作为唯一完成判定入口（INDEX.md:18-22「完成判定 = verify.py exit 0，不采信 agent 自述」）；证据分级制度 [V]/[V-题录]/[R]/[W]/[W-推断] 为引用纪律，每条论断带等级与来源（research/01 §9.1 L119-127）；预注册判据先于运行防 HARKing（DECISIONS.md:50-54）；迭代采「增补层」而非重写原文（DECISIONS.md:56-59）；实验编号双轨：顶层 e01-e09（Byte-Matryoshka 线）/ 嵌套 E1-E64（exp-suite）；中文行文+术语英文+AI disclosure 段（INDEX.md:55-57）；决策账本三栏「是什么/为什么/否决了什么」；已知命名陷阱：顶层 model-v2\\ ≠ 嵌套 model-v2\\model-v2\\，引用路径必须写全（INDEX.md:49-53）；嵌套套件文档标「2026-10」与顶层 2026-09 时间线不一致，保留原样由 PROGRESS 兜底"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "research/01-模型创新全景调研.md",
+        "价值": "33 篇一手核验（12 arXiv abs 页 + 21 S2 题录）的模型创新全景：四次范式转移+部署侧效率并行主线（§1）、自动化研究系统五组件谱系（AI Scientist v1/v2、Agent Laboratory、Co-Scientist、AgentRxiv、CycleResearcher 等 8 系统，§3）、2026-09 热点表（§4）、低成本个人定位建议（§5）、与 dsh 旧版三处事实勘误（§7）、论断级证据分级附录（§9）——本域查新与格点定位的权威源"
+      },
+      {
+        "路径": "papers-drafts/paper-E-budget-elastic-grid.md",
+        "价值": "Paper E 完整稿 v1.0：把 MRL 维度截断与 PTQ 位宽放进同一 (d×b) 格点，报告三项实测（合成域 d* 移动方向与预判相反但 τ 稳定 / 真实 MiniLM 上 PCA 旋转预判被系统性证伪 / 切换律跨模型成立但方向随谱结构翻转）+ 可复现协议 + 成文前必清缺口；全部数字溯源到仓库工件 E1-E14 与已核验文献 R1-R18（L5）"
+      },
+      {
+        "路径": "paper-population/",
+        "价值": "Papers2Agent 五阶段 A-D 闭环样本：population.jsonl 24 篇种群（含 BAAI 知识树并入）、gaps.md 关键发现 MHR 2609.07276 已占「嵌套字节前缀哈希码」格点迫使主张收窄（PROGRESS.md:10）、baai-ktree-map.md 确认知识树无「嵌入侧 (d,b) 联合预算」节点（PROGRESS.md:14）、draft/ v1→v1.4 逐轮实测回填 + self-review.md 独立评审"
+      },
+      {
+        "路径": "experiments/（e01-e09 + *_stdout.txt + *.npy）",
+        "价值": "Byte-Matryoshka 实验链全量可复现证据：e01 字节帕累托 4.6pp 联合收益、e02 切换律 15 设置×5 种子双会话逐字一致、e03 真实 MiniLM+STS-B（修 3 缺陷后首跑成功）、e04 谱图 10 格、e05 PCA 大样本方向反转、e06 免训练网格 vs MHR-lite +3.57/+4.85pp、e07 任务谱解耦正面、e08 阈值相变诚实负结果、e09 passk 发散机理（EXPERIMENT-ROUND1-RESULTS.md:5-19）"
+      },
+      {
+        "路径": "model-v2/exp-suite/",
+        "价值": "agentic RL 机制实验包 E1-E64：exp_suite/ 9 核心模块（reward/masking/advantage/loss/discount/markovness/fsm_mh/monitor）+ ext~ext10 十轮语料挖掘扩展 + lab/ 玩具证伪实验室（22 静态矩阵 + 8 机制锦标赛）+ tests/ 15 文件 + autopilot/ 每日实验 JSON；passk_hybrid mix=0.5 为 toy 全场冠军、passk 发散机理由第三假设剂量-反应确认（MASTER-INDEX.md:50）"
+      }
+    ],
+    "亮点发现": [
+      "research-ideas-ledger.md：12 机制线 × 17 条可证伪假设的「假设×成本×现状」一张表（L91-111）+ Top5 排期按「新颖度×可验证性÷成本」——把整个工作区的 idea 面摊开为可审计台账，罕见的研究管理工件",
+      "paper-population/baai-ktree-map.md：把 Byte-Matryoshka 映射到 BAAI 知识树 8 领域（mqia 权重量化 × drsa 稠密检索），确认无「嵌入向量维度×位宽联合预算」子节点——结构性空白的独立第三方证据（PROGRESS.md:14；Paper E L4 同引）",
+      "DECISIONS.md 的「否决了什么」列：每条决策记录被否决方案与理由（2026-09-28 git 化撤销 09-22「非 git」决策 L5-8；W2c 合流「只登记不执行」L10-27）——决策可审计、可回溯",
+      "research/01 §7 三处事实勘误（To-MRL「80% 阈值」= 截断减小 ≥80% / MIC=ICML 2026 Workshop 非主会 / MatQuant(QAT)≠MatGPTQ(PTQ)）+ §9.3 2D-MRL 年份勘误（SIGIR 2024 非 2025）——引用前必查",
+      "诚实负结果按纪律入档：e08 阈值相变解析律失败（ROUND1:12-16）、e03 PCA 预判证伪（Paper E 摘要）、H3 量化正则化判噪声（ledger M8）",
+      "paper1-agent/mcp：10 工具 FastMCP 服务器直调 exp_suite 上游实现零算法复制（USAGE.md:3,7-18），验收附录如实记录「验证者代理两次零产出死亡，终验由协调者直跑」（USAGE.md:43-48）",
+      "README.md:41-45 查新定位明确列出四个邻居格点（MatGPTQ 权重侧 / MetaEmbed token 数侧 / MM-Matryoshka 2D 多模态 / MatQuant 训练时 QAT）与「窗口收窄、e02/e03 宜尽快执行」风险——格点意识的自觉表述"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 3 + NumPy/scikit-learn（experiments/e01_byte_matryoshka.py:15-16 纯 numpy 手推 MLP 反向，无 torch）；嵌套套件 exp_suite 依赖 torch（loss.py 导入，paper1-agent/mcp/USAGE.md:47）+ Triton（scripts/fsm_mh_triton.py）；MCP 服务器 fastmcp==4.0.3 + numpy 2.5.3，CPython 3.12.13 uv venv（USAGE.md:22-23）；测试 pytest；唯一可执行验证为 py_compile（verify.py，断电期纪律 R63）",
+    "架构模式": "双层并列而非分层。①顶层 Byte-Matryoshka 线 = 「单文件自包含实验脚本」模式：每个 eNN 一个 py、固定种子、stdout + .npy 落盘、父代理按预注册原文独立复判（ROUND1:3）；②嵌套 exp-suite = 「Python 包」模式：exp_suite/ 核心模块（E1-E13）→ ext/ext2…ext10 按语料挖掘轮次分包扩展（E14-E21 / E23-E30 / E31-E38 / E39-E44 / E45-E50 / E51-E56 / E57-E63…）→ lab/ 玩具证伪层 → tests/ 按轮次分文件（test_e14_e20.py … test_e64b.py）→ scripts/ 整合运行器（run_all_experiments.py / run_integration_smoke.py / fsm_mh_triton.py）→ autopilot/ 定时实验日志（daily.cmd + experiments-*.json）；③MCP 服务器为最小包装层直调上游（USAGE.md:3）",
+    "关键机制": [
+      "纯 numpy MRL 训练器：experiments/e01_byte_matryoshka.py:28-67 两层 tanh MLP + 嵌套维度 {8,16,32,64} 各挂联合线性头，手推梯度（每头对 emb 的梯度求和 L55-62、tanh' L63），sklearn digits 上 CPU 10s 级完成；随后 per-dim 对称均匀 PTQ（L77-80）扫 (d,b) 网格画 accuracy-per-byte 前沿",
+      "预注册判据先于运行（防 HARKing）：E64 先定「最优组大小偏移 >20% 判 COUPLED」再跑模拟，结果 κ*=6.32 vs MiniLM 实测 2.83，判据未回头修改（DECISIONS.md:50-54）；paper-population 数据回填触发器「任一预注册判据失败 → 按预填降级文案修订，防事后合理化」（PROGRESS.md:17-20）",
+      "双会话 A/A 逐字一致复现协议：e02 全量 15 设置×5 种子双独立运行逐字一致（PROGRESS.md:13）；Paper E 摘要将其制度化为「种子确定 + 双会话 A/A 逐字一致 + 三层校验」",
+      "verify.py 三段校验外部化完成判定：递归 py_compile experiments/ 与嵌套 exp-suite 跳过 __pycache__（verify.py:12-27）+ 13 关键工件存在性清单（L36-44）+ reference md 计数基线 1443（L45-47），任一失败 exit 1",
+      "exp-suite 分层挖掘 + 证据驱动 GPU 队列：MASTER-INDEX §二按 toy 先验排 GPU 实验（E23 格式保底刷分 / E14 归一化四格 / E10 γ 隐式正则…），§三列 GPU 前必修开放问题（MASTER-INDEX.md:29-43）——「toy 先验杀死弱假设再上 GPU」的纪律（DECISIONS.md:83）"
+    ],
+    "工程质量": "自有代码测试密度高：嵌套套件 15 测试文件覆盖 46 py（文档自述 113/113 → 主线 141/141，PROGRESS.md:8 / C:\\workspace\\model\\PROGRESS.md:4）；MCP pytest 38/38 + 10/10 工具枚举 + 20 验收案例双环境过（USAGE.md:41-46）；skill bundle 27/27。顶层 experiments 无单测，以 stdout/.npy 工件 + 父代理独立复判文档替代（ROUND1:3 发现脚本 verdict 方向标注错误并推翻）。无 CI、无 remote（本地 git 3 commit）。文档密度极高：几乎每个 py 配套报告，每个结论带 [V]/[R]/[W] 等级；中文密集注释 + docstring 含实验编号（e01 文件头 L2-14）"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "git 仅 3 commit 全在 2026-09（457ac66 init 09-28 / 1b0fc16 docs 09-28 / fbdacbb 冻结 banner 09-28），无 remote；git 化是 2026-09-24 rl-v2 清空事故后的补合规（DECISIONS.md:5-8），此前靠磁盘+账本。文件时间戳显示内容创作集中 2026-09-19~09-22：README 09-19 复核轮、INDEX/DECISIONS/verify.py 09-22、PROGRESS 09-28；PROGRESS 历史里程碑链：2026-08 dsh 首轮（语料+提案+e01）→ 09-19 Claude 调研重制 → 09-20 dsh 迭代+E64 → 09-22 v2 筹建+第二轮迭代+papers2agent+paper1-agent（PROGRESS.md:37-42）。2026-09-28 后零提交，至今（2026-12-01）约 2 个月静默",
+    "完成度": "冻结归档。PROGRESS.md:3 冻结 banner：「已反向合流入 C:\\workspace\\model（主线领先裁定；本目录独有增量已全部并入，此目录保留为存档，不再更新）。当前权威账本 = C:\\workspace\\model\\PROGRESS.md」。冻结时状态：e01-e09 实测完成并回填（e02/e03 本机 RTX 4060 跑通，远程不再必需，PROGRESS.md:17）、Paper E v1.0 完整稿、paper-population draft v1.4、Paper1 可投状态 / Paper2 v2（嵌套，MASTER-INDEX §六-七）；未竟项全部移交主线：DoD 实测缺口（第二模型/检索任务/≥3 切分种子，PROGRESS.md:30）、ledger Top5 排期、嵌套 GPU 队列。README 叙述滞后：仍写 e02/e03「待远程运行」（README.md:24-25,39,49），与 PROGRESS 09-22「本机已跑通、experiments 已到 e09」不一致——README 为 09-19 快照未随迭代更新"
+  },
+  "与work4ai关系": {
+    "重叠度": "高（镜像层）+ 低（原创层），必须分层判断。①reference/ 18 目录 = work4ai 同名目录的 2026-09-22 冻结快照（README.md:8「work4ai 导入的 17 个模型相关目录 + 根文件组（共 1842 文件）」）；2026-12-01 抽样 diff：讲透MRL/06-前沿综述 与 高效AI前沿-2025-2026顶会精选.md 逐字节一致，讲透MRL/README.md 已分叉（work4ai 侧 09 月后经历 c4e82ffd 链检清零 / c80671d1a 数学宇宙死链清零等，快照未同步）——与 work4ai 的 讲透MRL / 端侧AI压缩技术 / 讲透Transformer / 讲透vLLM / 讲透PyTorch源码 / 讲透GPU与系统级 / 讲透分布式AI系统 / 讲透AI系统逆向工程 / 讲透Context / 讲透Loop / 讲透模型 / 讲透AI历史 / 讲透Agent / 前沿与媒体 / Karpathy经典代码精读 / 讲透神经符号 / 讲透代码生成 + 8 个根级 md 完全重叠但零增量且已陈旧；②原创层在 work4ai 无对应物：work4ai 讲透MRL 覆盖 MRL 原理与 2022-2026 论文谱系（被本库 01 报告引为 [R] 源，research/01:98），但「维度×位宽联合字节预算 + 谱预测切换点」的实验链与论文稿是本库独有；③嵌套 exp-suite 的 agentic RL 机制线（passk/GRPO/ToolRL reward/GiGPO）与 work4ai 讲透Agent（RL全景综合）主题重叠（research/01:70 引用），视角为 toy 证伪实验而非原理深讲；④research/01 §3 自动化研究五组件 与 work4ai deepseek-universal-harness / 工程化手册库 主题相邻；⑤主线已在 C:\\workspace\\model（PROGRESS.md:3），本目录是其冻结快照——任何合并决策应面向主线最新版而非本目录",
+    "可合并资产": [
+      {
+        "源": "research/01-模型创新全景调研.md + research/02-模型创新全景调研-迭代版.md",
+        "目标": "work4ai\\讲透MRL（新增「字节预算格点：查新与定位」延伸阅读卡）或 前沿与媒体（33 篇一手核验的 2026-09 模型创新全景深读卡，保留 [V]/[W] 分级标注）"
+      },
+      {
+        "源": "papers-drafts/paper-E-budget-elastic-grid.md",
+        "目标": "work4ai\\讲透MRL（作为「从讲透到研究」实例篇：讲透MRL\\06 谱系 → 字节格点实验 → 论文稿全链路样本）"
+      },
+      {
+        "源": "innovations/00-创新方向提案.md + innovations/e01-report.md + experiments/e01_byte_matryoshka.py",
+        "目标": "work4ai\\讲透MRL\\experiments（e01 纯 numpy MRL+量化网格脚本可作教学实验；提案 §4.1 的 To-MRL/MIC/MatQuant 三处勘误应回写讲透MRL\\06 谱系章）"
+      },
+      {
+        "源": "research-ideas-ledger.md",
+        "目标": "work4ai\\视角库 或 本地仓库全景-Cworkspace迭代索引.md 挂载（研究 idea 台账范本：机制线×可证伪假设×成本×现状）"
+      },
+      {
+        "源": "DECISIONS.md「是什么/为什么/否决了什么」三栏决策表 + verify.py 三段校验 + INDEX.md 硬约束节",
+        "目标": "work4ai\\工程化手册库（harness 范式卡：决策账本与完成判定外部化的自洽样本）"
+      },
+      {
+        "源": "model-v2/MASTER-INDEX.md + model-v2/llm-innovation-research/pivot-toy-falsification-lab.md",
+        "目标": "work4ai\\讲透Agent 或 强化学习视角-总入口.md 挂载（agentic RL 机制 toy 证伪实验室方法论索引；注意应取主线 C:\\workspace\\model 的 141/141 版本而非本目录 113/113 快照）"
+      },
+      {
+        "源": "paper1-agent/（skill/ + mcp/src + mcp/USAGE.md + paper1-agent-mcp.zip）",
+        "目标": "work4ai\\code-projects（Paper2Agent 交付范例；必须排除 mcp/exp-suite-env venv 698M、tmp/、.pytest_cache，只收 dist/zip + src + USAGE.md + reports/expected-mcp-tools.json）"
+      },
+      {
+        "源": "（不建议搬运）reference/ 全部、_session-output-2026-10/、experiments/*.npy 与 *_stdout.txt、.git/",
+        "目标": "留原位——reference 为 work4ai 陈旧镜像（回流会把 09-22 前旧版讲透文件覆盖回去）；实测工件是复现证据应随 git 保留；硬约束 16 要求 model-v2 保持 git 仓库，不删源"
+      }
+    ],
+    "建议动作": "仅索引 + 精选桥接互链（组合），且合并面面向主线 C:\\workspace\\model 而非本目录。理由：①本目录已冻结，权威账本在 C:\\workspace\\model\\PROGRESS.md（本目录 PROGRESS.md:3），对本目录做内容合并等于对过期快照合并；②reference/ 占 md 数与文件数主体但是 work4ai 的陈旧镜像，零增量，不应回流；③真正有价值的原创层（research 01/02、Paper E、paper-population 种群与 draft 链、ideas 台账、exp-suite、Paper2Agent 交付）体量小（≤10M），适合在 本地仓库全景-Cworkspace迭代索引.md 与 讲透MRL 建索引条目 + 把 01 调研与 Paper E 作为「讲透MRL 延伸阅读」桥接互链，再从主线取最新版考虑 code-projects 收编 exp-suite/paper1-agent；④01 §7 与 §9.3 的四处事实勘误（To-MRL 阈值含义 / MIC Workshop / MatQuant≠MatGPTQ / 2D-MRL=SIGIR 2024）对 work4ai 讲透MRL\\06 谱系章有直接回写价值，是最小成本高收益动作；⑤保留原位不动（硬约束 16 + 冻结存档），不做删源式收编"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\model-v2\\README.md",
+      "C:\\workspace\\model-v2\\INDEX.md",
+      "C:\\workspace\\model-v2\\PROGRESS.md",
+      "C:\\workspace\\model-v2\\DECISIONS.md",
+      "C:\\workspace\\model-v2\\research\\01-模型创新全景调研.md",
+      "C:\\workspace\\model-v2\\papers-drafts\\paper-E-budget-elastic-grid.md",
+      "C:\\workspace\\model-v2\\research-ideas-ledger.md",
+      "C:\\workspace\\model-v2\\paper-population\\PROGRESS.md",
+      "C:\\workspace\\model-v2\\model-v2\\MASTER-INDEX.md",
+      "C:\\workspace\\model-v2\\experiments\\e01_byte_matryoshka.py",
+      "C:\\workspace\\model-v2\\EXPERIMENT-ROUND1-RESULTS.md",
+      "C:\\workspace\\model-v2\\verify.py",
+      "C:\\workspace\\model-v2\\paper1-agent\\mcp\\USAGE.md",
+      "C:\\workspace\\model\\PROGRESS.md"
+    ]
+  },
+  "uncertain": [
+    "盘点 37984 文件 / 903.7M 与 du -sm 分解合计约 780M（paper1-agent 698 / .git 31 / reference 41 / 其余 <10）有差；文件数主体推断为 paper1-agent/mcp/exp-suite-env（uv venv 含 torch 2.14.0+cpu，USAGE.md:47）的 site-packages，按禁全量遍历未逐一计数 [不确定]",
+    "README.md 叙述（e01-e03、e02/e03 待远程运行）为 2026-09-19 快照，与 PROGRESS 09-22「e02/e03 本机已跑通、experiments 已到 e09」不一致；本卡以 PROGRESS 为准 [不确定 README 是否有意保留历史态]",
+    "嵌套套件测试计数口径演进 87→104→113→127（DECISIONS.md:22）与主线 141/141（C:\\workspace\\model\\PROGRESS.md:4）；本目录快照对应哪个口径未实际运行 pytest 验证 [不确定]",
+    "verify.py 未实际运行（避免 py_compile 写入 __pycache__ 改动工作树），「49 py 全过 / 13 工件 / 1443 md」读数引自 PROGRESS.md:14 自述",
+    "盘点末次提交 2026-09-29 与 git log 末次 2026-09-28（fbdacbb）差一天；.git 目录 mtime 2026-12-01 02:01 晚于末次提交，疑为外部 git 操作（如盘点扫描）触碰，log/status 未变 [不确定]",
+    "research/01 的 [W] 级条目（CycleResearcher / Zochi / LLaDA 2.0 / Kimi Linear / Mercury / AI Scientist 上 Nature）为 Web 搜索二手，报告自述未逐页核验（research/01:111）——引用时须保留 [W] 标注；MatQuant 与 2D-MRL 的 arXiv ID 未取得，仅 [V-题录]",
+    "任务提示称「该目录属 RL 研究域」，实测主题为模型域（Byte-Matryoshka 嵌入压缩），RL 仅为嵌套套件子线（exp-suite agentic RL 机制）；INDEX.md:40 亦称 rl-v2 为「姊妹域」——按实测归类",
+    "盘点记「冻结」与 PROGRESS.md:3 冻结 banner 一致；但主线 C:\\workspace\\model 仍在更新（PROGRESS 2026-09-29 O 系列清偿轮），本目录命运取决于主线——若主线日后收编或用户裁定删档，本目录可降为 tombstone [不确定]"
+  ]
+}

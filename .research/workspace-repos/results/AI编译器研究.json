@@ -1,0 +1,155 @@
+{
+  "基本信息": {
+    "name": "AI编译器研究",
+    "tier": "A",
+    "kind": "dir",
+    "scale": "inventory 口径 54.1M（56,684,596 B）/ 3702 文件 / 末次修改 2026-10-29 / 非 git；本次实测拆分：知识层仅 44 个 md 共 1.94 MB（21,786 行），其余 52.2 MB / 3651 文件全是 .opencode/node_modules（@opencode-ai/plugin 1.17.15 的 npm 依赖：ts 1587 / js 877 / map 874 / cts+cjs 202），find -type f 口径 3695 文件",
+    "一句话本质": "『飞腾三件套』之三：用 19 专家 × 7 异质透镜 × 7 第二期专题把 AI 编译器全栈（PyTorch/JAX/TF → MLIR/StableHLO/TVM/Mojo → CUDA/ROCm/国产 NPU/移动端 → IREE/ONNX RT/TensorRT/vLLM → 算子融合/量化/自动调度）切成 44 篇、1.94 MB 中文深读卡的知识库，2026-07-07~07-09 三天集中生成即宣告『全项目完成』，护城河是『国产 AI 芯片 8 家编译器栈横向对照 + 飞腾 NPU 黑盒实证』；2026-10-29 对 24 篇做了一次『第一性原理/费曼/3b1b』三件套追加，19 篇 Expert 未动；零代码文件、零 frontmatter、非 git，是 C:\\workspace 中唯一系统覆盖 AI 编译器全栈的中文资料。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md（8.5KB，2026-07-09）— 总目录：五大命脉断层表（:27-35）、19 Expert 按五轴分表（:39-78）、7 Lens（:82-92）、7 专题（:96-106）、文档表（:110-122）、与飞腾三件套关系（:126-132）；:3/:136 自述『全项目完成（2026-07-08）』",
+      "改造蓝图_AICompiler.md（18KB）— 『项目宪法 v1.0』：§0 战略忠告与特异性测试 v2.0 双重门槛（:27-35）、§1 价值链五层与 19+7+6 收敛表（:43-83）、§2 护城河三类锚点分级（:87-103）、§3 起 19 Expert 清单",
+      "oracle战略评审.md（5.5KB）— 立项前 24 行评审：22 Expert+8 Lens 提案（:8-9）、7 断层（:10）、3 条优先级（:11）、30 项迁移清单（:13-18）、11 条失败模式 F1-F11（:20-22）；:24 指向不可达的 delegation_read 会话；文末三件套（:28-48）",
+      "领域资源库_AICompiler.md（64.7KB）— 19 Expert 共享资源库：§0 资源地图/§1 顶会地图/§2 工具栈/§3 教材含豆瓣评分/§4 标准文档/§5 引用规范/§6-9 中英文社区·视频·行业报告/§10 按 19 Expert 索引/§11 飞腾与国产芯片专属/§12 刷新机制与可信度标注/附录 A 十年论文谱系图/附录 B 三件套交叉引用矩阵（标题行 1-804）",
+      "领航级总纲 4 篇：AI编译器深度综合_全景Roadmap.md（81.6KB，纵向价值链，§0 定性与断层判定→§1 三轨 Roadmap→§7 资源）、AI编译器完整生态深度图谱.md（33.9KB，横向九维生态）、JIT技术深度综合_全景Roadmap.md（78.8KB）与 JIT技术深度补充_StepByStep.md（59.5KB）——JIT 两篇补『通用 JIT 40 年 × DL JIT 三层』盲区",
+      "教学配套 2 篇：AI编译器深度补充_StepByStep.md（44.8KB，Part A 四机制 × Part B 三算子 × Part C 四陷阱，bash 实测）、AI编译器完整性审计与深度补充.md（33.9KB，13 维度覆盖度审计 + 6 缺口补全：GPU 架构基础/调度搜索算法/融合规则/量化算法/分布式训练编译器/Triton+CUDA Graph）",
+      "Miscompilation深度专题.md（55.2KB）— 断层③专题：§1 六类 bug 分类学（:41）/§2 浮点非结合律 bash 实测（:148）/§3 五个真实 torch.compile bug 铁证（:289）/§4 形式化验证 0 生产采用（:352）/§5 FP4/FP8 系统性危机（:417）/§6 国产芯片验证黑洞（:482）/§7 给数学专家的研究蓝图（:577）",
+      "Expert_01_PyTorch_Compiler/ … Expert_19_Auto_Scheduling/ — 19 个目录各仅 1 个 README.md（15.9KB~77.9KB），按价值链五轴编排：前端 01-03 / 中端 IR 04-07 / 后端 Target 08-12（11 为国产 NPU ⭐）/ 运行时 13-16 / 优化技术 17-19",
+      "Lenses/ — 7 篇 Lens_01~07（23KB~63KB）：历史学家/Christensen/商业分析师/国产化战略家/安全与可靠性/VC 投资人/教育学家，异质思维透镜",
+      "Second_Phase/ — 7 篇 S1~S7（13KB~93KB）：LLM 推理优化/训练编译器/多模态编译/性能基准/国产 AI 芯片生态全景（93KB，全库最大）/LLM×Compiler/GPU Kernel DSL",
+      "Expert/ 与 common/ — 空目录壳（2026-07-07 建，0 文件）；.opencode/ — opencode 工具运行时：package.json 仅 @opencode-ai/plugin 1.17.15、node_modules 3651 文件 52.2MB、memory/project.md 为 69B 空模板"
+    ],
+    "知识形态": "知识层 100% markdown（44/44），无独立代码/数据/配置文件；按字节：Expert 19 篇 866KB（44.6%）、顶层 11 篇 485KB（25.0%）、Lenses 7 篇 328KB（16.9%）、Second_Phase 7 篇 263KB（13.6%）；表达高度结构化：ASCII 分层架构图、对照表、决策矩阵、『核心概念/必读论文/必读代码/实战项目/国产锚点/深度陷阱』段落模板，文内大量 Python/bash/C++/MLIR 代码片段与『bash 实测』数字；52.2MB / 3651 文件的 .opencode/node_modules 为工具运行时，非知识资产",
+    "组织约定": "无 YAML frontmatter（44 篇首行均非 ---）；Expert 统一模板：『# Expert_NN — 主题专家视角』→ 引用块角色定位+核心思维模型 → 『特异性测试 v2.0 自检』（15/19 有 H2 节，E06/E08/E09/E18 无）→ N 个核心问题 → 源码实例+论文实证+对偶判断 → 『盲区与反方（Iron Rule 段）』（18/19 有，E15 无）→ 『对偶链接』→ 参考文献（Expert_01 README.md:1/34/759/800）；Lens 模板：§0.3 双重门槛自检 → §0 导言 → §1 方法论 → 尖锐判断（铁证+可证伪条件）→ 盲区与反方 → 对偶 → 参考文献 → 五注可证伪 → 方法论与资源（Lens_05:17-335）；证据分级标签 [官方]/[GitHub]/[社区]/[实测报道]/[推测-依据]（Expert_11 README.md:9）；总纲用切片溯源标记 [E04 §6.2]（Roadmap.md:9）；2026-10-29 追加段固定为『## 第一性原理 / ## 费曼 / ## 3b1b』三节置于文末（24 文件 × 3 = 72 处）；交叉引用：仓内相对路径 ../Expert_XX/README.md、../Lenses/…、../改造蓝图_AICompiler.md#锚点 为活链；跨仓 ../../LLVM项目研究/…（17 处）与 ../../体系结构实验/…（2 处）共 19 处——两姊妹仓已分别迁入 work4ai\\code领域\\02-编译器与LLVM\\LLVM项目研究\\ 与 work4ai\\code-projects\\体系结构实验室\\体系结构实验\\，C:\\workspace 源目录已不存在，全部成死链"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "AI编译器深度综合_全景Roadmap.md",
+        "价值": "领航级总纲：§0 一句话定性 + 五大断层 2026 判定表（①CUDA 垄断半解 ②MLIR 基础设施统一但方言仍碎 ③miscompilation 无解且被 FP4 加剧 ④LLM 推理引擎三国杀已收敛 ⑤调度爆炸被 LLM 缓解，:33-41）+ 三条战略判定（PyTorch 成事实操作系统 / 翻译兼容 CUDA 是国产唯一现实出路 / FP4 是正确性总爆发点，:43-63）+ §1 学习/研究/工程三轨 Roadmap（每层：核心概念/必读论文/必读代码 file:line/实战项目/国产锚点/深度陷阱，:67-150）+ 2025-2026 前沿带日期与来源"
+      },
+      {
+        "路径": "Expert_11_China_NPU/README.md + Second_Phase/S5_China_AI_Chips_Ecosystem.md",
+        "价值": "全库护城河核心：华为昇腾 CANN/寒武纪/摩尔线程/壁仞/燧原/海光/沐曦/飞腾 8 家按『驱动运行时→IR→编译器→算子库→框架适配→推理引擎』六层坐标横向对照（README.md:5），CUDA 兼容度四档量化、DeepSeek V4 Day0 适配三关；含『飞腾 NPU 走外部 npu_compiler 二进制完全绕过 LLVM/MLIR』铁证（codegen_npu.cc:98）与『反软文检验』三条不讨好判断（README.md:25）；S5 为 93KB 国产芯片生态全景"
+      },
+      {
+        "路径": "Miscompilation深度专题.md + Lenses/Lens_05_Safety_Reliability.md",
+        "价值": "断层③双视角深挖：六类 miscompilation bug 分类学（arXiv 2604.08720）、浮点非结合律数学根源 bash 实测、五个真实 torch.compile bug（#179931 stride 一字修复 / #177480 silent dtype / #184113 99.8% 反向梯度差）、形式化验证为何 0 生产采用（专题 :352）、FP4/FP8 让静默错误从偶发变系统性（:417）、国产芯片验证黑洞（:482）、§7『给数学专家的研究蓝图：miscompilation 是最佳登陆点』（:577）"
+      },
+      {
+        "路径": "AI编译器深度补充_StepByStep.md + JIT技术深度补充_StepByStep.md",
+        "价值": "教学配套：『机制 × 算子 × 陷阱』结构，全部带 bash 实测数字（roofline 341 vs 0.25 FLOP/byte、INT8 43.6%·FP8 5%·FP4 59% 量化误差、FlashAttention IO 减少 2×、numba 372×、torch.compile warmup 1308×、jaxpr+StableHLO 真实输出、浮点非结合律实测），是 work4ai 讲透系列『直觉三节』风格的可直接复用素材"
+      },
+      {
+        "路径": "改造蓝图_AICompiler.md + 领域资源库_AICompiler.md",
+        "价值": "项目宪法与共享资源库：特异性测试 v2.0 双重门槛（国产工程实证/代码级实例/对偶判断至少一项，:32-35）、19+7 收敛表与『只索引』处置（Triton 并入 E08 / Glow 停维 / nGraph 被吸收，:76-83）、护城河锚点分级表（:89-97）；资源库含顶会地图、工具栈、教材豆瓣评分、按 Expert/飞腾索引、刷新机制与可信度标注、十年论文谱系图、三件套交叉引用矩阵"
+      }
+    ],
+    "亮点发现": [
+      "oracle战略评审.md：立项前 oracle 评审的完整留存——22 Expert+8 Lens 提案被宪法裁为 19+7 的裁剪痕迹可见，11 条失败模式 F1-F11（F1 规模失控/F2 飞腾中心主义/F4 README 翻译/F9 数字不分级/F10 盲区段缺失）作为后续每篇的质检项（:20-22），罕见的『先写失败清单再开工』方法论样本；但 :11/:18 列为银牌优先级的『E17 PP-OCRv6 深挖（用户独占素材）』全库仅此文件提及，未落入任何 Expert",
+      "AI编译器深度综合_全景Roadmap.md:41 的反直觉总结：『最被炒作的④ LLM 推理反而最先解决（纯工程问题），最被低估的③ miscompilation 反而无解且在恶化（数值科学问题，FP4 让等价性从难证明变成根本不成立）』",
+      "Roadmap.md:27 进程四『Agent 生成 kernel 成为新显学』：TVM TIRx（2026-06-22）/ PyTorch KernelFalcon（2025-11）/ Triton Gluon——与 work4ai 的 讲透TIRx、讲透KernelAgent竞对 正好互为上下游视角",
+      "Lenses/Lens_02_Christensen.md：用颠覆式创新理论看 torch.compile/Triton/Mojo，Lens_03 用『75% 毛利率=租金』经济学解剖 CUDA 垄断，Lens_06 用 PS 60-70x 看国产四小龙——商业/地缘/教育透镜用于编译器技术判断，与 work4ai\\视角库 的多镜片分析框架结构同构",
+      "两篇 JIT 专项（合计 138KB）覆盖『通用 JIT 40 年方法论 × DL JIT 三层架构』，补项目自身通用 JIT 盲区，与 AI 编译器主线正交，可独立成篇"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "无独立代码文件（44/44 为 md）；文档内嵌 Python/bash/C++/MLIR/Triton 片段与『bash 实测』结果（AI编译器深度补充_StepByStep.md 全篇、Miscompilation深度专题.md:148-289、Expert_01 README.md:104-295 的 trace_rules.py 与 Inductor loop-level IR 示例）；唯一真实代码是 .opencode/ 的 npm 工具运行时（@opencode-ai/plugin 1.17.15，3651 文件），与知识内容无关",
+    "架构模式": "[不适用]（纯 md 知识库无软件架构）。文档体系为五层：宪法（改造蓝图：双重门槛+收敛表+护城河锚点）→ 19 Expert 按价值链五轴纵向切片 → 7 Lens 异质横向 → 7 专题补命脉断层 → Roadmap/生态图谱纵横综合；总纲每个判定用 [E04 §6.2] 式切片溯源标记回溯到原文（Roadmap.md:9）",
+    "关键机制": [
+      "特异性测试 v2.0 双重门槛（改造蓝图_AICompiler.md:27-35）：『删掉飞腾/国产芯片后该文仍读得通→失败』或『只是翻译官方文档/README→失败』；每篇须满足 国产 AI 芯片工程实证 / 代码级实例 / 对偶判断 至少一项；15/19 Expert 有『自检』H2 节并以表格自证（Expert_11 README.md:13-25 三项全过）",
+      "Iron Rule 强制段：每篇 Expert 必含『盲区与反方』（18/19）与『对偶链接』（Expert_01 README.md:759/800），Lens 另加『五注可证伪』（Lens_05:321）——把反方与可证伪条件写进模板而非靠自觉",
+      "证据分级与刷新机制：[官方]/[GitHub]/[社区]/[实测报道]/[推测-依据] 五档标签（Expert_11 README.md:9）+ 领域资源库 §12 刷新机制；Roadmap 的 2025-2026 前沿全部带日期与来源（如 [TVM 2026-06]、[NVIDIA 2026-01]）",
+      "三件套追加（2026-10-29）：24 篇文末统一追加『第一性原理（追问链+【准则类】+【技巧类】）/费曼（类比+反事实删除断口计数）/3b1b（五问分镜）』三节（oracle战略评审.md:28-48 为典型），与 work4ai essence 方法论同源"
+    ],
+    "工程质量": "无测试/无 CI/非 git/无 frontmatter；文档密度极高（21,786 行 / 44 篇，篇均 495 行，最大 93KB）；README 体积标注已过时（写 Roadmap 77KB 实 81.6KB、Lens_01 50KB 实 55.8KB、生态图谱 29KB 实 33.9KB——10-29 追加后未更新）；README.md:11 写『1.3MB / ~90 万字』而实测内容 1.94MB；19 处跨仓链接因姊妹仓迁移成死链；[实测 标注密度不均（Expert_17 35 处、Expert_04 23 处，而 E01/E08/E09/E15/E16/E18/E19 为 0 处，仅按该标签统计）"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "非 git，按 mtime：19 篇 Expert README 集中于 2026-07-07（9 篇 16:14-16:49）与 2026-07-08（10 篇 10:29-14:21），README.md 2026-07-09 15:53——三日内完成全部主体；2026-07-26 17:35-17:36 安装 .opencode 运行时（19 个 Expert 目录 mtime 同刻变动但内容文件未变）；2026-10-29 07:48-12:24 一次会话追加 24 篇三件套（Lenses 7 + Second_Phase 7 + 顶层 10）；此后至 2026-12-01 共 34 天零改动",
+    "完成度": "归档/完成态。README.md:3/:136 自述『全项目完成（2026-07-08）…19 Expert + 7 Lens + 7 专题全闭环』；实测目录与清单一一对应（19 目录各 1 README、Lenses 7、Second_Phase 7 均在，无缺篇）；oracle 提案的 22+8 已被宪法裁为 19+7 并落地（改造蓝图 §1.2）；规划未兑现项：PP-OCRv6 深挖未落地（见亮点发现）、Expert/ 与 common/ 空壳、README 规模/体积标注未随 10-29 追加更新；内容质量高（模板统一、证据分级、反方段强制）但无版本管理，10-29 批量改动无 diff 可查"
+  },
+  "与work4ai关系": {
+    "重叠度": "高（主题层）/ 互补（视角层）：本仓是『编译器栈』系统级横切，work4ai 的 讲透TVM/讲透Triton/讲透vLLM/讲透SGLang/讲透MLC-LLM 均为 deepwiki 式单点精读。①Expert_01 PyTorch Compiler ↔ 讲透PyTorch源码（重要文件讲解/04-Dynamo-eval_frame-编译前端入口.md、deepwiki/2-compilation-system.md；inductor/torch.compile 命中 73 文件）；②Expert_06 TVM ↔ 讲透TVM（仅 deepwiki/）、讲透MLC-LLM；③S7 GPU Kernel DSL + Expert_17 融合 + Expert_19 自动调度 ↔ 讲透Triton（仅 deepwiki/）、讲透TileKernels、讲透TIRx、讲透KernelAgent竞对（Roadmap 进程四『Agent 生成 kernel』正对应）；④Expert_16 + S1 ↔ 讲透vLLM、讲透SGLang（三国杀决策矩阵）；⑤Expert_08 CUDA + Expert_18 量化 ↔ 讲透GPU与系统级（06-CUDA-kernel/07-Triton/04-量化与低精度/01-FlashAttention深度/02-PyTorch内部）、端侧AI压缩技术（02-数值量化/03-模型权重量化/06-端侧推理引擎对比）、讲透DeepGEMM/讲透FlashMLA；⑥Miscompilation 专题 §4/§7 ↔ 讲透形式化验证（01-Lean4作为RL奖励验证器 等 11 篇）——『形式化验证工业采用为何为 0 + 编译器验证登陆点』是讲透形式化验证 缺的采用侧视角；⑦S2 训练编译器 ↔ 讲透分布式AI系统（01-DDP与FSDP/03-TP与PP）；⑧Expert_04 MLIR + Expert_05 StableHLO ↔ code领域/02-编译器与LLVM/LLVM项目研究（姊妹项目，17 处死链目标所在）；⑨E11/S5/Lens_03/04/06 ↔ 前沿与媒体/12-AI硬件与算力专题、17-AI芯片设计与电子研发专题、24-AI地缘政治与产业政策专题；⑩7 篇 Lens ↔ 视角库（多镜片分析框架，结构同构）；⑪飞腾锚点 ↔ code-projects/体系结构实验室/体系结构实验（姊妹，2 处死链目标所在）；⑫JIT 两篇 ↔ 讲透PyTorch源码 与 讲透GPU与系统级/02-PyTorch内部 的 torch.compile 节。既有引用：code领域/07-软件可解释性/neo-os/02-research/LOCAL_ASSETS.md:91/:161 将本仓列为『编译器可解释性直接靶子』（路径仍写 /mnt/c/workspace/AI编译器研究/，并同页引用已消失的 llvm/）；本地仓库全景-Cworkspace迭代索引.md 对『编译器』0 命中（未入全景索引）；用例库 位于 实例/用例库（非顶层），与本仓无直接重叠",
+    "可合并资产": [
+      {
+        "源": "AI编译器深度综合_全景Roadmap.md + AI编译器完整生态深度图谱.md",
+        "目标": "work4ai\\讲透GPU与系统级\\（新增『AI 编译器全景』总纲两篇）或新建 讲透AI编译器\\ 单元作为编译器栈入口",
+        "理由": "全栈领航总纲，work4ai 侧缺此层；两篇纵横正交可独立阅读"
+      },
+      {
+        "源": "Expert_01_PyTorch_Compiler/README.md + JIT技术深度综合_全景Roadmap.md + JIT技术深度补充_StepByStep.md",
+        "目标": "work4ai\\讲透PyTorch源码\\（torch.compile/Dynamo/Inductor 专家篇 + JIT 专项两篇，与 重要文件讲解/04-Dynamo-eval_frame 互链）",
+        "理由": "补 讲透PyTorch源码 的 Inductor/codegen 深度与 JIT 通用方法论"
+      },
+      {
+        "源": "Expert_06_TVM_Relay/README.md；Expert_13_IREE_Runtime/README.md + Expert_12_Mobile_Edge/README.md",
+        "目标": "work4ai\\讲透TVM\\；work4ai\\讲透MLC-LLM\\（端侧/可移植部署编译对照篇）",
+        "理由": "两单元目前仅 deepwiki/，专家篇可直接补厚"
+      },
+      {
+        "源": "Second_Phase/S7_GPU_Kernel_DSL.md + Expert_17_Operator_Fusion/README.md + Expert_19_Auto_Scheduling/README.md",
+        "目标": "work4ai\\讲透Triton\\ / 讲透TileKernels\\ / 讲透TIRx\\（kernel DSL 生态、融合规则、自动调度篇）",
+        "理由": "命中用户 CUDA 算子/编译主业；TIRx/KernelAgent 单元可直接互链"
+      },
+      {
+        "源": "Expert_16_LLM_Inference_Engine/README.md + Second_Phase/S1_LLM_Inference_Optimization.md",
+        "目标": "work4ai\\讲透vLLM\\ 与 讲透SGLang\\（推理引擎三国杀决策矩阵篇）",
+        "理由": "两单元为单点精读，缺横向选型视角"
+      },
+      {
+        "源": "Miscompilation深度专题.md + Lenses/Lens_05_Safety_Reliability.md",
+        "目标": "work4ai\\讲透形式化验证\\（『编译器验证为何 0 采用 + 数学专家登陆点』篇）与 讲透GPU与系统级\\（正确性篇）",
+        "理由": "全库最独特的正确性专题，与形式化验证单元互补"
+      },
+      {
+        "源": "Expert_11_China_NPU/README.md + Second_Phase/S5_China_AI_Chips_Ecosystem.md + Lenses/Lens_04_China_Localization.md",
+        "目标": "work4ai\\前沿与媒体\\（挂 12-AI硬件与算力/17-AI芯片设计/24-AI地缘政治 三专题）或 讲透GPU与系统级\\国产编译器栈篇",
+        "理由": "国产 8 家编译器栈横向对照为全 workspace 独有；注意市场数字需校准"
+      },
+      {
+        "源": "Expert_04_MLIR_Infrastructure/README.md + Expert_05_StableHLO/README.md",
+        "目标": "work4ai\\code领域\\02-编译器与LLVM\\LLVM项目研究\\ 旁（MLIR/StableHLO 专家篇），并修复 17 处 ../../LLVM项目研究 死链指向该落点",
+        "理由": "与已收编的姊妹 LLVM项目研究 同域，可直接并列"
+      },
+      {
+        "源": "领域资源库_AICompiler.md",
+        "目标": "work4ai\\前沿与媒体\\（『AI 编译器信息源/顶会地图』专题卡）",
+        "理由": "§1 顶会地图 + §12 刷新机制符合前沿与媒体的信息源卡范式"
+      },
+      {
+        "源": "Lenses/Lens_01~07 + Expert_18 + Second_Phase/S2 + 两篇教学 StepByStep",
+        "目标": "视角库\\（编译器 × 商业/地缘/教育镜片应用案例，仅索引）/ 端侧AI压缩技术\\（量化篇互链）/ 讲透分布式AI系统\\（训练编译器篇互链）/ 原位索引",
+        "理由": "互补但非必需，互链即可"
+      }
+    ],
+    "建议动作": "精选合并 + 桥接互链 + 仅索引（组合）。理由：(a) 本仓是 C:\\workspace 中唯一系统覆盖 AI 编译器全栈的中文深读库（44 篇 1.94MB，模板统一、证据分级、反方段强制），且直接命中用户 CUDA 算子/编译/模型优化主业；work4ai 侧 讲透TVM/讲透Triton/讲透vLLM/讲透SGLang/讲透MLC-LLM 均为 deepwiki 式单点精读，缺『编译器栈』这一横切层，重叠度高但互补，值得按可合并资产 1-8 拆入对应单元并互链；(b) 不建议整仓全量收编：52.2MB/3651 文件为 .opencode 工具运行时（按 code-projects 三档原则剔 .opencode 惯例，参见 code-projects/README.md:19 体系结构实验室的处理），知识层仅 44 篇，按目标单元拆分比整仓搬更有用；(c) 若仍选整仓收编，落 code-projects\\ 或 code领域\\02-编译器与LLVM\\ 旁，以『飞腾三件套』名义与 LLVM项目研究、体系结构实验室 并列，同时必须：修复 19 处跨仓死链、更新 LOCAL_ASSETS.md:91/:161 的 /mnt/c 路径、剔除 .opencode/；(d) Lens 7 篇、oracle/宪法/资源库属方法论自证，仅索引即可；(e) 时效保留：市场/版本数字（昇腾出货、寒武纪营收、vLLM 0.24/SGLang 0.5.14/TRT-LLM 1.2、PyTorch 2.12）均为 2026-06/07 标注，合并时需校准"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\AI编译器研究\\README.md",
+      "C:\\workspace\\AI编译器研究\\改造蓝图_AICompiler.md",
+      "C:\\workspace\\AI编译器研究\\oracle战略评审.md",
+      "C:\\workspace\\AI编译器研究\\AI编译器深度综合_全景Roadmap.md",
+      "C:\\workspace\\AI编译器研究\\Expert_11_China_NPU\\README.md",
+      "C:\\workspace\\AI编译器研究\\Miscompilation深度专题.md",
+      "C:\\workspace\\AI编译器研究\\领域资源库_AICompiler.md",
+      "C:\\workspace\\AI编译器研究\\Lenses\\Lens_05_Safety_Reliability.md",
+      "C:\\workspace\\work4ai\\code领域\\07-软件可解释性\\neo-os\\02-research\\LOCAL_ASSETS.md",
+      "C:\\workspace\\work4ai\\code领域\\02-编译器与LLVM\\LLVM项目研究\\Second_Phase\\S1_MLIR_AI_Compilers.md"
+    ]
+  },
+  "uncertain": [
+    "文件数口径：inventory 3702 vs 本次 find -type f 3695（差 7），疑为符号链接/无扩展名特殊文件计数方式差异 [不确定]",
+    "字数：README.md:11 自述『~90 万字』，本次 wc -m 在 C locale 下按字节计（=1,941,297）未得真实字符数，按 UTF-8 中英混排估算 70-100 万字，未精确核实 [不确定]",
+    "2026-10-29 批量修改内容：非 git 无 diff，仅由『24 篇 × 3 节 = 72 处三件套标题』且各篇体积较 README 标注增长 3.9-7.2KB 推断为文末三件套追加；是否同时改动正文未核 [不确定]",
+    "生成方式：三日完成 44 篇/21,786 行且模板高度一致，极可能为多 agent 流水线产物（oracle战略评审.md:24 提到 delegation_read 会话），无直接署名证据 [不确定]",
+    "市场/版本数字（昇腾 2025 出货 81.2 万颗、寒武纪营收 64.97 亿、vLLM 0.24/SGLang 0.5.14/TRT-LLM 1.2、PyTorch 2.12、『DeepSeek V4 2026-04-24 Day0 适配』等）均为文中自述并带 [官方]/[社区] 标签，本次未独立复核",
+    "PP-OCRv6 深挖（oracle战略评审.md:11 列为银牌优先级、:18 称『用户独占素材』）未在任何 Expert 落地，全库仅 oracle 文件提及 6 处，裁剪原因不明（可能并入 E12 移动端时被裁）",
+    "模板合规统计为 grep 标题口径：15/19 Expert 有『自检』H2 节（E06/E08/E09/E18 无）、18/19 有『盲区』H2 节（E15 无）、Lens_06 无『盲区与反方』节；缺失篇可能以其他标题承载，未逐篇通读 [不确定]",
+    "跨仓死链判定基于 C:\\workspace\\LLVM项目研究、体系结构实验、llvm、飞腾 四目录 test -d 均不存在，且在 work4ai 内找到同名落点；19 处链接的目标文件（如 S1_MLIR_AI_Compilers.md、Expert_11_GPU_Heterogeneous_Backend/README.md）仅验证前两者存在，体系结构实验 的 2 处目标行内文件未逐一核对"
+  ]
+}
