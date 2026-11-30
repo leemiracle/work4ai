@@ -1,0 +1,144 @@
+{
+  "基本信息": {
+    "name": "rl-v2",
+    "tier": "A",
+    "kind": "git-repo",
+    "scale": "7.1 GB / 59,467 文件（inventory-2026-12.tsv 口径）；git 仅跟踪 1,878 文件（git ls-files），.git 松散对象 188.94 MiB、23 commits（历史起于 2026-09-24 灾后重建首提交 4e04412，无更早历史）、末次提交 2026-10-17（79ff5a1）、无 remote（git remote -v 为空）、分支 master；工作树 19 项未提交（M PROGRESS.md + 18 untracked：exp35r/exp72/73/74/75/78 六件 py + exp35r_fullrun.log + cuda-lab/data/ + cuda-lab/Temp/claude/h3/ + 6 个 pyc + learning/ 三个嵌套仓）。59,467 文件中 git 跟踪的仅 1,878，其余主要是 learning/ 下 41 个嵌套 .git 外部克隆（体积主体，未 du 实测）",
+    "一句话本质": "用户 RL 研究的『主战场』工作区：以 CS329A 17 讲逐论文深读（papers-deep-dive 106 件）+ 1,155 张 agentic-search/RL 语料卡为知识底座，用『假设账本 H1-H18 → 预登记可证伪判据 → toy CUDA/Triton 实验（cuda-lab 34 件）→ 五维度 review → 棘轮迭代账 → 判词账』的闭环做 LLM-RL 机制研究，产出 8 篇论文草稿（7 篇在库 + Paper 3 投稿级 PDF）与 10.5 万篇书目库；2026-09-24 遭两次工作区清空事故后按会话上下文重建，是『账本纪律 + 诚实负结果 + 完成判定外部化』方法论的自证样本，当前处于灾后重建态并留有未提交增量。",
+    "status": "冻结(有未提交)",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "INDEX.md（7.6KB，2026-10-17 末次更新）— 路由器：目录地图表（L10-26）/ 验证命令（L30-32）/ 快速入口（L37-45）/ 勘误集中处 6 条（L47-54）/ 诚实边界（L56-61）/ 灾后结构变化路径表（L63-71）；开头明示 2026-09-24 18:23 清空事故后重建，被 ~/.claude/CLAUDE.md 引用为『RL 研究域索引』",
+      "PROGRESS.md（59KB）— 会话进度账（文件头『每会话开始先读此文件』），记录至 2026-09-28 R3 收官（exp70/71 全链完成）；工作树有未提交修改",
+      "research-ideas-ledger.md（12KB）/ research-ideas-ledger-verdicts.md（24KB，168 行）— 假设账（H1-H18 + 机制线 M1-M15）/ 判词账 v3：17 假设判词（支持 4 / 不支持 7 / 不可判 6，L11-24）、15/15 翻转裁决表（§4）、十连裁决 exp52-60/65（§5）、无效旋钮摘要（§3.3）——INDEX 称其为『机制与判词数据的唯一权威承载』",
+      "smoke-stability-matrix.md（14KB）— smoke 稳定性矩阵重建版：以判词账 §4 翻转裁决表为主体 + 现存实验状态 + 待再生清单；原 56 文件逐格读数不可复原",
+      "experiment-roadmap.md（39KB）— 路线图 v2：Top15 盘点 + §2b 未做 8 件 + Top10 新设计 exp70-79 + F1-F5 综合发现；实验优先级公式 P=3×5÷1 之类",
+      "LOST-ASSETS-REGISTRY.md（14KB）/ INCIDENT-2026-09-24-rlv2-wipe.md（6.6KB）— 丢失资产登记册（待再生清单 + 优先级）/ 事故档案（两次清空、逐字恢复物清单、止损节）",
+      "verify.py（4.5KB）— 统一验证命令四检：cuda-lab 全树 py_compile / 19 项关键工件齐备 / papers 语料计数 / git 三件 tracked；exit 0 = 仓库一致",
+      "cuda-lab/ — 实验集：顶层 34 件 exp*.py（28 tracked + 6 untracked，12-73KB/件）+ iteration/（exp60/63/64/68/69/70/71 七组 driver.py + -ratchet.tsv 棘轮账 + -iteration-log.md + logs-aa/ logs-itab/）+ review/（6 件 exp63/64/68/69/70/71-review.md）+ 误嵌套 cuda-lab/cuda-lab/（16 py + review/ 17 件，rl 血统幸存物，INDEX 勘误 #3 标『待清理』）+ data/ + Temp/ + README.md（191.7KB，181 行超长表）",
+      "papers-drafts/ — 原创论文 7 篇 A/B/C/D/F/G/H（38-49KB/件，全部灾后重建；paper-E 幸存于外域 C:\\workspace\\model-v2\\papers-drafts\\）",
+      "papers-deep-dive/ — 106 件：CS329A 17 讲逐论文深读 L01-L17 + README 总索引 + RL-series-01~23（TRPO/PPO/DPO→Qwen3）+ repo-series-01~38（仓库级：WebThinker/Tool-Star/MiroRL/Search-o1/Tree-GRPO/IterResearch…）",
+      "lists-deep-dive/ — 1,155 tracked 文件语料专篇：rl-agentic-search 354 / search-agent 547 / agent-memory 96 / agenticllm-rl 92 / deep-research 20 / ml-agents-pre2023 19 / agent-rl 10 + _progress-*.md 分批账 + _master-queue.json + _digest-*.txt + 2026-10-frontier-pointers.md",
+      "awesome-rl-for-agents/ — 仅 papers/ 6 篇 md（灾前 ~936 篇，登记册 §4.3）",
+      "learning/ — 40+ 外部仓库克隆（Search-R1/WebThinker/MiroRL/R1-Searcher/Tool-Star/DeepResearcher/FlashRAG/deer-flow/suna/owl/OpenManus/AI-Scientist/SWE-bench/Kimi-Researcher…）+ _batch2/（A2A/Claw-R1/OpenManus-RL/simple_GRPO/vagen…）+ external-lists/（Awesome-Agent-RL 等列表仓）+ walkinglabs/self-improving-agent-notebook（CS329A 源笔记）+ _clone_results_*.tsv；41 个嵌套 .git",
+      "agent-tools-research/ — 工具链研究：claude-integration.md / codex-integration.md / dsh-session-export/ / lessons-learned.md / executor-crash-fix.md / repos/",
+      "paper-v3-plan/ — Paper 3『虚假增益剂量-响应定律』投稿包 31+ 文件：draft v0.9→v1.0→v1.1 + draft-v2-conference + manuscript.tex/pdf（380KB）+ figgen.py/md2tex.py + gate_a_sweep/results + M-C0 全链（任务集 390 题/训练/判据预注册 J1-J3/VERDICT）+ review-round1×3 + citation-evidence.md（13/13 核验）",
+      "venue-corpus-2016-2026/ — 顶刊顶会 2016-2026 ML/NLP/CV_AI/JOURNAL 书目库 104,682 篇：corpus.jsonl.gz（62MB）+ raw/ 分格 jsonl.gz + harvest.py（幂等断点 + 429 退避 + 绕代理）+ build_index.py + INDEX.md（63KB）+ stats.json + manifest.json",
+      ".tmp_batch/ — gitignore 的临时批脚本目录（.gitignore 唯一一条）"
+    ],
+    "知识形态": "自有内容四类：①md 账本/论文/深读卡/语料卡（git 跟踪的 1,878 文件中约 1,500+ 为 md：lists-deep-dive 1,155 + papers-deep-dive 106 + 账本/论文/计划）；②单文件 Python 实验脚本（cuda-lab 34+16 嵌套副本+7 driver，共约 57 件）与采集/验证脚本（harvest.py/build_index.py/verify.py/figgen.py/gate_a_sweep.py 等）；③gz 压缩书目数据（约 120MB）；④外部仓库克隆（learning/，占 59,467 文件的绝大比例与 7.1GB 体积主体）。比例估计（按文件数）：外部克隆 ~97%，md ~2.5%，py ~0.1%，数据 <0.1%（体积上数据 ~1.7%）[不确定，未 du 实测]",
+    "组织约定": "①工作区元文件三件套 INDEX/PROGRESS/DECISIONS（DECISIONS.md 仍待再生，登记册 §4.6）+ 灾后登记册与事故档案，INDEX 为唯一路由器且含『勘误集中处（引用前必查）』节；②实验编号 expNN[_r]（r 版 = 按元规则重写版，如 exp26r/28r/30r/31r/32r/35r），一实验一文件，docstring 固定四段：核心问题 / 机制载体（『哪些机制是真的、哪些是玩具替代——审查方核对用』）/ 解析预言 / 可证伪判据（『预登记不改』）；③判据分级 A/B/C/D + 诚实负 + NA + fail3 三段式（what/why/fix）+ 锚 A1-A6 + C0 仪器门；④迭代棘轮账 iteration/expNN-ratchet.tsv（每轮一行：R1/R2…、旋钮、对照、读数、带宽、kept|stop、结论）配 -iteration-log.md；⑤语料卡文件名 = arXiv ID-简称.md，正文含『[V] 身份核验：Semantic Scholar（日期）』『定位/方法要点/与相邻工作关系/复现-引用价值』四段 + 尾注 AI disclosure；⑥review/expNN-review.md 五维度审查 + 忠实度 x/10 评分，汇总于 cuda-lab/README.md 映射表；⑦smoke 级 / 全量级 / 全量单 seed 仪器验证三级证据口径，『smoke 级读数一律不构成实验结论』（INDEX 勘误 #6）；⑧落盘即 git add+commit（硬约束 16）、大产物工作区外备份（C:/Users/mirac/rl-v2-backup-*）；⑨跨目录相对路径 ../ 互链（cuda-lab README 行末『> expNN 对应的语料位于 ../lists-deep-dive/…』）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "research-ideas-ledger-verdicts.md",
+        "价值": "判词账 v3（168 行）：17 条假设一行一判词（H1-H18 除 H3 未代码化）+ 每条带主证据 exp 号与证据级别；§4 15/15 seed 翻转裁决表（12 噪声/伪影/欠功率 + 1 真机制 + 1 仪器退化伪影 + 1 一致性列捕获）；§5 exp52-60/65 十连裁决；§3.3 无效旋钮摘要（课程化 CR/剂量 3×/对抗数/中间剂量等『零效应』清单）——全库机制结论的唯一权威承载，也是 work4ai 侧完全空白的方法论级负结果知识"
+      },
+      {
+        "路径": "cuda-lab/（34 件顶层 exp*.py + iteration/ + review/）",
+        "价值": "『论文机制 CUDA 复现实验集』：每件对应 1-2 篇论文机制（LLM Monkeys/Weaver/LATS/GRPO+DAPO/AlphaZero/R1-Searcher/WebThinker/MiroRL/Tree-GRPO/IGPO 四代/GMPO 稳定性栈…），CUDA 优先 + Triton kernel + CPU 回退，中文重注释标注论文公式；r 范式五支柱（预登记判据/仪器门/锚/CRN/三 seed 一致性）的参考实现（exp60 1347 行被事故档案列为『r 范式五支柱参考实现』）"
+      },
+      {
+        "路径": "papers-drafts/paper-A-noise-band-adjudication.md（及 B/C/D/F/G/H）+ paper-v3-plan/draft-v1.1.md + manuscript.pdf",
+        "价值": "原创研究产出：论文 A『噪声带判读学』35 节双语（方法论）、B 检索效用解耦 61 条证据、C Memory-RL 信用推诿分解、D Sim2Real 三通道归因、F 评测者共训 Goodhart 不可证伪、G 横扩与纵压、H 多模态 agentic search；Paper 3『虚假增益剂量-响应定律』v1.1 投稿级（引用 13/13 核验、Fig1/Fig3 零硬编码渲染、9 页 PDF 编译通过）"
+      },
+      {
+        "路径": "papers-deep-dive/（106 件）",
+        "价值": "CS329A 17 讲逐论文深读（每篇 1500-3000 字，统一『问题与动机/方法机制含公式逐项解释/实验设置/关键结果表/深度评析』结构，忠实于 ~40 万字源笔记）+ RL-series 23 篇算法族谱（TRPO→PPO→DPO→GRPO→DAPO→RLOO→TTRL→CISPO）+ repo-series 38 篇仓库级深读——work4ai 讲透RL 最缺的『逐论文层』"
+      },
+      {
+        "路径": "lists-deep-dive/（1,155 张语料卡）+ venue-corpus-2016-2026/（104,682 篇）",
+        "价值": "agentic search / RL-agentic-search / agent-memory / agenticLLM-RL 四大主题逐篇语料卡（含身份核验、错链勘误、复现价值评级）+ 2016-2026 NeurIPS/ICML/ICLR/ACL/CVPR/Nature 全谱书目库（摘要 96,590 / arXiv 72,949）——研究选题与实验设计的语料底座，README 自述为既有资产的『全谱上位集』"
+      }
+    ],
+    "亮点发现": [
+      "判词账 §4 + smoke-stability-matrix.md：一套可复用的『噪声带裁决技术』（σ 传播带 / 置换零分布 / 重启分解 / 功效计算）把 15 处 seed 翻转逐一裁决为噪声或真机制——例如 exp31 H4『0.02 阈值 < 1σ 的 12 倍』、exp43 spearman() 并列秩把常数列变斜坡的仪器退化伪影（双 argsort 秩家族 5 处）、exp32 M7b『F1 谱位移是训练侧实现方差非测量噪声』——这是 work4ai 讲透RL/experiments 完全没有的实验方法学",
+      "判词账 §5 exp60『DR 全局最优 = exp38 诚实负的翻正』与 exp65『迁移缺口全部由表面词面承载，泛化严格 = 已见 token↔实体映射』（T65a 3×3 迁移矩阵 BLOCKED ×3）：具体、可引用的机制结论",
+      "PROGRESS.md『R3 运行期事故登记』：本机重训练 4 次被低内存保护击杀的归因（外部 rust_verify 5-7GB/个 + WSL vmmem 7-9GB）与教训『禁止三路并发；启动门 RAM free ≥6GB』——对用户本机实验纪律有直接价值",
+      "cuda-lab/README.md 审查流程节（L131-170）：逐批 P0 修复记录（如 exp38『HAS_TRITON=Trueexcept 连行语法断裂、get_get_device_name 双 get——py_compile/单侧路径测不出』），是『静态检查测不出运行期错误』的实证汇编",
+      "venue-corpus-2016-2026/README.md：本机 127.0.0.1 代理吞 API 响应体 → requests.Session(trust_env=False) 直连的坑与 S2 bulk API 匿名配额口径（MAX_PER_CELL=6000/格，manifest 对账）",
+      "INCIDENT-2026-09-24-rlv2-wipe.md：『论文批流水线与实验线共用同一工作区根目录，是本次损失暴露的架构性风险』+ 全盘无备份的排查记录——备份纪律（硬约束 16）的原始出处"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python（pyc 显示 cpython-314）+ PyTorch（tiny GPT / GRPO / BC）+ Triton 自定义 kernel（HAS_TRITON 探测，失败回退 torch 参考路径）+ NumPy/SciPy/Matplotlib；无构建工具、无 requirements.txt、无 CI、无 lint 配置；paper-v3-plan 用 LaTeX（manuscript.tex→PDF，md2tex.py 定向转换）+ figgen.py；venue-corpus 用 requests 调 Semantic Scholar Graph API /paper/search/bulk",
+    "架构模式": "单文件自含实验脚本（expNN_name.py，12-73KB），内部纵向分层：模块 docstring（四段预登记）→ 环境变量/设备探测（CUDA_LAB_SEED、pick_device）→ 工具函数（fail3/warn3/consistency_of/grade_*）→ Config dataclass（如 X71Config L278）→ 合成环境与数据采样 → TinyGPT 模型（L340）→ 训练（bc_train L535 等）→ battery 评测（L677）→ 探针与解析闭式预言（probe_patterns/cov_null_closed/cov_null_mc L738-780）→ Triton kernel 块（`if HAS_TRITON:` L794）→ run_seed(s)（L842）→ main 打印 rubric 与判据。迭代层由 iteration/expNN_driver.py 驱动（外部种子循环、日志落盘、棘轮 tsv 追加）。无包结构、无 import 复用——每件实验独立可 py_compile，这是刻意的『一实验一文件 + 预登记』设计而非工程缺陷",
+    "关键机制": [
+      "预登记可证伪判据 + fail3 三段式失败路径：cuda-lab/exp71_multiquery_coverage_redundancy.py docstring L55-59『可证伪判据（main 末尾显式打印，含诚实失败路径；预登记不改）』列出 [C0 仪器门]/[E71-ctrl 三门]/[E71-a 三态]；fail3(tag, what, why, fix) L168 / warn3 L174——错误消息三要素（硬约束 13）在代码层的落地；L864 C0 破 → fail3 → 该 seed 全判据 NA",
+      "C0 仪器门 + 锚 A1-A6 + CRN：先验证仪器本身有效（τ=0.5 有效键率 ≥0.85、模式集中度 ≥0.60、锚 A1/A2/A4 过，L59-60）再读判据；『同题集跨臂跨 τ 共享 + 查询采样噪声 u[i,t,slot] 跨臂共享』（docstring 第 5 点）——把方差控制做进实验设计而非事后统计",
+      "种子/设备/Triton 三通道可外部注入：SEED_BASE = int(os.environ.get('CUDA_LAB_SEED','71')) L132（driver 或注入器可强制 seed 0/1/2，实验码不改）；pick_device() L152 自动 CUDA/HIP/CPU；HAS_TRITON 探测 L143-147 失败即走 torch 参考（README『运行前提』：Windows 下 Triton 实跑需 CC 指向 MSVC cl.exe）",
+      "棘轮迭代账：iteration/exp71-ratchet.tsv 两行（R1 rho-0.5 kept：dIG=+0.111；R2 bread-{1,3} kept：dLift=-0.111）——每轮一行记录旋钮/对照/读数/带宽/kept|stop/结论，配 -iteration-log.md 叙事账；PROGRESS 记 exp70『R1 stop 诚实负 / R2 kept』，停止规则（无翻转不开 it3）显式写在账里",
+      "完成判定外部化：verify.py 四检（compile_tree 递归 py_compile 跳过 __pycache__ / must 列表 19 项关键工件 / papers 计数 ≥6 / git ls-files 三件 tracked），sys.exit(0/1)——硬约束 2 的脚本实现，照抄 model-v2 同名件"
+    ],
+    "工程质量": "无单元测试、无 CI、无 lint；替代物三层：verify.py 静态全树编译 + 实验内 C0 仪器门/锚/一致性列（运行期自检）+ review/ 五维度审查报告（现存 6 件 exp63/64/68/69/70/71，灾前更多已毁）+ *_fullrun.log 落盘。文档密度极高（cuda-lab/README.md 191KB 映射表 56+ 行每行含机制要点/审查报告链接/忠实度评分）。已知卫生问题：cuda-lab/cuda-lab/ 误嵌套副本（16 py + review 17 件）待清理（INDEX 勘误 #3）；.gitignore 仅 .tmp_batch/，__pycache__/*.pyc 与 cuda-lab/Temp/ 未忽略故出现在 untracked 中；exp72-75/78 五件只有 pyc 无 fullrun.log [不确定是否跑过]。README 头注纪律：全部脚本『不运行』只过 py_compile（目标机 4×AMD MI300X ROCm/HIP）——但 PROGRESS 显示本地 4060 已实际跑过全量 3-seed 批，README 头注已滞后于实践"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "git log 月度分布：2026-09 21 次 / 2026-10 2 次（共 23 commits，历史起于 2026-09-24 灾后首提交）。09-24 当日 6 次（恢复→账本层→exp63/64 收尾），09-25 7 次（论文再生 P1-P3/R1 矩阵层/R2 实验代码/shutdown checkpoint），09-26 4 次（paper-v3 回迁/Paper 3 投稿包/venue-corpus 采集管线与全量），09-27 1 次（venue-corpus 补采），09-28 3 次（R3 exp70/71 断点续作→收官），10-12 1 次（lists 前沿指针），10-17 1 次（INDEX 分诊入口）；此后至 2026-12-01 无提交（45 天）。文件时间戳显示 2026-09-29 07:39-07:56 仍密集生成 exp72-75/78 与 exp35r（未提交未入账），故实际活动止于 09-29 实验线、10 月仅两次文档微调",
+    "完成度": "灾后重建态、活跃开发中骤停——证据：①INDEX 诚实边界自述 DECISIONS.md 待再生、~930 篇语料未恢复、各判据阈值明细与 IT-C/IT-D 判词 [交接缺失]、原矩阵逐格读数不可复原；②PROGRESS『下一步』D4（论文重迭代 + 实验重写）未做，Paper 3 J2 有效操纵与 M-C1/1.5B 阻塞需远程算力；③假设线 17/18 代码化（仅 H3 需真实数据集），路线图 Top10 exp70-79 中 exp70/71 完成、exp72-75/78 已写未提交未运行、exp76/77/79 未见；④当前 19 项未提交直接违反自家硬约束 16『落盘即 commit』，与 inventory 冻结(有未提交) 判定一致；⑤无 remote，备份依赖工作区外手动副本（C:/Users/mirac/rl-v2-backup-20260924/-20260928）。研究层面成熟度高于工程层面：判词账/路线图/论文链路完整闭环，但 reproducibility 依赖本地 4060 + 未版本控制的外部克隆"
+  },
+  "与work4ai关系": {
+    "重叠度": "中（主题高度重叠、层次互补、当前零互链）。①papers-deep-dive/RL-series-01~23 + L06/L09 ↔ work4ai\\讲透模型\\讲透RL\\03-RLHF-DPO-GRPO.md、05-RLVR的极限.md、07-2026最新研究全景.md、08-Actor-Critic…：同一批论文（GRPO/DAPO/DeepSeek-R1/Kimi k1.5/Tulu3/RLOO/TTRL）与同一批关键词（grep 命中 Search-R1/R1-Searcher/GiGPO/GMPO/WebThinker/Memory-R1/IGPO/DAPO 于 05/07/09/README）；讲透RL 是 9 章教学式原理深讲（截止 2026-08-12），rl-v2 是 106 件逐论文研读卡 + 对应实验代码，层次不同；②papers-deep-dive/repo-series（WebThinker/Tool-Star/MiroRL/Search-o1/Tree-GRPO/IterResearch…38 篇）+ lists-deep-dive（rl-agentic-search 354 / search-agent 547 卡）+ learning/ 克隆 ↔ work4ai\\讲透Agent\\讲透DeepResearch\\（仅 1 个 README）、AgentRL生态深读\\（verl/SkyRL/cleanrl/torchrl 卡）、实战案例-RL领域Agent\\、RL全景综合-2026-08.md：agentic RL / search agent 主题重叠，work4ai 侧 DeepResearch 单元明显空缺；③cuda-lab 实验与判词账 ↔ 讲透RL\\experiments\\（仅 2 件：03_dpo_from_scratch.py、08_bellman_and_deadly_triad.py）：几乎不重叠——work4ai 无 toy 机制实验与假设账本传统；④方法论（假设账本/预登记/噪声带裁决/棘轮/事故复盘）↔ 工程化手册库 与 ~/.claude/CLAUDE.md 硬约束（同源于 harness-meta 元规则），work4ai 文档侧未见成文；⑤venue-corpus 104,682 篇书目 ↔ 前沿与媒体：不重叠。⑥本地仓库全景-Cworkspace迭代索引.md、根 README.md、讲透RL/讲透Agent 顶层、前沿与媒体/*.md、code-projects/README.md 对 rl-v2 均 0 命中——work4ai 当前不知道此仓存在",
+    "可合并资产": [
+      {
+        "源": "papers-deep-dive/RL-series-01..23（+ L06-train-time-scaling-rl.md、L09-post-training-evolution.md）",
+        "目标": "work4ai\\讲透模型\\讲透RL\\（新建子目录『逐论文深读卡\\』或在 07-2026最新研究全景 增『逐论文层』链接节）——与 03/05 互链，补讲透RL 缺的论文级粒度"
+      },
+      {
+        "源": "papers-deep-dive/repo-series-01..38 + lists-deep-dive/rl-agentic-search、search-agent 两目录（精选 _progress 账 + 高价值卡）",
+        "目标": "work4ai\\讲透Agent\\讲透DeepResearch\\（当前仅 README，可作首批实质内容：仓库级深读 38 篇 + 语料索引）"
+      },
+      {
+        "源": "research-ideas-ledger-verdicts.md + smoke-stability-matrix.md + experiment-roadmap.md + research-ideas-ledger.md",
+        "目标": "work4ai\\工程化手册库\\（新卡『RL 机制研究方法论：假设账本 / 预登记判据 / 噪声带裁决 / 棘轮迭代』）或 讲透模型\\讲透RL\\experiments 旁『研究方法论』节——四件合计 ~90KB，可整体收录"
+      },
+      {
+        "源": "cuda-lab/exp60_index_budget_noise_amplification.py（r 范式参考实现）+ exp71_multiquery_coverage_redundancy.py + verify.py + iteration/exp71-ratchet.tsv、exp71-iteration-log.md",
+        "目标": "work4ai\\讲透模型\\讲透RL\\experiments\\（蒸馏为教学版：保留 docstring 四段 + fail3/仪器门/CRN 骨架，剥离 1300 行实现；与 08_bellman_and_deadly_triad.py 并列）"
+      },
+      {
+        "源": "paper-v3-plan/manuscript.pdf + draft-v1.1.md + citation-evidence.md + M-C0-VERDICT.md；papers-drafts/paper-A-noise-band-adjudication.md",
+        "目标": "work4ai\\实例\\用例库\\（新增『自有研究用例』：Paper 3 投稿级全链复盘）+ 前沿与媒体（paper-A 方法论篇）"
+      },
+      {
+        "源": "INCIDENT-2026-09-24-rlv2-wipe.md + LOST-ASSETS-REGISTRY.md + PROGRESS.md『运行期事故登记』节",
+        "目标": "work4ai\\工程化手册库\\（事故复盘卡：备份纪律 / 并发实验内存门 / 流水线与实验线分根目录）"
+      },
+      {
+        "源": "venue-corpus-2016-2026/README.md + INDEX.md + stats.json（不含 62MB corpus.jsonl.gz 与 raw/）",
+        "目标": "work4ai\\前沿与媒体\\（仅收录采集口径说明 + 索引，作为 2016-2026 全谱书目的查询入口）"
+      }
+    ],
+    "建议动作": "桥接互链 + 精选合并（组合），learning/ 外部克隆与 62MB 语料仅索引、不合并。理由：①rl-v2 是用户当前主战场，自有内容仍在演进（09-29 还在生成新实验），整体合并会割裂其 INDEX/PROGRESS/verify 闭环，且 7.1G 中外部克隆占大头不符合 code-projects 三档原则；②最紧迫的是互链——work4ai 讲透RL/讲透Agent 完全未引用 rl-v2，而 rl-v2 的 DeepResearch/agentic-search 深读正好填 讲透Agent\\讲透DeepResearch 仅 README 的空位，讲透RL 的论文级粒度也可由 RL-series/repo-series 补齐；③方法论层（判词账/翻转裁决/无效旋钮/事故复盘）是 work4ai 侧空白的独特资产，值得蒸馏合并成 2-3 张卡；④实验代码只取 r 范式骨架作教学样本，不搬 34 件全量；⑤Paper 3 投稿包与 paper-A 作为『自有研究用例』入用例库有叙事价值。注意：合并前应等用户处理 19 项未提交（尤其 exp72-78 与 PROGRESS 修改），以 git 提交后的版本为源，避免搬运未定稿内容"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\rl-v2\\INDEX.md",
+      "C:\\workspace\\rl-v2\\PROGRESS.md",
+      "C:\\workspace\\rl-v2\\research-ideas-ledger-verdicts.md",
+      "C:\\workspace\\rl-v2\\cuda-lab\\README.md",
+      "C:\\workspace\\rl-v2\\cuda-lab\\exp71_multiquery_coverage_redundancy.py",
+      "C:\\workspace\\rl-v2\\cuda-lab\\iteration\\exp71-ratchet.tsv",
+      "C:\\workspace\\rl-v2\\verify.py",
+      "C:\\workspace\\rl-v2\\INCIDENT-2026-09-24-rlv2-wipe.md",
+      "C:\\workspace\\rl-v2\\papers-deep-dive\\README.md",
+      "C:\\workspace\\rl-v2\\venue-corpus-2016-2026\\README.md",
+      "C:\\workspace\\work4ai\\讲透模型\\讲透RL\\README.md",
+      "C:\\workspace\\work4ai\\讲透Agent\\讲透DeepResearch\\README.md"
+    ]
+  },
+  "uncertain": [
+    "7.1GB / 59,467 文件的体积构成未实测（任务禁止递归遍历）：『主体为 learning/ 下 41 个嵌套 git 克隆』系由 git 仅跟踪 1,878 文件 + venue-corpus 约 120MB + .git 189MB 推断 [不确定]",
+    "git 历史仅 23 commits 且起于 2026-09-24：灾前是否有 git 版本控制不可考（事故档案称『无版本控制=全灭』，推断灾前无 git，故 2026-09 之前的真实迭代节奏无法从 git 还原，仅能由 PROGRESS/README 批次标注推算）",
+    "git status 中 learning/ 三项显示 `? ` 状态（Awesome-RL-based-Agentic-Search-Papers / awesome-rl-for-agents / walkinglabs/self-improving-agent-notebook），疑为嵌套仓未跟踪内容标记，未深究其含义",
+    "exp72/73/74/75/78 五件（2026-09-29 生成）仅见 __pycache__ 中 cpython-314.pyc，无 fullrun.log、无 review、无 README 行——是否曾运行、是否入 PROGRESS 未提交修改中 [不确定]",
+    "PROGRESS.md 工作树修改内容未 diff（任务不改判状态，仅登记有未提交）",
+    "cuda-lab/README.md 头注称『不运行（全部通过 py_compile）』，但 PROGRESS 记录本地 4060 已跑全量 3-seed 批（W2d/W4c/X6/R3）——README 头注与实践不一致，何者为当前口径 [不确定]",
+    "灾前丢失量（exp02-51 源码、review/、~930 篇语料、_paper_db_tagged.json 1044 篇）以 LOST-ASSETS-REGISTRY 自述为准，未逐项核对",
+    "lists-deep-dive 1,155 卡与 venue-corpus 104,682 篇的质量分布未抽样统计；语料卡示例（1505.05612 FVQA 错链）显示列表上游存在错链已勘误，整体准确率 [不确定]",
+    "work4ai 本地仓库全景-Cworkspace迭代索引.md 未收录 rl-v2，是否有意排除（主战场不入索引）未知"
+  ]
+}

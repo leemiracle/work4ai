@@ -1,0 +1,151 @@
+{
+  "基本信息": {
+    "name": "ai",
+    "tier": "A",
+    "kind": "git-repo",
+    "scale": "盘点 3.7G / ~200,000 文件（盘点口径）；git 跟踪 476,345 文件（.md 462,243 / .py 3,429），按顶层目录：math-lib 429,911 / math-series 39,555 / physics-series 6,635 / routecode 114 / aima 70；529 commits（2026-10：266 / 2026-11：263）；最后提交 2026-11-29（b9c6a5f8fb，math-lib 0202 全书闭环）；分支 master、无 remote；工作树有未提交改动（physics-series 6 文件修改 + 大量未跟踪 physics-series/ocr/ 目录）；另含嵌套子仓 agentic-rl-platform/（自有 .git，8 commits 全在 2026-10，被父仓 .gitignore:1 排除）",
+    "一句话本质": "一个以『AI agent 舰队逐本消化本地书库』为主战役的个人研究工作仓：三条书库战役线（math-series 105 本收官 / math-lib 3875 件·74 本完工 / physics-series 1950 件·10 本完工）产出约 380 万汉字逐章分析 + 数万条 sympy/numpy 程序断言，外加 routecode（目标 NeurIPS 2027 的 skill 路由质量因果研究）、agentic-rl-platform（rllm+verl 阶段 0 本机 smoke 收官）、aima 28 章学习工作区；全局 harness 纪律（PROGRESS/DECISIONS 账本、生成者/评估者分离、exit 0 完成判定、1302/1308 额度熔断协议）在此被大规模实践并把失败逐条登记。",
+    "status": "活跃",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "DECISIONS.md（D1–D14，新决策置顶）/ PROGRESS.md（项目 B sci-os、C AIMA、D 数学域、E essence-pipeline、RouteCode 五账本）— 根级决策与进度账本；agentic-rl平台-调研与架构设计.md — verl/rllm/slime 三方案代码级对比与七层参考模型",
+      "math-series/ — 现代数学基础丛书 105 本全量分析：SPEC/PLAN/PROGRESS/DECISIONS/L2_BRIEF/DASHBOARD.md + books/（105 目录：pages/pNNNN.md OCR 页、full.txt、book.json、analysis/chNN.md、verify/chNN_*.py、AGENT.md）+ scripts/（ocr_book/ocr_all/report_gen/rerun_verify）+ batch.log/batch2.log；105/105 收官（PROGRESS.md:149）",
+      "math-lib/ — 数学专业文库（Downloads\\数学专业 3898 文件）全量分析：SPEC/PROGRESS/DECISIONS/L2_BRIEF.md + manifest.tsv（3875 登记件）+ dispatch.tsv（派发账本）+ summary.json + books/（3556 目录，1179 个含 pages/ OCR 页，84 个含 analysis/）+ scripts/（l0_scan/l1_extract/l1_ocr_queue/claim/next_batch/rerun_verify/audit_entry/merge_stray_dir/diag_procs.ps1/kill_orphan_ocr.ps1）；L2 74 本完工、10 线在飞、用户 2026-11-28 全局暂停",
+      "physics-series/ — 物理图书馆（Downloads\\物理 1950 文档/48.1GB）战役：SPEC/PROGRESS/DECISIONS/TRIAGE.md/L2-QUEUE.md/SWEEP-REPORT.md/L1-CHECK.txt/L1-ERRORS.txt/QUOTA_QUEUE.json/l2-queue.json + books/（1196 目录）+ ocr/（566 目录，GPU OCR 产物 full.txt+ocr.json）+ ocr_v6/ + scripts/（scan_manifest/triage_library/l1_prepare/l1_check/l2_queue/ocr_batch/ocr_batch_v6/sweep_verify/tally/_test_sweep_count）；10 本 done、OCR 批处理在跑",
+      "routecode/ — skill 路由质量因果研究：src/routecode/{router(core/hook/library/run_config + strategies bm25/glm_embedding/llm_judge/learned), p0(bcb_probe/curate/litfetch), runners/make_run_dir, bench} + skill_library/（28 skills 冻结 MANIFEST.md）+ tests/（13 文件）+ reports/（novelty-scan.md、bigcodebench-feasibility.md）+ experiments/2026-10-17-p1-e2e/ + scripts/e2e_smoke.sh + pyproject.toml；P0+P1 完成合并 master，P2–P6 未启动",
+      "agentic-rl-platform/ — 嵌套 git 子仓（父仓 .gitignore 排除）：README/PROGRESS/DECISIONS/pyproject.toml/verify.py + arl/{types,merge,advantage}.py 参考实现 + tests/{test_prefix_merge,test_advantage}.py + docs/PHASE0.md + scripts/{smoke_train.sh,vllm_smoke.py,uva_probe.py}；阶段 0 六项验收全过",
+      "aima/ — AIMA 4e 28 章学习工作区：README/INDEX/PROGRESS/DECISIONS + survey-foundations-2026.md + survey-agents-2026.md + surveys/s01-search-modern-survey.md + part1-foundations…part7-conclusion（chNN-slug.md）+ experiments/（28 个零依赖 Python 实验 + run_all.py，28/28 PASS）",
+      "docs/superpowers/{specs,plans} — brainstorm→spec→plan→SDD 链产物：4 份 spec（routecode / sci-os / essence-pipeline / math-pcm）+ 15 份实施计划（agentic-rl phase0 env+scaffold、routecode p0p1/p2、sci-os p1–p6+debt、essence m0–m5、math-pcm m0）；docs/语言.md+语言.pdf",
+      "self-cpu/ — logisim-evolution-4.1.0-all.jar + 方法论与课程笔记.md（材料→CPU→编译器→方法论）+ 老三论/{系统论,控制论,信息论}.md",
+      "sys-series/ — 单文件 计算机系统课件代码详解与运行总结.md（湖南大学《计算机系统》47 程序实跑复盘）",
+      "根级散件：应对人工智能的革命.md（四次技术革命→AI 应对框架长文）；抓取残骸已入库：cr1.json/cr2.json/cr142.json/zb.json/zb1.json/db091.html/db_search.html/springer_page.html/douban_tmp.html/gtm118_shop.html/sl142.html/sl_page.html/bfm.pdf/err.txt/output.txt + 0 字节名 `'` 的文件",
+      "工具目录：.claude/（settings.local.json、scheduled_tasks.json 空任务、worktrees/）、.serena/、.superpowers/sdd/、.playwright-mcp/"
+    ],
+    "知识形态": "按文件数：OCR 页 md 占 >95%（math-lib 421,773 md + math-series 37,813 md，几乎全是 pages/pNNNN.md 数字化中间产物）——是原料而非成品知识；成品知识 = 逐章分析 md（analysis/chNN.md，每章含 `## 第一性原理`/`## 费曼`/`## 3b1b` 三节 + 小结，≥10,000 汉字/本）+ verify/*.py 断言脚本（.py 3,429 个，其中基础设施工具约 30 个，其余为逐章验证）+ AGENT.md 私账 + PROGRESS/DECISIONS/SPEC 账本；代码/配置：routecode 与 agentic-rl-platform 为真正的研究代码（约 50 个 .py），pyproject.toml ×2；数据：manifest.tsv/books.jsonl/dispatch.tsv；教材：aima 章笔记 + self-cpu 笔记。估算：数字化中间产物 95% / 成品分析 md ~4% / 代码与账本 ~1%",
+    "组织约定": "三条书库战役线同构：『SPEC.md / PROGRESS.md / DECISIONS.md(/L2_BRIEF.md) + books/<id>_<slug>/{full.txt, book.json, analysis/TOC.md+chNN.md, verify/chNN_<slug>.py(+结果 txt), AGENT.md(只追加私账)}』；章节文件规范节头与 essence checker（真值源 C:\\workspace\\essence\\METHOD.md；物理线叠加 METHOD-PHYSICS 六工具）对齐；完成判定外部化 = verify 脚本 exit 0 + checker --target exit 0 + 主会话独立复跑 + sweep 断言数对账；证据分级 [V]/[R]/[?]/[W]，负结果如实入库；失败登记固定四段『失败→五层归因→处置→教训』；每本一 agent 独占目录（元规则 #14），主会话单线程合并账本；派发走单一真值账本 dispatch.tsv + claim.py（D8）；commit 前缀 math-lib:/phys:/aima:/docs: 且消息为超长中文摘要（单条可达 1000+ 字）；决策编号 D1–D14 置顶倒序，子项目各自 DA/D-000x 编号"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "math-series/books/*/analysis/chNN.md（105 本）+ verify/",
+        "价值": "现代数学基础丛书 105/105 本全书收官：约 202 万汉字逐章三件套分析 + ~430 个验证脚本 ~41,500 条断言全部主会话独立复跑 exit 0（math-series/PROGRESS.md:149）；覆盖数理逻辑/紧黎曼曲面/组合论/测度论/辛几何/代数拓扑/递归论/模型论等中文研究生教材，含原书勘误 3 处与负结果 90+ 条——本仓最完整的成品知识库"
+      },
+      {
+        "路径": "math-lib/PROGRESS.md + math-lib/books/{0046,0054,0035,0021,0018,0051,0026,…}/analysis/",
+        "价值": "74 本英文研究生教材（GTM/GSM/EMS/AMS 丛书：Simon 五部曲、Villani 最优传输、Tao 高阶 Fourier、Jantzen 代数群表示、Leoni Sobolev、Brown-Ozawa C*-代数…）L2 完工 176 万汉字，每本带程序验证与书错证伪（如 0012 的 1001 Problems #280『63!≡−1 mod 479』被数值证伪，PROGRESS.md:39）；完成表每行含亮点/勘误候选/负结果/文本质量评分"
+      },
+      {
+        "路径": "physics-series/SPEC.md + PROGRESS.md + scripts/",
+        "价值": "物理图书馆战役规范（L1 提取→L2 分章分析+三件套+六工具→sympy/numpy 验证→评估者分离→单本一 commit→熔断自动重启）；10 本 done 共 7,572 断言 / 153 单元，156 脚本全库回归 exit 0；工具链成熟：l1_prepare.py（2 秒/本备料+印刷页偏移机检+所有权闸）、sweep_verify.py（断言数对账）、ocr_batch.py（RTX 4060 GPU PP-OCRv4 ~2 页/秒）、triage_library.py（1950 份体检→TRIAGE.md）"
+      },
+      {
+        "路径": "routecode/（src/routecode/router + skill_library/MANIFEST.md + reports/novelty-scan.md）",
+        "价值": "『需求→skill 自动路由质量是 AI 代码生成质量的因果上游变量』研究全栈：28 skills 冻结库（manifest 1bd92c20，12 域全覆盖、每 skill 4 正例/3 负例触发语）、四种路由策略可插拔（bm25/glm_embedding/llm_judge/learned stub）、Claude Code hook 端到端隔离实验（2 臂 16/16 断言）、90 命中的新颖性扫描与 PIVOT 裁定（D8）；目标 NeurIPS 2027"
+      },
+      {
+        "路径": "agentic-rl平台-调研与架构设计.md + agentic-rl-platform/arl/{merge,advantage}.py",
+        "价值": "agentic RL 基础设施选型的本地代码级对比（verl 中心 / rllm 中心★ / slime 中心）→ B 混合栈七层参考模型 L0–L6 + 两层硬件映射（本机 smoke / 远程全量）+ 六条算法面硬约束；arl/ 参考实现与生产栈 GRPO advantage 数值完全一致（agentic-rl-platform/PROGRESS.md:16），阶段 0 e2e GRPO 2 步跑通（Qwen3-0.6B+LoRA，math500 pass@1=0.17，532 episode 回放 100/100）"
+      }
+    ],
+    "亮点发现": [
+      "DECISIONS.md D10（2026-10-17）：Claude Code hook 注入通道与隔离方案的端到端实测记录——CLAUDE_CONFIG_DIR 隔离用户 skills/credentials、--setting-sources project、--strict-mcp-config、两臂 prompt 逐字节 cmp 相同、成本对照 $0.167 vs $0.084——罕见可复现的 harness 实验档案",
+      "math-lib/PROGRESS.md 失败登记节（:92-120）：并行 agent 舰队编排的实战教训库——1302/1308/529-1305 熔断谱系、『死序跳号』流程缺陷（tail 读法致队首数周未派发，:109）、『旧 agent 累计被恢复 20–40 次是额度黑洞，换新 agent 请求更便宜』（D10，:115）、『5h 预算固定≈5–6.5 万汉字，并发只决定分配』（:8）、单响应 32k token 上限致死（:118）、sympy powsimp 化简爆炸（:120）",
+      "physics-series/PROGRESS.md:48：批量 L1 脚本『刷新模式』误覆盖 12 本手工备料书的事故全记录——三份手写备料页因未 git add 不可恢复，由此确立『批量写入工具必须有所有权闸』『任何落盘手工工件当天入库』两条铁律；:47 记录写模式 open 后计算抛错致 AGENT.md 清空，确立『先写临时文件再原子替换』",
+      "math-lib/PROGRESS.md:45：系统性发现『英文书带中文括注被 CJK 路径启发式误入 zh OCR，公式层严重失真』并修启发式；:117 记录目录名含不配对括号致 Write/Edit 落点错乱（merge_stray_dir.py 处置）——Windows 路径工程的一手坑表",
+      "应对人工智能的革命.md（30KB）：印刷/工业/电气/信息四次革命→五条规律→个人/组织/社会三层应对框架，含出处清单与『圆桌插话』文体说明",
+      "sys-series/计算机系统课件代码详解与运行总结.md：47 个 gcc 4.6 时代 32 位 x86 汇编演示在 gcc 11.5 上的『考古校准』实跑复盘（45 一次通过 + 2 校准复现）",
+      "aima/survey-foundations-2026.md：『4e 之后 AI 基础变了吗』综述（七变/五不变/观点光谱，27 项 [V] 证据 + 4 处勘误）"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 3（>=3.11；本机 3.14）：验证脚本用 sympy/numpy/scipy/mpmath/z3/networkx/蒙特卡洛；数字化基础设施用 multiprocessing + PyMuPDF(fitz) + pdftotext + Windows.Media.Ocr + PaddleOCR 3.7/EasyOCR(GPU)；routecode：pytest + rank_bm25 + numpy + zhipuai（可选）；agentic-rl-platform：arl/ 零第三方依赖，生产栈 rllm@4e828c8 + verl 0.8.0 + vLLM 0.22.1 + torch 2.11+cu130（WSL2 Ubuntu 22.04，uv 管理）；Shell（e2e_smoke.sh/smoke_train.sh）与 PowerShell（diag_procs.ps1/kill_orphan_ocr.ps1）辅助",
+    "架构模式": "四类代码并存：(1) 战役层 math-series / math-lib / physics-series 同构流水线——L0 清单（multiprocessing 12 workers）→ L1 数字化（文本层 PDF 直接 get_text / 扫描本 OCR 双通道）→ L2 逐章分析 + 三件套 + 程序验证（每本一 agent 独占目录 + 私账 AGENT.md，主会话单线程合并账本与独立复跑，math-lib/SPEC.md:20-26）→ L3 Lean 形式化（规划未启动）；(2) 研究代码 routecode：src 布局 router/{core,hook,library,run_config,strategies/*} + p0/{bcb_probe,curate,litfetch} + runners/make_run_dir + bench/{controlled,agentic}，路由策略注册表模式、skill 库 manifest 哈希冻结；(3) 参考实现 agentic-rl-platform/arl/{types,merge,advantage}：作生产栈的对拍基准，不 fork 上游（README.md:10-11）；(4) 学习工作区 aima/experiments：每章一个零依赖自验证脚本 + run_all.py",
+    "关键机制": [
+      "agentic-rl-platform/arl/merge.py:24-45 prefix_merge：多轮轨迹→单行训练样本，action token mask=1 / 环境观测=0 / prompt 段恒 0，超 max_len 切段另起并重带 prompt（:38-39），单步超长抛 ValueError（:40-41）；语义对齐 rllm/trainer/verl/transform.py，是 L2×L3 交界『全系统最关键接口』的正确性基准（设计文档 §2）",
+      "math-lib/scripts/claim.py + dispatch.tsv（D8，math-lib/PROGRESS.md:109-110）：派发单一真值账本，done/inflight/ready 三态，修『死序跳号』——取代 next_batch.py + tail 读法；新工具先 --dry 再真用",
+      "physics-series/scripts/l1_prepare.py（+ _l1_lib.py / l1_check.py）：一条命令完成提取/指标/书签目录/印刷页偏移机检/自检/备料页（2 秒/本）；硬闸『非脚本生成的目录一律拒绝写入』（generated_by 字段所有权，PROGRESS.md:48）；sweep_verify.py 增断言数对账与点名脚本缺失告警（--strict-counts），崩溃码+零断言行自动重试至多 2 次（PROGRESS.md:59-60）",
+      "routecode/src/routecode/router/hook.py + scripts/e2e_smoke.sh（RUN_E2E=1 门控）+ runners/make_run_dir.py：UserPromptSubmit hook 以 hookSpecificOutput.additionalContext 注入 skill，2 臂（status-quo/oracle）各 1 次 claude -p，16/16 断言 PASS，证据落 experiments/2026-10-17-p1-e2e/{archive,meta.json,isolation_evidence.json}（DECISIONS.md D10）",
+      "额度熔断协议：physics-series/QUOTA_QUEUE.json 记 {agent_id, died_at, reset_at, resume_hint} 供巡检 cron 续命（SPEC.md:23-25，后按 D5 修订移除）；math-lib 改为每 4 分钟清扫统一恢复 + 章边界换新 agent（PROGRESS.md:5,8）"
+    ],
+    "工程质量": "完成判定全部外部化：verify 脚本 exit 0 / essence checker --target exit 0 / 主会话独立复跑 / sweep 断言数对账；测试：routecode pytest 34/34 + e2e 16/16，agentic-rl-platform verify.py 四检 + 2 个测试文件，aima run_all 28/28，physics _test_sweep_count 35/35；文档密度极高（每条线 SPEC/PROGRESS/DECISIONS 齐备，PROGRESS 单文件 120+ 行长账本）；无 CI、无 remote（本地单机）；弱点：根目录抓取残骸与 0 字节 `'` 文件被提交、agentic-rl-platform 嵌套仓被父仓忽略（父仓历史不含其 8 commits）、math-lib 完工率低（74/3875 登记件）、physics-series 当前有未提交的 055 ch04 断点产物与数百未跟踪 ocr/ 目录"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "529 commits 全部落在两个月：2026-10（266）/ 2026-11（263）；首提交 2026-10-17（docs: 新建《应对人工智能的革命》），末提交 2026-11-29（math-lib: 0202 全书 11 章闭环）；git log 显示 10-29～11-05 与 11-23～11-29 两个密集波（书库战役期单日 20+ commit，commit 间隔可短至 8 分钟）；作者 luowenzhuo 528 + wenzhuo luo 1；嵌套仓 agentic-rl-platform 8 commits 全在 2026-10-17 单日（阶段 0 从骨架到收官）；工作树当前脏：physics-series 6 文件修改 + 大量未跟踪 ocr/ 目录（用户 2026-11-28『提交后暂停』后 OCR 批处理仍在产出）",
+    "完成度": "活跃开发、多线异质：math-series 105/105 收官（成熟归档态）；agentic-rl-platform 阶段 0 六项验收全过（阶段 1 远程复现 / 阶段 2 异步未启动）；aima 28/28 agent 精读校订完成（人工线性通读未走，README.md:96）；routecode P0+P1 完成并合并 master（2026-10-18），P2–P6 未启动（半途，PROGRESS.md:64-68）；math-lib 74/3875 登记件 L2 完工 + 10 线在飞，用户 2026-11-28 全局暂停（进行中）；physics-series 10/1950 done，OCR 批处理在跑 ~398–566/1133（进行中）；sci-os / essence / math 三个项目已迁出为独立仓（D13/D14），本仓只留账本"
+  },
+  "与work4ai关系": {
+    "重叠度": "中。①math-series / math-lib 逐章分析 ↔ 讲透数学（38 家族）/ top-math-courses / 讲透统计学 / 讲透Lean4数学：同属数学教材深读，但本仓是『整本书逐章 + 程序验证 + 书错勘误』，讲透是主题式深讲——视角互补、篇章级重叠低；②physics-series ↔ 讲透物理学 / top-physics-courses / 费曼学习法（三件套方法论同源）：同上；③aima ↔ 讲透Agent / 讲透符号主义 / 讲透统计学（AI 基础教材视角）；④routecode + agentic-rl-platform ↔ 讲透Agent / 讲透DeepRL生态 / 讲透Context / 强化学习视角-总入口.md：主题（skill 路由、agentic RL 基础设施、mask/GRPO）高度重叠，但本仓是原创研究代码与实验记录而非讲解；⑤essence 三件套实践 ↔ 费曼学习法 / 故事化学习法 / 迭代质量门-费曼闭环.md：同一方法论的跨仓落地样本；⑥sys-series ↔ code领域（CSAPP 类课程代码）；⑦应对人工智能的革命.md ↔ 讲透AI历史 / 前沿与媒体；⑧self-cpu/老三论 ↔ 讲透控制论 / 讲透系统论 / 讲透信息科学与系统科学。现状：work4ai 根 README.md 与 本地仓库全景-Cworkspace迭代索引.md 中 grep ai/routecode/agentic-rl-platform/math-lib/physics-series/math-series/aima 均 0 命中——目前零互链、零登记。注：work4ai 根目录无『用例库』目录，对应职能由 实例/ 承担",
+    "可合并资产": [
+      {
+        "源": "math-series/books/*/analysis/chNN.md + verify/（105 本）",
+        "目标": "work4ai\\讲透数学\\ 新建『现代数学基础丛书逐章精读』子目录（选粹：优先与现有 38 家族对应的书，如 011 测度论基础 / 016 辛几何引论 / 032 代数拓扑与示性类 / 024 递归论 / 023 模型论基础）"
+      },
+      {
+        "源": "math-lib/books/<id>/analysis/（74 本完工者）",
+        "目标": "work4ai\\讲透数学\\ 『研究生教材逐章验证库』（优先 Simon 五部曲 0007-0011 / 0054 最优传输 / 0035 高阶 Fourier / 0021 An Epsilon of Room / 0018 Miranda 曲线 / 0046 Markov Chains）"
+      },
+      {
+        "源": "physics-series/books/{001,002,003,007,008,016,042,045,048}/analysis/（10 本 done）",
+        "目标": "work4ai\\讲透物理学\\ 经典力学 / 热力学 / 统计力学 家族"
+      },
+      {
+        "源": "agentic-rl平台-调研与架构设计.md",
+        "目标": "work4ai\\讲透DeepRL生态\\（verl/rllm/slime 选型对比 + 七层参考模型 + 两层硬件映射，与 Search-R1/Agent-R1/MiroRL 精读互链）"
+      },
+      {
+        "源": "routecode/reports/novelty-scan.md + skill_library/MANIFEST.md + DECISIONS.md D1–D10",
+        "目标": "work4ai\\讲透Context\\ 或 讲透Agent\\（skill 路由型 meta-skill 研究设计与 hook 隔离实验）"
+      },
+      {
+        "源": "aima/survey-foundations-2026.md + survey-agents-2026.md + experiments/*.py",
+        "目标": "work4ai\\讲透Agent\\（AIMA 4e 基础综述 + 28 个零依赖实验）"
+      },
+      {
+        "源": "math-lib/PROGRESS.md 失败登记节 + physics-series/PROGRESS.md 事故记录 + 根 DECISIONS.md D10",
+        "目标": "work4ai\\工程化手册库\\（『并行 agent 舰队编排手册』：额度熔断谱系 / 死序跳号 / 换人判据 / 所有权闸 / 原子替换 / hook 隔离配方）"
+      },
+      {
+        "源": "应对人工智能的革命.md",
+        "目标": "work4ai\\前沿与媒体\\ 或 讲透AI历史\\（四次技术革命→AI 应对框架）"
+      },
+      {
+        "源": "self-cpu/老三论/{系统论,控制论,信息论}.md + 方法论与课程笔记.md",
+        "目标": "work4ai\\讲透系统论\\ / 讲透控制论\\ / 讲透信息科学与系统科学\\（课程笔记视角补充）"
+      },
+      {
+        "源": "sys-series/计算机系统课件代码详解与运行总结.md",
+        "目标": "work4ai\\code领域\\（CSAPP 类课程代码复盘）"
+      }
+    ],
+    "建议动作": "桥接互链 + 精选合并（组合）。理由：(1) 本仓是 A 层活跃研究仓（末提交 11-29、OCR 批处理仍在产出、多条线在飞），不应整体合并或删源；其体积主体（42 万+ OCR 页 md、.git 以外的 ocr/ 目录）对 work4ai 零价值。(2) 真正可搬的是『成品层』——约 190 本书的逐章分析 md + 验证脚本 + 2 篇综述 + 1 篇架构设计，与讲透数学/讲透物理学/讲透DeepRL生态 主题互补而非重复；建议按 code-projects 的『三档收录』原则做选粹（只收 analysis + verify，不收 pages/full.txt），迁入时保留原书 id 与 AGENT.md 私账以便溯源。(3) 第一步先在 本地仓库全景-Cworkspace迭代索引.md 与根 README 增补 ai 仓条目（含 routecode / agentic-rl-platform / aima / 三条书库线子项目），建立互链。(4) 失败登记节是本仓独有的 harness 工程资产，值得蒸馏为工程化手册卡。(5) 根目录抓取残骸（cr*.json / *.html / bfm.pdf / 0 字节 `'` 文件）属入库事故，不收录；agentic-rl-platform 为嵌套仓，收录时需单独 git log 取证。(6) 两点保留：math-lib 已完工书目的勘误候选多为『候选』未经人工复核，合并时应保留 [V]/[R]/[?] 标记；用户已于 11-28 全局暂停 math-lib 线，后续是否重启未知，合并窗口宜等战役线告一段落"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\ai\\DECISIONS.md",
+      "C:\\workspace\\ai\\PROGRESS.md",
+      "C:\\workspace\\ai\\math-series\\SPEC.md",
+      "C:\\workspace\\ai\\math-series\\PROGRESS.md",
+      "C:\\workspace\\ai\\math-lib\\SPEC.md",
+      "C:\\workspace\\ai\\math-lib\\PROGRESS.md",
+      "C:\\workspace\\ai\\physics-series\\SPEC.md",
+      "C:\\workspace\\ai\\physics-series\\PROGRESS.md",
+      "C:\\workspace\\ai\\agentic-rl平台-调研与架构设计.md",
+      "C:\\workspace\\ai\\agentic-rl-platform\\arl\\merge.py",
+      "C:\\workspace\\ai\\routecode\\skill_library\\MANIFEST.md",
+      "C:\\workspace\\ai\\aima\\README.md"
+    ]
+  },
+  "uncertain": [
+    "规模口径：盘点『200000 文件』与 git ls-files 跟踪 476,345 文件不一致（盘点可能截断或跳过 OCR 页目录/.git），磁盘实际文件数与 3.7G 的构成（.git 对象占比）[不确定]",
+    "physics-series OCR 进度：ocr/ 实测 566 目录，但 PROGRESS 记 398/1133（11-29 11:17）、最新提交称『累计 ~521 本』——批处理仍在运行，最终数以 ocr/_progress.log 为准 [不确定]",
+    "agentic-rl-platform/ 为嵌套 git 子仓（父仓 .gitignore:1 排除），其 PROGRESS 引用的 commit（bea9286 等 8 个）仅存在于子仓；盘点『末次提交 2026-11-29』仅指父仓 master，子仓末次提交为 2026-10-17",
+    "physics-series 10 本 done 的汉字总量未在 PROGRESS 给出（仅断言数 7,572），『约 380 万汉字』总字数只含 math-series 202 万 + math-lib 176 万，未计物理线与 aima",
+    "math-lib 84 个 analysis/ 目录 vs 账本 74 本完工 + 10 线在飞 = 84，口径吻合但在飞者分析文件为半成品；1179 个 pages/ 目录对应 OCR 过的书，其余 ~2377 本为文本层直提",
+    "math-lib 线用户 2026-11-28 全局暂停、工作树有未提交改动与数百未跟踪 ocr/ 目录：inventory 状态『活跃』与此一致，但是否重启未知；若长期暂停则应改判『冻结(有未提交)』（本次按盘点不改判）",
+    "任务说明提及的 work4ai\\用例库 目录在根目录 ls 中不存在，按实测以 实例/ 对应 [不确定]",
+    "根级 cr1.json/cr2.json/zb.json/db091.html/springer_page.html 等散件的用途未深读（疑为 Douban/Springer/Zotero 抓取中间件，与书库战役备料相关）[不确定]"
+  ]
+}
