@@ -3,8 +3,11 @@
     "name": "growth-hub",
     "tier": "B",
     "kind": "git-repo",
-    "scale": "约 55MB / 4089 个文件（含 opencode 运行时目录）；内容层 294 个 md + 129 个 py；128 commits；最后提交 2026-07-16（v2.1 季度维护版）",
-    "一句话本质": "一个以「单一真相源 + 可验证」为设计原则的个人成长知识库：用模板化写入、全局索引登记制和 arxiv/World Bank API 验证脚本，把收藏夹变成可被 opencode/ai-mentor 检索增强的第二大脑"
+    "scale": "57.8MB / 5523 文件（2026-12-01 盘点口径含 .git：.git 1434 文件 2.9MB + 被 gitignore 的 .opencode/node_modules 运行时 3659 文件 52.2MB + git 跟踪内容层 430 文件约 3.2MB = 294 md + 129 py，与 v1 的 294/129 完全一致，无增长）；128 commits；最后提交 2026-07-16（v2.1 续），2026-08-15 后零新提交",
+    "一句话本质": "一个以「单一真相源 + 可验证」为设计原则的个人成长知识库：用模板化写入、全局索引登记制和 arxiv/World Bank API 验证脚本，把收藏夹变成可被 opencode/ai-mentor 检索增强的第二大脑",
+    "status": "冻结(有未提交)",
+    "depth_tier": "full",
+    "fate": ""
   },
   "目录结构与知识形态": {
     "顶层组织": [
@@ -48,8 +51,8 @@
     "工程质量": "无测试/无 CI（知识库无此需求）；文档密度极高——每目录带 README、根 INDEX.md 43KB、MAINTENANCE.md 维护 SOP、commit message 规范且带量化说明"
   },
   "活跃度与质量": {
-    "迭代节奏": "128 commits 高度集中在 4 天：2026-07-12（63）/07-13（34）/07-14（29）/07-16（2）；版本化运营节奏：v2.0（csdiy 合并）→ v2.1（季度维护）",
-    "完成度": "成熟稳定期：v2.1 后宣告转入季度维护节奏（README「每季度跑维护脚本」）；06-insights 设计为每周回顾；结构自洽无烂尾迹象"
+    "迭代节奏": "128 commits 全部集中在 4 天：2026-07-12（63）/07-13（34）/07-14（29）/07-16（2），首提交 07-12、末提交 07-16，整库 5 天建成；2026-08-15 至今零新提交（冻结 4 个半月）；版本化运营节奏：v2.0（csdiy 合并）→ v2.1（季度维护）；工作区残留 6 个未提交修改（02-roadmaps/units/ 38 个阶段单元文件中的 backend-stage2/backend-stage4/data-scientist-stage3/devops-stage1/devops-stage2/devops-stage4 共 6 个，mtime 2026-07-16 14:10-14:13 即末次提交后约 3 小时，+13/−13 行），内容是把 v2.0 合并遗留的「(本地，待核实路径) csdiy/...」占位引用改为指向 08-source-reading/、practice/lab-guides/、10-course-guides/、01-resources/ 的真实相对链接，17 个链接目标今日实测全部存在",
+    "完成度": "成熟稳定期但已冻结：v2.1 后宣告转入季度维护节奏（README「每季度跑维护脚本」），然而 2026-07-16 后 Q3/Q4 两个季度均无任何提交，06-insights「每周回顾」设计亦随冻结停摆；6 处链接修复停留在工作区未提交（无烂尾迹象，属收尾未落盘）。v1 uncertain 复核依据：①体积/文件数占比——顶层 analytics/android-*/cache/codegen/memory/swarm 等 14 个运行时目录实测均为空（0 文件，已 gitignore），57.8MB 中 .opencode/node_modules 占 52.2MB/3659 文件（90%）、.git 2.9MB/1434 文件、内容层 430 文件约 3.2MB；v1 的「55MB/4089 文件」= 未计 .git 的同口径数字，非增长；②README 自述数字——59 篇精读 = 08-source-reading 60 文件 − README.md，68 个项目 = 09-projects 68 个 tiny* 子目录（116 py 为多文件项目合计；另有 tinsketch 1 个非 tiny 命名目录），内容层 md+py 实测 65,566 行 ≥ 自称 64,000+，三项均属实"
   },
   "与work4ai关系": {
     "重叠度": "中低。重叠点：①02-roadmaps/ai-engineer.md + llm-application.md 与 work4ai 讲透系列在「AI 学习路径」层重叠 ②08-source-reading（59 篇 AI/系统/算法源码精读）与 work4ai 用例库（279 仓深读）形式同构，但深度与证据标准差一个档次 ③01-resources/ai-ml.md AI 资源清单。方法论层（06-insights 可验证知识库/数据腐烂/AI笔记vs内化）与 work4ai 元理论（软件即熵治理/费曼闭环/复杂系统迭代）高度共鸣但载体不同",
@@ -70,12 +73,13 @@
       "06-insights/2026-07-12-ai-notes-vs-internalization.md",
       "03-methodology/learning.md",
       "02-roadmaps/llm-application.md",
-      "scripts/MAINTENANCE.md"
+      "scripts/MAINTENANCE.md",
+      "02-roadmaps/units/backend-stage2-cs-fundamentals.md",
+      "02-roadmaps/units/devops-stage2-container.md"
     ]
   },
   "uncertain": [
-    "README 称「59 篇源码精读/68 个造轮子项目/64,000+ 行」，实测 08-source-reading 为 60 个 md、09-projects 为 116 个 py；总行数未逐行核验",
-    "顶层 analytics/android-*/cache/codegen/memory/swarm 等目录为 opencode 运行时产物，其对 55MB 体积与 4089 文件数的贡献占比未细分",
-    "README 状态节一处写「10 个方法论/11 条洞察」、另一处写「10 条洞察」，以目录实测（11 条 insight 文件）为准"
+    "README 状态节一处写「10 个方法论/11 条洞察」、另一处写「10 条洞察」，以目录实测（11 条 insight 文件）为准（今日复核仍成立：README 第 27 行「10 条」vs 第 87 行「11 条洞察」）",
+    "[不确定] 02-roadmaps/units/ 下 6 个未提交链接修复（2026-07-16 14:10-14:13）是否有意保留未提交（v2.1 收尾未落盘 vs 遗忘），仓库内无说明"
   ]
 }

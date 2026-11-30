@@ -3,24 +3,30 @@
     "name": "ai-os-dd",
     "tier": "A",
     "kind": "git-repo",
-    "scale": "约1.9MB/244个文件：116个md（约17,413行）、21个py、30个.lean、少量C与配置；8个commit；最后提交2026-07-22",
-    "一句话本质": "单人AI×OS深潜研究仓：从'个人能不能做AI-Native Linux发行版'的商业尽调（针对银河麒麟aarch64用户画像）出发，深挖到attention×OS同构与Lean4形式化Linux（FormalLinux），最终收敛为78个创新点三维矩阵+四个可运行原型（llmkv/io_uring+Z3/ai-shell/FormalLinux）的博士级研究纲领 [不确定]（无README，定位从00系列总纲与PORTFOLIO推断）"
+    "scale": "约1.9MB/244个文件（不含.git；含.git为2.4MB/398文件）：116个md（约28,656行，非空约21,435行）、89个.lean（formal_linux/FormalLinux下30个模块+deep-dive/formal-linux-blueprint下59个FormalLinux-*-v0.2-no-sorry平铺副本）、21个py、4个cpp（deep-dive/lean-kernel-annotations注释版Lean内核源码）、2个c、4个pyc（llmkv的__pycache__，已gitignore）、少量toml/yml/lean-toolchain配置；8个commit；最后提交2026-07-22（2026-08-15至今日无新提交，全部内容文件mtime止于2026-07-23）",
+    "一句话本质": "单人AI×OS深潜研究仓：从'个人能不能做AI-Native Linux发行版'的商业尽调（针对银河麒麟aarch64用户画像）出发，深挖到attention×OS同构与Lean4形式化Linux（FormalLinux），最终收敛为78个创新点三维矩阵+四个可运行原型（llmkv/io_uring+Z3/ai-shell/FormalLinux）的博士级研究纲领 [不确定]（无README，定位从00系列总纲与PORTFOLIO推断）",
+    "status": "冻结(有未提交)",
+    "depth_tier": "full",
+    "fate": ""
   },
   "目录结构与知识形态": {
     "顶层组织": [
       "00-*.md（根目录5份总纲）：00-executive-summary（商业尽调执行摘要）/00-research-summary（科研尽调最终版）/00-innovation-matrix（创新点三维矩阵）/00-final-topics-summary/00-tech-master-index（技术全景总索引）——事实上的README群",
       "AI-OS-Master-Roadmap.md：北极星纲领，把全部工作收敛到'用AI改造OS'的L1增强~L4创造四层次+算力分级A-E方法论",
       "M*.md（根目录21份M编号卷）：M1 Linux 7.1.4内核注入点分析、M8 AI重造内核（核心卷）、M11 MIT 6.5940学习计划、M14 attention×OS同构、M15-M20 Lean4×Linux系列、M21 v5终极路线图、M25用户仓库卡片、M28 CPU流水线×Lean、M29矩阵核对，以及M48/M50/M55/M56/M60/M69/M102专家角色卷",
+      "deep-dive-01-accel-rust.md（根目录单文件，23KB，2026-07-21）：drivers/accel+Rust for Linux代码级深读——deep-dive系列第01篇落在根目录而非deep-dive/（02-06篇在deep-dive/下）",
       "research-raw/（13文件）：M2-M10尽调原始报告（AI-OS全景/技术栈/中国市场/商业合规/可行性/历史OS/AI4Sys地图/eBPF+Rust OS深潜）",
       "research/（8文件）：精选研究笔记（如seL4×AI内核验证）",
-      "deep-dive/（97文件）：实践层——ai-shell-prototype/io-uring-agent-codegen/mit65940-lab01-companion（Lab01-05陪做）/formal-linux-blueprint/lean-kernel-annotations+6篇deep-dive专题（Ethos-U/启动流程/eBPF/systemd/自定义ISO）",
+      "deep-dive/（97文件）：实践层——ai-shell-prototype(1)/io-uring-agent-codegen(6)/mit65940-lab01-companion(7，Lab01-05陪做)/formal-linux-blueprint(74：59个FormalLinux-*-v0.2-no-sorry.lean平铺副本+BLUEPRINT-v0.1/ROADMAP/CHANGELOG/7-DAY-TUTORIAL/FAQ/CONTRIBUTING/RELEASE-CHECKLIST/github-actions-build.yml/lakefile-complete.toml等15份项目治理文档)/lean-kernel-annotations(4个.cpp：Lean内核type_checker等源码注释版)+根下deep-dive-02~06五篇专题（Ethos-U/启动流程/eBPF/systemd/自定义ISO）",
       "formal_linux/（35文件）：独立Lean 4项目——FormalLinux/下30个.lean模块+lakefile.toml+lean-toolchain+LICENSE，README称30模块/20个Linux子系统/~160条已验证定理/0 sorry",
       "llmkv/（17文件）：跨进程KV Cache共享守护进程原型v0.0.1——daemon/（llmkvd.py/kv_pool.py/ollama与mock后端）+lib/+tests/（test_basic.py/benchmark.py）+docs/（含18个月roadmap）",
       "blog/（8篇）：'用Lean 4形式化Linux子系统'系列博客草稿（io_uring/CFS/SELinux/buddy分配器/eBPF验证器/Paxos/RCU/FormalLinux vs seL4）",
       "papers/（4文件）：ITP2027-FormalLinux-outline/PHD-RESEARCH-STATEMENT/FORMALLINUX-VS-SEL4/COMMUNITY-PITCH——学术产出通道",
       "M12-arch-linux-ai/（18文件）：计算机体系结构12章（按键计算器→CPU→流水线→…→AI原生OS）+每章demo（py/c）",
       "M13-softeng-linux/（8文件）：软件工程方法论×Linux逆向分析6篇22章",
-      "topics/（3文件）+briefings/（1文件）：双路线图/KV Cache设计/MemNN设计/每日简报模板"
+      "topics/（3文件）+briefings/（1文件）：双路线图/KV Cache设计/MemNN设计/每日简报模板",
+      ".opencode/（2文件，2026-07-26生成）：opencode工具的project memory占位（memory/project.md仅frontmatter无正文）+自忽略.gitignore——非内容资产，为2026-07-23之后唯一新增文件",
+      "git跟踪状态（2026-12-01）：仅92文件已跟踪（根目录10份含00-executive-summary/00-research-summary/00-final-topics-summary/00-tech-master-index/AI-OS-Master-Roadmap/M1/M8/M11/deep-dive-01/.gitignore+deep-dive部分19+M12+M13+llmkv+research+research-raw+topics）；26个未跟踪路径共146文件——根目录18份M卷（M14-M69）+00-innovation-matrix+PORTFOLIO、formal_linux/全部35、blog/、papers/、briefings/、deep-dive/formal-linux-blueprint(74)、deep-dive/lean-kernel-annotations(4)；另00-tech-master-index.md与AI-OS-Master-Roadmap.md有未提交修改（+110/-22行）"
     ],
     "知识形态": "研究报告md为绝对主体（约80%），可运行原型代码（Python daemon/Lean 4/C模板）约15%，学术写作草稿（blog/papers）约5%——'尽调报告+研究卷+原型代码'三位一体的研究仓形态",
     "组织约定": "①M编号卷体系（M1-M102）+00前缀总纲，每卷在00-tech-master-index.md中标注'何时读'与星级优先级，并给出8条阅读路径（路径A/A'~A'''''/B/C）；②创新点统一编号（A/B/D/E/N/L/R系列）汇入00-innovation-matrix.md三维评分（RecoScore=(N×V)/D）；③每卷头部标注版本（v2-v13）与更新日期；④PORTFOLIO-v1.0.md作为对外一页纸；⑤无README（根目录）、无frontmatter；⑥formal_linux与llmkv内部各自遵循标准开源项目结构（README/LICENSE/tests）"
@@ -50,11 +56,11 @@
       "模块化OS形式化：formal_linux/FormalLinux/OS/{Concurrency,Memory,FileSystem,eBPF,Security,Net…}下每子系统独立Basic.lean+Tests/AllTests.lean聚合测试，lake exe cache get可复现构建",
       "三维评分决策框架：00-innovation-matrix.md用RecoScore=(N×V)/D等三个公式把78个研究机会变成可排序portfolio，避免'什么都想做'"
     ],
-    "工程质量": "无CI；测试薄弱但非零（llmkv/tests/test_basic.py与benchmark.py、formal_linux/Tests/AllTests.lean、lab02_companion声称SmoothQuant 2.0x改善验证）；文档密度极高（每个原型带README与交付文档，llmkv有00-FINAL-DELIVERY.md）；formal_linux有LICENSE与lean-toolchain版本锁定 [不确定]（formal_linux声称~160定理0 sorry，本次未实际运行lake build核验）"
+    "工程质量": "无CI；测试薄弱但非零（llmkv/tests/test_basic.py与benchmark.py、formal_linux/Tests/AllTests.lean、lab02_companion声称SmoothQuant 2.0x改善验证）；文档密度极高（每个原型带README与交付文档，llmkv有00-FINAL-DELIVERY.md）；formal_linux有LICENSE与lean-toolchain版本锁定，deep-dive/formal-linux-blueprint/github-actions-build.yml仅是未启用的CI模板；2026-12-01静态扫描（剥离注释后）：formal_linux/FormalLinux 30模块共217条theorem/lemma声明（高于README声称的~160），但Data/Bitmap/Basic.lean:42/:49与OS/Perf/NUMA.lean:45共3处真实sorry占位（注释自述'待Mathlib API稳定后补完'/'待确认BitVec API'），与README'0 sorry'声称不符；本地无.lake/目录，lake build未在本机运行过 [不确定]（编译通过性未实际运行lake build核验）"
   },
   "活跃度与质量": {
-    "迭代节奏": "8个commit全部集中在2026-07-22单日：尽调→6.5940 Lab陪做→M12体系结构全12章→M13软工方法论→总索引→ai-shell原型+北极星纲领→Lab2进阶+io_uring真C模板，一次完整冲刺；此后无提交",
-    "完成度": "研究与纲领层面成熟交付（总索引已迭代到v13、矩阵v5收尾、PORTFOLIO v1.0定稿）；工程原型层面早期：llmkv自标v0.0.1 minimal skeleton、formal_linux为v0.1、blog多为标注未来日期的草稿；整体是'调研完成、原型起步、待长期演进'状态 [不确定]（单日commit无法判断后续维护意图）"
+    "迭代节奏": "8个commit全部集中在2026-07-22单日（140b872尽调→fca0d8f Lab4/5陪做+io_uring→1532c41/9b15ed0 M12两批→1eec78c M13→a2fe6cc总索引→ff160fd ai-shell+北极星纲领→f4c5928 Lab2进阶+io_uring真C模板），一次完整冲刺；此后至2026-12-01无任何新提交（已冻结约4个月10天）。工作树遗留未提交：2份已跟踪文件修改（00-tech-master-index.md/AI-OS-Master-Roadmap.md，共+110/-22行）+26个未跟踪路径共146文件（含formal_linux/全部、M14-M69十八卷、00-innovation-matrix、PORTFOLIO、blog/、papers/）；全部内容文件mtime止于2026-07-23，之后唯一新增是2026-07-26的.opencode/空memory占位",
+    "完成度": "研究与纲领层面成熟交付（总索引已迭代到v13、矩阵v5收尾、PORTFOLIO v1.0定稿）；工程原型层面早期：llmkv自标v0.0.1 minimal skeleton、formal_linux为v0.1、blog多为标注未来日期的草稿；整体是'调研完成、原型起步、待长期演进'状态。2026-12-01复核：仓库自2026-07-23后零改动；146/238非忽略文件（61%）未入git（含整个FormalLinux项目与全部学术草稿），存在单点丢失风险；静态扫描formal_linux/FormalLinux得217条theorem/lemma声明，但3处真实sorry与README'0 sorry'不符 [不确定]（单日commit+4个月静默，后续维护意图仍无法从git判断）"
   },
   "与work4ai关系": {
     "重叠度": "中（部分同题但视角互补，合并价值在独有视角而非重复内容）——①llmkv/+topics/01-kvcache-design.md+M18的Cache章节↔讲透KV Cache（讲透系列讲算法本身，ai-os-dd讲OS级跨进程共享这一系统侧空白）；②M14/M18（attention×OS同构、transformers源码22量化后端+双层Cache）↔讲透Transformer；③formal_linux/+M15-M20+blog/8篇↔讲透Lean4数学/讲透形式化验证（讲透形式化验证仅5篇偏入门，OS实例是天然进阶素材）；④M12体系结构12章+io_uring/eBPF原型↔讲透GPU与系统级（系统级视角重叠，GPU侧重不同）；⑤M8-M10 AI4Sys全景↔讲透分布式AI系统（方向相邻：内核改造vs训练侧分布式）；⑥M11 6.5940十二周计划+deep-dive/mit65940-lab01-companion↔讲透公开课+端侧AI压缩技术（剪枝/量化/NAS/LLM压缩/部署直接同题）；⑦M17论文精读↔前沿与媒体（部分） [不确定]（与讲透分布式AI系统/讲透AI系统逆向工程的关联程度未逐卷深读）",
@@ -78,13 +84,17 @@
       "formal_linux/README.md",
       "llmkv/README.md",
       "deep-dive/io-uring-agent-codegen/z3_verify.py",
-      "PORTFOLIO-v1.0.md"
+      "PORTFOLIO-v1.0.md",
+      "deep-dive-01-accel-rust.md",
+      "deep-dive/formal-linux-blueprint/README.md",
+      "formal_linux/FormalLinux/Data/Bitmap/Basic.lean",
+      "formal_linux/FormalLinux/OS/Perf/NUMA.lean"
     ]
   },
   "uncertain": [
-    "基本信息.一句话本质（无README，定位从00系列总纲与PORTFOLIO推断）",
-    "代码维度.工程质量（formal_linux声称~160定理0 sorry，未实际运行lake build核验）",
-    "活跃度与质量.完成度（8个commit单日完成，后续维护意图无法从git判断）",
+    "基本信息.一句话本质（无README，定位从00系列总纲与PORTFOLIO推断；2026-12-01复核根目录仍无README）",
+    "代码维度.工程质量（2026-12-01静态扫描得217条定理且3处真实sorry与README'0 sorry'不符；编译通过性仍未运行lake build核验，本地无.lake/）",
+    "活跃度与质量.完成度（单日commit后冻结4个月+61%文件未入git，后续维护意图仍无法从git判断）",
     "与work4ai关系.重叠度（与讲透分布式AI系统/讲透AI系统逆向工程的关联程度未逐卷深读）"
   ]
 }

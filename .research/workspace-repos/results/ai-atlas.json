@@ -3,8 +3,11 @@
     "name": "ai-atlas",
     "tier": "A",
     "kind": "git-repo",
-    "scale": "总体约57.2MB/563个文件，其中约55.6MB是误提交的MNIST原始数据（10-practice/beginner/01-mlp-mnist/data/MNIST/raw/），纯文档体量约2MB；447个md文件、约55,250行；191个commit；最后提交2026-07-14",
-    "一句话本质": "以00-11编号模块组织的AI学习'总入口'全景知识库——用知识图谱+分级资源索引+前沿雷达+选型决策树覆盖'学AI/用AI/追前沿/选方向'四条路径，是work4ai讲透系列（深度型）的广度型姊妹库，由ai-mentor辅助在三天内批量生成"
+    "scale": "工作树563个文件/约57.2MB（含.git则2343文件/约59.3MB，.git仅2.1MB）；其中约54.3MB为本地MNIST原始数据（10-practice/beginner/01-mlp-mnist/data/MNIST/raw/，3文件：train-images 47MB+.gz 9.9MB+空labels.gz），已被.gitignore:8 `data/`规则忽略且git log --all确认从未入库（v1'误提交'系误判），纯文档体量约2.6MB；447个md文件、86,188行（2026-12-01全量wc重算，v1记约55,250行无法复现）；191个commit；最后提交2026-07-14",
+    "一句话本质": "以00-11编号模块组织的AI学习'总入口'全景知识库——用知识图谱+分级资源索引+前沿雷达+选型决策树覆盖'学AI/用AI/追前沿/选方向'四条路径，是work4ai讲透系列（深度型）的广度型姊妹库，由ai-mentor辅助在三天内批量生成",
+    "status": "冻结(有未提交)",
+    "depth_tier": "full",
+    "fate": ""
   },
   "目录结构与知识形态": {
     "顶层组织": [
@@ -12,19 +15,19 @@
       "01-foundations/（36文件）：数学/统计/经典ML/深度学习基础",
       "02-core-tech/（55文件）：Transformer/LLM（19篇）/CV/多模态/RL/Agent六大核心技术",
       "03-training/（31文件）：预训练/微调/对齐/高效训练",
-      "04-inference/（32文件）：推理引擎（vLLM/SGLang/llama.cpp）/量化/部署/端侧",
+      "05-application/（63文件=顶层32 md+industry-chains 18+workflow 6+rag 4+prompt 2+tools 1）：RAG/Prompt/工具调用/工作流+32篇应用专题+industry-chains行业链（18文件）；其中ai4science.md（687行）与industry-chains/为2026-07-18新增、至今未提交",
       "05-application/（63文件）：RAG/Prompt/工具调用/工作流+32篇应用专题+industry-chains行业链（18文件）",
       "06-resources/（12文件）：分级资源大表（论文/课程/书/仓库/社区/数据集）",
-      "07-frontier/（13文件）：前沿雷达/模型动态landscape/趋势/简报/tracking-system自动追踪机制",
+      "08-stack/（21文件=9 md+12非md）：技术栈选型决策树/硬件成本/许可证/templates（finetune-script/llm-app/rag-project三套.py模板+1个空.gitkeep）",
       "08-stack/（21文件）：技术栈选型决策树/硬件成本/模板/许可证",
-      "09-directions/（13文件）：角色路线图/自我诊断/决策树/面试题/论文复现",
+      "10-practice/（129文件=README 1+beginner 12+intermediate 14+advanced 10+projects 35+source-reading 57）：实践项目（入门5+进阶10+高级8）+source-reading源码精读57篇（自csdiy迁移）+MNIST数据；另含嵌套空目录advanced/source-reading/",
       "10-practice/（129文件）：实践项目（入门5+进阶10+高级8）+source-reading源码精读57篇（自csdiy迁移）+MNIST数据",
-      "11-glossary/（2文件）：A-Z 200+术语表与中英对照",
+      "courses/（116文件=77 md+11 py+26 .gitkeep+2其他）：10门自研课程（C01 PyTorch~C10 Agents），6组件结构（lectures/readings/homeworks/labs/exam/extra-credit）+anki卡片+视频脚本；但C04-C10七门的homeworks/labs/readings及C03的readings仅.gitkeep占位（22个空组件目录），仅C01/C02六组件齐全",
       "courses/（116文件）：10门自研课程（C01 PyTorch~C10 Agents），6组件结构（lectures/readings/homeworks/labs/exam/extra-credit）+anki卡片+视频脚本",
       "tools/（5文件）+scripts/（19文件）：维护工具（链接校验/健康检查/前沿更新）与学习demo",
-      "15个空目录（analytics/android-battery/android-logs/android-performance/android-screenshots/cache/codegen/collaboration/custom-templates/learning/memory/predictive/prompt-library/swarm/templates）：与work4ai顶层同名的脚手架目录，全部为空，疑似环境残留"
+      "16个空目录：15个顶层（analytics/android-battery/android-logs/android-performance/android-screenshots/cache/codegen/collaboration/custom-templates/learning/memory/predictive/prompt-library/swarm/templates）与work4ai顶层同名的脚手架目录，.gitignore注释为'MCP/Agent工具运行时目录(非本项目内容)'；另1个嵌套空目录10-practice/advanced/source-reading（2026-07-14建，无内容）"
     ],
-    "知识形态": "md知识卡与索引表为绝对主体（约97%文件为md），维护脚本与学习demo约占3%；无前端、无应用代码；单篇平均约124行，广度优先、单篇中短篇幅",
+    "知识形态": "md知识卡与索引表为绝对主体（447/563≈79%文件为md；其余为72个.py+31个.gitkeep+13个txt/yml/sh/csv等），维护脚本/学习demo/实践项目代码/课程lab脚本/模板约占13%；无前端、无应用代码；单篇平均约193行，广度优先、单篇中短篇幅",
     "组织约定": "①编号模块体系00-11+模块内README；②每篇文档头部用引用块标注'最后更新/时效性/标签'（如02-core-tech/llm/gpt-oss-guide.md第5行），未使用frontmatter；③内容质量约定写入README：概念文档=直觉→数学→代码→坑→延伸，选型文档=候选→评分→决策树→推荐，资源文档带分级与时效标注；④AGENTS.md定义教学模式/顾问模式判定、新内容按编号归位、禁止在00-index写正文等规则，并附'与已有项目协同'防重复造轮子表；⑤CHANGELOG/CONTRIBUTING/PROJECT-STATUS元文件齐全；⑥交叉引用用相对路径+master-index概念索引表"
   },
   "核心资产": {
@@ -53,8 +56,8 @@
     "工程质量": "有2个GitHub Actions workflow；无单元测试（工具脚本无测试）；文档密度极高（每个模块有README）；PROJECT-STATUS自评'健康检查全绿'"
   },
   "活跃度与质量": {
-    "迭代节奏": "191个commit全部集中在2026-07-12（69个）/07-13（108个）/07-14（14个）三天，典型的AI辅助批量产出节奏；此后至2026-08-15（约1个月）无新提交，维护停滞",
-    "完成度": "骨架成熟、广度完备：00-11+courses全模块有实质内容（PROJECT-STATUS.md称'内容遗漏0'），单篇质量中等偏上（gpt-oss-guide.md 252行含benchmark表、kv-cache-原理-精读.md 206行推导完整）但广而不深；自评v0.2；当前状态更接近'一次性生成后归档待整合'"
+    "迭代节奏": "191个commit全部集中在2026-07-12（69个）/07-13（108个）/07-14（14个）三天（2026-12-01 git log复核一致），典型的AI辅助批量产出节奏；此后至2026-12-01（约4.5个月）无新提交，git log --since=2026-08-15为空；唯一后续活动是2026-07-18一批未提交改动（新增05-application/ai4science.md 687行+industry-chains/18文件约470KB，05-application/README.md+29行目录项），此后维护停滞",
+    "完成度": "骨架成熟、广度完备但组件有空壳：00-11+courses全模块有实质内容（PROJECT-STATUS.md称'内容遗漏0'），单篇质量中等偏上（gpt-oss-guide.md 252行含benchmark表、kv-cache-原理-精读.md 206行推导完整，2026-12-01 wc复核一致）但广而不深；courses 10门中7门（C04-C10）的作业/实验/阅读组件仅.gitkeep占位，'6组件课程体系'实际仅C01/C02齐全；自评v0.2；当前状态更接近'一次性生成后归档待整合'——冻结约4.5个月，2026-07-18追加的AI4Science+产业链内容也停留未提交。v1存疑项复核：全量扫描447个md文件0个以YAML frontmatter开头，头部引用块约定覆盖100%，该uncertain已解决"
   },
   "与work4ai关系": {
     "重叠度": "高（主题面重叠约六成，深度互补）——①02-core-tech/transformers↔讲透Transformer、llm↔讲透LLM、cv↔讲透CV、multimodal↔讲透多模态、rl↔讲透RL、agents↔讲透Agent/讲透多Agent协作/Agent框架案例；②02-core-tech/agents/memory-system.md与memory.md↔讲透记忆/Agent记忆系统案例；③03-training↔讲透微调；④04-inference（引擎/量化/端侧）↔讲透KV Cache/端侧AI压缩技术/讲透GPU与系统级；⑤05-application/rag↔讲透RAG、prompt↔讲透Prompt、case-studies+industry-chains↔用例库/讲透AI应用全景；⑥07-frontier↔前沿与媒体；⑦courses↔讲透公开课（形态不同：自研课程vs公开课索引）；⑧10-practice/source-reading↔Karpathy经典代码精读（如kv-cache-原理-精读.md与讲透KV Cache/01-KV Cache的数学与内存账.md直接同题）",
@@ -80,11 +83,16 @@
       "02-core-tech/llm/gpt-oss-guide.md",
       "10-practice/source-reading/kv-cache-原理-精读.md",
       "07-frontier/models/landscape.md",
-      "tools/validate_links.py"
+      "tools/validate_links.py",
+      ".gitignore",
+      "05-application/ai4science.md",
+      "05-application/industry-chains/README.md",
+      "courses/c04-llm/homeworks/.gitkeep"
     ]
   },
   "uncertain": [
-    "目录结构与知识形态.组织约定（frontmatter覆盖比例未全量核验，抽样文档均以头部引用块代替）",
-    "基本信息.scale（README/PROJECT-STATUS/实测三方统计口径不一致，卡内以实测为准）"
+    "基本信息.scale（README/PROJECT-STATUS/实测三方统计口径不一致：README.md:5称265+篇/34,000+行，PROJECT-STATUS.md:11-12称283篇/40,000+行，2026-12-01实测447篇md/86,188行；卡内以实测为准）",
+    "[不确定] v1（2026-08-15）记md约55,250行、单篇均约124行，本次全量重算为86,188行/均约193行，期间仓库无任何变化（无新提交、未提交集相同），v1口径无法复现，卡内以2026-12-01实测为准",
+    "[勘误待刷] 非重算字段沿袭v1原文未改，但与本次实测有三处出入：核心资产.资产Top5称courses为'完整自研课程体系'（实为7/10门三组件空壳）、与work4ai关系.建议动作称'误提交的MNIST'（实为gitignore本地数据从未入库，清理本地54MB的建议本身仍成立）、代码维度.语言栈漏计10-practice 34个.py/courses 11个.py/08-stack 8个.py；留待全量刷新修正"
   ]
 }
