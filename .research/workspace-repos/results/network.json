@@ -1,0 +1,130 @@
+{
+  "基本信息": {
+    "name": "network",
+    "tier": "B",
+    "kind": "git-repo",
+    "scale": "盘点 7.0G / 19,750 文件 / 末次提交 2026-11-14；实测 git 951 commits（首提交 2026-09-23，52 天内）、分支 main、无 remote；git 跟踪 897 文件（knowledge 619 / research 140 / labs 75 / tools 19 / docs 19 / audits 19 / reports 2 / 根级 4），其余 ~18,850 文件为 .gitignore 排除的 data/ 语料（RFC txt 9840 篇 ≈545MB + 8 venues 顶会 PDF 1,751 篇 6.5GB + 1 个 pcapng）——体积 99% 是不入库的 PDF/txt 语料，入库的是知识层与代码；工作区另有 1 个已删除未提交 + 3 个未跟踪文件",
+    "一句话本质": "以 15 本网络/Unix 经典书为底座、经『审计→读厚→实验』三段式工程化打磨的五层网络知识体系（书籍层→T1–T8 主题层→前沿精读层→十年论文地图→RFC 解析层）加一个 36 实验纯 stdlib 协议实验集与一篇 System-1 决策平面论文项目——核心资产不是书摘，而是从 258 篇 RFC + 123 篇顶会论文提炼出的『RFC 是不断打补丁的过程』式谱系史观，以及金标准先行/负结果入账/exit 0 外部化验收的验证纪律。盘点已知描述『15 本经典书深度笔记 + T1–T8 主题域 + 前沿精读 + 十年论文地图』核实为真（README.md:3）但已过时：10 月新增的 RFC 解析层（310 文件）、research/ 论文项目（140）、labs/py（36 实验）均未进 README 总览，README 自写『230+ 提交』实为 951",
+    "status": "活跃",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md — 全局索引：三层总览表 + 15 本书按 5 个知识层次索引（第 0 层体系底座→第 5 层安全与架构演进，README.md:21-66）+ 3 条学习路径（后端/网络方向/研究者）+ 速查定位 + 维护约定；注意总览仍写『git 230+ 提交，2026-09-23 全部达标』（README.md:3），未反映 10 月新增的 knowledge/rfc/、research/、labs/py/、tools/",
+      "PROGRESS.md（24KB）/ DECISIONS.md（D1–D23）— 会话纪律双台账：阶段状态表（PROGRESS.md:11-18）、Phase A 审计台账 15 书逐份错/疑/补计数（PROGRESS.md:39-55）、RFC 语料库/解析层/文献层/labs.py/顶会语料各段接力记录；DECISIONS 记 23 条决策含理由（D18 data/ 不入库、D19 labs/py 三问三选、D23 RFC 补丁史观入典）",
+      "knowledge/books/ — 经典书层：15 份深度笔记（01-tanenbaum-computer-networks … 15-computer-architecture-2024，~250KB），结构统一：元信息→结构脉络→核心知识提炼→独特视角/工程陷阱→与其他书关联→推荐精读章节（README.md:113）；已全量审计修正（43 错/71 待核回书落定 67，README.md:118）",
+      "knowledge/topics/ + knowledge/TOPICS.md + knowledge/STATS.md — 主题域层：T1 TCP连接管理 / T2 拥塞控制与性能 / T3 IO模型与并发服务器 / T4 Unix设计哲学 / T5 网络安全 / T6 网络自动化 / T7 P2P与新协议 / T8 硬件网络交叉，双区 9 节模板（A1–A4 体系叙述 / B1–B4 速查 / 关联）",
+      "knowledge/frontier/ — 前沿精读层 + 十年论文地图（284 文件）：papers/ 124 文件（123 篇 ≥2000 字精读笔记，8 venues 2024–2026，八段模板 + E 级实验设计）、decade/ 149 文件（143 篇逐篇详解：sigcomm 37 / nsdi 34 / infocom 29 / mobicom 17 / systems 14 / journals 12 + _STATUS 等元文件）、LLM-x-NETWORKING.md（~40 篇核验）、SYNTHESIS-ai-cluster-topology.md 与 SYNTHESIS-llm-engineering-paths.md 两份横向综合、CCF-A-decade.md 总目录",
+      "knowledge/rfc/ — 第五知识层『RFC 解析层』（310 文件，顶层 README 未收录）：index/ L0 全量机械索引 23（10035 条/21 分片/index.jsonl）、SELECTION.md 258 篇精选清单、analysis/ L1 深度解析 259（258 篇 ≥2000 字七节模板）、synthesis/ L2 综合 8（五时代报告 era-1969-1989 … era-2020s + t-domain-map + SUMMARY + tcp-patch-archaeology）、papers/ 文献层 17（258 篇各配高引论文群，进行中）",
+      "labs/ — 实验层（75 文件）：T1–T8 八份实验 md（统一 8 节，35 个 E 级）+ RUN-LOG.md 实跑记录 + scripts/ 27 个 bash 实机脚本（WSL2）+ py/ 38（36 个纯 stdlib 协议实验 eNN 分布 t0_wire/t1_tcp/t2_cc/t3_io/t4_unix/t5_sec/t6_auto/t7_p2p/t8_hw + run_all.py 验收器 + README）",
+      "research/sys1-decision-plane/ — 论文项目（140 文件，顶层 README 未收录）：『Calibrated Decisions at Network Speed — System-1 Decision Engines in the Network Control Loop』；engines/ 统一 decide() 接口三臂（laya_engine/zhipu_llm/baselines/hf_engine + 5 个 test_*.py）、tasks/ T1–T5（ids/triage/config/triage/tool）、cascade/ 保形级联、testbed/ netns 遥测、results/ 32 JSON、paper/ DRAFT/OUTLINE/REVIEW v0.1-v0.2/RESPONSE/SUBMISSION-CHECKLIST/netai",
+      "tools/ — 语料管线（19）：rfc/（build_index/build_selection/fetch_citations/remaining/verify_analysis + tests/ 2）、venues/（priority/select/fetch_meta/fetch_nsdi/enrich_s2/fetch_pdf/verify + venues.json + test_priority.py）、decade-wordcount.ps1",
+      "data/（gitignored）— 语料底座：rfc/（txt/ 9840 + pdf/ 7 + rfc-index.txt + issued.numbers + MANIFEST.md，~545MB）、venues/（INDEX/MANIFEST/fetch 日志 + pdf/ 1,751 篇 6.5GB + missing.csv）、captures/bigmodel-live.pcapng",
+      "audits/ — 审计层 19：AUDIT-REPORT.md + books/ 15 份逐书审计（生成者/评估者分离，[V]/[R]/[W] 标注）+ recheck/ 3 份复检",
+      "docs/superpowers/ — SDD 设计文档 19：specs/ 4（主题层设计 / sys1 设计 / rfc 解析层设计 / py-labs 设计）+ plans/ 15（网络知识库系统化 + sys1 M1–M13 + rfc-analysis + py-labs）",
+      "reports/ — 读书报告 2：bbr-paper-reading-report.md（双框架，26KB）/ kurose-book-reading-report.md（2026-11-11）；根级另有未跟踪 实践.doc（382KB，2026-11-13）与 .claude/scheduled_tasks.lock"
+    ],
+    "知识形态": "入库 897 文件中 md 知识卡 ≈ 79%（~710：书籍/主题/RFC 解析/前沿精读/十年地图/审计/台账/设计文档）、Python ≈ 11%（~97：labs/py 37 + labs/scripts ~15 + tools ~15 + research ~30）、bash ≈ 1.5%（labs/scripts 实机脚本 + research 的 setup_env/run_with_key/data_download.sh）、JSON/数据 ≈ 4%（research/results 32 + rfc/index jsonl）、配置 1（venues.json）+ PowerShell 1；按体积则 99% 为 gitignored 语料（顶会 PDF 6.5GB + RFC txt 545MB）。知识卡全部长文（单篇 ≥2000 汉字为硬门槛，PROGRESS.md:121），代码全部为教学/验证/采集脚本而非产品",
+    "组织约定": "①文件名 ASCII kebab-case、中文标题在文内（DECISIONS.md D5）；②编号体系：书笔记 01–15、主题 T1–T8、RFC 精选 258 篇带 T 域加权标签、labs/py 实验全局顺序编号 eNN（撞名教训：初版用 e16/e17 撞 t3_io 已改 e32/e33，PROGRESS.md:144）；③模板强制：书笔记六段、主题双区 9 节、实验 8 节、RFC L1 七节（knowledge/rfc/README.md:32-36）、前沿笔记八段 + E 级实验设计；④来源标注纪律四类：[书号] / [YYYY·作者] / 〔延伸〕 / 〔待核〕（README.md:115），审计发现按 [V]/[R]/[W] 标注（D8）；⑤会话纪律：PROGRESS.md + DECISIONS.md 双台账、限定路径 commit 禁 git add -A（D15，因用户与代理并行作业）、429/1302 熔断分批 ≤10 并发（D9）；⑥设计走 brainstorm→spec→plan（docs/superpowers/{specs,plans}/YYYY-MM-DD-*.md）；⑦验收外部化：labs/py/run_all.py exit 0、tools/rfc/verify_analysis.py exit 0、tools/venues/verify.py ALL-CHECKS-PASSED；⑧交叉引用：README↔TOPICS↔topics/T*.md↔frontier↔labs 相对路径互链，frontier↔T 域映射表（PROGRESS.md:64），RFC 解析每篇带『知识库锚点』回指 topics/books/frontier"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "knowledge/rfc/synthesis/",
+        "价值": "L2 综合层 8 篇：tcp-patch-archaeology.md（『RFC 是不断打补丁的过程』总纲：七条设计公理 / 五波 TCP 补丁潮 / 失败补丁博物馆 / TCP 二十项设计逐项『为什么这么设计』/ QUIC 作为每个 TCP 代价的总账本，D23）+ 五时代报告 + t-domain-map + SUMMARY——全库思想密度最高处，教科书不提供的谱系史观"
+      },
+      {
+        "路径": "knowledge/books/",
+        "价值": "15 份经典书深度笔记：Tanenbaum/Kurose/Peterson 三教材互补（『Kurose 教你用，Tanenbaum 教你认识，Peterson 教你设计』README.md:35）+ TCP/IP 详解三卷 + APUE/UNP Stevens 编程三部曲 + TAOUP/游双高性能服务器 + 零信任/网络自动化/Lightning/体系结构 2024；经 15 个独立代理审计修正 43 处硬错误（MD5 被列抗碰撞、首次 RTO 应 3R' 非 2R'、lnbc20m 差 10 倍…，PROGRESS.md:41-55），71 处〔待核〕回书 67 处带页码落定"
+      },
+      {
+        "路径": "knowledge/frontier/",
+        "价值": "前沿精读 123 篇（全部 ≥2000 字、中位 3082，8 venues 2024–2026，PROGRESS.md:133）+ 十年论文地图 143 篇逐篇详解（decade/，README.md:12）+ LLM-x-NETWORKING.md ~40 篇核验 + 两份 SYNTHESIS（AI 集群拓扑四路线 / 分离式推理谱系）；谱系成果：CC 五代 PCC→Proteus→GenCC→Mutant→FRCC、卫星六篇、量子五篇、AoI 四篇、联邦七篇（PROGRESS.md:129）"
+      },
+      {
+        "路径": "labs/",
+        "价值": "双层实验体系：bash 层 8 套 T 域实验 35 个 E 级 + 27 脚本（RUN-LOG 实跑 22✅/1🔶/2⛔ netem，PROGRESS.md:65）；Python 层 36 个纯 stdlib 协议实验（t0 校验和/ARP/分片/ICMP/UDP/TCP头/DNS/HTTP → t1 状态机/GBN-SR/TIME_WAIT → t2 Reno/RTO/bufferbloat → t3 五 IO 模型/Reactor-Proactor → t5 TLS1.3/PMTUD → t6 YANG/NETCONF mock → t7 Kademlia/HTLC/gossip → t8 成本阶梯/NAPI 记账 → e32–e36 前沿论文实验落地 FRCC-lite/Credence/LEO STEP CLIMB），run_all.py 36/36 exit 0（PROGRESS.md:149）"
+      },
+      {
+        "路径": "research/sys1-decision-plane/",
+        "价值": "完整论文项目：M1–M13 里程碑、统一 decide() 接口三臂（laya System-1 本地模型 / GLM LLM / 经典 ML 基线）、T1–T5 五任务、conformal 级联、netns 测试床、paper/ 含 DRAFT/REVIEW v0.1-v0.2/RESPONSE/SUBMISSION-CHECKLIST/netai 投递工件；M1 发现 F1–F3（『System-1 引擎吃语言不吃向量』/ 提示敏感性多轴 / 校准-区分度分离 AUC 0.946 vs ECE 0.58-0.70，research/sys1-decision-plane/PROGRESS.md:34-42）"
+      }
+    ],
+    "亮点发现": [
+      "knowledge/rfc/synthesis/tcp-patch-archaeology.md：把 258 篇 RFC 读成『补丁史』——正典发布即冻结、演化走『选项/解释函数/子协议』三插槽、每个补丁 RFC 的动机指向一次具体事故、『部署先于正典，文档是收据而非许可证』；失败补丁博物馆 + QUIC 作为总账本（knowledge/rfc/README.md:8-10）——独有视角",
+      "金标准先行 + 负结果入账纪律：labs/py 每实验先独立手算 golden 向量再对 RFC 忠实实现，实测纠正 6 处手算错误（RFC1191 MTU 字段偏移 / RFC6298 RTTVAR 用旧 SRTT / HTLC 源节点多计一跳…，PROGRESS.md:103）；e36 初版贪心精确率 42% 重写为单调 DP 升至 54.3%（PROGRESS.md:148）；AIMD 对时延 jitter 免疫按负结果入账（PROGRESS.md:143）",
+      "论文原文勘误 15+ 处留档：CacheGen simulcast 非 SVC / MELL Lemma 2.2 方向 / 卫星 GEO 高度 / Credence ABM 矛盾（PROGRESS.md:121）；BBR 笔记勘误 4 处以内核 tcp_bbr.c 为锚（commit 5e104b2）——读论文读出作者错误的记录",
+      "audits/books/13-net-automation-audit.md：发现笔记中『§9 LLM/RAG』系时代错位——成书早于 ChatGPT（PROGRESS.md:53）；环境事实亦入账：15 并发触发 429/1302（D9）、/mnt/c 9p 文件系统 pip 卡死 15 分钟（research PROGRESS.md:48）、tuna 镜像 44KB/s 弃用改 aliyun（research PROGRESS.md:49）",
+      "tools/venues/ 管线：Crossref 逐年精确容器穷举 + USENIX TOC + S2 DOI batch 富集 + %PDF magic 校验 + deadlink 退役制（D20）；元数据池 6817→精选 1000→全池 1,751 PDF 6.5GB，INFOCOM'26 页跨过滤 613→351 贴近官方 329（PROGRESS.md:110）——可复用的顶会语料采集范式",
+      "reports/bbr-paper-reading-report.md：『双框架』读书报告（26KB，2026-11-11）与 kurose-book-reading-report.md——最新产出形态，标志从『批量精读』转向『单篇深读报告』"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 3 纯 stdlib 为纲（labs/py 36 实验 + tools/rfc + tools/venues；D19『纯 stdlib 惯例优先于设计草案』故配置用 JSON 非 YAML）；bash（labs/scripts 27 实机脚本 WSL2 + research 的 setup_env.sh/run_with_key.sh/data_download.sh）；PowerShell 1（tools/decade-wordcount.ps1）；pytest（tools/rfc/tests 2 文件 + tools/venues/test_priority.py + research/engines 5 个 test_*.py + conftest.py）；research 另依赖 laya/torch CPU/pandas/sklearn（venv 置 ~/.venvs/sys1 原生 ext4）；外部通道 curl/Crossref/Semantic Scholar/USENIX/Playwright",
+    "架构模式": "[知识库为主，代码四簇] ①labs/py：t{0-8}_{域}/e{NN}_{slug}.py 平铺，每实验自带 `--verify` golden 断言子命令，run_all.py 作外部化验收器（D19 验证体系）；②tools/ 语料管线：build_*（索引/精选生成，『脚本勿手改』knowledge/rfc/README.md:16）→ fetch_*（curl 并行 + 台账加锁）→ enrich_*（S2/Crossref）→ verify_*（exit 0 验收），配置 venues.json；③research/sys1：engines/base.py 统一 decide() 接口 + 三臂实现（laya_engine/zhipu_llm/baselines/hf_engine）+ tasks/T1–T5 各带 eval 入口 + cascade/ conformal 与 tau_sweep + testbed/ netns 遥测 + results/ JSON 落盘，预注册文件 prereg_c4.md 先于评测提交；④labs/scripts：bash 实机实验与 Python 实验互补——『bash 观察内核行为、Python 造协议本身』（D19）",
+    "关键机制": [
+      "外部化验收器：labs/py/run_all.py:11 按 `t*/e[0-9][0-9]_*.py` glob 收集实验，:24-29 逐个 subprocess 跑 `--verify` 取 returncode（timeout 60s），:39 全过才 exit 0——36/36 passed（PROGRESS.md:149）；全局规则『验证命令 exit 0 才算完成』的仓库级落地",
+      ".gitignore:7 `data/` 整体不入库（用户裁决 2026-10-09，D18）：7GB 语料仅存磁盘，git 只跟踪 897 个知识/代码文件——『磁盘为唯一真值源』的体积解耦，MANIFEST.md 对账（索引 10035 − 188 Not Issued = 9847 = 9840 txt + 7 PDF，missing 0/extra 0，PROGRESS.md:71）",
+      "三臂引擎抽象：research/sys1-decision-plane/engines/base.py 定义统一 decide() 接口，laya_engine.py（System-1 本地模型）/ zhipu_llm.py（GLM，run_with_key.sh 运行时提取 MCP key）/ baselines.py（经典 ML）可互换（research README.md:20），tasks/ 下 T1–T5 共用同一评测协议 → 三臂矩阵（research PROGRESS.md:66-70）",
+      "管线防污染三件套（D20）：标题前缀过滤 demo/poster/POMACS + 页跨 ≥6 过滤会议容器 + %PDF magic 校验落地页指针；dead-URL 退役制不阻塞 exit 0，missing.csv 带 doi_url/source_url 双列供人工浏览器路径；S2 bulk 强制 query 词有相关性偏置故仅用于 DOI batch 富集"
+    ],
+    "工程质量": "测试：pytest 覆盖 tools/rfc（2 文件）/ tools/venues（TDD 7/7，PROGRESS.md:109）/ research engines（5 文件，M2-M3 时 22 测试绿）；labs/py 36 实验各带 golden 断言；无 CI（本地 exit 0 外部化替代）；文档密度极高：PROGRESS/DECISIONS 双台账 + 4 spec/15 plan SDD + 19 审计报告 + 每层 README；知识层有字数硬门槛（≥2000 汉字）与 verify 脚本；版本卫生：限定路径 commit、小步提交（每 1–2 篇一 commit，PROGRESS.md:85）；遗留：1 个已删除未提交（knowledge/rfc/analysis/rfc3264-offer-answer.md）+ 3 个未跟踪文件"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "首提交 2026-09-23 → 末次 2026-11-14，951 commits / 52 天（日均 ~18）：2026-09 共 321（审计修正/主题层/实验层四阶段 + frontier 接线）、2026-10 共 628 峰值（RFC 全量语料 10-09 → L1 258 篇 10-11 完结 → labs/py 三批 10-11 → 顶会语料 + 前沿 123 篇 10-11/12 → RFC 补丁史观入典 10-31 → labs/py 续建 e32–e36 10-31）、2026-11 仅 2（11-11 两份读书报告、11-14 BBR 勘误）——10 月为爆发期，11 月骤降为个位数，与 PROGRESS.md:133『语料精读任务完结宣告』吻合",
+    "完成度": "成熟且各层有完结边界：①工程四阶段 ✅ ALL-CHECKS-PASSED（PROGRESS.md:13-18）；②71 处待核回书落定（README.md:118）；③RFC 解析层 L0/L1/L2 三层完结 verify exit 0（knowledge/rfc/README.md:26-27）；④前沿精读完结宣告：引用 ≥200 未读池清零、123 篇 ≥2000 字（PROGRESS.md:133）；⑤labs/py 36/36（PROGRESS.md:149）；⑥sys1 论文 M10『投递前置收尾—自动化部分完结』（research PROGRESS.md:12）。开放项如实留档：RFC 文献层 papers/ 17/258、前沿 E 级实验 ~160 设计仅 5 篇对应落地、missing 951 篇人工补齐、2 个 netem 实验需裸 Linux——无『半途』层"
+  },
+  "与work4ai关系": {
+    "重叠度": "中。work4ai 网络侧极薄：①讲透计算机科学技术/讲透计算机系统结构/讲透计算机网络/ 仅 README.md 单文件（GB/T 52030·40 骨架：端到端原则 / 拥塞控制进化 KCP→BBR / BGP 信任模型）↔ 本库 T2 + 04 + tcp-patch-archaeology 同主题但深度差两个量级；②network-systems/（mini_tcp.py CS144 迷你栈 + routing.py OSPF/BGP，纯 stdlib）↔ 本库 labs/py t1_tcp/t2_cc 同范式（2 文件 vs 36 实验）；③讲透分布式AI系统/06-通信优化 + 讲透GPU与系统级/05-并行通信 + 讲透DeepEP/ + 讲透3FS/ ↔ 本库 frontier/SYNTHESIS-ai-cluster-topology.md、SYNTHESIS-llm-engineering-paths.md、LLM-x-NETWORKING.md（AI 集群网络 / 分离式推理）；④前沿与媒体/40-AI算力市场与集群调度专题 ↔ frontier；⑤code领域/01-学习路线/csdiy/bridge/计算机网络.md + labs/cs144-网络-从零跑起来.md ↔ 本库 books/02-kurose（同一教材）+ labs；⑥research/sys1-decision-plane ↔ 讲透Agent/ 与 实例/（原用例库）（System-1 决策引擎 + LLM 级联校准）。现状：work4ai 全 md 中 0 处引用 C:\\workspace\\network（grep 无命中；本地仓库全景-Cworkspace迭代索引.md 亦未登记）——互链尚未建立",
+    "可合并资产": [
+      {
+        "源": "knowledge/rfc/synthesis/tcp-patch-archaeology.md + SUMMARY.md + t-domain-map.md",
+        "目标": "work4ai\\讲透计算机科学技术\\讲透计算机系统结构\\讲透计算机网络\\（新建『RFC 补丁史观与 TCP 设计解剖』深读篇，补厚单文件骨架）"
+      },
+      {
+        "源": "knowledge/topics/T1–T8（8 篇双区 9 节）+ knowledge/books/10-taoup.md",
+        "目标": "讲透计算机网络\\（T1/T2/T3/T5/T6/T7/T8）与 讲透计算机科学技术\\讲透计算机软件\\（T4 Unix 设计哲学 + TAOUP）"
+      },
+      {
+        "源": "knowledge/frontier/SYNTHESIS-ai-cluster-topology.md + SYNTHESIS-llm-engineering-paths.md + LLM-x-NETWORKING.md + CCF-A-decade.md",
+        "目标": "work4ai\\前沿与媒体\\（AI×网络前沿综述卡）并与 讲透分布式AI系统\\06-通信优化 互链；decade/ 143 篇仅搬 decade/README.md 作索引"
+      },
+      {
+        "源": "labs/py/（36 实验 + run_all.py）+ labs/T1–T8 md + RUN-LOG.md",
+        "目标": "work4ai\\network-systems\\（与 mini_tcp.py 同栈纯 stdlib，扩为 38 实验；run_all 自验、零链检负担）"
+      },
+      {
+        "源": "research/sys1-decision-plane/paper/DRAFT.md + OUTLINE.md + RESPONSE-v0.1.md",
+        "目标": "work4ai\\实例\\（『System-1 决策平面 + LLM 级联』案例卡）或 讲透Agent\\"
+      },
+      {
+        "源": "audits/AUDIT-REPORT.md + audits/books/ 审计范式（生成者/评估者分离、[V]/[R]/[W] 标注、回书核对）",
+        "目标": "work4ai\\工程化手册库\\（知识库审计方法论卡，与全局规则 3/15 同源）"
+      }
+    ],
+    "建议动作": "桥接互链 + 精选合并（组合）。理由：①仓活跃（末次 2026-11-14、951 commits、论文在投），不应整体收编冻结；②7GB 语料已被用户裁决不入库（.gitignore:7），本就不在合并范围；③其 md 知识层 ≈550 篇 ≥2000 字长文（books 15 + topics 8 + rfc analysis 258 + frontier 123 + decade 143）是 work4ai 网络薄板（1 个 README 骨架 + 2 个 py）的直接补厚来源，但全量搬入会复制出第二套链检负担且与原仓重复演化；④推荐：a）讲透计算机网络/README 增『深度内容侧』接口节 → `../network`（沿用 讲透政治学→code-projects/政治学研修 的接口节模式），network-systems/README 与 csdiy/bridge/计算机网络.md 同步挂链；b）只搬综合层 4 篇（tcp-patch-archaeology / SUMMARY / 两篇 SYNTHESIS）作深读卡；c）network-systems 收编 labs/py 纯代码；d）本地仓库全景-Cworkspace迭代索引.md 登记 network 条目。待原仓冻结（论文投出 + RFC papers/ 文献层完结）后再评估全量收编"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\network\\README.md",
+      "C:\\workspace\\network\\PROGRESS.md",
+      "C:\\workspace\\network\\DECISIONS.md",
+      "C:\\workspace\\network\\knowledge\\rfc\\README.md",
+      "C:\\workspace\\network\\knowledge\\rfc\\synthesis\\tcp-patch-archaeology.md",
+      "C:\\workspace\\network\\labs\\py\\run_all.py",
+      "C:\\workspace\\network\\research\\sys1-decision-plane\\README.md",
+      "C:\\workspace\\work4ai\\讲透计算机科学技术\\讲透计算机系统结构\\讲透计算机网络\\README.md"
+    ]
+  },
+  "uncertain": [
+    "盘点数字 7.0G / 19,750 文件未复核（du 在 7GB 目录超时放弃）；按 git 跟踪 897 + data/ 语料推算 ~18,850 为 gitignored 文件，与 PROGRESS.md:69（RFC 9840 txt）+ :119（1,751 PDF）量级吻合 [推算]",
+    "README.md:3『git 230+ 提交』与实测 951 不符、总览表未含 knowledge/rfc/（第五层）与 research/：README 总览自 2026-09-24 后未再更新，属陈旧快照而非错误 [不确定] 是否用户有意保留",
+    "前沿精读精确篇数：README.md:11 写『19 份笔记/22 篇论文』（9 月快照），PROGRESS.md:133 写 123 篇，git index frontier/papers 124 文件（含 README）——以 123 为准 [不确定 ±1]",
+    "git status 显示 knowledge/rfc/analysis/rfc3264-offer-answer.md 已在工作区删除但未提交（index 仍 259 文件）：疑为误删，可能导致 tools/rfc/verify_analysis.py 258/258 不再 exit 0——本次未运行验证，需用户确认 [不确定]",
+    "research/sys1-decision-plane 论文当前状态：PROGRESS 顶部停在 M10『投递前置收尾—自动化部分完结』（2026-09-28），但 docs/superpowers/plans 有 M11–M13 计划、paper/netai/ 存在、results/c4_engines_qwen.json + c4_retest_run.log 未跟踪——是否已投递/投往何处 [不确定]",
+    "根级未跟踪 实践.doc（382KB，2026-11-13）内容未读（非 md，不在抽样范围）[不确定]",
+    "2026-11 仅 2 次提交：是任务线自然完结（PROGRESS.md:133 完结宣告）还是暂时中断 [不确定]；status 依盘点写『活跃』不改判",
+    "知识形态比例为按目录文件类型估算，未逐文件统计 [估计]"
+  ]
+}

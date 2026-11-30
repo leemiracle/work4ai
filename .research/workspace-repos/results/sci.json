@@ -1,0 +1,126 @@
+{
+  "基本信息": {
+    "name": "sci",
+    "tier": "B",
+    "kind": "git-repo",
+    "scale": "3.1 GB / 2471 文件 / 43 commits / 末次提交 2026-10-29（分支 master，无 remote，工作树干净）。体积构成：.models/whisper-large-v3 2948 MB（gitignore，README.md:38 称可 4 分钟重下）+ study-notes 171 MB（1138 文件，其中 raw/ 转写真值源 1056 条目）+ .git 23 MB + tools 5 文件；git 实际跟踪 999 个文本文件（study-notes 988 / tools 5 / .playwright-mcp 2 / 根文件 4）；深度笔记本体 30 篇 md 约 600 KB",
+    "一句话本质": "一个以『B站课程 → 转写真值源(raw/) → 深度笔记(study-notes/) → 方法论蒸馏(methodology-distilled v1.3)』为流水线的科研技能学习库：把 7 个 B站/Stanford 课程（约 250 小时音视频，1000+ 分P转写零失败）与 4 本经典写作书蒸馏成一份带四层×五阶段矩阵的《科研写作方法论》，再以 AI/RL 领域轨补课论文精读法（Keshav 三遍法×李沐×Yannic 三派）与 RL 论文谱系（DQN→PPO→SAC→InstructGPT/DPO + Sutton&Barto 13/17 章）；每条主张带 [V]/[R]/[W] 溯源等级与时间戳证据链，28 篇顶层笔记已 100% 做 essence 三件套富化。",
+    "status": "冻结",
+    "depth_tier": "full",
+    "fate": ""
+  },
+  "目录结构与知识形态": {
+    "顶层组织": [
+      "README.md — 工作区入口：按场景取用表（入门/开题/投稿/长期成长/中文论文全流程/AI辅助科研/CS入门/精读心法/SCI句法/批判筛选 × 对应笔记章节，README.md:10-21）+ 『用流水线学完 <合集链接>』复用指南（:27-39）+ 溯源约定（:53-57）",
+      "PROGRESS.md — 任务台账：#1-#26 任务逐行给状态+产出路径（#1-#10 B站资源/书籍/蒸馏线，#20-#26 AI/RL 领域轨，#14-#19 预留防撞号）；活跃 WIP 仅 #22 S&B 长弧（PROGRESS.md:15）",
+      "DECISIONS.md — 决策记录 20 行（抓取路由/版权边界/入库策略/编号段协议/sci↔rl-v2 分工）+ 失败登记 9 行（症状→归因层→根因→修复，DECISIONS.md:27-39）",
+      "study-notes/（顶层 28 篇 md）— 最终交付物：task1-7 课程笔记 / craft-of-research、day-gastel、schimel-writing-science、glasman-deal 四本书笔记 / methodology-distilled 总纲 / paper-reading-* 10 篇 / sutton-barto-notes / ai-research-craft / bookshelf 与 ai-rl-track 两份策展真值源",
+      "study-notes/raw/（1056 条目，git 跟踪 958 个文本）— 真值源：{bvid}.transcript.txt/.json + _meta.json（task1-3 时期 349 个 BV 前缀）、task5_/task6_/task7_ 分P转写（129/111/309）含 100 个双语 CC .srt；raw/papers/ 37 文件（arXiv abs 页 html、全文 txt、extract txt、13 个 pdf 按 *.pdf gitignore）；raw/books/ 17 文件 75 MB（gitignore）",
+      "study-notes/templates/ — paper-note-template.md：三遍法精读模板（Pass1 五C / Pass2 五段 / Pass3 虚拟复现+审稿人意见栏）",
+      "study-notes/frontier-digest/ — 2026-10.md 首期前沿判读（HF daily papers 月度例程，仅此一期）",
+      "tools/（5 个 py，约 17 KB）— 转写流水线：batch_pipeline.py（批量）/ multipage_pipeline.py（单 bvid 分P）/ transcribe.py（单文件）/ transcribe_robust.py（CUDA 故障兜底）/ srt_to_transcript.py（字幕优先路线）",
+      ".models/ — whisper-large-v3 模型缓存 3 GB（gitignore）；.playwright-mcp/ — 2 个 MCP 会话残留快照（console log + page yml，被 git 跟踪）"
+    ],
+    "知识形态": "按价值计：约 600 KB 深度笔记 md（30 篇）是核心资产，原始转写/元数据 171 MB（476 json / 352 txt / 100 srt / 14 html / 13 log 被 git 跟踪；另 120 个视频页 html 快照、13 个 pdf、17 个书籍文件按体积/版权 gitignore）是可复核真值源；加 5 个 Python 脚本与 2.9 GB 模型权重。按文件数计原始数据占 95%+。笔记形态高度结构化：资源卡头（bvid/UP/分P数/总时长/抓取日/转写来源/真值源路径/关联笔记）→ 逐集或逐P摘要（每条=身份/机制/评价/对你的价值）→ 主题簇或谱系 → 方法论蒸馏 → 『第一性原理/费曼/3b1b』三件套尾节（methodology-distilled.md:267-279）",
+    "组织约定": "①溯源三级标记：[V]=有转写/PDF 副本可复核、[R]=知识型推断无副本、[W]=无法确定（README.md:56）；[mm:ss]=转写时间戳、#NN=合集内序号，附录给 bvid 索引（:55）；②『一资源一笔记』+ 前缀命名：raw 文件用 BV 号或 task N_ 前缀，笔记用 taskN-资源名.md / paper-reading-{短名}.md，双会话撞号以先登记者得号（DECISIONS.md:25）；③任务编号段协议：并行会话各占段（#11-#19 预留、#20-#26 领域轨）防撞号（DECISIONS.md:19）；④『策展文件=真值源』模式：bookshelf.md / ai-rl-track.md 各一份总表（资源/一句话定位/优先级 P0-P3/获取渠道 [arXiv]/[WEB]/[书]/[内部]），增删须同步台账（ai-rl-track.md:3-7）；⑤蒸馏文档带版本与 §N delta 节：v1→v1.1→v1.2→v1.3 每轮只登记增量、收敛点与冲突调和，负结果也入库（methodology-distilled.md:113-130）；⑥无 YAML frontmatter、无索引生成器，纯 markdown 标题层级 + 表格 + 相对路径互链；⑦三件套富化：28 篇顶层笔记均含『第一性原理/费曼/3b1b』尾节（2026-10-29 十个 essence: 提交批量落库）"
+  },
+  "核心资产": {
+    "资产Top5": [
+      {
+        "路径": "study-notes/methodology-distilled.md",
+        "价值": "全库总纲 v1.3（32 KB）：四层（思维/结构/流程/语言）×五阶段（选题/文献/研究/写作/发表）矩阵统一 7 个课程 + 4 本书 + Keshav 的方法论输入；§4 六输入论证结构同构映射表（Booth/Schimel/Day&Gastel/麦博士/task1 五列对照，得出『中西方法论是同一骨架的不同投影』）、§7 一页操作清单、§8 冲突调和表（5 组负结果入库）、§10-12 三轮 delta；每条主张可溯源到输入笔记页码/时间戳"
+      },
+      {
+        "路径": "study-notes/task7-带读AI经典论文100篇-101P.md",
+        "价值": "全库最大（61 KB）：Yannic Kilcher 91 篇论文逐P精读摘要（每条=论文身份/机制/评价/对你的价值）+ CSEP 10 讲附录；P044『How I Read a Paper』假设驱动+对抗先验的读法自述、P005 RAD 四连批判（:26）是批判性阅读活教材；P024/025/046 Chollet 智力度量三部曲串成『技能获取效率』主线；与 task5 李沐 60P 构成中西读法对照"
+      },
+      {
+        "路径": "study-notes/task5-李沐论文精读-60分P.md + study-notes/task6-斯坦福SCI写作课-54分P.md",
+        "价值": "两大课程全精读（转写零失败）：李沐 54.2h 方法论 9 集 + 49 篇论文导读（中文系统讲解传统，三遍读法/价值三因子/大模型科研四思路）；Sainani 14.9h 8 单元 + Demo Edits（英文句法级：砍冗词/动词引擎/写作三阶段/主编访谈）——methodology-distilled §11 的 15 个新点主要来源"
+      },
+      {
+        "路径": "study-notes/paper-reading-method.md + study-notes/templates/paper-note-template.md + study-notes/paper-reading-{dqn,ppo,sac,trpo,ddpg,rainbow,instructgpt,dpo}.md",
+        "价值": "Keshav 三遍读法 × rl-v2 CS329A 实践蒸馏 → 五C/五段/虚拟复现三阶段模板（含审稿人意见栏与复现判定清单）；8 篇 RL/LLM 里程碑论文按模板全量精读（原文存档 [V]），era12-genealogy / era3-genealogy 两份台账串成三时代谱系图——work4ai 讲透RL 的『精读笔记』互补层"
+      },
+      {
+        "路径": "study-notes/sutton-barto-notes.md",
+        "价值": "40 KB 长弧教材笔记：S&B 2ed ch.1-6 精读 + ch.7-13 选读（13/17，PROGRESS.md:35），每章带 raw/books/SuttonBarto_chN_extract.txt 对照——RL 正典补课主轴，唯一进行中任务 #22 的产物"
+      }
+    ],
+    "亮点发现": [
+      "study-notes/ai-rl-track.md — 四轨资源地图（精读方法论先行 / RL 正典补课长弧 / AI 科研方式论 / 前沿跟踪后置）带 P0-P3 优先级、获取渠道标记与 §0『sci=技能学习域 / rl-v2=研究资产域』分工边界表（:11-16），是可直接复用的『领域学习轨』设计模板",
+      "study-notes/frontier-digest/2026-10.md — 零成本前沿跟踪例程：hf MCP 拉 daily papers → 关键词过滤 → [V]/[R]/[W] 判读 → 分流至 rl-v2 lists-deep-dive；首期 30 篇精选 6 篇（PRM 诱导/潜空间 GenRM/DiffusionART 等）并给三条观察结论（:31-35），附通道状态备注（arXiv watch / Semantic Scholar 提醒未建，:43-46）",
+      "DECISIONS.md 失败登记表（:27-39）— 9 条『症状→归因层→根因→修复』：B站 412 风控（www 页 cookie 绕过）、Clash 代理拖慢 hf-mirror 至 106KB/s（改 ModelScope 直连 15MB/s，:34）、CUDA OOM 谱系（BatchedInferencePipeline→朴素逐段兜底）、双会话并发覆盖 .gitignore 事故（:38）——全局硬约束『失败→层』的落地样本",
+      "study-notes/task3-宇凡聊学术-4合集72集.md — 56 KB 社科质性方法 + AI 提问链方法论（六步写论文/五步综述/答辩 12 必问/大师系谱法，methodology-distilled.md:142-149）；与 task2 经管视角、task1 CS 视角形成三学科方法论对照",
+      "study-notes/bookshelf.md — ~47 本策展书单（7 分区 + 免费资源池 + 中译对照 + 阅读路线 + 蒸馏映射），P0 四本覆盖思维→结构→发表→语言四层（DECISIONS.md:10）；三本无副本者以 [R] 知识型笔记交付并附复核清单（DECISIONS.md:12）"
+    ]
+  },
+  "代码维度": {
+    "语言栈": "Python 3 单文件脚本（5 个，无包结构、无 requirements.txt / pyproject）；依赖 faster-whisper（WhisperModel + BatchedInferencePipeline，CUDA float16，batch_pipeline.py:69-71）、yt-dlp（拉音频/字幕）、curl（元数据页）、PyAV（multipage_pipeline.py:46 读音频时长）；模型 whisper-large-v3 本地缓存 3 GB",
+    "架构模式": "扁平脚本集合，按流水线阶段一脚本、无类抽象、全部 argv 入参 + 模块级常量：batch_pipeline.py（bvid 列表→元数据+音频+转写，批量）/ multipage_pipeline.py（单 bvid 分P，读 {prefix}_videodata.json）/ transcribe.py（单文件）/ transcribe_robust.py（CUDA 故障兜底：朴素逐段 beam=1）/ srt_to_transcript.py（字幕优先：SRT→house 格式）。共同约定：WORKDIR=argv[1]、以 {base}.transcript.txt 存在为幂等完成标记、txt（[mm:ss] 行）+ json（[{start,text}]）双产出、print(..., flush=True) 无缓冲进度、音频转写后即删",
+    "关键机制": [
+      "412 风控绕过：tools/batch_pipeline.py:26-48 fetch_meta 不打 api.bilibili.com，改 curl 拉 www 视频页（带 cookie jar 与 Referer，:32-33）后正则抽 window.__INITIAL_STATE__（:36）并替换 undefined→null 再 json 解析，3 次重试间隔 30s；DECISIONS.md:31 登记根因『无浏览器指纹 cookie』",
+      "幂等续跑 + 失败清单：batch_pipeline.py:76-80 已存在 .transcript.txt 即 SKIP，:73/:118 累计 ok/fail 并在结尾打印 fail 列表——支撑 60/72/101 分P 长跑零失败与『失败同命令重跑补漏，不排查环境』（DECISIONS.md:21）",
+      "媒体即弃 + 环境旋钮：batch_pipeline.py:113-115 finally 块 os.remove(audio)（DECISIONS.md:17『不保存视频』）；:98 FW_BATCH 环境变量调 batch_size（OOM 时降），transcribe_robust.py:35-37 退回 beam_size=1 朴素推理兜底 BatchedInferencePipeline 的 parallel_for / CUDA 故障（DECISIONS.md:39）",
+      "字幕优先降本：srt_to_transcript.py:53-54 对每分P优先 zh-Hans 双语 CC、退化 ai-zh，whisper 仅补缺——DECISIONS.md:22 记 101P×92h 从 ~5h GPU 缩到 ~7min 网络，同时避开与并行会话 task5 的 8GB GPU 竞争"
+    ],
+    "工程质量": "无测试、无 CI、无依赖清单；MODEL_PATH 硬编码 C:/workspace/sci/.models/whisper-large-v3（batch_pipeline.py:18 / transcribe_robust.py:14 / multipage_pipeline.py:16）不可移植；但运维文档极强：DECISIONS.md 20 条决策 + 9 条失败登记、.gitignore 覆盖模型/媒体/PDF/书籍/凭据（*.cookies / *.env）、README.md §二 流水线复用指南；git 工作树干净（status 空）、43 commits 提交信息含任务号与产出清单；瑕疵：.playwright-mcp/ 2 个会话残留文件被跟踪"
+  },
+  "活跃度与质量": {
+    "迭代节奏": "43 commits 全部落在 2026-10（首 2026-10-12 e5ae94e，末 2026-10-29 df4f590）：10-12 单日 28 commits（初始化 + 三大 B站任务 + 书籍子系统 + git 上线 + 领域轨，多会话并行）、10-13 3、10-17 2、10-29 10（essence 三件套批量富化）；11 月零提交，至 2026-12-01 已 33 天无活动；frontier-digest 自定『每月月初执行』（2026-10.md:4）未见 2026-11 期",
+    "完成度": "高完成度但已停滞的归档型知识库：任务 #1-#13、#20-#21、#23-#26 全部闭环（PROGRESS.md:21-40），仅 #22 S&B 长弧 13/17（剩 ch.14-17 浏览级，commit 76bf281）；方法论蒸馏迭代至 v1.3（三轮回填），28 篇顶层笔记 100% 完成三件套富化；工作树干净、无 remote（纯本地仓）、月度例程未续——inventory 判『冻结』与证据一致"
+  },
+  "与work4ai关系": {
+    "重叠度": "中。①RL/LLM 论文精读层（paper-reading-{dqn,ppo,sac,trpo,ddpg,rainbow,instructgpt,dpo}.md、era12/era3 谱系、sutton-barto-notes）↔ work4ai\\讲透模型\\讲透RL（00-为什么RL与MDP / 01-Q-Learning与DQN / 02-策略梯度与PPO / 03-RLHF-DPO-GRPO / 08-Actor-Critic-SAC-ModelBased-OfflineRL）及 视角库\\强化学习.md、强化学习视角-总入口.md：论文集合高度重叠但视角互补——讲透RL=原理讲解，sci=三遍法精读笔记 + 审稿人意见栏 + 谱系台账；②task5 李沐论文精读 ↔ 讲透公开课\\06-CS336论文精读、前沿与媒体\\23-AI教育与学习路径专题（李沐作为信息源被索引，work4ai 无其 54h 课程的内容笔记）；③task7 Yannic ↔ 前沿与媒体\\01-AI顶级信息源实时清单（信息源级重叠，内容级无重叠）；④科研写作方法论层（methodology-distilled / craft-of-research / schimel / glasman-deal / day-gastel / task2 / task3 / task6）在 work4ai 零重叠：对 讲透公开课、前沿与媒体、视角库、费曼学习法、故事化学习法 五目录 grep『论文写作/科研方法/学术写作/Keshav/三遍读法』仅 讲透公开课\\04-全领域学习路径总览.md 一处提及；⑤work4ai\\本地仓库全景-Cworkspace迭代索引.md（2026-09 编制，总表 20 仓）无 sci 条目（sci 建于 2026-10-11），sci 内 grep work4ai 零命中——双向零互链的孤儿状态",
+    "可合并资产": [
+      {
+        "源": "study-notes/methodology-distilled.md（含 §4 同构映射表 / §7 一页清单 / §8 冲突调和）",
+        "目标": "work4ai 新建 讲透科研写作\\（总纲篇）——work4ai 唯一缺失的『科研技能』层，整篇入库并保留 [V]/[R] 溯源标记与 §9 版本注记"
+      },
+      {
+        "源": "study-notes/paper-reading-method.md + study-notes/templates/paper-note-template.md + study-notes/ai-research-craft.md",
+        "目标": "work4ai\\讲透公开课\\（『AI 论文精读方法论 + 模板』与『AI 科研方式论』两卡，与 06-CS336论文精读、Karpathy经典代码精读 并列互链）"
+      },
+      {
+        "源": "study-notes/task5-李沐论文精读-60分P.md + study-notes/task6-斯坦福SCI写作课-54分P.md + study-notes/task7-带读AI经典论文100篇-101P.md",
+        "目标": "work4ai\\讲透公开课\\（三份课程深读笔记：李沐/Yannic 互为中西读法对照，Sainani 补英文句法级写作；与 前沿与媒体\\23 互链）"
+      },
+      {
+        "源": "study-notes/paper-reading-{dqn,ppo,sac,trpo,ddpg,rainbow,instructgpt,dpo}.md + paper-reading-era12-genealogy.md + paper-reading-era3-genealogy.md + sutton-barto-notes.md",
+        "目标": "work4ai\\讲透模型\\讲透RL\\（新增『论文精读附册』子目录，与 01/02/03/08 各篇双向互链；谱系台账与 08 的 Actor-Critic/SAC 篇对照）"
+      },
+      {
+        "源": "study-notes/task2-麦博士的学术干货-44视频全集.md + task3-宇凡聊学术-4合集72集.md + task1-科研第一课-啥都会一点的研究生.md + craft-of-research.md + schimel-writing-science.md + glasman-deal.md + day-gastel.md",
+        "目标": "work4ai\\讲透科研写作\\（经管/社科/CS 三学科方法论对照 + 四本经典书精读；三本 [R] 笔记须保留标记与复核清单）"
+      },
+      {
+        "源": "study-notes/frontier-digest/2026-10.md（例程与判读方法部分）",
+        "目标": "work4ai\\前沿与媒体\\（新增『HF daily papers 月度判读例程』卡，与 01-AI顶级信息源实时清单 / 02-后训练信息源专题 互链）"
+      },
+      {
+        "源": "study-notes/bookshelf.md + study-notes/ai-rl-track.md（两份策展真值源）",
+        "目标": "work4ai\\讲透公开课\\04-全领域学习路径总览.md（作为『科研方法书单』与『AI/RL 学习轨』外部指针行，不搬正文）"
+      }
+    ],
+    "建议动作": "桥接互链 + 精选合并（组合），不整体收编。理由：①sci 是『技能学习域』工作区且与 rl-v2 显式分工（ai-rl-track.md §0），其 raw/ 真值源（1056 条目转写、3 GB 模型、版权书籍 PDF）与 tools/ 流水线是其继续运转的基础设施，整体搬入会把 171 MB 原始转写、B站字幕版权风险与 3 GB 权重带入 work4ai，违背『git 只管文本工件』的入库纪律（DECISIONS.md:13）；②但 30 篇笔记本体（约 600 KB）中，科研写作方法论层在 work4ai 完全空缺、RL 精读层与讲透RL 互补，值得按上表 1-6 搬正文并双向互链（讲透RL 01/02/03/08 ↔ paper-reading-*；讲透公开课 06 ↔ paper-reading-method；前沿与媒体 01/23 ↔ task5/task7/digest）；③在 本地仓库全景-Cworkspace迭代索引.md 总表补 sci 一行（当前缺失）；④raw/ 与 tools/ 仅在 work4ai 留一条『B站课程转写流水线』索引指针（指回 sci README.md §二），不搬脚本与转写；⑤合并保留项：三本 [R] 知识型书笔记与 era1-classics 合并笔记须保留 [R] 标记与复核清单，B站课程笔记为衍生物（时间戳 + 摘要 + 评价），合并前抽查无整段转写复制；工具/价格/期刊生态类信息 README.md:57 已声明时间戳 2022-2026 需核验"
+  },
+  "证据锚点": {
+    "key_files": [
+      "C:\\workspace\\sci\\README.md",
+      "C:\\workspace\\sci\\PROGRESS.md",
+      "C:\\workspace\\sci\\DECISIONS.md",
+      "C:\\workspace\\sci\\study-notes\\methodology-distilled.md",
+      "C:\\workspace\\sci\\study-notes\\ai-rl-track.md",
+      "C:\\workspace\\sci\\study-notes\\task7-带读AI经典论文100篇-101P.md",
+      "C:\\workspace\\sci\\tools\\batch_pipeline.py",
+      "C:\\workspace\\work4ai\\本地仓库全景-Cworkspace迭代索引.md"
+    ]
+  },
+  "uncertain": [
+    "frontier-digest 月度例程是否已停：首期 2026-10 后无 2026-11 期（today 2026-12-01），可能停摆也可能仅未落盘/未提交 [不确定]",
+    "[R] 知识型内容的可信边界：day-gastel / schimel-writing-science / glasman-deal 三本书笔记、paper-reading-era1-classics.md 合并笔记与 methodology-distilled 的部分综合判断均无副本对照（methodology-distilled.md:10、PROGRESS.md:26-28），合并进 work4ai 时须保留 [R] 标记，不可当作核实事实 [不确定]",
+    "时效性未复核：ai-rl-track.md:4 声明『外部链接/版次截至 2026-10-12 未联网复核』；task7 P019 作者名笔记自标 [待核]；README.md:57 声明价格/期刊生态类信息时间戳 2022-2026 需使用前核验",
+    "重叠度检索范围：对 work4ai 的 grep 仅覆盖 讲透公开课 / 前沿与媒体 / 视角库 / 费曼学习法 / 故事化学习法 五目录与根 README（禁止全量遍历），未遍历 讲透* 全部 130+ 目录与 code领域，『科研写作方法论零重叠』的判断以此范围为限 [不确定]",
+    "raw/ 转写稿合规属性：含 B站课程机翻字幕（.srt）与 whisper 转写全文，公开可访问但未授权二次分发；本地存档可接受，不建议搬入 work4ai（本卡建议动作已排除）"
+  ]
+}
