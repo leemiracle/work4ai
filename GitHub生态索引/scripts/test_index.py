@@ -567,31 +567,59 @@ def test_reverse_table_matches_path_segment():
     assert rev2["讲透Agent"] == ["agent"]                      # 合并后的 讲透宇宙/0X-*/ 路径段同样匹配
 
 
-def test_resolve_target_dual_layout(tmp_path):
-    """R28：原路径存在 → 原样；不存在 → 到 讲透宇宙/*/<末段> 与 */<末段> 找；main_path 按 origin/main 树核对（None = 不在 main，仅提示）。"""
+def test_resolve_target_dual_layout(tmp_path, monkeypatch):
+    """R28/R31：原路径存在 → 原样；不存在 → 讲透宇宙/ 递归找同名目录（全后缀优先，覆盖四段嵌套），再退回 讲透宇宙/*/<末段> 与 */<末段>；
+    main_path 按 origin/main 树核对（None = 不在 main，仅提示；记到该段为止的前缀而非文件父目录）；main 树不可用 → missing_on_main 置空。"""
     root = tmp_path / "repo"
-    (root / "讲透宇宙" / "01-学" / "讲透Agent").mkdir(parents=True)
-    (root / "前沿与媒体").mkdir()
+    for d in ("讲透宇宙/01-学/讲透Agent", "讲透宇宙/01-学/讲透模型/讲透PyTorch", "前沿与媒体", "工程化手册库"):
+        (root / d).mkdir(parents=True)
     (root / "前沿与媒体" / "37-x.md").write_text("x", encoding="utf-8")
-    (root / "工程化手册库").mkdir()
+    (root / "讲透宇宙" / "01-学" / "讲透模型" / "讲透PyTorch" / "README.md").write_text("x", encoding="utf-8")
     assert build_index.resolve_target(root, "工程化手册库") == ("工程化手册库", None)       # 无 main 树 → main_path=None
-    assert build_index.resolve_target(root, "讲透Agent") == ("讲透宇宙/01-学/讲透Agent", None)   # 旧路径不在此布局 → 讲透宇宙/* 下找到
+    assert build_index.resolve_target(root, "讲透Agent") == ("讲透宇宙/01-学/讲透Agent", None)   # 旧路径不在此布局 → 讲透宇宙/ 下找到
+    assert build_index.resolve_target(root, "讲透模型/讲透PyTorch")[0] == "讲透宇宙/01-学/讲透模型/讲透PyTorch"   # R31：四段嵌套，全后缀匹配
+    assert build_index.resolve_target(root, "讲透PyTorch")[0] == "讲透宇宙/01-学/讲透模型/讲透PyTorch"          # R31：裸名无更近者 → 同一处
     assert build_index.resolve_target(root, "前沿与媒体/37-x.md") == ("前沿与媒体/37-x.md", None)
     assert build_index.resolve_target(root, "nope/zzz") == (None, None)
     tree = build_index.MainTree({"讲透宇宙/01-学/讲透Agent/README.md", "前沿与媒体/37-x.md", "工程化手册库/a.md",
-                                 "code领域/x/README.md", "讲透宇宙/01-学/讲透模型/讲透PyTorch/README.md"})
+                                 "code领域/x/README.md", "讲透宇宙/01-学/讲透模型/讲透PyTorch/README.md",
+                                 "讲透宇宙/01-学/讲透Agent/Agent框架案例/ClaudeCode源码深读/01-x.md", "实例/用例库/a.md"})
     assert build_index.resolve_target(root, "讲透Agent", tree) == ("讲透宇宙/01-学/讲透Agent", "讲透宇宙/01-学/讲透Agent")
-    assert build_index.resolve_target(root, "讲透模型/讲透PyTorch", tree) == (None, "讲透宇宙/01-学/讲透模型/讲透PyTorch")   # 本布局无、main 有
+    assert build_index.resolve_target(root, "讲透模型/讲透PyTorch", tree) == ("讲透宇宙/01-学/讲透模型/讲透PyTorch", "讲透宇宙/01-学/讲透模型/讲透PyTorch")
     assert tree.lookup("前沿与媒体/37-x.md") == "前沿与媒体/37-x.md" and tree.lookup("工程化手册库") == "工程化手册库"
     assert tree.lookup("code-projects/体系结构实验室") is None                               # 未入库目标 → missing_on_main
+    assert tree.lookup("讲透Agent/Agent框架案例") == "讲透宇宙/01-学/讲透Agent/Agent框架案例"   # R31：前缀到该段为止，不是 …/ClaudeCode源码深读
+    assert tree.lookup("实例") == "实例" and tree.lookup("用例库") == "实例/用例库"             # R31：不是 实例/用例库
     # coverage：resolved 用于渲染（path 被改写为 resolved），declared 保留原文，targets_missing/_on_main 分开
     umap = {"tracks": {"agent": [{"path": "讲透Agent", "level": "deep"}, {"path": "nope/zzz", "level": "topic"},
                                  {"path": "讲透模型/讲透PyTorch", "level": "deep"}]}}
     stats = {"agent": {"count": 1, "name": "A"}}
     per, missing, missing_main = build_index.coverage(umap, stats, root, tree)
-    assert per["agent"]["status"] == "✅" and [t["path"] for t in per["agent"]["targets"]] == ["讲透宇宙/01-学/讲透Agent"]
+    assert per["agent"]["status"] == "✅" and [t["path"] for t in per["agent"]["targets"]] == ["讲透宇宙/01-学/讲透Agent", "讲透宇宙/01-学/讲透模型/讲透PyTorch"]
     assert per["agent"]["targets"][0]["declared"] == "讲透Agent" and per["agent"]["targets"][0]["main_path"] == "讲透宇宙/01-学/讲透Agent"
-    assert missing == ["agent -> nope/zzz", "agent -> 讲透模型/讲透PyTorch"] and missing_main == ["agent -> nope/zzz"]   # 独立核对：PyTorch 本布局缺失但在 main（只进 missing）；zzz 两处皆无（两表都进）
+    assert missing == ["agent -> nope/zzz"] and missing_main == ["agent -> nope/zzz"]   # zzz 两处皆无（两表都进）
+    # main 树不可用：不得把全部目标标为 missing_on_main；三要素记一行
+    msgs = []
+    monkeypatch.setattr(build_index, "log", lambda m: msgs.append(m))
+    per2, missing2, missing_main2 = build_index.coverage(umap, stats, root, None)
+    assert missing2 == ["agent -> nope/zzz"] and missing_main2 == [] and all(t["main_path"] is None for t in per2["agent"]["targets"])
+    assert len(msgs) == 1 and all(k in msgs[0] for k in ("什么错", "为什么", "怎么修")) and "置空" in msgs[0]
+
+
+def test_resolve_target_prefers_full_suffix_over_same_name_elsewhere(tmp_path):
+    """R31：同名目录多处（讲透宇宙/02-透/讲透PyTorch 与 …/讲透模型/讲透PyTorch）→ 声明 讲透模型/讲透PyTorch 取全后缀匹配者；裸名取排序首个。"""
+    root = tmp_path / "repo2"
+    (root / "讲透宇宙" / "01-学" / "讲透模型" / "讲透PyTorch").mkdir(parents=True)
+    (root / "讲透宇宙" / "02-透" / "讲透PyTorch").mkdir(parents=True)
+    assert build_index.resolve_target(root, "讲透模型/讲透PyTorch")[0] == "讲透宇宙/01-学/讲透模型/讲透PyTorch"
+    assert build_index.resolve_target(root, "讲透PyTorch")[0] == "讲透宇宙/01-学/讲透模型/讲透PyTorch"   # 排序首个（01-学 < 02-透）
+    root3 = tmp_path / "repo3"
+    (root3 / "讲透宇宙" / "02-透" / "讲透PyTorch").mkdir(parents=True)
+    (root3 / "讲透宇宙" / "01-学" / "讲透模型" / "讲透PyTorch").mkdir(parents=True)
+    assert build_index.resolve_target(root3, "讲透模型/讲透PyTorch")[0] == "讲透宇宙/01-学/讲透模型/讲透PyTorch"   # 与目录创建顺序无关
+    # 讲透宇宙 外的目录仍走 */<末段> 退路
+    (root3 / "top-cs-projects").mkdir()
+    assert build_index.resolve_target(root3, "top-cs-projects")[0] == "top-cs-projects"
 
 
 S_MINI = {"snapshot": "2026-12-01T00:00:00Z", "mode": "unauthenticated", "A": 100, "B": 100, "C": 80,
