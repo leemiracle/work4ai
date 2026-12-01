@@ -499,8 +499,10 @@ def test_topic_match_is_case_insensitive():
 def test_universe_map_targets_exist():
     umap = gh_common.load_yaml(gh_common.BASE / "universe_map.yaml")
     rules = classify.load_rules()
-    missing = [t["path"] for tid, ts in umap["tracks"].items() for t in ts if not (gh_common.BASE.parent / t["path"]).exists()]
-    assert not missing, f"universe_map 路径不存在（目录改名或写错）: {missing}"
+    import build_index
+    root = gh_common.BASE.parent
+    missing = [t["path"] for tid, ts in umap["tracks"].items() for t in ts if build_index.resolve_target(root, t["path"])[0] is None]
+    assert not missing, f"universe_map 路径在当前布局与 讲透宇宙/ 下均不存在（目录改名或写错）: {missing}"
     unknown = set(umap["tracks"]) - set(rules.tracks)
     assert not unknown, f"universe_map 引用了 tracks.yaml 没有的赛道: {unknown}"
     for role in umap["roles"]:
@@ -552,7 +554,7 @@ def test_track_stats_farm_count_and_snapshot_day():
 
 def test_universes_from_readme_bold_and_link():
     us = build_index.universes_from_readme(build_index.REPO_ROOT / "README.md")
-    assert len(us) >= 45 and "讲透PyTorch" in us and "讲透法学" in us   # 粗体(A/B 节)与链接(C/D 节)两种格式都要收到
+    assert len(us) >= 40 and "讲透PyTorch" in us and "讲透Transformer" in us   # 粗体(A/B 节)与链接(C/D 节)两种格式都要收到
     assert "讲透KV Cache" in us and "讲透KV" not in us and "讲透AI for 职业" in us   # 终审：只按括号截断，不按空白截断
     assert not any(u.endswith(".md") for u in us)                                   # 链接到 .md 文件不算宇宙
 

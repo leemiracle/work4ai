@@ -210,3 +210,4 @@ default_track: other                         # 目标 other < 10%，否则扩规
 | §3 "build_index.py 由 data/ 确定性生成 01–04" | `build_index.py` 只算数据（L1–L4 JSON/CSV），**渲染由 `render_docs.py` 单独完成** | 渲染纯函数可单测；只读 data/ 不网络 |
 | 对接路径只认本分支布局 | **双布局解析（R28）**：原路径不存在时到 `讲透宇宙/*/<末段>` 与 `*/<末段>` 找；并核对 origin/main 树，`targets_missing_on_main` 仅提示不拦 | main 已把根级 `讲透*` 收进 `讲透宇宙/0X-*/`，合并后不得断链 |
 | manifest `snapshot = now_iso()` | `snapshot` = 各分片 `fetched_at` 最早值（UTC）；另记 `built_at`；`drifted` 列出 rows≠total 的清单切片（<1% 容忍） | 重跑不应改写数据快照日期；漂移切片要可见 |
+- 2026-12-01 集成到 main 布局：`讲透高性能计算`→`讲透GPU与系统级`（内容已并入）；`code-projects/体系结构实验室`/`GitHub热门仓分析` 在 main 上不存在→移除（systems-arch 保留 讲透计算机科学技术/top-cs-projects，meta 保留 实例/透视）；README §一 在 main 上为 43 宇宙（反向表随之）；`test_universe_map_targets_exist` 改经 `resolve_target` 解析（双布局）；仅 cherry-pick 本特性 34 个提交，feature/github-eco-index 上其他会话的 75 个提交未随合并。
