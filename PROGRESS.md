@@ -1,6 +1,6 @@
 # PROGRESS · work4ai 进度账本（智能体优先 · 每会话上班先读）
 
-> 更新：2026-12-01 · 分支实况：`main`=58ae725fc（含感知层 L0/L1 四提交）；工作树在 `feature/github-eco-index`（并行会话用，领先 main ≥1）。
+> 更新：2026-12-01 · 分支实况：origin/main=ea127b87f（讲透宇宙物理重组 b423b4e86）；感知层工作已 cherry-pick 到独立 worktree `.claude/worktrees/agent-map-repoint`（分支 `worktree-agent-map-repoint`）重做 L2 后快进推送；旧结构分支 `feature/github-eco-index`（本地，97 提交）待评估冲突后合。
 > 读法：先看「活跃战役」→ 找自己的战役行 → 点 spec → 看「下一步」。**完成 = 验证命令 exit 0**，本账本只记有证据的状态。
 > 决策见 [DECISIONS.md](DECISIONS.md) · 冷热与入口见 [AGENTS.md](AGENTS.md) · L0 全 workspace 地图见 `C:\workspace\AGENTS.md`。
 
@@ -8,10 +8,10 @@
 
 | 战役 | spec | 状态 | 下一步 | 完成证据 |
 |---|---|---|---|---|
-| **智能体感知层 ② + 收编 ③** | [感知层](docs/superpowers/specs/2026-12-01-智能体感知层-design.md) · [收编](docs/superpowers/specs/2026-12-01-物理收编-design.md) | ✅ **本会话全部落地**：L0 根 AGENTS.md（55 条目）· L1 本仓 AGENTS.md · L2 93 讲透 README 智能体清单 · PROGRESS/DECISIONS · `ai/` 查明 · ③ Tier S（67→55，9 空目录 + 4 散文件隔离） | 跑一会话周期后按智能体实际索取调 L2 冷热；③ Tier V 七项待用户裁定（账本） | `verify_l0.py` exit 0（55=55）· `l2_manifest.py --check` 93/0 stale · 收编账本 `consolidation-ledger.md` md5 四对 |
-| workspace 全景 v2 ① | [2026-12-01-workspace全景v2刷新](docs/superpowers/specs/2026-12-01-workspace全景v2刷新-design.md) | P0 ✅（`build_inventory.py` + `inventory-meta.yaml` + `ghosts-2026-12.tsv`）；P1 outline/fields v2、P2 分批深读（results 仍 20 张 v1 卡）、P3 全景重写 **未动** | P1 升 v2 + 重建验证器 → P2 12-13 批 → P3 全景重写（csdiy 已合 main，阻塞解除） | `validate_cards.py` exit 0；inventory 78 行 = 67 磁盘 + 11 墓碑 |
+| **智能体感知层 ② + 收编 ③** | [感知层](docs/superpowers/specs/2026-12-01-智能体感知层-design.md) · [收编](docs/superpowers/specs/2026-12-01-物理收编-design.md) | ✅ 全部落地并**移植到讲透宇宙新结构**：L0 根 AGENTS.md（55 条目）· L1 本仓 AGENTS.md（按 origin/main 布局改写）· L2 **449 个讲透 README** 智能体清单（1,042 骨架跳过）· PROGRESS/DECISIONS · `ai/` 查明 · ③ Tier S（67→55） | 跑一会话周期后按智能体实际索取调冷热；③ Tier V 待裁定（账本）；旧结构分支 97 提交的其余部分（gh-eco/v2/csdiy 旧版）由各会话自行评估 | `verify_l0.py` 55=55 · `l2_manifest.py --check` 1491/0 stale · 块内死链 0 · 收编账本 md5 四对 |
+| workspace 全景 v2 ① | 2026-12-01-workspace全景v2刷新（spec 在 feature/github-eco-index 分支，未合 main） | P0 ✅（`build_inventory.py` + `inventory-meta.yaml` + `ghosts-2026-12.tsv`）；P1 outline/fields v2、P2 分批深读（results 仍 20 张 v1 卡）、P3 全景重写 **未动** | P1 升 v2 + 重建验证器 → P2 12-13 批 → P3 全景重写（csdiy 已合 main，阻塞解除） | `validate_cards.py` exit 0；inventory 78 行 = 67 磁盘 + 11 墓碑 |
 | csdiy 全站双向桥 | [2026-12-01-csdiy全站双向桥](docs/superpowers/specs/2026-12-01-csdiy全站双向桥-design.md) | ✅ 完成（128/131 课有落点，59 家族反向行，独立评估者四门过） | 改映射只编辑 `bridge-map.json` 重跑 `build_bridge.py` | 见 spec 验证门 |
-| GitHub 生态索引 | [2026-12-01-GitHub生态索引](docs/superpowers/specs/2026-12-01-GitHub生态索引-design.md) | 🟡 骨架 + 种子 + 部分数据落地（`GitHub生态索引/{README,data,scripts,seeds.yaml}`）；抓取受未认证限额（~500 次调用） | 五层产物 L1-L5 → 挂网四处 → 链检 | 三重校验（切片行数 == total_count == 唯一数） |
+| GitHub 生态索引 | 2026-12-01-GitHub生态索引（spec 在 feature/github-eco-index 分支，未合 main） | 🟡 骨架 + 种子 + 部分数据落地（`GitHub生态索引/{README,data,scripts,seeds.yaml}`）；抓取受未认证限额（~500 次调用） | 五层产物 L1-L5 → 挂网四处 → 链检 | 三重校验（切片行数 == total_count == 唯一数） |
 
 ## 已完成战役（2026-09 批，均有 spec 在 `docs/superpowers/specs/`）
 

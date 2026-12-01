@@ -1,21 +1,21 @@
 # work4ai 项目直觉（AGENTS.md）
 
-> **L0 地图**：`C:\workspace\AGENTS.md`（2026-12-01 重写：PEAS + 67 条目冷热表）。本文件 = L1（仓库清单）。
-> work4ai = AI 学习知识库（实测 2026-12-01：56,721 个 git 跟踪文件，其中 md 18,106；"讲透"系列 64 宇宙）。治理框架原文已迁 [前沿与媒体/55-AI复杂系统与涌现专题.md](前沿与媒体/55-AI复杂系统与涌现专题.md)（复杂系统四视角：还原论/动力学/热力学/复杂系统；原《复杂系统迭代work4ai.md》已删除）。
+> **L0 地图**：`C:\workspace\AGENTS.md`（2026-12-01 重写：PEAS + 55 条目冷热表）。本文件 = L1（仓库清单）。
+> work4ai = AI 学习知识库（origin/main 2026-12-01 实测：141,949 个 git 跟踪文件，其中 md 99,510；`讲透宇宙/` 五区 271 单元 + `code领域/` 九区 45,299 文件）。治理框架原文已迁 [前沿与媒体/55-AI复杂系统与涌现专题.md](前沿与媒体/55-AI复杂系统与涌现专题.md)（复杂系统四视角：还原论/动力学/热力学/复杂系统；原《复杂系统迭代work4ai.md》已删除）。
 > 全局直觉见 `~/.claude/CLAUDE.md`（ai-mentor 人设）；本文件是项目专属增量。
 
 ## 冷热表（智能体默认只读 🔥；🌤 任务相关才进；❄️ 默认不存在）
 
 | 冷热 | 内容 | 进入方式 |
 |---|---|---|
-| 🔥 | [PROGRESS.md](PROGRESS.md)（战役状态/下一步）· [DECISIONS.md](DECISIONS.md)（裁定日志，改结构前先扫）· 根 `README.md` 一~四节（目录/规模/学习路径）· 本文件 · `.agent/MEMORY.md` · `.agent/audit/`（审计脚本）· `.research/linkcheck.py` · `docs/superpowers/specs/`（设计决策）· `code-projects/*/README.md`（项目清单） | 先读 |
-| 🌤 | 讲透各宇宙 README + 00 章 · `用例库/` 深读卡 · `前沿与媒体/` 专题清单 · `讲透Agent/*案例` · `top-*-courses/` 课程地图 · `code-projects/` 正文 | 任务命中该宇宙时进 |
-| ❄️ | `视角库/` 237 张哲学视角卡（仅 `00-问题索引.md` 引用的 ~60 张有问题指向）· 五幕的「直觉」节 · `*/experiments/dashboard.html` 等看板 · `.agent/audit/problems/` 过程报告 · `top-*-courses/` 英文镜像 · `已看完/` `output/` `log/` | 显式要求才读 |
+| 🔥 | [PROGRESS.md](PROGRESS.md)（战役状态/下一步）· [DECISIONS.md](DECISIONS.md)（裁定日志，改结构前先扫）· `讲透总索引-知识地图.md`（五区地图）· 根 `README.md` 一~四节 · 本文件 · `.agent/MEMORY.md` · `.agent/audit/`（审计脚本）· `.research/linkcheck.py` · `.research/agent-map/`（L0/L2 工具）· `docs/superpowers/specs/`（设计决策）· `code领域/README.md`（九区总宇宙） | 先读 |
+| 🌤 | `讲透宇宙/{01-学,02-透,03-查,04-研,05-侦}/讲透X/README.md`（449 个头部有「智能体清单 L2」块：实测 md 数 / 00 章 / 子家族）→ 再进 00 章 · `前沿与媒体/` 专题清单 · `code领域/` 各区正文 · `top-*-courses/` 课程地图 | 任务命中该单元时进，先看 L2 块再决定读什么 |
+| ❄️ | `讲透宇宙/` 内 deepwiki / repo-docs / knowledge-graph 转储（AI 生成的外部仓 wiki，占 md 数九成以上；讲透Agent 一单元即 22,292 md）· `视角库/` 237 张哲学视角卡（仅 `00-问题索引.md` 引用的 ~60 张有问题指向）· 五幕的「直觉」节 · `*/experiments/dashboard.html` 看板 · `.agent/audit/problems/` 过程报告 · `已看完/` `output/` `log/` | 显式要求才读；`l2_manifest.py --check` 可查每个单元的 ❄️ 规模 |
 
 ## 项目是什么
 
-- 核心资产：`讲透X/` 系列（五幕：直觉→数学→代码→不足→应用）+ `用例库/`（279 仓深读卡）+ `前沿与媒体/`（100+ 专题清单）+ `Agent框架案例/`（仓库深读笔记）+ 元理论（故事迭代/熵论/复杂系统三支柱）+ `code-projects/`（2026-09 收编的六外部项目）
-- 姊妹库索引：`本地仓库全景-Cworkspace迭代索引.md`（C:\workspace 68 条目账本，v2 升级中；L0 快照见根 `AGENTS.md`）
+- 核心资产：`讲透宇宙/`（五区 271 单元；五幕：直觉→数学→代码→不足→应用；2026-12-01 物理重组自根级 `讲透X/`）+ `实例/用例库/`（279 仓深读卡）+ `前沿与媒体/`（100+ 专题清单）+ `讲透宇宙/01-学/讲透Agent/Agent框架案例/`（仓库深读笔记）+ `code领域/`（九区总宇宙，2026-09 收编 16 源）+ 元理论（故事迭代/熵论/复杂系统三支柱）
+- 姊妹库索引：`本地仓库全景-Cworkspace迭代索引.md`（C:\workspace 55 条目账本 v2；L0 快照见根 `AGENTS.md`）
 - 深潜方法论：`透视GitHub-AI高星仓库全景.md`（生态观测锚点）
 
 ## 写入规范（知识卡宪法）
@@ -40,7 +40,7 @@
 
 ## 项目红线
 
-- `用例库/` 分册结构（A/B/C/D/E01-E24）不可重排——它是 279 仓的稳定坐标系
+- `实例/用例库/` 分册结构（A/B/C/D/E01-E24）不可重排——它是 279 仓的稳定坐标系
 - 讲透单元的 README 篇目表 = 该宇宙的目录宪法，增删须给理由
 - `.workbuddy-ai/memory/` 是历史日志（08-13~15），只读不迁；新日志写 `.agent/journal/`
 

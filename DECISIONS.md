@@ -31,7 +31,7 @@
 | 2026-12-01 | **冷 ≠ 删**：冷层只标记不移动；冷热规则写死（🔥 索引/决策/代码/验证 · 🌤 讲透正文/深读卡 · ❄️ 直觉节/视角库/报告/看板/镜像），争议标 🌤 | 标记即得收益，零死链风险；防「为改而改」 | 感知层 spec D3/D7 |
 | 2026-12-01 | 根 `AGENTS.md` 是**部署副本**，编辑源在 git 内 `.research/agent-map/L0-AGENTS.md`，md5 必须一致；每个名字 `ls` 双向实测 | 根目录无 git；旧版有 10+ 虚构目录 | 感知层 spec D4/D5；`verify_l0.py` |
 | 2026-12-01 | L2 单元清单**待 L0/L1 跑过一会话周期再铺**（YAGNI） | 看清智能体实际索取什么 | 感知层 spec D8 → 用户「全部继续」后于同日铺开 |
-| 2026-12-01 **[自动]** | 全景 v2：68 条目**全覆盖 + 分层深度**（full / tombstone / appendix）；原地扩展不建 v2 目录；去不明的去向标 `[不确定]` **禁止编造** | 账本不完整则下次仍要问；R6 单一真值源；诚实门 | [v2 spec](docs/superpowers/specs/2026-12-01-workspace全景v2刷新-design.md) D1/D2 |
+| 2026-12-01 **[自动]** | 全景 v2：68 条目**全覆盖 + 分层深度**（full / tombstone / appendix）；原地扩展不建 v2 目录；去不明的去向标 `[不确定]` **禁止编造** | 账本不完整则下次仍要问；R6 单一真值源；诚实门 | v2 spec（spec 在 feature/github-eco-index 分支，未合 main） D1/D2 |
 | 2026-12-01 | csdiy：合 main 续建 / 双向桥接 / 家族级反向桥；改映射只改 `bridge-map.json` 重跑 | 三层现状各缺一半 | [csdiy spec](docs/superpowers/specs/2026-12-01-csdiy全站双向桥-design.md)；main 58ae725fc |
-| 2026-12-01 | GitHub 生态索引：**数据驱动分层**（确定性管线）否决 LLM 分类；覆盖状态由脚本实测 ✅🟡❌ 不手填；清单型 8 种子全量 + 主题型 Top-150 | 费用硬约束 / 可复现 / 实测宪法 | [GitHub spec](docs/superpowers/specs/2026-12-01-GitHub生态索引-design.md) D4/D5/D11 |
+| 2026-12-01 | GitHub 生态索引：**数据驱动分层**（确定性管线）否决 LLM 分类；覆盖状态由脚本实测 ✅🟡❌ 不手填；清单型 8 种子全量 + 主题型 Top-150 | 费用硬约束 / 可复现 / 实测宪法 | GitHub spec（spec 在 feature/github-eco-index 分支，未合 main） D4/D5/D11 |
 | 2026-12-01 | 并行会话共用工作树被切分支时：**就地 scoped 提交 + 讯息公告栏声明**，不碰工作树、不 checkout | 他会话有未提交改动，checkout 会破坏其工作 | 感知层 spec 头部；[SDD 多会话记忆] |
