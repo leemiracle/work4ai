@@ -81,4 +81,5 @@
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：MIT 6.042J: Mathematics for Computer Science · UCB CS70 : discrete Math and probability theory → [bridge/数学进阶](../../../../code领域/01-学习路线/csdiy/bridge/数学进阶.md)
+- 在哪学：[MIT OCW 数学](https://ocw.mit.edu/search/?d=Mathematics) · [Brilliant](https://brilliant.org/)
 <!-- /csdiy-bridge -->

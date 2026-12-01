@@ -102,4 +102,5 @@
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：CSE234: Data Systems for Machine Learning · 神经网络：从零到英雄 · 深度生成模型学习路线 · CMU11-667: Large Language Models: Methods and Applications · CMU 11-868: Large Language Model Systems · CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition) → [bridge/人工智能](../../../../code领域/01-学习路线/csdiy/bridge/人工智能.md) · [bridge/机器学习系统](../../../../code领域/01-学习路线/csdiy/bridge/机器学习系统.md) · [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+- 在哪学：[Andrej Karpathy（YouTube）](https://www.youtube.com/@AndrejKarpathy)
 <!-- /csdiy-bridge -->

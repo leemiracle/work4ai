@@ -99,4 +99,5 @@ updated: 2026-08-13
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：CS231n: CNN for Visual Recognition · UMich EECS 498-007 / 598-005: Deep Learning for Computer Vision → [bridge/深度学习](../../../../code领域/01-学习路线/csdiy/bridge/深度学习.md)
+- 在哪学：[Stanford CS231n 官网](https://cs231n.stanford.edu/) · [Stanford Online](https://online.stanford.edu/)
 <!-- /csdiy-bridge -->

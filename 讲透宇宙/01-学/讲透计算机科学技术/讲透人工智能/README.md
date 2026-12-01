@@ -68,4 +68,5 @@
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：CS188: Introduction to Artificial Intelligence · CS50’s Introduction to AI with Python → [bridge/人工智能](../../../../code领域/01-学习路线/csdiy/bridge/人工智能.md)
+- 在哪学：[Harvard Online](https://www.harvardonline.harvard.edu/) · [edX](https://www.edx.org/)
 <!-- /csdiy-bridge -->

@@ -32,6 +32,7 @@
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：MIT18.330 : Introduction to numerical analysis → [bridge/数学进阶](../../../../../code领域/01-学习路线/csdiy/bridge/数学进阶.md)
+- 在哪学：[MIT OCW 数学](https://ocw.mit.edu/search/?d=Mathematics)
 <!-- /csdiy-bridge -->
 
 ## 关系

@@ -45,6 +45,7 @@ LLM 的记忆层）。
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：CMU 15-445: Database Systems · CMU 15-799: Special Topics in Database Systems · Caltech CS 122: Database System Implementation · UCB CS186: Introduction to Database System · Stanford CS 346: Database System Implementation → [bridge/数据库系统](../../../../../code领域/01-学习路线/csdiy/bridge/数据库系统.md)
+- 在哪学：[CMU 15-445 官网](https://15445.courses.cs.cmu.edu/)
 <!-- /csdiy-bridge -->
 
 ## 五问章目宪法（待产记账）

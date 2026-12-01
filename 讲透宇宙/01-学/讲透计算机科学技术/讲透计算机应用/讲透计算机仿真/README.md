@@ -35,6 +35,7 @@ Law《Simulation Modeling and Analysis》/rubinstein《Simulation and the Monte 
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：GAMES103 → [bridge/计算机图形学](../../../../../code领域/01-学习路线/csdiy/bridge/计算机图形学.md)
+- 在哪学：[哔哩哔哩知识区](https://www.bilibili.com/v/knowledge)
 <!-- /csdiy-bridge -->
 
 ## 五问章目宪法

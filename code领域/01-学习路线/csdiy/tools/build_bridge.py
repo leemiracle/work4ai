@@ -48,6 +48,9 @@ ROOT_PAGES = {"index": "前言", "使用指南": "如何使用这本书", "CS学
 SUMMARY_MAX = 60
 REV_BEGIN = "<!-- csdiy-bridge -->"
 REV_END = "<!-- /csdiy-bridge -->"
+PANORAMA = CSDIY.parent / "自学站点全景.md"   # 平台级索引（平台 → 课程 → 落点 三段闭环的「平台」端）
+PLT_BEGIN = "<!-- csdiy-platforms -->"
+PLT_END = "<!-- /csdiy-platforms -->"
 NAV_FALLBACK = ["必学工具", "数学基础", "数学进阶", "编程入门", "电子基础", "数据结构与算法",
                 "软件工程", "计算机系统基础", "体系结构", "操作系统", "并行与分布式系统",
                 "系统安全", "计算机网络", "数据库系统", "编译原理", "编程语言设计与分析",
@@ -231,6 +234,13 @@ def landing_cell(cid: str, m: dict, from_dir: Path) -> str:
     return " · ".join(parts + layer) or "⚠️ 待映射"
 
 
+def platform_cell(cid: str, m: dict) -> str:
+    """bridge-map.json 的 platforms:[{site,url}] → 「在哪学」列；平台只来自 自学站点全景.md，不在此发明。"""
+    e = m.get(cid) or {}
+    items = [f"[{_link_text(x['site'])}]({x['url']})" for x in e.get("platforms", []) if x.get("site") and x.get("url")]
+    return " · ".join(items) or "—"
+
+
 def analysis_only(cid: str, m: dict) -> bool:
     """有落点但只有 csdiy_layer (讲透/课程库皆空)。"""
     e = m.get(cid) or {}
@@ -245,15 +255,17 @@ def render_section(sec: dict, m: dict) -> str:
         "「本仓落点」来自 [`manifest/bridge-map.json`](../manifest/bridge-map.json)（人维护）。"
         "⚠️ = 仓库暂无对应内容，如实标注不虚构。",
         f"> 返回 [bridge/README](README.md) · csdiy 原板块：[{name}]({SITE}{quote(name, safe='/')}/)", "",
-        "| 课程 | 开课 | 前置 | 难度 | csdiy 定位 | 本仓落点 |",
-        "|---|---|---|---|---|---|",
+        "「在哪学」列 = 可上课的平台（来自 [自学站点全景](../自学站点全景.md)，经 `bridge-map.json` 的 `platforms` 字段）；「本仓落点」= 讲透家族 / 课程库。",
+        "",
+        "| 课程 | 开课 | 前置 | 难度 | csdiy 定位 | 在哪学（平台） | 本仓落点 |",
+        "|---|---|---|---|---|---|---|",
     ]
     for c in cs:
         title = _link_text(c["title"] or c["id"].rsplit("/", 1)[1])
         summary = f"「{c['summary']}」" if c["summary"] else ""
         lines.append(
             f"| [{title}]({c['url']}) | {_cell(c['offered_by'])} | {_cell(c['prerequisites'])} | "
-            f"{c['difficulty'] or '—'} | {_cell(summary)} | {landing_cell(c['id'], m, OUT)} |")
+            f"{c['difficulty'] or '—'} | {_cell(summary)} | {platform_cell(c['id'], m)} | {landing_cell(c['id'], m, OUT)} |")
     return "\n".join(lines) + "\n"
 
 
@@ -264,6 +276,7 @@ def render_hub(data: dict, m: dict) -> str:
     only = sum(1 for s in secs for c in s["courses"] if analysis_only(c["id"], m))
     miss = data.get("missing", {})
     meta = m.get("_meta", {})
+    with_plt = [c for s in secs for c in s["courses"] if (m.get(c["id"]) or {}).get("platforms")]
 
     def rel(p: str) -> str:
         return _rel(OUT, REPO / p)
@@ -284,7 +297,9 @@ def render_hub(data: dict, m: dict) -> str:
         f"- 规模：{len(secs)} 板块 / {total} 门中文课（递归含 `编程入门/Python/` 等嵌套页；`.en.md` 英文镜像不入索引）"
         f"/ {len(data.get('root_pages', []))} 根页",
         f"- 缺字段页（如实留空）：无 Descriptions 元数据 {len(miss.get('descriptions', []))} 页，"
-        f"无评价首段 {len(miss.get('summary', []))} 页", "",
+        f"无评价首段 {len(miss.get('summary', []))} 页",
+        f"- 三段闭环：{len(with_plt)} 门课标注「在哪学（平台）」，平台全部取自 [{_display(str(PANORAMA.name))}]({_rel(OUT, PANORAMA)})，"
+        "该页末尾的「csdiy 课程 → 平台 → 讲透家族落点」表由 `build_bridge.py platforms` 反向生成", "",
         "## 分工", "",
         "| 文件 | 管什么 |", "|---|---|",
         "| 本目录 `bridge/` | csdiy **全站**课程 → 本仓落点的索引（逐门） |",
@@ -292,6 +307,7 @@ def render_hub(data: dict, m: dict) -> str:
         f"| csdiy **一页**（CS学习规划）23 领域 × 本仓对照 + 6 真缺口处置 |",
         f"| [{_display('top-cs-projects/CS必学工具箱.md')}]({rel('top-cs-projects/CS必学工具箱.md')}) | 必学工具板块的本仓自产版 |",
         "| [INDEX](../INDEX.md) | csdiy 智能化层（程序员实战手册：速查 / lab / tiny 项目 / 源码精读）总入口 |",
+        f"| [{_display(str(PANORAMA.name))}]({_rel(OUT, PANORAMA)}) | 160+ 自学站点 × 10 类（平台端：去哪个站、上哪门课、学完能干什么） |",
         "| [notes/](../notes/) | 6 篇 `csdiy-*-complete.md` 逐 session 课程解析（深读用，本索引只给入口） |",
         "", "## 五个根页", "", "| 页 | 处置 |", "|---|---|",
         "| 前言 / 如何使用这本书 / 后记 | 非课程，直接看 [csdiy.wiki](https://csdiy.wiki/) |",
@@ -473,6 +489,10 @@ def cmd_check(_: argparse.Namespace) -> None:
         for rel in e.get("csdiy_layer", []):
             if not (CSDIY / rel).exists():
                 missing.append(f"{cid} → csdiy:{rel}")
+    for cid, e in m.items():
+        for x in e.get("platforms", []) or []:
+            if not (isinstance(x, dict) and x.get("site") and str(x.get("url", "")).startswith("http")):
+                missing.append(f"{cid} → platforms 条目须为 {{site, url(http)}}: {x}")
     known = {c["id"] for s in load_manifest().get("sections", []) for c in s["courses"]}
     missing += [f"(课程 id 不在 manifest) {cid}" for cid in m if known and cid not in known]
     for x in missing:
@@ -514,7 +534,13 @@ def cmd_reverse(_: argparse.Namespace) -> None:
         titles = " · ".join(_course_title(data, c) for c in cids)
         secs = sorted({c.split("/", 1)[0] for c in cids})
         links = " · ".join(f"[bridge/{s}]({_rel(p.parent, OUT / (s + '.md'))})" for s in secs)
-        block = f"{REV_BEGIN}\n- csdiy 对应课程：{titles} → {links}\n{REV_END}"
+        seen, plts = set(), []
+        for c in cids:
+            for x in (m.get(c) or {}).get("platforms", []):
+                if x.get("site") and x.get("url") and x["url"] not in seen:
+                    seen.add(x["url"]); plts.append(f"[{x['site']}]({x['url']})")
+        plt_line = f"\n- 在哪学：{' · '.join(plts)}" if plts else ""
+        block = f"{REV_BEGIN}\n- csdiy 对应课程：{titles} → {links}{plt_line}\n{REV_END}"
         text = p.read_text(encoding="utf-8")
         new = upsert_block(text, block)
         if new != text:
@@ -523,9 +549,48 @@ def cmd_reverse(_: argparse.Namespace) -> None:
     print(f"reverse: {len(fam)} 家族 / 改写 {changed} / 跳过 {skipped}")
 
 
+def cmd_platforms(_: argparse.Namespace) -> None:
+    """把「课程 → 在哪学（平台） → 讲透家族落点」表幂等写入 自学站点全景.md（标记块）。"""
+    data = load_manifest()
+    m = _map_courses(load_map())
+    if not data or not m:
+        sys.exit("[错误] 先跑 manifest 并填 bridge-map.json")
+    rows = []
+    for s in data["sections"]:
+        for c in s["courses"]:
+            e = m.get(c["id"]) or {}
+            if not e.get("platforms"):
+                continue
+            plts = " · ".join(f"[{x['site']}]({x['url']})" for x in e["platforms"] if x.get("site") and x.get("url"))
+            land = " · ".join(f"[{_link_text(_display(r))}]({_rel(PANORAMA.parent, REPO / r)})" for r in e.get("jiangtou", [])) or "⚠️ 无讲透家族"
+            rows.append(f"| [{_link_text(c['title'] or c['id'])}]({_rel(PANORAMA.parent, OUT / (s['name'] + '.md'))}) | {s['name']} | {plts} | {land} |")
+    n_land = sum(1 for r in rows if "⚠️" not in r)
+    block = "\n".join([
+        PLT_BEGIN,
+        f"## csdiy 课程 → 平台 → 讲透家族落点（{len(rows)} 门，{n_land} 门有讲透家族）", "",
+        "> 由 [`csdiy/tools/build_bridge.py platforms`](csdiy/tools/build_bridge.py) 从 `bridge-map.json` 生成，**请勿手改**；"
+        "要加课/改平台：编辑 `manifest/bridge-map.json` 的 `platforms` 字段后重跑。课程名链接到 bridge 板块表（含开课/前置/难度/本仓落点）。",
+        "", "| 课程（csdiy 板块表） | 板块 | 在哪学（平台） | 讲透家族落点 |", "|---|---|---|---|",
+        *rows, PLT_END,
+    ])
+    if not PANORAMA.exists():
+        sys.exit(f"[错误] {PANORAMA} 不存在")
+    text = PANORAMA.read_text(encoding="utf-8")
+    pat = re.compile(re.escape(PLT_BEGIN) + r".*?" + re.escape(PLT_END), re.S)
+    if pat.search(text):
+        new = pat.sub(lambda _: block, text, count=1)
+    else:
+        anchor = re.search(r"^## 验证脚注\b.*$", text, re.M)
+        new = (text[:anchor.start()] + block + "\n\n" + text[anchor.start():]) if anchor else (text.rstrip("\n") + "\n\n" + block + "\n")
+    changed = new != text
+    if changed:
+        PANORAMA.write_text(new, encoding="utf-8")
+    print(f"platforms: {len(rows)} 门课带平台 / {n_land} 门有讲透落点 / 全景{'改写' if changed else '无变化'}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["manifest", "catalog", "check", "forward", "reverse", "all"])
+    ap.add_argument("cmd", choices=["manifest", "catalog", "check", "forward", "reverse", "platforms", "all"])
     a = ap.parse_args()
     if a.cmd in ("manifest", "all"):
         cmd_manifest(a)
@@ -537,6 +602,8 @@ def main() -> None:
         cmd_forward(a)
     if a.cmd in ("reverse", "all"):
         cmd_reverse(a)
+    if a.cmd in ("platforms", "all"):
+        cmd_platforms(a)
 
 
 if __name__ == "__main__":

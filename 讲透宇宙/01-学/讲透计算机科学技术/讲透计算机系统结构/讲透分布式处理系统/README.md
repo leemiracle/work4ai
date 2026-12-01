@@ -46,6 +46,7 @@ FLP 不可能定理:**异步系统里,哪怕只允许一台机器宕机,
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：MIT 6.5840 (原 6.824): Distributed System → [bridge/并行与分布式系统](../../../../../code领域/01-学习路线/csdiy/bridge/并行与分布式系统.md)
+- 在哪学：[MIT 6.824 官网](https://pdos.csail.mit.edu/6.824/) · [MIT OCW](https://ocw.mit.edu/)
 <!-- /csdiy-bridge -->
 
 ## 章目宪法(五问→五章,待产记账)

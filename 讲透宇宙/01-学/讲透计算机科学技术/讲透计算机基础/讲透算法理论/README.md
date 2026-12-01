@@ -31,6 +31,7 @@ CLRS《算法导论》｜Kleinberg–Tardos｜Knuth TAOCP
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：MIT 6.006: Introduction to Algorithms · MIT 6.046: Design and Analysis of Algorithms · Coursera: Algorithms I & II · CS170: Efficient Algorithms and Intractable Problems → [bridge/数据结构与算法](../../../../../code领域/01-学习路线/csdiy/bridge/数据结构与算法.md)
+- 在哪学：[MIT OCW](https://ocw.mit.edu/) · [Coursera](https://www.coursera.org/)
 <!-- /csdiy-bridge -->
 
 ## 五问章目宪法（待产）

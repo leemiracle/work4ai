@@ -98,4 +98,5 @@
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：CS189: Introduction to Machine Learning · CS229: Machine Learning · Coursera: Machine Learning · STATS214 / CS229M: Machine Learning Theory · 机器学习进阶学习路线 → [bridge/机器学习](../../../../code领域/01-学习路线/csdiy/bridge/机器学习.md) · [bridge/机器学习进阶](../../../../code领域/01-学习路线/csdiy/bridge/机器学习进阶.md)
+- 在哪学：[Stanford CS229 官网](https://cs229.stanford.edu/) · [Stanford Online](https://online.stanford.edu/) · [Coursera](https://www.coursera.org/) · [网易云课堂](https://study.163.com/) · [哔哩哔哩知识区](https://www.bilibili.com/v/knowledge)
 <!-- /csdiy-bridge -->

@@ -44,6 +44,7 @@ DevOps→平台工程。
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：CMU 17-803: Empirical Methods · MIT 6.031: Software Construction · UCB CS169: software engineering → [bridge/软件工程](../../../../../code领域/01-学习路线/csdiy/bridge/软件工程.md)
+- 在哪学：[MIT OCW](https://ocw.mit.edu/)
 <!-- /csdiy-bridge -->
 
 ## 五问章目宪法（待产记账）

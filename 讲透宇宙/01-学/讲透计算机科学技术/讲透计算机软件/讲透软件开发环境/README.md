@@ -41,6 +41,7 @@ McIlroy 1969（管道——组件复用的第一枪）；Make 1976（Feldman，�
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：CMake · Git · GitHub · GNU Make · MIT-Missing-Semester · MIT 6.031: Software Construction → [bridge/必学工具](../../../../../code领域/01-学习路线/csdiy/bridge/必学工具.md) · [bridge/编程入门](../../../../../code领域/01-学习路线/csdiy/bridge/编程入门.md) · [bridge/软件工程](../../../../../code领域/01-学习路线/csdiy/bridge/软件工程.md)
+- 在哪学：[Pro Git 官方文档](https://git-scm.com/book/zh/v2) · [廖雪峰的官方网站](https://www.liaoxuefeng.com/) · [Missing Semester 官网](https://missing.csail.mit.edu/) · [MIT OCW](https://ocw.mit.edu/)
 <!-- /csdiy-bridge -->
 
 ## 五问章目宪法（待产记账）

@@ -32,6 +32,7 @@
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：MIT Calculus Course → [bridge/数学基础](../../../../../code领域/01-学习路线/csdiy/bridge/数学基础.md)
+- 在哪学：[MIT OCW 数学](https://ocw.mit.edu/search/?d=Mathematics) · [MIT 18.01SC](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/) · [Paul's Online Math Notes](https://tutorial.math.lamar.edu/) · [Khan Academy 数学](https://www.khanacademy.org/math)
 <!-- /csdiy-bridge -->
 
 ## 关系

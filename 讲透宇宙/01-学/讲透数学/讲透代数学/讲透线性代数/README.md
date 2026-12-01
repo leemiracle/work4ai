@@ -22,6 +22,7 @@ Axler《Linear Algebra Done Right》(算子本位)/ Strang《Introduction to Lin
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：MIT18.06: Linear Algebra → [bridge/数学基础](../../../../../code领域/01-学习路线/csdiy/bridge/数学基础.md)
+- 在哪学：[MIT 18.06 Strang](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) · [网易公开课](https://open.163.com/) · [哔哩哔哩知识区](https://www.bilibili.com/v/knowledge)
 <!-- /csdiy-bridge -->
 
 ## 章目宪法(五问→五章,待产记账)

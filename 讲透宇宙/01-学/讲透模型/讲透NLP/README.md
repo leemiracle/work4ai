@@ -142,4 +142,5 @@ python3 -u experiments/10_mlm_bert.py             # MLM/BERT
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：CS224n: Natural Language Processing · CMU 11-711: Advanced Natural Language Processing (ANLP) → [bridge/深度学习](../../../../code领域/01-学习路线/csdiy/bridge/深度学习.md) · [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+- 在哪学：[Stanford CS224n 官网](https://web.stanford.edu/class/cs224n/) · [Stanford Online](https://online.stanford.edu/)
 <!-- /csdiy-bridge -->
