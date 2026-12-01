@@ -19,17 +19,17 @@
 ## 刷新方法
 
 ```bash
-# 0. 刷新前归档旧状态（仅做全新快照时；把 data/progress.json 与 data/raw/shards/ 挪到 data/raw/archive-<时间戳>/，不删）
-python "GitHub生态索引/scripts/fetch_awesome.py" --fresh
+# 0. 全新快照：先归档旧状态（把 data/progress.json 与 data/raw/shards/ 挪到 data/raw/archive-<时间戳>/，不删），再全量抓取
+python "GitHub生态索引/scripts/fetch_awesome.py" --fresh   # 未认证实测约 2 小时 22 分 / 727 次调用；中断后用下面的续传命令
 python "GitHub生态索引/scripts/fetch_explore.py"    # 策展 topic 骨架（稀疏克隆，不耗 API）
-python "GitHub生态索引/scripts/fetch_awesome.py"    # 种子抓取（未认证实测约 2 小时 22 分 / 727 次调用；可随时中断续传）
+# python "GitHub生态索引/scripts/fetch_awesome.py"  # 仅续传用（不加 --fresh）：已完成切片自动跳过；全新快照跑过 --fresh 后不要再跑这一行
 python "GitHub生态索引/scripts/build_index.py"      # 聚合/归类/覆盖 → data/index_summary.json（manifest 门未过则 exit 1）
 python "GitHub生态索引/scripts/render_docs.py"      # 生成 01–04 + 回填本文件统计块
 python -m pytest "GitHub生态索引/scripts/test_index.py" -q
 python .research/linkcheck.py "GitHub生态索引" README.md "前沿与媒体/00-角色 × 专题推荐矩阵.md" "透视GitHub-AI高星仓库全景.md" "本地仓库全景-Cworkspace迭代索引.md"   # 仓库根执行；须 0 死链
 ```
 
-**续传**：不带 `--fresh` 直接重跑 `fetch_awesome.py`——已完成的切片从 `data/raw/shards/` 复用（日志 `RESUME: 复用 N 个已完成切片`），只重抓未完成部分；`progress.json` 丢失或损坏时会自动由分片重建账本（清单种子的根探针会重新探一次）。续传跑完同样会重建 `repos.jsonl.gz` 与 manifest。注意 manifest 的 `api_calls`/`elapsed_s` 只记最后一次 fetch 进程（全叶子已完成时仅重导航内部节点，实测 80 次 / 828 s）；全量抓取成本以上一行实测（727 次 / 8,508 s）为准。
+**续传**：中断/限速后不带 `--fresh` 重跑 `fetch_awesome.py`——已完成的切片从 `data/raw/shards/` 复用（日志 `RESUME: 复用 N 个已完成切片`），只重抓未完成部分；`progress.json` 丢失或损坏时会自动由分片重建账本（清单种子的根探针会重新探一次）。续传跑完同样会重建 `repos.jsonl.gz` 与 manifest。注意 manifest 的 `api_calls`/`elapsed_s` 只记最后一次 fetch 进程（全叶子已完成时仅重导航内部节点，实测 80 次 / 828 s）；全量抓取成本以 `--fresh` 行的实测（727 次 / 8,508 s）为准。
 **停止条件**：若 `fetch_awesome.py` 退出码非零（manifest `gates_ok=False`，三重校验未过），**停止，不要 build/render**——`build_index.py` 也会拒绝（exit 1）。先按日志三要素提示续传/排查。
 
 ## agent 用法（后续会话直接调用，零网络）

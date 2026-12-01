@@ -3,12 +3,14 @@
 写 topics.json.gz / topic_cooccur.csv / index_summary.json；不渲染 MD（见 render_docs.py）。
 exit 0 = 全过；1 = manifest 门未过（gates_ok=False）、universe_map 有路径在本分支布局下不存在，或 other 赛道占比 ≥ other_gate。
 对接目标按双布局解析（R28）：universe_map 写的是 origin/main 重组后的路径或本分支旧路径皆可——
-原路径存在即用；否则到 讲透宇宙/*/<末段> 与 */<末段> 下找同名目录；并核对 origin/main 树是否有去处（missing_on_main 仅提示，不拦）。
+原路径存在即用；否则到 讲透宇宙/ 递归找同名目录（全后缀匹配优先，覆盖 讲透宇宙/01-学/讲透模型/讲透PyTorch 四段路径），再退回 讲透宇宙/*/<末段> 与 */<末段>；
+并核对 origin/main 树是否有去处（missing_on_main 仅提示，不拦；main 树不可用时置空）。
 """
 from __future__ import annotations
 
 import csv
 import datetime as dt
+import os
 import re
 import subprocess
 import sys
@@ -112,7 +114,7 @@ def universes_from_readme(readme: Path) -> list[str]:
 # ---------- R28：双布局目标解析 ----------
 
 class MainTree:
-    """origin/main 的路径集合 + 派生索引（目录集合、路径段 → 排序首个所在目录），加载一次供全部目标复用。"""
+    """origin/main 的路径集合 + 派生索引（目录集合、路径段 → 排序首个所在前缀），加载一次供全部目标复用。"""
 
     def __init__(self, entries: set[str]):
         self.files = entries
@@ -120,14 +122,11 @@ class MainTree:
         self.seg_first: dict[str, str] = {}
         for e in sorted(entries):
             segs = e.split("/")
-            parent = e.rsplit("/", 1)[0] if "/" in e else ""
-            for s in segs[:-1]:
-                self.seg_first.setdefault(s, parent)
-            if segs and segs[-1] not in self.seg_first:
-                self.seg_first[segs[-1]] = parent
+            for i, s in enumerate(segs):
+                self.seg_first.setdefault(s, "/".join(segs[:i + 1]))   # 记到该段为止的前缀（讲透Agent/Agent框架案例 → …/讲透Agent/Agent框架案例），而非文件父目录
 
     def lookup(self, path: str) -> str | None:
-        """main 侧去处：path 本身（文件）/ path/README.md / path 为目录 任一存在 → path；否则按末段取排序首个，返回其目录部分；无 → None。"""
+        """main 侧去处：path 本身（文件）/ path/README.md / path 为目录 任一存在 → path；否则按末段取排序首个，返回含该段的前缀；无 → None。"""
         if path in self.files or f"{path}/README.md" in self.files or path in self.dirs:
             return path
         last = path.rstrip("/").split("/")[-1]
@@ -148,12 +147,31 @@ def load_main_tree(repo_root: Path, ref: str = MAIN_REF) -> MainTree | None:
     return MainTree(set(r.stdout.splitlines()))
 
 
+_UNIVERSE_DIR_CACHE: dict[str, dict[str, list[str]]] = {}
+
+
+def universe_dirs(repo_root: Path) -> dict[str, list[str]]:
+    """讲透宇宙/ 下全部目录名 → 相对路径列表（排序），每个 repo_root 只走一次树（R31：嵌套四段路径 讲透宇宙/01-学/讲透模型/讲透PyTorch 用 glob 讲透宇宙/*/<名> 够不着）。"""
+    key = str(repo_root)
+    if key not in _UNIVERSE_DIR_CACHE:
+        index: dict[str, list[str]] = {}
+        top = repo_root / "讲透宇宙"
+        if top.is_dir():
+            for dirpath, dirnames, _files in os.walk(top):
+                dirnames.sort()
+                rel = Path(dirpath).relative_to(repo_root).as_posix()
+                index.setdefault(Path(dirpath).name, []).append(rel)
+        _UNIVERSE_DIR_CACHE[key] = index
+    return _UNIVERSE_DIR_CACHE[key]
+
+
 def resolve_target(repo_root: Path, path: str, main_tree: MainTree | None = None) -> tuple[str | None, str | None]:
     """(resolved_path, main_path)。
 
     (a) repo_root/path 存在 → resolved = path（本分支旧布局原样命中）；
-    (b) 否则依次 glob `讲透宇宙/*/<末段>`、`*/<末段>`（main 已把根级 讲透* 收进 讲透宇宙/0X-*/）→ 排序首个存在者（相对路径）；
-        都没有 → None（进 targets_missing，exit 1）。
+    (b) 否则到 讲透宇宙/ 递归找名为 <末段> 的目录（讲透模型/讲透PyTorch → 讲透宇宙/01-学/讲透模型/讲透PyTorch）：
+        优先相对路径以 "/<path>" 结尾者（全后缀匹配），否则排序首个（裸名 讲透PyTorch → 同一处）；
+        再退回 glob `讲透宇宙/*/<末段>`、`*/<末段>`（文件型目标 / 讲透宇宙 外）→ 排序首个存在者（相对路径）；都没有 → None（进 targets_missing，exit 1）。
     (c) main_path：origin/main 树中的去处（见 MainTree.lookup）；main_tree 为 None 或树中无 → None（进 targets_missing_on_main，仅提示）。
     """
     if (repo_root / path).exists():
@@ -161,12 +179,17 @@ def resolve_target(repo_root: Path, path: str, main_tree: MainTree | None = None
     else:
         last = path.rstrip("/").split("/")[-1]
         resolved = None
-        for pat in (f"讲透宇宙/*/{last}", f"*/{last}"):
-            for hit in sorted(repo_root.glob(pat)):
-                resolved = hit.relative_to(repo_root).as_posix()
-                break
-            if resolved:
-                break
+        cands = universe_dirs(repo_root).get(last, [])
+        full = next((c for c in cands if c.endswith("/" + path)), None)   # 全后缀优先：同名目录多处时取与声明路径同尾者
+        if full or cands:
+            resolved = full or cands[0]
+        else:
+            for pat in (f"讲透宇宙/*/{last}", f"*/{last}"):
+                for hit in sorted(repo_root.glob(pat)):
+                    resolved = hit.relative_to(repo_root).as_posix()
+                    break
+                if resolved:
+                    break
     main_path = main_tree.lookup(path) if main_tree is not None else None
     return resolved, main_path
 
@@ -176,14 +199,18 @@ def coverage(universe_map, stats, repo_root, main_tree: MainTree | None = None):
 
     每个目标记 path=resolved（渲染与 query 一律用它）、declared=universe_map 原文、main_path=origin/main 去处。
     targets_missing = 本布局无去处的路径（exit 1）；targets_missing_on_main = main 树无去处的路径（合并前提示，不拦）。
+    main 树不可用（git 失败）→ targets_missing_on_main 置空并三要素记一行，不把全部目标误标为缺失。
     """
     per, missing, missing_main = {}, [], []
+    check_main = main_tree is not None
+    if not check_main:
+        log(f"什么错: {MAIN_REF} 树不可用，未核对对接目标在 main 的去处 为什么: git ls-tree 失败（无远程/非 git/超时） 怎么修: git fetch origin 后重跑；本次 targets_missing_on_main 置空")
     for tid, st in stats.items():
         targets = (universe_map.get("tracks") or {}).get(tid) or []
         ok, bad, bad_main = [], [], []
         for t in targets:
             resolved, main_path = resolve_target(repo_root, t["path"], main_tree)
-            if main_path is None:
+            if check_main and main_path is None:
                 bad_main.append(t["path"])                      # 对全部目标核对 main 去处（含本布局已缺失者）
             if resolved is None:
                 bad.append(t["path"])
