@@ -129,3 +129,5 @@ d4ea65a53ea2 repos.tsv
  224 repos.tsv
  227 CONCEPT-CARDS.md
 ```
+
+注：`03-repos.md` 与本文件的镜像副本做过公开化路径替换，md5 与上面清单不同——清单是活语料口径（2026-12-09 19:5x 注）。
