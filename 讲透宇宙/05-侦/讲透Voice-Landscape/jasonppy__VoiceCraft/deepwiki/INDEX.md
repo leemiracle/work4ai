@@ -1,0 +1,30 @@
+# DeepWiki 索引 — jasonppy/VoiceCraft
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-09
+> 结构 25 页 · 全文 296479 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation and Setup](2.1-installation-and-setup.md)
+  - [2.2 Quick Start Guide](2.2-quick-start-guide.md)
+- [3 User Interfaces](3-user-interfaces.md)
+  - [3.1 Gradio Web Interface](3.1-gradio-web-interface.md)
+  - [3.2 Jupyter Notebooks](3.2-jupyter-notebooks.md)
+  - [3.3 Command Line Interface](3.3-command-line-interface.md)
+  - [3.4 Cog Deployment](3.4-cog-deployment.md)
+- [4 Core Components](4-core-components.md)
+  - [4.1 VoiceCraft Model Architecture](4.1-voicecraft-model-architecture.md)
+  - [4.2 Tokenizers and Data Processing](4.2-tokenizers-and-data-processing.md)
+  - [4.3 Montreal Forced Aligner Integration](4.3-montreal-forced-aligner-integration.md)
+- [5 Working with VoiceCraft](5-working-with-voicecraft.md)
+  - [5.1 Zero-Shot Text-to-Speech](5.1-zero-shot-text-to-speech.md)
+  - [5.2 Speech Editing](5.2-speech-editing.md)
+  - [5.3 Long-Form Text-to-Speech](5.3-long-form-text-to-speech.md)
+- [6 Advanced Usage](6-advanced-usage.md)
+  - [6.1 Training and Fine-tuning](6.1-training-and-fine-tuning.md)
+  - [6.2 Performance Optimization](6.2-performance-optimization.md)
+  - [6.3 Troubleshooting](6.3-troubleshooting.md)
+- [7 API Reference](7-api-reference.md)
+  - [7.1 VoiceCraft Model API](7.1-voicecraft-model-api.md)
+  - [7.2 Inference Functions](7.2-inference-functions.md)
+  - [7.3 Gradio App API](7.3-gradio-app-api.md)

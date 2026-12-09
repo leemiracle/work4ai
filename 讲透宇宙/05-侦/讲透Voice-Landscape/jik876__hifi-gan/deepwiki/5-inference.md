@@ -1,0 +1,237 @@
+<!-- source: DeepWiki mcp.deepwiki.com · repo jik876/hifi-gan · page 5 Inference · fetched 2026-12-09 -->
+
+# Inference
+
+<details>
+<summary>Relevant source files</summary>
+
+The following files were used as context for generating this wiki page:
+
+- [README.md](README.md)
+- [inference.py](inference.py)
+- [inference_e2e.py](inference_e2e.py)
+
+</details>
+
+
+
+This page provides a comprehensive overview of the inference process in HiFi-GAN, which allows you to generate high-fidelity audio waveforms from trained models. Inference is the production usage of HiFi-GAN after a model has been trained. For information on the training process, see [Training Process](#4).
+
+## Overview
+
+HiFi-GAN provides two distinct inference pipelines:
+
+1. **Inference from WAV files** - Converts audio from one domain to another by extracting mel-spectrograms from input WAVs and generating new audio
+2. **End-to-end inference from mel-spectrograms** - Directly converts pre-computed mel-spectrograms to audio waveforms
+
+Both pipelines utilize the same Generator architecture but differ in their input processing. The HiFi-GAN inference process is designed for efficiency, capable of generating audio significantly faster than real-time, even on CPU for smaller models.
+
+Sources: [README.md:80-99](), [inference.py](), [inference_e2e.py]()
+
+## Inference Pipeline
+
+```mermaid
+flowchart TD
+    subgraph "Inference Modes"
+        direction LR
+        
+        subgraph "WAV-to-WAV Pipeline"
+            input_wav["Input WAVs"]
+            extract["Extract Mel-Spectrogram"]
+            input_wav --> extract
+        end
+        
+        subgraph "Mel-to-WAV Pipeline"
+            input_mel["Input Mel-Spectrograms"]
+        end
+        
+        extract --> generator
+        input_mel --> generator
+    end
+    
+    subgraph "Generator Processing"
+        generator["Generator Model"]
+        checkpoint["Checkpoint File"]
+        config["Configuration File"]
+        
+        checkpoint --> generator
+        config --> generator
+    end
+    
+    generator --> audio["Generated Audio"]
+    audio --> save["Save WAV Files"]
+```
+
+Sources: [inference.py:37-62](), [inference_e2e.py:34-57]()
+
+## Common Components
+
+Both inference modes share several key components:
+
+### Generator Model
+
+The core of the inference pipeline is the Generator model that converts mel-spectrograms to raw audio waveforms. The model is loaded from a checkpoint file that contains the trained weights.
+
+```mermaid
+flowchart LR
+    subgraph "Generator Loading Process"
+        checkpoint["Checkpoint File"] --> load["load_checkpoint()"]
+        load --> generator["Generator Model"]
+        config["config.json"] --> loadConfig["Load Configuration"]
+        loadConfig --> generator
+        generator --> removeNorm["Remove Weight Norm"]
+    end
+```
+
+Sources: [inference.py:38-41,48](), [inference_e2e.py:35-38,45]()
+
+### Configuration
+
+The configuration file (`config.json`) is automatically loaded from the same directory as the checkpoint file and contains all the parameters needed for the generator, including:
+
+- Audio processing parameters (sampling rate, FFT size, etc.)
+- Model architecture specifications
+- Other hyperparameters
+
+Sources: [inference.py:74-80](), [inference_e2e.py:69-75]()
+
+### Device Selection
+
+Both scripts automatically select the appropriate device (CPU or GPU) based on availability:
+
+```python
+if torch.cuda.is_available():
+    torch.cuda.manual_seed(h.seed)
+    device = torch.device('cuda')
+else:
+    device = torch.device('cpu')
+```
+
+Sources: [inference.py:83-88](), [inference_e2e.py:78-83]()
+
+## Inference from WAV Files
+
+This mode processes audio files by first extracting mel-spectrograms from the input WAV files, then generating new audio using the trained generator.
+
+### Process Flow
+
+1. Load input WAV files from the specified directory
+2. Normalize the audio (divide by `MAX_WAV_VALUE`)
+3. Convert to mel-spectrogram using the parameters from the config file
+4. Pass the mel-spectrogram through the generator
+5. Convert the generated audio to the appropriate format and save as WAV
+
+```mermaid
+flowchart TD
+    subgraph "Inference from WAV Files"
+        load["Load WAV"] --> normalize["Normalize Audio"]
+        normalize --> mel["Convert to Mel-Spectrogram"]
+        mel --> generator["Generator"]
+        generator --> postprocess["Scale and Convert to int16"]
+        postprocess --> save["Save Generated WAV"]
+    end
+```
+
+Sources: [inference.py:50-62]()
+
+### Usage
+
+To use inference from WAV files, place your input WAV files in the `test_files` directory (or a custom directory specified with `--input_wavs_dir`) and run:
+
+```
+python inference.py --checkpoint_file [path_to_checkpoint]
+```
+
+Sources: [README.md:80-87](), [inference.py:65-94]()
+
+## End-to-End Inference from Mel-Spectrograms
+
+This mode directly takes pre-computed mel-spectrograms (typically generated by text-to-speech systems like Tacotron2 or Glow-TTS) and converts them to audio waveforms.
+
+### Process Flow
+
+1. Load input mel-spectrograms from numpy (.npy) files
+2. Pass the mel-spectrograms through the generator
+3. Convert the generated audio to the appropriate format and save as WAV
+
+```mermaid
+flowchart TD
+    subgraph "End-to-End Inference"
+        loadMel["Load Mel-Spectrogram (.npy)"] --> generator["Generator"]
+        generator --> postprocess["Scale and Convert to int16"]
+        postprocess --> save["Save Generated WAV"]
+    end
+```
+
+Sources: [inference_e2e.py:47-57]()
+
+### Usage
+
+To use end-to-end inference, place your pre-computed mel-spectrogram files (in numpy format) in the `test_mel_files` directory (or a custom directory specified with `--input_mels_dir`) and run:
+
+```
+python inference_e2e.py --checkpoint_file [path_to_checkpoint]
+```
+
+Sources: [README.md:90-99](), [inference_e2e.py:60-89]()
+
+## Integration with Text-to-Speech Systems
+
+HiFi-GAN can serve as a vocoder in a complete text-to-speech pipeline, replacing traditional vocoders with a higher-quality and faster alternative. The typical workflow:
+
+1. Generate mel-spectrograms from text using a front-end model like Tacotron2 or Glow-TTS
+2. Save the mel-spectrograms as numpy (.npy) files
+3. Use HiFi-GAN's end-to-end inference to convert these mel-spectrograms to audio
+
+```mermaid
+flowchart LR
+    subgraph "Text-to-Speech Pipeline"
+        text["Text Input"] --> tts["TTS Front-end (e.g., Tacotron2)"]
+        tts --> mel["Mel-Spectrogram"]
+        mel --> hifigan["HiFi-GAN Generator"]
+        hifigan --> audio["High-Fidelity Audio"]
+    end
+```
+
+Sources: [README.md:90-99]()
+
+## Performance Considerations
+
+HiFi-GAN is designed for efficient inference:
+
+- **Speed**: The V1 model can generate 22.05 kHz audio 167.9x faster than real-time on a V100 GPU
+- **Quality-Efficiency Tradeoff**: Different model versions (V1, V2, V3) offer different balances of quality and efficiency
+- **CPU Inference**: The smaller footprint version (V3) can generate audio 13.4x faster than real-time even on CPU
+
+For optimal performance:
+- Use GPU acceleration when available
+- Choose the appropriate model version based on your quality and speed requirements
+- Process batches of files rather than individual files when possible
+
+Sources: [README.md:10-20]()
+
+## Available Pre-trained Models
+
+HiFi-GAN provides several pre-trained models optimized for different use cases:
+
+| Model Name | Generator Version | Dataset | Fine-Tuned |
+|------------|-------------------|---------|------------|
+| LJ_V1      | V1                | LJSpeech | No |
+| LJ_V2      | V2                | LJSpeech | No |
+| LJ_V3      | V3                | LJSpeech | No |
+| LJ_FT_T2_V1 | V1               | LJSpeech | Yes (Tacotron2) |
+| LJ_FT_T2_V2 | V2               | LJSpeech | Yes (Tacotron2) |
+| LJ_FT_T2_V3 | V3               | LJSpeech | Yes (Tacotron2) |
+| VCTK_V1    | V1                | VCTK    | No |
+| VCTK_V2    | V2                | VCTK    | No |
+| VCTK_V3    | V3                | VCTK    | No |
+| UNIVERSAL_V1 | V1              | Universal | No |
+
+The fine-tuned models are specifically optimized for use with mel-spectrograms generated by Tacotron2 and are recommended for end-to-end inference with that system.
+
+Sources: [README.md:44-61]()
+
+For more detailed information on inference from specific file types, see [Inference from Audio Files](#5.1) and [End-to-End Inference](#5.2).
+
+---
+
