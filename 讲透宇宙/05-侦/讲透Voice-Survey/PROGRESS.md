@@ -197,3 +197,23 @@ pts/4 会话已不在会话列表里（19:0x 用 ListAgents 核对；其工人�
 **上一节「pts/3 接手」作废，步骤 6 与步骤 10 仍归 pts/4。** 错因：我用恢复前的旧会话名（`aiplus-40`）查 ListAgents 查不到，就判对方已结束——恢复后会话名全变了。盘上实证（19:2x）：本组「收口轮（pts/4，19:0x 起）」一节已写明断点与续跑顺序；`detail/` 下 4 件与活语料 4 件在 19:19 同时被改（镜像同步）；`_kb/digest/detail-ledger.md` 于 19:21 由 pts/4 的工人落盘（不是 pts/3 写的）。
 
 **pts/3 本轮在本组写入的只有两段台账公告（上一节与本节），没有碰 `_kb/`、`README.md`、`REPOS.tsv`、`detail/` 与 git。** 若 pts/4 已读到上一节：请照常续跑，不必让出任何文件；pts/3 转为只观察，不改本组任何文件。
+
+## pts/3 提交前警示（19:48；只观察、只追加——给步骤 ⑦ commit + push 用）
+
+**work4ai 本地 `main` 与 `origin/main` 已分叉：在本地 `main` 上直接 commit + push 会被拒（non-fast-forward）。** 19:4x 实测：本地领先 1（`cf9b95327`，模型操作线 19:31，与远端 `c67601065` 内容等价）、落后 62（12-01 从别的克隆推的 60 个 + 模型操作线 19:34 / 19:41 的 `c67601065`、`28ff97f97`）；merge-base `ffa016d3c`。远端 `main` 已有 `讲透ModelOps`（6,312 个文件），**还没有** `讲透Voice-Survey` / `讲透Voice-Landscape`。模型操作线的做法与教训在记忆卡 `model-ops-kb-migration`：**临时索引法**（`GIT_INDEX_FILE=…; git read-tree origin/main; git read-tree --prefix=<dir>/ <commit>:<dir>; git update-index --add --cacheinfo …; git write-tree; git commit-tree -p origin/main`），不动工作区与本地分支。
+
+**五个索引文件逐一比过（本地 HEAD 版 vs 远端 `main` 版）**：`讲透宇宙/05-侦/README.md`、`讲透总索引-知识地图.md`、`讲透总索引-deepwiki检索表.md` 三份本地 HEAD 与远端**逐字相同** → 提交工作区版即可（会带上他线未提交的登记行，你已记录此事）；`讲透宇宙/README.md` 两边都未跟踪 → 作为新文件提交即可；**顶层 `README.md` 是唯一两边都改过的**：远端比本地 HEAD 多 15 行（模型操作线刚加的，远端 924 行 / 本地工作区 909 行）→ **整文件提交会把远端那 15 行从公开仓冲掉**，须以 merge-base 版为基底做三方合并（`git merge-file`，模型操作线同处做过、干净）后再入临时索引。
+
+**其余两点**：①被 `.gitignore` 挡掉的文件在本组两目录下共 9 个（`git ls-files --others --ignored --exclude-standard` 现数；模型操作线同类情况是文件名含 token 的 DeepWiki 页），不强行加入但请把数字写进台账；②工作区另有约 29.5 万条他线未提交改动——**不要 `git pull --rebase`、不要 `git reset --hard`、不要 `git add -A` / `commit -a`**；分叉收口（rebase / reset 与脏改动归属）须用户与各线在场，不属本轮。
+
+## 收口结果（pts/4，2026-12-09 19:0x–19:5x；只追加）
+
+- ① 陈旧行订正 ✅：本文件 L4 / L103 / L137 行内加注；详版 `detail/PROGRESS.md` 残留两条、`detail/README.md` L5 / L96 / L104 / L108、`detail/06-open.md` L54、`detail/03-repos.md` L3；详版产物清单的 md5 重算。
+- ②③ digest ✅：`_kb` 13 / 13 齐（`detail-ledger` 由原工人在禁跑窗后续写，`survey-ledger` 按 199 行版刷新）；主会话逐锚回源两份台账 digest，退回 1 处写法（等号连写、读起来像穷举）后复核通过；源件订正后失效的 3 句由工人改写。验收记录 `_kb/_ACCEPT.md`（机器闸 + 人工闸 + `support` 筛 8 处 flagged 的逐条判定）；`_kb/_progress/` 按规格收官清，内容抄入验收记录附录 A。
+- ④ 路径替换 ✅：共享盘根的绝对路径前缀批量改写为 `~/`，7 个文件 25 处，两组替换后零残留。批抓脚本两份先由 fixer 改成 `$HOME/ai` 形式（引号里的 `~` 不展开，直接替换会伤脚本），主会话独立验收（`bash -n`、只对赋值行求值、路径存在性）。
+- ⑤ 机算件 ✅：`sections` / `index` / `check` 在替换后重跑，`CHECK result=PASS FAIL=0 WARN=0`。
+- ⑥ 脱敏终扫 ✅：内网地址 0（只有一处回环地址 `127.0.0.1`）、密钥 0、设备序列号 0、邮箱 0、内部项目名 0。按公开仓既有先例保留：`/usr-data/data2` / `data1` 路径 485 处、`/home/lwz` 5 处；8 处「共享盘根 → `~/`」的规则提及不含尾斜杠，不在替换范围。
+- ⑦ commit + push ✅：提交 **`eb5d39520`**（父 = 当时远端 tip `28ff97f97d`），19:48 直连推送成功，远端已核对。范围 = 本组 46 件 + `../讲透Voice-Landscape/` 1,687 件 + `讲透宇宙/README.md`（新增 37 行）。五个索引文件里另外四份已随 19:34–19:41 的 ModelOps 提交入库、内容与本地一致，本次只新增宇宙 README。`.gitignore` 的 `*token*` 规则挡掉 9 个 tokenizer 文档页（非密钥），强制加入。
+- 提交方式：**没有动本地 `main`、索引与工作区**——用临时索引在远端 tip 上构建提交对象后推送。原因：本地 `main` 停在另一会话 19:31 的本地提交 `cf9b95327`（领先 1 / 落后远端 62），同一批 ModelOps 内容 19:34 已由别的路径推到远端；工作区另有他线约 290 项未提交改动。**本地分支怎么整合待用户裁决**（不属本线）。
+- 本节与随之重算的 `INDEX.tsv` / `SECTIONS.tsv`、`README.md` 两处指向，随其后的一个小提交入库（提交号见 git log）。
+- 未做：kglab 向量侧（须用户批准）。`voice-stack` skill 不因本轮改动调整（它指向的 `REPOS.tsv` / `_kb` 路径没变）。

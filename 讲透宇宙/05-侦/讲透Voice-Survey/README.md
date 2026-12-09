@@ -1,7 +1,7 @@
 # 讲透Voice-Survey · 语音知识总汇（2026-12-09）
 
 > **范围**：本机已调研过的语音 / 人声相关知识与仓库——aiplus 三条线（speech-asr 选型研究、realtime-asr-agent 工程、voice-landscape 仓群落地）+ 知识组（edge-speech / pipecat-ai / TEN-framework / PaddleSpeech / awesome 清单）+ 关联项目回写（产品侧 ASR 服务，内部项目）+ 相邻层（弹药库配方、书库、课程目录）。配套：机读仓清单 `REPOS.tsv`（223 行 × 22 列 = 核心 188 + 详版增量 35）· 操作手册 `PLAYBOOKS.md`（给智能体，照着做）· 学习路径 `LEARNING-PATH.md`（给个人提升，含 33 题自测）· 台账 `PROGRESS.md` · 路由 skill `voice-stack` · 详版分册 `detail/`（同题并行会话的机制级详解，2026-12-09 并入本组）· 概念卡与最小实验 `detail/CONCEPT-CARDS.md` · 智能体导航 `_kb/`。
-> **归档**：work4ai `讲透宇宙/05-侦/讲透Voice-Survey/`（2026-12-09 由 `aiplus/voice-survey/` 迁入，旧位置留转向 stub；公开镜像的提交与推送记录见同目录 `PROGRESS.md` 文末「收口轮」）。
+> **归档**：work4ai `讲透宇宙/05-侦/讲透Voice-Survey/`（2026-12-09 由 `aiplus/voice-survey/` 迁入，旧位置留转向 stub；公开镜像的提交与推送记录见同目录 `PROGRESS.md` 文末「收口轮」「收口结果」）。
 > **性质**：只汇总、不新增研究——数字全部转述自各线终局件并带出处锚；本轮**没有重跑任何基准、没有新抓任何仓**。可信度沿用各线口径：✅ 一手核实 · ⚠️ 二手 · ⚡ 推断。
 > **怎么用**：要结论看 §0 / §3；要「某一层我们研究到哪」看 §1；要「某仓本地有没有、研究过没」查 `REPOS.tsv`（读法见 §4）；要入口看 §5；踩坑看 §6；要续做看 §7。再提「语音 / 人声 / 语音 agent」先读本文件，再进对应线的台账。
 
@@ -356,7 +356,7 @@
 2. edge-speech 组其余仓 understand（建议序：vosk-api > whisper.cpp > silero-vad / DeepFilterNet）。
 3. realtime：C1–C5 代码加固；英语流式模型选型（D-021）；端点等待窗真机读数。
 4. speech-asr：R5 §6「1220/无」措辞、W3 L142 三档标注、锚核对器通用化进 `pipeline-bin/understand/`（写码卡，派 glm-5.3）。
-5. ✅ 2026-12-09 已迁入 work4ai `讲透宇宙/05-侦/讲透Voice-Survey/` 并登记五处索引；kglab 图侧已入库，commit / push 已按用户令执行（推送前做了 `/data/usershare→~/` 批量替换；记录见 `PROGRESS.md` 文末「收口轮」）；余 kglab 向量侧（须用户批准）。
+5. ✅ 2026-12-09 已迁入 work4ai `讲透宇宙/05-侦/讲透Voice-Survey/` 并登记五处索引；kglab 图侧已入库，commit / push 已按用户令执行（推送前做了 `/data/usershare→~/` 批量替换；记录见 `PROGRESS.md` 文末「收口结果」）；余 kglab 向量侧（须用户批准）。
 
 ## 8. 本汇总的口径与局限
 
