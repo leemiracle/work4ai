@@ -1,0 +1,51 @@
+# explain-11 · v1 数据、训练器与采样器插件（图谱层 14：22 文件）
+
+> 覆盖 22 个文件级节点：`src/llamafactory/v1/plugins/` 除 model_plugins 外的全树——data_plugins 两件＋sampler_plugins 两件（全空）＋trainer_plugins 十三件（batching/lr_scheduler/distributed 五件/fsdpturbo 五件/optimizers 两件；另有 5 个 0 字节 `__init__.py`——`plugins/`、`data_plugins/`、`trainer_plugins/`、`distributed/`、`optimizers/`）。这一层回答：**v1 把「数据怎么进、批怎么组、模型怎么切分、优化器怎么造」全部插件化之后，训练侧的扩展面有多大**。
+
+## 1. 角色定位
+
+这一层是 BasePlugin 宪法（explain-09）的另外三个执行现场：**DataConverterPlugin/DataLoaderPlugin 服务 DataEngine（原始样本→SFTSample）、BatchingPlugin/DistributedPlugin/OptimizerPlugin/LRSchedulerPlugin 服务 BaseTrainer（批组装/模型切分/优化器/调度器）、sampler_plugins 是纯占位**。与 model_plugins（对模型动手术）不同，本层管的是训练过程的外围机械。11 处注册（converter 3＋loader 1＋batching 3＋distributed 3＋optimizer 1），15 个非空文件（trainer_plugins 13＋data_plugins 2）共 2,847 行＋7 个 0 字节文件（5 个 `__init__.py`＋sampler_plugins 两件）。
+
+## 2. 内部结构
+
+**data_plugins（405 行）**：`src/llamafactory/v1/plugins/data_plugins/converter.py`（297 行）——五种样本 TypedDict（Alpaca `:29`/Sharegpt `:45`/OpenaiMessage `:53`/`OpenaiSample` `:58`/Pair `:62`）＋媒体迭代器工具（`_build_media_iters` `src/llamafactory/v1/plugins/data_plugins/converter.py:89`、`_to_content_blocks` `:94`、`_assert_media_consumed` `:118`——多模态媒体在转换中被逐一消费，剩余即报错）＋`DataConverterPlugin`（`:126`）挂三个注册：alpaca（`:133` 的 `alpaca_converter` `:134`）、sharegpt（`:172`）、pair（`:238`，成对样本转 DPOSample）；`src/llamafactory/v1/plugins/data_plugins/loader.py`（108 行）——`DataLoaderPlugin`（`:26`）＋`_get_builder_name`（`:36`，按扩展名映射 arrow/csv/json/parquet/text 五种 builder）＋注册 `local`（`:52` 的 `load_data_from_file` `:53`，返回 HFDataset）＋数据抽样 `adjust_data_index`（`:69`）与 `select_data_sample`（`:91`，对应 YAML 条目的 size/weight 键）。
+
+**trainer_plugins/batching.py（288 行）**：`BatchingPlugin`（`:30`）＋`BaseBatcher(ABC)`（`src/llamafactory/v1/plugins/trainer_plugins/batching.py:34`）＋三个注册——`padding_free`（`:161` 的 `PaddingFreeBatcher` `:162`）、`dynamic_batching`（`:206` 的 `DynamicBatcher` `:207`）、`dynamic_padding_free`（`:245` 的 `DynamicPaddingFreeBatcher` `:246`）；动态批尺寸计算 `_get_dynamic_micro_batch_sizes`（`:60`）/`_get_dynamic_padding_free_micro_batch_sizes`（`:92`）＋padding-free 打包 `_pack_padding_free_samples`（`:123`）。
+
+**trainer_plugins/lr_scheduler.py（19 行）**：只有家族头 `LRSchedulerPlugin`（`src/llamafactory/v1/plugins/trainer_plugins/lr_scheduler.py:18`）——**零注册实现**——`src/llamafactory/v1/core/base_trainer.py:212-213` 在 `lr_scheduler_config` 为空时直接挂常数学习率的 `LambdaLR`（`lr_lambda=lambda x: 1.0`）；真配了该配置会在 `:217` 的插件取用处因无实现而报错。优化器同理：`optim_config` 为空走 `torch.optim.AdamW`（`:202-204`），否则进 `OptimizerPlugin`（`:206-208`）。
+
+**trainer_plugins/distributed/（接口＋三后端，758＋177＋54＋173 行）**：`src/llamafactory/v1/plugins/trainer_plugins/distributed/interface.py`（173 行）是注册地——三个参数 dataclass（`FSDP2Params` `:36`/`FSDPTurboParams` `:45`/`DeepSpeedParams` `:63`）＋`DistributedPlugin`（`src/llamafactory/v1/plugins/trainer_plugins/distributed/interface.py:72`）挂 `fsdp2`（`:76` 的 `FSDP2Distributed` `:77`）、`fsdpturbo`（`:104` 的 `FSDPTurboDistributed` `:105`）、`deepspeed`（`:144`）三个注册；`src/llamafactory/v1/plugins/trainer_plugins/distributed/base.py`（54 行）定义 `BaseDistributed(ABC)`（`:29`）契约（`shard_model` `:38`／`save_model` `:46`／`save_checkpoint` `:50`／`load_checkpoint` `:54` 四个抽象方法，另有默认钩子 `synchronize_gradients` `:41`）；`src/llamafactory/v1/plugins/trainer_plugins/distributed/deepspeed.py`（177 行）——`DeepSpeedEngine`（`src/llamafactory/v1/plugins/trainer_plugins/distributed/deepspeed.py:45`）＋模块级存取三函数 `save_model`（`:141`）/`save_checkpoint`（`:161`）/`load_checkpoint`（`:175`）；`src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdp2.py`（758 行，本层最长）——LoRA 判别 `is_lora_model`（`:98`）、LoRA 安全保存 `_save_pretrained`（`:128`）、norm 层 dtype 防护 `_make_norms_dtype_safe`（`:88`）、safetensors 惰性加载 `_make_safetensor_loader`（`:65`）、transformer 层收集 `get_transformer_layer_cls`（`:103`）、checkpoint 排序键（`:46`/`:56`）＋模块级存取三函数 `save_model`（`:141`）/`save_checkpoint`（`:156`）/`load_checkpoint`（`:188`）＋`FSDP2Engine`（`src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdp2.py:202`）。
+
+**fsdpturbo 子包（595 行）**：`src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/engine.py`（224 行）——`FSDPTurboFSDP2Engine(FSDP2Engine)`（`src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/engine.py:29`，继承 fsdp2 引擎再叠专家并行）；`fsdpturbo/gradients.py`（150 行）——梯度同步与裁剪的自制版（`_grad_to_local_fp32` `src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/gradients.py:22`、CP 梯度平均 `_average_cp_gradients` `:49`）；`fsdpturbo/model_specs.py`（100 行）——`FSDPTurboEPModelSpec`（`src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/model_specs.py:28`）＋两个模型准备函数 `_prepare_qwen3_moe_for_ep`（`:76`）/`_prepare_qwen3_5_moe_for_ep`（`:99`，又是 Qwen3 MoE 白名单）；`fsdpturbo/parallel_state.py`（91 行）——`FSDPTurboParallelState`（`src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/parallel_state.py:20`，DeviceMesh 全局态）＋`get_fsdpturbo_parallel_state`（`:90`）；`fsdpturbo/__init__.py`（30 行）统一导出。
+
+**optimizers（378 行）**：`src/llamafactory/v1/plugins/trainer_plugins/optimizers/optimizer.py`（81 行）——`OptimizerPlugin`（`:31`）＋注册 `muon`（`:35` 的 `create_muon_optimizer` `:36`，签名接 model 与 optim_config 两参）；`src/llamafactory/v1/plugins/trainer_plugins/optimizers/muon_optimizer.py`（297 行）——v1 版 `Muon(torch.optim.Optimizer)`（`src/llamafactory/v1/plugins/trainer_plugins/optimizers/muon_optimizer.py:94`）＋牛顿-舒尔茨零空间幂 `zeropower_via_newtonschulz5`（`:62`）＋DTensor 感知的分布式适配（`_dtensor_cls` `:30`/`_is_dtensor` `:42`/`_distribute` `:48`）。
+
+**sampler_plugins（全空）**：`src/llamafactory/v1/plugins/sampler_plugins/__init__.py` 与 `src/llamafactory/v1/plugins/sampler_plugins/vllm.py` 均 0 字节——**全 v1 无一处引用**（grep 实证）——推理侧插件化的预留位，当前推理仍走 core 的 BaseSampler 体系（explain-08/09）。
+
+## 3. 外部连接
+
+- **DataEngine 消费点**：`src/llamafactory/v1/core/data_engine.py:97-99`（DataLoaderPlugin 按 `dataset_info["source"]` 取加载器）与 `:155-157`（DataConverterPlugin 按名转样本）——YAML 数据条目（explain-01 的 `data/v1_sft_demo.yaml`）的 source/converter 两键直接落到本层两个注册表。
+- **BaseTrainer 消费点**：`src/llamafactory/v1/core/base_trainer.py:104-106`（deepspeed 引擎）、`:192-194`（DistributedPlugin.shard_model 按 `dist_config.name` 切分模型）、`:206-208`（OptimizerPlugin 造优化器）、`:215-217`（LRSchedulerPlugin 造调度器）；checkpoint 协调器在存取两向都走 DistributedPlugin（`src/llamafactory/v1/core/utils/checkpoint.py:254-256`/`:310-312`）。
+- **BatchingPlugin 消费点**：`src/llamafactory/v1/core/utils/batching.py:237`/`:258`/`:316`/`:333`——BatchGenerator 的 normal 策略走内置路径，三个进阶策略（padding_free/dynamic×2）经插件分发——**策略枚举与插件 id 同名**（`BatchingStrategy` 在 `src/llamafactory/v1/config/arg_utils.py:54`）。
+- **横向**：`src/llamafactory/v1/plugins/trainer_plugins/distributed/deepspeed.py:31` import model_plugins 的 `infer_deepspeed_mixed_precision`（explain-10 记过的跨族依赖）；fsdpturbo 的 engine 继承 fsdp2 的 FSDP2Engine（`src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/engine.py:29`）——同族内分层复用。
+- **与 v0 的平行资产**：v1 `muon_optimizer.py` 与 v0 `src/llamafactory/third_party/muon/muon.py` 是同一优化器的两份实现——v1 版多出 DTensor/mesh 适配（`src/llamafactory/v1/plugins/trainer_plugins/optimizers/muon_optimizer.py:30-48`），v0 版被 `src/llamafactory/train/trainer_utils.py:498` 消费；数据转换对应 v0 的 `src/llamafactory/data/converter.py`（425 行，explain-03），但 v1 版把「多模态媒体消费完」做成了硬断言（`src/llamafactory/v1/plugins/data_plugins/converter.py:118`）。
+
+## 4. 数据流
+
+v1 SFT 的数据到批全链：`DataEngine.__getitem__` → `DataLoaderPlugin("local")`（`src/llamafactory/v1/plugins/data_plugins/loader.py:52`）按 builder 名读文件 → `adjust_data_index`（`:69`）/`select_data_sample`（`:91`）应用 size/weight → `DataConverterPlugin("alpaca"|"sharegpt"|"pair")`（`src/llamafactory/v1/plugins/data_plugins/converter.py:133`/`:172`/`:238`）把原始行转成 `SFTSample`（媒体经 `_build_media_iters` 分发、`_assert_media_consumed` 收尾）→ Renderer 渲染 → `BatchGenerator` 按 `batching_strategy` 分流：normal 走内置，其余经 `BatchingPlugin`（`src/llamafactory/v1/core/utils/batching.py:237`）——padding_free 路径把样本按 cutoff_len 打包（`src/llamafactory/v1/plugins/trainer_plugins/batching.py:123`）、dynamic 路径按 batch_info 估微批尺寸（`:60`/`:92`）。训练侧模型切分：`BaseTrainer`（`src/llamafactory/v1/core/base_trainer.py:192-194`）拿 `dist_config.name`（fsdp2/fsdpturbo/deepspeed 三选一）→ shard_model → fsdpturbo 还要过 model_specs 的 Qwen3 MoE 准备（`src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/model_specs.py:76`/`:99`）＋parallel_state 建 mesh；优化器经 `OptimizerPlugin("muon")`（`src/llamafactory/v1/plugins/trainer_plugins/optimizers/optimizer.py:35`）进 v1 版 Muon，梯度同步/裁剪用 fsdpturbo/gradients 的自制版（`src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/gradients.py:22`/`:49`）。
+
+## 5. 设计决策
+
+- **「过程机械」全插件化**：加载/转换/组批/切分/优化器/调度器六类都有插件家族——即使当前每族只有 1-3 个实现（lr_scheduler 甚至零实现），扩展点先占住——「接口先于实现」的演进策略。
+- **注册名与配置键同名**：`"local"`、`"alpaca"`、`"fsdp2"`、`"muon"`、`"padding_free"` 既是注册 id，也是 YAML 里对应的取值——插件块（`peft_config`/`kernel_config`/`dist_config`/`optim_config` 等）的 `name` 字段值、数据条目的 `source`/`converter` 字段值——用户视角零翻译成本，代码视角一跳可达。
+- **fsdpturbo 作为 fsdp2 的子类叠层**（`src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/engine.py:29`）而不是并列后端：专家并行复用 FSDP2 的保存/加载语义，只重写梯度与模型准备——组合优于重写的范本。
+- **converter 的媒体硬断言**（`src/llamafactory/v1/plugins/data_plugins/converter.py:118`）：转换结束后媒体迭代器必须为空——文本里写了 `<image>` 占位符但数据没给图，立即报错而不是静默丢模态——对齐 explain-08 rendering 层 `_check_placeholder_counts` 的同一防御哲学。
+- **sampler_plugins 空占位入图**：0 字节的 vllm.py 说明「推理后端插件化」在路线图上但未动工——读图时文件存在≠可用，须看注册数。
+
+## 6. 新人提示
+
+- 加新数据格式：在 `src/llamafactory/v1/plugins/data_plugins/converter.py` 写一个 `@DataConverterPlugin("你的格式").register()` 函数（入参原始行、出参 SFTSample），YAML 条目 `converter: 你的格式` 即生效——不用碰 DataEngine。
+- 组批策略写错名：`batching_strategy` 是四个值的 StrEnum（`src/llamafactory/v1/config/arg_utils.py:54-58`），YAML 写错在参数解析期就报错；非 normal 策略喂多模态数据会抛 `NotImplementedError`（`src/llamafactory/v1/core/utils/batching.py:328-331`，提示改回 normal）。
+- fsdpturbo 跑非 Qwen3 MoE 模型会失败：`src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/model_specs.py` 的注册表只登记 `qwen3_moe`（`:71-75`）与 `qwen3_5_moe`（`:94-98`）两个 model_type，其余在 `src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/engine.py:126-129` 抛 `ValueError`（`No FSDPTurbo EP spec is registered for model_type=…`）——与 v0 hyper_parallel 的 model_registry（explain-06）同样的「高级后端先窄支持」策略。
+- DeepSpeed 配置问题分两头：`deepspeed.py` 只管引擎与存取，配置解析/混合精度推断在 model_plugins 的 deepspeed_utils（explain-10）——排查时先分清在哪一半。
+- 想确认某插件家族现有哪些实现：直接 grep `@XxxPlugin(` 注册行比读文档快——本层 11 处（converter 3／loader 1／batching 3／distributed 3／optimizer 1，行号见第 2 节）、model_plugins 18 处。

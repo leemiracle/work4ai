@@ -71,5 +71,5 @@
 
 - 书的 id 取自 `/usr-data/data2/book/_agent/INDEX.tsv`（ai-ml 类 25 本）；引用书页前先读 `_agent/digest/<id>.md`。
 - 课程行号是 2026-12-09 目录文件的行号；目录更新后以课程号为准。
-- 图谱单元的仓清单以 `讲透ModelOps/UNDERSTAND.md` 为准（11 仓全链＋LlamaFactory 仅图谱）；未做图谱的仓只有 DeepWiki／repo-docs（查 `_kb/REPO-INDEX.tsv`）。
+- 图谱单元的仓清单以 `讲透ModelOps/UNDERSTAND.md` 为准（12 仓全链；EasyEdit 与 L 档 7 仓 2026-12-10 起在做）；未做图谱的仓只有 DeepWiki／repo-docs（查 `_kb/REPO-INDEX.tsv`）。
 - 族卡是 2026-11-28 的研究快照，各卡末尾的〔图谱补核〕是 2026-12-09 追加的源码级实证；两者不一致时以图谱补核为准并回 `UNDERSTAND.md` L33-44。

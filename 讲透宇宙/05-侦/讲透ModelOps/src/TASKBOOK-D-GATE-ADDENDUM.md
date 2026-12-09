@@ -101,3 +101,12 @@ cd <仓根> && /home/lwz/miniforge3/bin/python -W ignore -B \
 
 - 摘要里的「未建」只写**真没建节点**的符号，并写清为什么没建（可选符号、不足门槛、`@overload` 桩等）；拿不准就不写「未建」二字。
 - 主会话验收时对每个带「未建」段的 file／class 节点做同一步对账。
+
+## 9. 函数摘要的参数表必须来自 `def` 行（2026-12-10 01:1x 增补，批产工人都适用）
+
+> 起因：EasyEdit 批 1 四片，结构闸与摘要闸全绿，主会话抽验发现 `kl_loc_loss` 的摘要写「(pre, post, q_mask, labels, correction=1.0)」，真实签名是 `def kl_loc_loss(pre, post, mask=None)`。用 AST 对账：124 个以参数表开头的 function 摘要里 55 个（44%）参数表含该函数里不存在的名字——这些名字在仓的别处都存在，所以 `IDENT_NOT_IN_REPO` 不触发；锚点表也齐。**参数表写错的节点，正文多半也是凭印象写的**（同一个函数的别的版本），要整条重写而不是只改参数表。
+
+- 摘要以「(参数表)：」开头时，参数表**逐字抄 `def` 行**（含默认值），不写没把握的参数；拿不准就不写参数表，改用「做什么、返回什么、抛什么」的散文。
+- 落盘前跑 `tools/sig_check.py`（`/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data2/aiplus/model-ops/tools/sig_check.py --repo <仓根> <part.json>…`）：`param_bad` 必须为 0；`const_warn` 逐条回源（摘要里的数字、引号串要在该节点行段里原样出现）。
+- 工具还没落盘之前的等价做法：对每个以 `(` 开头的摘要，把 `def` 行整行打出来对读。
+- 回执加一行：`sig_check` 末行原样。

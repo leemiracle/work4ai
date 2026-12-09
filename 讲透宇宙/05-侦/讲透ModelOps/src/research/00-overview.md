@@ -356,3 +356,9 @@ flowchart LR
 | 某仓最重的源码级坑 | U:L33-44（逐仓一行，带仓内锚）→ 该单元 `README.md` |
 | 让 agent 查 | `model-ops/_kb/`：`INDEX.tsv` → `digest/<id>.md` → 源件行区间；路由 skill `model-research-kb` |
 | 人读 | `model-ops/模型操作手册.md` |
+
+### 9.5 LlamaFactory 全链收官后的增量（2026-12-10 追加）
+
+- **收官状态更新**：§9.1 的「LlamaFactory 仅图谱」已成历史——2026-12-10 ONBOARDING＋explain 12 篇验收完成，D 阶段全链 **12 仓**（合计 11,198 节点／19,916 边，validator 全 0；U:L19）。M 档只剩 EasyEdit（55 批，批分析进行中）；**L 档 7 仓**（peft／trl／dspy／optuna／shap／lm-evaluation-harness／verl）用户已于 12-09 晚明示「继续做完所有」，7 仓均已 prepare（合计 135 批），批分析未开。§0 第 5 条的图谱口径因此读作 **19＋12（12 个全部全链）**；`UNDERSTAND.md` 现 45 行（新增 LlamaFactory 的「图谱文件位置」并进 L31、坑条在 L45）。
+- **A 族·改造（卡 01a）**：LlamaFactory 源码层佐证「应用框架」定位（workflow 薄装配、trainer 继承 transformers／trl 基类）；使用级警告——decision 阶段 WebUI 选不到、CLI `eval` 已停用、`hparams/parser.py` import 即版本检查、v1 实验代占位多且高级后端是窄白名单（卡 01a §10 末条、U:L45）。
+- **方法层（本轮文档验收新钉）——短锚归属错**：精讲文档里「全路径不带行号＋其后的短锚 `:N`」是合法写法，但短锚左邻的路径必须就是它所指的文件；`anchor_verify.py` 只查全锚界内，查不到这类错。LlamaFactory 12 篇里有 6 处左邻路径不是所指文件（如「换 `PackedSupervisedDatasetProcessor`（`:146`）」左邻是 `template.py`，实指 `processor/supervised.py:146`），靠把短锚按同行左邻路径归位、再把所引源码行整行打出来对读才抓出来。配套纪律：工人的回修与主会话验收并发写盘时，先 `cp -a` 拍快照，收工后按快照 diff 只审差异（本轮 165 处缩写锚展开即如此复核）。

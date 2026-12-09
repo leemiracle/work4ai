@@ -38,7 +38,7 @@ related: [card-01b-compress-merge-context, card-04-safety-compliance, unit-openr
 - L309-320 §7 开放问题与 2025-2026 趋势（agentic 全异步/steering/遗忘 meta-评测）
 - L321-363 §8 引用清单：36 条全部 ✅ 现场核实 abs 页＋未核实项处置
 - L364-371 §9 下一步
-- L373-379 §10 〔图谱补核〕：OpenRLHF／open-unlearning 的源码级实证
+- L373-381 §10 〔图谱补核〕：OpenRLHF／open-unlearning／LlamaFactory 的源码级实证
 
 ## 何时来查
 - 问「微调/对齐选哪个框架」→ 先读本 digest，再读 L133-146 与 L188-200 两张选型表＋判定链

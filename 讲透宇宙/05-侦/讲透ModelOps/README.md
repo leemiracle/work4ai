@@ -1,6 +1,6 @@
 # 讲透ModelOps · 模型操作知识库（DeepWiki／repo-docs／understand 图谱／智能体导航）
 
-> 建组 2026-11-28 · 最近更新 2026-12-09。
+> 建组 2026-11-28 · 最近更新 2026-12-10。
 > 范围：「模型操作」清单（另一 AI 汇编 314 条 → 核实 262 唯一 slug）：本线新抓 DeepWiki 85 仓＋repo-docs 兜底 92 仓，另 85 slug 复用 work4ai 既有单元（跨组引用，见 §3）。
 > 定位：六族模型操作知识一处收齐——`src/research/` 七张深研卡＋`src/模型操作手册.md` 人读手册＋`_kb/` 智能体导航（units／INDEX／digest／XREF／REPO-INDEX）。
 
@@ -15,12 +15,12 @@
 
 | 产物 | 状态 | 规模 |
 |---|---|---|
-| 人类手册 `src/模型操作手册.md` | ✅ | 40464 B |
-| 深研卡 `src/research/*.md` | ✅ | 9 卡 · 568512 B |
-| 知识库 `_kb/` | ✅ | digest 33 份 · INDEX.tsv 33 行 |
+| 人类手册 `src/模型操作手册.md` | ✅ | 40535 B |
+| 深研卡 `src/research/*.md` | ✅ | 9 卡 · 571638 B |
+| 知识库 `_kb/` | ✅ | digest 34 份 · INDEX.tsv 34 行 |
 | 跨线指针 `_kb/XREF.tsv` | ✅ | 240 行 |
 | 仓索引 `_kb/REPO-INDEX.tsv` | ✅ | 307 行 |
-| understand 图谱 | ✅ | 全链 11 仓 · 仅图谱 1 仓 · 合计节点 11198n／边 19916e（`UNDERSTAND.md` 现加） |
+| understand 图谱 | ✅ | 全链 12 仓 · 仅图谱 0 仓 · 合计节点 11198n／边 19916e（`UNDERSTAND.md` 现加） |
 | DeepWiki／repo-docs | ✅ | TRUE_100 85 · REPO_DOCS 92 · NOT_INDEXED 且无 docs 0 · EXIT1（已终判）11→0 |
 
 ## 目录
@@ -222,6 +222,7 @@ src/          research/ · experience/ · tools/ · 模型操作手册.md · cat
 - [arcee-ai_mergekit](arcee-ai_mergekit/)
 - [bitsandbytes-foundation_bitsandbytes](bitsandbytes-foundation_bitsandbytes/)
 - [guardrails-ai_guardrails](guardrails-ai_guardrails/)
+- [hiyouga_LlamaFactory](hiyouga_LlamaFactory/)
 - [huggingface_huggingface_hub](huggingface_huggingface_hub/)
 - [interpretml_interpret](interpretml_interpret/)
 - [locuslab_open-unlearning](locuslab_open-unlearning/)
@@ -322,7 +323,7 @@ catalog 的 EXISTS／EXISTS_OLD 行——只列路径不复制内容（正文在
 | tiktoken | openai/tiktoken | ~/ai/work4ai/讲透宇宙/05-侦/讲透openai/tiktoken | 既有 |
 | Transformer Debugger | openai/transformer-debugger | ~/ai/work4ai/讲透宇宙/05-侦/讲透openai/transformer-debugger | 既有 |
 
-> 生成时间 2026-12-09 · 生成命令 `python3 /usr-data/data2/aiplus/model-ops/tools/w4_readme.py`（幂等重跑；除本行外两次输出逐字节相同）
+> 生成时间 2026-12-10 · 生成命令 `python3 /usr-data/data2/aiplus/model-ops/tools/w4_readme.py`（幂等重跑；除本行外两次输出逐字节相同）
 > 镜像同步：在活语料根执行 `bash tools/mirror_to_work4ai.sh --regen-readme`（语料根＝`src/` 所镜像的源头目录）
 > 镜像内 `src/tools/` 是脱敏后的参考副本（本地路径已按替换表改写），不可直接运行
 > 深研卡见 `src/research/`；形式勘误见 `src/ERRATA-FORMAL.md`；台账见 `src/PROGRESS.md`

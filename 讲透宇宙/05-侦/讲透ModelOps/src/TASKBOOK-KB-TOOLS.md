@@ -95,6 +95,31 @@
 
 用法：`python3 -B w4_link_check.py <README.md>`。抽正文里所有 `](相对路径)` 形式的链接（去掉 `#锚点`、忽略 `http(s)://`），逐个检查文件／目录是否存在（相对 README 所在目录）；锚文本形如 `[x](a/b/README.md)` 也算。输出每条坏链一行，末行 `LINKS total=<n> broken=<m>`；`broken>0` 退出码 1。
 
+## T7 `tools/gen_taskbook_understand.py` —— understand 批分析任务书生成器（L 档 8 仓用；2026-12-09 22:05 追加）
+
+背景：D 阶段给每个仓写的批分析任务书（范本 `/usr-data/data2/aiplus/model-ops/TASKBOOK-D-EasyEdit.md`，72KB）里，批次表、分工表、应建符号数都是可机算的，只有「仓库事实」与「特例」是手写的。L 档还有 8 个仓（peft 32 批／trl 26／dspy 11／optuna 13／shap 14／lm-evaluation-harness 9／verl 待 prepare／EasyEdit 已有），需要一个生成器。
+
+用法：`/home/lwz/miniforge3/bin/python -B tools/gen_taskbook_understand.py --repo <仓真身绝对路径> --slug <owner/name> --tier L --facts <可选：仓库事实 md> --out <输出路径>`
+（`--head` 不传就自己 `git -C <repo> rev-parse --short HEAD` 现取。）
+
+**输入**：`<repo>/.understand-anything/intermediate/batches.json`（`batches[].batchIndex` 从 1 起、`batches[].files[].path` 相对仓根）与 `import-map.json`（`importMap`：源文件 → 目标列表；`stats`）。应建符号数用现成量具：`/home/lwz/miniforge3/bin/python -W ignore ~/ai/pipeline-bin/understand/py_symbol_coverage.py <repo> --expect N`（输出形如 `batch N: 应建符号 <k>（class a + function/method b…）`，取 k；用 subprocess 调、解析那一行；量具脚本只读不改）。
+
+**输出结构**（与范本同节号，方便工人按老习惯读）：
+- 文首：标题 `TASKBOOK-D-<name>：<owner/name> understand 批分析任务书（model-ops D 阶段 L 档）` ＋ 质量闸追加提示（指向 `/usr-data/data2/aiplus/model-ops/TASKBOOK-D-GATE-ADDENDUM.md`，一句说明「每片落盘前必跑 summary_gate」）。
+- §0 必读与输入：规范 `/home/lwz/.understand-anything-plugin/agents/file-analyzer.md`；派发模板 `~/ai/pipeline-bin/understand/DISPATCH-TEMPLATE.md` 与占位符（`{REPO}`＝仓真身路径；若仓是软链要写明「别用软链路径跑工具」，由 `--via-symlink <软链路径>` 可选参数给出）；`batches.json` 现算事实（批数、文件数）；`import-map.json` 现算事实（importMap 对数／源文件数，注明「为底稿非真值」）；产物命名规则（`batch-N.json` 或 `batch-N-part-K.json`，禁止 slug）；临时文件前缀 `_UG-<代号>_` 放 `intermediate/`，不用 /tmp。
+- §1 仓库事实：有 `--facts` 就原样嵌入（标题「主会话已核的仓库事实；与源码冲突以源码为准并写进回执」），没有就写一句「本仓未附事实节，写摘要前先读源码」。
+- §2 批次表（机算）：每批一行「批号｜文件数｜importMap 对数（源文件在本批的去重对）｜`--expect`｜代表文件（批内路径最短的 1–2 个，若含 `__init__.py` 标出）」。
+- §3 特例与契约：从范本 `TASKBOOK-D-EasyEdit.md` 的 §3 逐条改写成通用版，存成模板文件 `tools/taskbook_sections_generic.md`（由你一次写好；生成器读它）：节点 id 与前缀（`file:`／`config:`／`document:`／`service:`／`function:`／`class:`；函数 id＝`function:<路径>:<全路径>`）、imports（importMap 为底稿、AST 重扫 1:1 对账、外部库不建、同词干误配与包式仓子包两型假阳）、inherits（仓内基类 1:1、外部基类不建）、calls（只建裸名调用；`self.`／`super()`／实例方法不建）与 documents／configures 口径、跨批契约（只建自己批的节点；边的另一端由对方建；端点必须在 `batches.json` 文件集里）。EasyEdit 专属的事实（具体文件名、行号）一律不带进通用版。
+- §4 硬条款、§5 纪律：同范本（去 EasyEdit 专属内容）；自检命令清单写全（verify_batches／py_symbol_coverage／imports_truth＋扁平包根假阳提醒／calls_check／summary_gate）。
+- §6 分工（机算）：工人代号 `<前缀>-A, -B, …`（前缀取仓名首字母大写组合，如 PEFT／TRL／DSPY），批数÷8 向上取整定工人数（上限 6）；按 importMap 对数降序把批轮转分给各工人（枢纽批先分），每个工人的批序＝对数降序；给出派发顺序（工人按其最大批对数降序）与「主会话每次只放 2 个上机」。断言：每个批号恰好出现在一个工人的批序里。
+- §7 回执：同范本的每批一行格式 ＋ 任务书／事实节与源码不符之处 ＋ `date` 现取的收工时间。
+
+**约束**：只读 `pipeline-bin` 与范本；不改任何既有任务书；Python 3.8 语法兼容、仅标准库；输出 UTF-8；同输入同输出（除生成时间行，放到文末单独一行）；**生成后自检**：`grep -c '^| ' <out>` 的批表行数＝批数、所有批号 1..N 各出现一次（打印一行 `TASKBOOK ok batches=N workers=K`）。
+
+**测试**：`tools/tests/test_gen_taskbook_understand.py`——用临时目录造一个两批的小仓（`batches.json`＋`import-map.json` 夹具；应建数通过可注入的 `expect_fn` 桩提供，不依赖真实量具）：断言批表行数、分工覆盖且不重复、必需标题齐全、幂等（两次输出除时间行外一致）。
+
+**验收（主会话在真实数据上跑）**：对 `/usr-data/data2/repos/agent-repos/repo/agent/awesome-agents/repos/dspy`（11 批）生成一份到 `/tmp/gen-taskbook-dspy.md`，打印末行 `TASKBOOK ok …`；批表与 `py_symbol_coverage.py --expect` 抽 2 批人工对；两套解释器单测全绿。
+
 ## 验收（主会话在真实数据上跑；全部满足才算完成）
 
 ```
@@ -112,3 +137,44 @@ bash tools/mirror_to_work4ai.sh --dry-run                                  # 只
 T4–T6 的测试：`test_w4_readme.py`（用临时目录造最小 catalog 与单元目录，断言四层标题齐全、understand 状态列追加、幂等）；`test_w4_link_check.py`（好链／坏链／带锚点／外链忽略）；T5 是 shell，用 `bash -n` 做语法检查并在 `--dry-run` 下跑通即可（不写单测）。
 
 工具落盘顺序建议：T1 → T2 → T3 → T5 → T6 → T4（T4 依赖对现有生成器的阅读，放最后）。
+
+## T8 `tools/docs_anchor_check.py` —— 文档行锚回源打印＋支撑度体检（2026-12-10 追加；fixer＝glm-5.3）
+
+背景：ONBOARDING／explain 文档的行锚，`anchor_verify.py` 只查「行号在不在文件界内」，查不到「锚指到了别的文件」与「锚旁边点名的标识符不在那一行」。主会话验收靠一支临时脚本（`/tmp/mo-docs-anchor-dump3.py`，/tmp 会清空）把每个锚所指的源码行整行打出来对读；L 档还有 7 个仓的文档要验，把它固化成工具。
+
+用法：`python3 -B tools/docs_anchor_check.py --repo <仓根> <md> [<md> …] [--width 170] [--from <行>] [--to <行>] [--support-len 60]`
+
+- **锚的写法（与已验收文档一致）**：全锚 `` `src/…/x.py:21` ``／`` `src/…/x.py:757-763` ``（路径相对仓根）；短锚 `` `:43` ``／`` `:30-32` `` 归属＝**同一文档行里它左边最近的路径提及**（路径提及可以不带行号，如 `` `src/llamafactory/v1/trainers/sft_trainer.py`（79 行）…`compute_loss`（`:43`）``）；同一行左边没有路径 ⇒ 沿用上一文档行的路径并标 `CARRIED`；上下文都没有 ⇒ `ORPHAN`。路径正则要覆盖 `.py .md .yaml .yml .json .txt .sh .toml .in .cjs .cu .ru` 与无扩展名文件（`Makefile`、`Dockerfile*`、`LICENSE`、`CLAUDE.md`、`.env.local`、`.pre-commit-config.yaml`、`MANIFEST.in`、`pyproject.toml`、`readme`），允许以 `.github/`、`.ai/` 这类点目录开头。`xx.py:21` 这种紧贴路径的全锚不要再当短锚重复解析。
+- **每锚输出一行**：`<判定>\t<文档名>:L<文档行>\t<路径>:<a>[-<b>]\t<锚左边 40 字符的上下文（反引号去掉）>`，下面缩进打印被引源码行（`行号: 整行`，截到 `--width`，尾部加 `…[截]`；空行不打印；区间超过 12 行只印首尾两行＋`… (N lines)`）。
+- **判定五档**：`OK`；`NOFILE`（路径在仓里找不到）；`OOB`（a<1 或 b>文件行数 或 a>b，写出文件行数）；`CARRIED`（沿用上一行的路径——只是提示，仍打印源码行）；`ORPHAN`（找不到归属路径）。行数口径＝`wc -l`（末行无换行不算一行）。
+- **支撑度体检（启发式，只标记不判死）**：取锚左边 `--support-len` 字符的上下文，抽其中的反引号标识符（`` `name` ``、`` `Class.method` ``、`` `x.y` ``，长度 ≥3）；**有标识符而它们的最末段（按 `.` 切）一个都不出现在被引行里**（单行锚看该行 ±1 行，区间锚看全区间）⇒ 在判定后追加 `UNSUPPORTED`，并把上下文里抽到的标识符列出来。没有标识符就不判。
+- `--from`／`--to` 只处理文档的该行号区间（按文档行号）。多份 md 依次处理，各自小结。
+- **末行汇总**：`DOCS-ANCHOR result=PASS|FAIL files=<f> total=<n> nofile=<a> oob=<b> orphan=<c> carried=<d> unsupported=<e>`；`nofile+oob+orphan>0` ⇒ `FAIL` 且退出码 1（`UNSUPPORTED`、`CARRIED` 不计入 FAIL，由主会话人工判读）。
+- 约束：只读；Python 3.8 语法兼容、仅标准库；同输入同输出。
+
+**测试**：`tools/tests/test_docs_anchor_check.py`（临时目录造 2 个源文件＋1 份 md）：全锚 OK；路径提及＋短锚 OK；跨行沿用 ⇒ CARRIED；无路径 ⇒ ORPHAN；越界 ⇒ OOB 且末行 FAIL、退出码 1；标识符不在被引行 ⇒ UNSUPPORTED；区间 >12 行的压缩打印。
+
+**验收（主会话在真实数据上跑）**：`python3 -B tools/docs_anchor_check.py --repo /usr-data/data2/aiplus/model-ops/repos/hiyouga/LlamaFactory "<explain 目录>"/*.md`，把各档计数与主会话已知数对（explain-08 现为 total=44 oob=0；explain-10 total=38）；再对一份故意写坏锚的副本确认能报 OOB／UNSUPPORTED。
+
+## T9 派发记录
+
+- 2026-12-10 01:0x：T7＋T8 一并派 fixer（glm-5.3），任务书＝本文件 T7、T8 两节＋「通用约束」；T7 的 `--facts` 先不附（L 档仓的事实节由主会话后补）。
+
+## T10 `tools/sig_check.py` —— 批产物函数摘要的「签名／常量」对账（2026-12-10 01:1x 追加；fixer＝glm-5.3，排在 T7、T8 之后）
+
+背景：EasyEdit 批 1 四片结构闸（`verify_batches`／`py_symbol_coverage`）与摘要闸（`summary_gate`）全绿，主会话抽验却发现 `kl_loc_loss` 的摘要写「(pre, post, q_mask, labels, correction=1.0)」，真实签名是 `def kl_loc_loss(pre, post, mask=None)`——参数表是凭别的版本的印象写的。用 AST 对账一遍：124 个以参数表开头的 function 摘要里 **55 个参数表含该函数里根本不存在的名字**（44%）。既有闸抓不到：这些名字在仓的别处都存在（`IDENT_NOT_IN_REPO` 不触发），锚点表也齐。已收官的 12 个仓的终图没有这个失败形态（它们的函数摘要不以参数表开头：LlamaFactory／interpret 各 0 个、huggingface_hub 1 个且对），但后续 190 批必须有这道闸。
+
+用法：`/home/lwz/miniforge3/bin/python -W ignore -B tools/sig_check.py --repo <仓根> <part.json> [<part.json> …]`（也接受终图 `knowledge-graph.json`：取其 `nodes`）
+
+- **定位定义**：节点 id `function:<路径>:<全路径>`（方法 `Class.method`、嵌套函数 `outer.inner`、闭包按点号全路径）；用 `ast` 解析源文件，建「全路径 → (形参名列表, 函数体内出现的 Name／Attribute 名集合, lineno, end_lineno)」。装饰器不算进行段。同一个全路径有多个同名定义时取**全部**定义的并集再判（与 `py_symbol_coverage` 的「只建首个」口径一致）；解析失败（非 Python 语法）的文件跳过并计数。
+- **检查一（FAIL 级）——参数表**：摘要若以 `(` 开头，取到第一个 `)` 的部分当参数表，抽出标识符（去掉 `True`／`False`／`None`／数字／字符串）；其中**不在该定义的「形参 ∪ 体内名字」里**的，逐个报 `PARAM_NOT_IN_DEF`。嵌套函数／方法的摘要参数表里出现外层作用域的名字且函数体确实用到，算对（体内名字集合已含）。
+- **检查二（WARN 级）——常量**：摘要正文里的数字常量（含小数与科学计数，如 `5e-2`、`0.0625`、`2048`）与引号串（单/双/反引号包裹、长度 ≥2 的串）若在该节点行段（AST 的 lineno–end_lineno，class 节点取整个 class 体）的源码文本里找不到原样出现，报 `CONST_NOT_IN_RANGE`。豁免：4 位年份（19xx／20xx）、形如 `x.y.z` 的版本号、arXiv 式 `dddd.ddddd`、带 `%` 的百分数、仓外专名（可由 `--allow <json>` 追加，理由一句）。
+- **输出**：每个问题一行 `FAIL|WARN\t<节点 id>\t<标志>\t<不在的名字或常量>\t<真实形参>`；末行 `SIG result=PASS|FAIL files=<f> nodes=<n> checked=<c> param_bad=<a> const_warn=<b> unresolved=<u>`；`param_bad>0` 或 `unresolved>0` ⇒ FAIL 且退出码 1（`unresolved`＝按 id 找不到定义的节点数——它本身说明 id 或路径错了）。
+- 约束：只读；仅标准库；因为要解析仓内源码，**本工具只保证 miniforge 3.12 能跑**（3.8 解析不了新语法，调用时一律用 miniforge）；同输入同输出。
+
+**测试**：`tools/tests/test_sig_check.py`——临时目录造一个 .py（含模块级函数、方法、嵌套闭包、装饰器、同名重复定义）与一份批产物夹具：参数表全对 ⇒ PASS；参数表含不存在的名字 ⇒ PARAM_NOT_IN_DEF 且退出码 1；摘要里的 `5e-2` 不在行段 ⇒ CONST_NOT_IN_RANGE（WARN，不致 FAIL）；年份豁免；id 指向不存在的定义 ⇒ unresolved。
+
+**验收（主会话在真实数据上跑）**：对 EasyEdit 批 1 四片跑一遍，应得 `param_bad=55`（主会话 01:1x 用临时脚本实测的数，节点清单见 `_EE-B_progress.txt` 同时刻的回执）；对 LlamaFactory 终图跑一遍应 `checked=0 param_bad=0`。
+
+## 派发记录（续）
+- 2026-12-10 01:1x：T10 追加给同一 fixer，排在 T7、T8 之后；批分析工人侧的配套口径写进 `TASKBOOK-D-GATE-ADDENDUM.md` §9。
