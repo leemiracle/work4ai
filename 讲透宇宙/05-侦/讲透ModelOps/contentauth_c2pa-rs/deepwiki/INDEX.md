@@ -1,0 +1,32 @@
+# DeepWiki 索引 — contentauth/c2pa-rs
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-28
+> 结构 27 页 · 全文 508743 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Workspace Structure](1.2-workspace-structure.md)
+  - [1.3 Platform Support](1.3-platform-support.md)
+- [2 Core SDK](2-core-sdk.md)
+  - [2.1 Getting Started](2.1-getting-started.md)
+  - [2.2 Data Model](2.2-data-model.md)
+  - [2.3 Builder API](2.3-builder-api.md)
+  - [2.4 Reader API](2.4-reader-api.md)
+  - [2.5 Assertions](2.5-assertions.md)
+  - [2.6 Asset Handlers](2.6-asset-handlers.md)
+  - [2.7 Cryptography](2.7-cryptography.md)
+  - [2.8 Configuration and Trust](2.8-configuration-and-trust.md)
+  - [2.9 Hashing and Integrity](2.9-hashing-and-integrity.md)
+- [3 Command Line Tool](3-command-line-tool.md)
+  - [3.1 Installation](3.1-installation.md)
+  - [3.2 Usage Guide](3.2-usage-guide.md)
+- [4 C FFI Interface](4-c-ffi-interface.md)
+  - [4.1 API Reference](4.1-api-reference.md)
+  - [4.2 Memory Management](4.2-memory-management.md)
+  - [4.3 Platform Builds](4.3-platform-builds.md)
+- [5 Development Guide](5-development-guide.md)
+  - [5.1 Examples and Tutorials](5.1-examples-and-tutorials.md)
+  - [5.2 Testing](5.2-testing.md)
+  - [5.3 Build System](5.3-build-system.md)
+  - [5.4 Release Process](5.4-release-process.md)
+  - [5.5 Contributing](5.5-contributing.md)

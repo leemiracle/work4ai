@@ -1,6 +1,6 @@
 # 讲透总索引 · deepwiki 检索表（原料仓定位用）
 
-> 生成 2026-11-12（物理重组后路径）· 165 个含 deepwiki 原料的单元（sglang 已并入 SGLang 双基线）。用法：**先按领域找到仓，再点进 `讲透宇宙/0N-区/讲透X/deepwiki/` 读对应章节页**；附录章节清单支持全文 grep（如 `grep -i "cache" 本文件`）。
+> 生成 2026-11-12（物理重组后路径）· 165 个含 deepwiki 原料的单元（sglang 已并入 SGLang 双基线）。**2026-12-07 更新**：①主表 +2（livekit-agents／speech-to-speech → **167 单元**）；②修正 17 个错填的 slug 格（原为 `CI/CD`／`Artifact/Markdown`／`?`，逐个按各单元 `deepwiki/INDEX.md`「来源」行回填）；③新增「群组型单元速查」一节（多仓组按组找仓，主表此前不收）。用法：**先按领域找到仓，再点进 `讲透宇宙/0N-区/讲透X/deepwiki/` 读对应章节页**；附录章节清单支持全文 grep（如 `grep -i "cache" 本文件`）。
 
 ## 主表（按领域分组）
 
@@ -79,8 +79,8 @@
 | 模型与算法 | [讲透torchgeo](讲透宇宙/03-查/讲透torchgeo/deepwiki/INDEX.md) | torchgeo/torchgeo | 36 | L查 |
 | 模型与算法 | [讲透torchquantum](讲透宇宙/03-查/讲透torchquantum/deepwiki/INDEX.md) | mit-han-lab/torchquantum | 30 | L查 |
 | 模型与算法 | [讲透torchsparse](讲透宇宙/03-查/讲透torchsparse/deepwiki/INDEX.md) | mit-han-lab/torchsparse | 27 | L查 |
-| 模型与算法 | [讲透TransformerLens](讲透宇宙/02-透/讲透TransformerLens/deepwiki/INDEX.md) | CI/CD | 43 | L透 |
-| 模型与算法 | [讲透Transformers](讲透宇宙/02-透/讲透Transformers/deepwiki/INDEX.md) | CI/CD | 55 | L透 |
+| 模型与算法 | [讲透TransformerLens](讲透宇宙/02-透/讲透TransformerLens/deepwiki/INDEX.md) | TransformerLensOrg/TransformerLens | 43 | L透 |
+| 模型与算法 | [讲透Transformers](讲透宇宙/02-透/讲透Transformers/deepwiki/INDEX.md) | huggingface/transformers | 55 | L透 |
 | 模型与算法 | [讲透TTRL](讲透宇宙/03-查/讲透TTRL/deepwiki/INDEX.md) | PRIME-RL/TTRL | 33 | L查 |
 | 模型与算法 | [讲透vision](讲透宇宙/03-查/讲透vision/deepwiki/INDEX.md) | pytorch/vision | 27 | L查 |
 | 模型与算法 | [讲透visualtorch](讲透宇宙/03-查/讲透visualtorch/deepwiki/INDEX.md) | willyfh/visualtorch | 25 | L查 |
@@ -111,18 +111,18 @@
 | 训练系统 | [讲透verl](讲透宇宙/03-查/讲透verl/deepwiki/INDEX.md) | volcengine/verl | 88 | L查 |
 | 训练系统 | [讲透verl-omni](讲透宇宙/03-查/讲透verl-omni/deepwiki/INDEX.md) | verl-project/verl-omni | 36 | L查 |
 | 训练系统 | [讲透zeus](讲透宇宙/03-查/讲透zeus/deepwiki/INDEX.md) | ml-energy/zeus | 42 | L查 |
-| 推理与服务 | [讲透KTransformers](讲透宇宙/02-透/讲透KTransformers/deepwiki/INDEX.md) | CI/CD | 63 | L透 |
+| 推理与服务 | [讲透KTransformers](讲透宇宙/02-透/讲透KTransformers/deepwiki/INDEX.md) | kvcache-ai/ktransformers | 63 | L透 |
 | 推理与服务 | [讲透LitServe](讲透宇宙/03-查/讲透LitServe/deepwiki/INDEX.md) | Lightning-AI/LitServe | 31 | L查 |
-| 推理与服务 | [讲透Llamafile](讲透宇宙/02-透/讲透Llamafile/deepwiki/INDEX.md) | CI/CD | 56 | L透 |
+| 推理与服务 | [讲透Llamafile](讲透宇宙/02-透/讲透Llamafile/deepwiki/INDEX.md) | mozilla-ai/llamafile | 56 | L透 |
 | 推理与服务 | [讲透LMCache](讲透宇宙/03-查/讲透LMCache/deepwiki/INDEX.md) | LMCache/LMCache | 90 | L查 |
 | 推理与服务 | [讲透miles](讲透宇宙/03-查/讲透miles/deepwiki/INDEX.md) | radixark/miles | 69 | L查 |
-| 推理与服务 | [讲透MLC-LLM](讲透宇宙/02-透/讲透MLC-LLM/deepwiki/INDEX.md) | ? | 28 | L透 |
+| 推理与服务 | [讲透MLC-LLM](讲透宇宙/02-透/讲透MLC-LLM/deepwiki/INDEX.md) | mlc-ai/mlc-llm | 28 | L透 |
 | 推理与服务 | [讲透Mooncake](讲透宇宙/03-查/讲透Mooncake/README.md)✅已蒸馏 | kvcache-ai/Mooncake | 72 | L查 |
-| 推理与服务 | [讲透SGLang](讲透宇宙/02-透/讲透SGLang/deepwiki/INDEX.md) | ? | 110 | L透 |
+| 推理与服务 | [讲透SGLang](讲透宇宙/02-透/讲透SGLang/deepwiki/INDEX.md) | sgl-project/sglang | 110 | L透 |
 | 推理与服务 | [讲透tokenspeed](讲透宇宙/03-查/讲透tokenspeed/deepwiki/INDEX.md) | lightseekorg/tokenspeed | 45 | L查 |
-| 推理与服务 | [讲透vLLM](讲透宇宙/02-透/讲透vLLM/deepwiki/INDEX.md) | ? | 74 | L透 |
-| 推理与服务 | [讲透WebLLM](讲透宇宙/02-透/讲透WebLLM/deepwiki/INDEX.md) | ? | 25 | L透 |
-| 推理与服务 | [讲透Xinference](讲透宇宙/02-透/讲透Xinference/deepwiki/INDEX.md) | ? | 49 | L透 |
+| 推理与服务 | [讲透vLLM](讲透宇宙/02-透/讲透vLLM/deepwiki/INDEX.md) | vllm-project/vllm | 74 | L透 |
+| 推理与服务 | [讲透WebLLM](讲透宇宙/02-透/讲透WebLLM/deepwiki/INDEX.md) | mlc-ai/web-llm | 25 | L透 |
+| 推理与服务 | [讲透Xinference](讲透宇宙/02-透/讲透Xinference/deepwiki/INDEX.md) | xorbitsai/inference | 49 | L透 |
 | 编译与内核 | [讲透CUDA-Agent](讲透宇宙/03-查/讲透CUDA-Agent/deepwiki/INDEX.md) | BytedTsinghua-SIA/CUDA-Agent | 12 | L查 |
 | 编译与内核 | [讲透FlagGems](讲透宇宙/03-查/讲透FlagGems/deepwiki/INDEX.md) | FlagOpen/FlagGems | 30 | L查 |
 | 编译与内核 | [讲透FlashMLA](讲透宇宙/02-透/讲透FlashMLA/deepwiki/INDEX.md) | deepseek-ai/FlashMLA | 43 | L透 |
@@ -134,9 +134,9 @@
 | 编译与内核 | [讲透slang](讲透宇宙/03-查/讲透slang/deepwiki/INDEX.md) | MikePopoloski/slang | 32 | L查 |
 | 编译与内核 | [讲透TensorRT](讲透宇宙/03-查/讲透TensorRT/deepwiki/INDEX.md) | pytorch/TensorRT | 53 | L查 |
 | 编译与内核 | [讲透TileKernels](讲透宇宙/02-透/讲透TileKernels/deepwiki/INDEX.md) | deepseek-ai/TileKernels | 54 | L透 |
-| 编译与内核 | [讲透Triton](讲透宇宙/02-透/讲透Triton/deepwiki/INDEX.md) | CI/CD | 52 | L透 |
-| 编译与内核 | [讲透TVM](讲透宇宙/03-查/讲透TVM/deepwiki/INDEX.md) | CI/CD | 44 | L查 |
-| 编译与内核 | [讲透XGrammar](讲透宇宙/02-透/讲透XGrammar/deepwiki/INDEX.md) | ? | 64 | L透 |
+| 编译与内核 | [讲透Triton](讲透宇宙/02-透/讲透Triton/deepwiki/INDEX.md) | triton-lang/triton | 52 | L透 |
+| 编译与内核 | [讲透TVM](讲透宇宙/03-查/讲透TVM/deepwiki/INDEX.md) | apache/tvm | 44 | L查 |
+| 编译与内核 | [讲透XGrammar](讲透宇宙/02-透/讲透XGrammar/deepwiki/INDEX.md) | mlc-ai/xgrammar | 64 | L透 |
 | 编译与内核 | [讲透xla](讲透宇宙/03-查/讲透xla/deepwiki/INDEX.md) | pytorch/xla | 30 | L查 |
 | 通信与存储 | [讲透3FS](讲透宇宙/04-研/讲透3FS/deepwiki/INDEX.md) | deepseek-ai/3FS | 57 | L研 |
 | 通信与存储 | [讲透data](讲透宇宙/03-查/讲透data/deepwiki/INDEX.md) | pytorch/data | 16 | L查 |
@@ -149,7 +149,7 @@
 | Agent与协议 | [讲透A2A](讲透宇宙/02-透/讲透A2A/deepwiki/INDEX.md) | a2aproject/A2A | 37 | L透 |
 | Agent与协议 | [讲透academic-research-skills](讲透宇宙/03-查/讲透academic-research-skills/deepwiki/INDEX.md) | Imbad0202/academic-research-skills | 84 | L查 |
 | Agent与协议 | [讲透AutoGPT](讲透宇宙/03-查/讲透AutoGPT/deepwiki/INDEX.md) | Significant-Gravitas/AutoGPT | 62 | L查 |
-| Agent与协议 | [讲透DeepSeek-Harness](讲透宇宙/02-透/讲透DeepSeek-Harness/deepwiki/INDEX.md) | ? | 46 | L透 |
+| Agent与协议 | [讲透DeepSeek-Harness](讲透宇宙/02-透/讲透DeepSeek-Harness/deepwiki/INDEX.md) | deepseek-ai/deepseek-harness | 46 | L透 |
 | Agent与协议 | [讲透everything-claude-code](讲透宇宙/03-查/讲透everything-claude-code/deepwiki/INDEX.md) | affaan-m/everything-claude-code | 108 | L查 |
 | Agent与协议 | [讲透goose](讲透宇宙/02-透/讲透goose/deepwiki/INDEX.md) | aaif-goose/goose | 52 | L透 |
 | Agent与协议 | [讲透Jev-Mem](讲透宇宙/02-透/讲透Jev-Mem/deepwiki/INDEX.md) | libingzheren/Jev-Mem | 27 | L透 |
@@ -158,19 +158,97 @@
 | Agent与协议 | [讲透uni-agent](讲透宇宙/03-查/讲透uni-agent/deepwiki/INDEX.md) | verl-project/uni-agent | 36 | L查 |
 | Agent与协议 | [讲透verl-tool](讲透宇宙/03-查/讲透verl-tool/deepwiki/INDEX.md) | TIGER-AI-Lab/verl-tool | 52 | L查 |
 | 应用与产品 | [讲透awesome-deepseek-integration](讲透宇宙/03-查/讲透awesome-deepseek-integration/deepwiki/INDEX.md) | deepseek-ai/awesome-deepseek-integration | 31 | L查 |
-| 应用与产品 | [讲透DeepChat](讲透宇宙/02-透/讲透DeepChat/deepwiki/INDEX.md) | Artifact/Markdown | 56 | L透 |
-| 应用与产品 | [讲透LocalDeepResearch](讲透宇宙/02-透/讲透LocalDeepResearch/deepwiki/INDEX.md) | CI/CD | 50 | L透 |
+| 应用与产品 | [讲透DeepChat](讲透宇宙/02-透/讲透DeepChat/deepwiki/INDEX.md) | ThinkInAIXYZ/DeepChat | 56 | L透 |
+| 应用与产品 | [讲透livekit-agents](讲透宇宙/02-透/讲透livekit-agents/deepwiki/INDEX.md) | livekit/agents | 44 | L透 |
+| 应用与产品 | [讲透LocalDeepResearch](讲透宇宙/02-透/讲透LocalDeepResearch/deepwiki/INDEX.md) | LearningCircuit/local-deep-research | 50 | L透 |
 | 应用与产品 | [讲透LocalDeepResearch-upstream](讲透宇宙/03-查/讲透LocalDeepResearch-upstream/deepwiki/INDEX.md) | LearningCircuit/local-deep-research | 51 | L查 |
 | 应用与产品 | [讲透openchamber](讲透宇宙/03-查/讲透openchamber/deepwiki/INDEX.md) | btriapitsyn/openchamber | 37 | L查 |
-| 应用与产品 | [讲透WeKnora](讲透宇宙/02-透/讲透WeKnora/deepwiki/INDEX.md) | ? | 90 | L透 |
+| 应用与产品 | [讲透speech-to-speech](讲透宇宙/02-透/讲透speech-to-speech/deepwiki/INDEX.md) | huggingface/speech-to-speech | 52 | L透 |
+| 应用与产品 | [讲透WeKnora](讲透宇宙/02-透/讲透WeKnora/deepwiki/INDEX.md) | Tencent/WeKnora | 90 | L透 |
 | 工程基础 | [讲透ghidra](讲透宇宙/03-查/讲透ghidra/deepwiki/INDEX.md) | NationalSecurityAgency/ghidra | 62 | L查 |
 | 工程基础 | [讲透REA](讲透宇宙/02-透/讲透REA/deepwiki/INDEX.md) | morluto/rea | 49 | L透 |
-| 工程基础 | [讲透RelationalStore](讲透宇宙/02-透/讲透RelationalStore/deepwiki/INDEX.md) | ? | 31 | L透 |
+| 工程基础 | [讲透RelationalStore](讲透宇宙/02-透/讲透RelationalStore/deepwiki/INDEX.md) | openharmony/distributeddatamgr_relational_store | 31 | L透 |
 | 工程基础 | [讲透safetensors](讲透宇宙/03-查/讲透safetensors/deepwiki/INDEX.md) | huggingface/safetensors | 20 | L查 |
 | 工程基础 | [讲透smg](讲透宇宙/03-查/讲透smg/deepwiki/INDEX.md) | smg-project/smg | 43 | L查 |
 | 工程基础 | [讲透systemd](讲透宇宙/03-查/讲透systemd/deepwiki/INDEX.md) | systemd/systemd | 44 | L查 |
 | 工程基础 | [讲透Tai-e](讲透宇宙/02-透/讲透Tai-e/deepwiki/INDEX.md) | pascal-lab/Tai-e | 35 | L透 |
 | 工程基础 | [讲透Vide](讲透宇宙/02-透/讲透Vide/deepwiki/INDEX.md) | pascal-lab/vide | 48 | L透 |
+
+## 增补 · 群组型单元速查（多仓组，按组找仓；2026-12-07 增）
+
+> 主表只收「一仓一单元」。下面各组内部再按仓分子目录：**有组 README 的先查其状态表（仓级终判 TRUE_100／未收录／repo-docs 兜底），没有的直接 `ls <组>/` 再进 `<仓目录>/deepwiki/INDEX.md`**。仓名目录有两种命名法并存（`org_repo`／`org__repo`），以 `ls` 为准。收录数口径：标「实测」＝2026-12-07 盘上 `deepwiki/INDEX.md` 计数；未标＝各层／组 README 自述（多为 2026-11-20～11-25 实测）。
+
+**① 05-侦 · org 全量轮**（路径前缀 `讲透宇宙/05-侦/`，均有组 README）
+
+| 组 | DW 收录 | 备注 |
+|---|---|---|
+| 讲透NVIDIA | 282 | 另 363 未收录（放弃清单） |
+| 讲透microsoft | 172 | |
+| 讲透huggingface | 132 | |
+| 讲透allenai | 115 | |
+| 讲透google-deepmind | 110 | |
+| 讲透openai | 107 | |
+| 讲透google-research | 79 | 另 21 仓 repo-docs 兜底 |
+| 讲透Android | 49 | 148 仓扫描，99 未收录 |
+| 讲透anthropics | 48 | |
+| 讲透langchain-ai | 29 | |
+| 讲透openJiuwen-ai | 20 | 另 6 仓兜底 |
+| 讲透HKUDS | 21 | 另有 3 仓 understand 全链 |
+| 讲透THUNLP | 40 | |
+| 讲透OpenDCAI | 15 仓（10 DW） | 其余 repo-docs |
+| 讲透AAIF | 7 仓（6 DW） | 6 仓 understand 全链 |
+| 讲透prompt | 4 | |
+| 讲透InternLM | 1 | |
+
+**② 05-侦 · 主题集群／专项侦队**（同前缀；「无」＝无组 README，直接 ls）
+
+| 组 | DW 收录 | 组 README | 组 | DW 收录 | 组 README |
+|---|---|---|---|---|---|
+| 讲透AI-10K | 997（42,244 页；另 11 repo-docs） | 有 | 讲透Resources-agent-mcp | 60 | 无 |
+| 讲透Agent | 178 | 无 | 讲透Resources-protocol | 49 | 无 |
+| 讲透RL | 288（7,648 页；另 277 repo-docs；2026-12-07） | 有 | 讲透Writing | 45 | 无 |
+| 讲透Finance | 136 | 无 | 讲透Resources-web | 44 | 无 |
+| 讲透GameAI | 111 | 无 | 讲透agent-repos | 46 | 无 |
+| 讲透Resources-native | 283 | 无 | 讲透Resources-refs | 34 | 无 |
+| 讲透Harness | 67 | 无 | 讲透intel-repos | 31 | 无 |
+| 讲透AIOS | 61 | 无 | 讲透DeepRL生态 | 30 | 无 |
+| 讲透browser-use | 27（另 33 兜底） | 有 | 讲透Resources-collections | 20 | 无 |
+| 讲透ShortDrama | 63 | 无 | 讲透Storytold | 15 | 无 |
+| 讲透Resources-game | 74 | 无 | 讲透ModelOps | 85（实测；另 92 repo-docs；图谱精讲 11 仓；知识库 `_kb` 33 digest，2026-12-09） | 有 |
+| 讲透Resources-app | 107 | 无 | 讲透EdgeSpeech | 20（实测；另 3 repo-docs） | 有 |
+| 讲透Resources-firmware | 68 | 无 | 讲透pydantic | 20（实测） | 有 |
+| 讲透ai-trending | 50（12-07 实测） | 有 | 讲透pipecat-ai | 14（实测） | 有 |
+| 讲透KernelAgent竞对 | 4（含图谱+审计） | 有 | 讲透TEN-framework | 3（实测） | 有 |
+| 讲透memory-fleet | 3 | 无 | 讲透PaddleSpeech | 1（实测） | 有 |
+| 讲透formal-methods | 3 | 无 | 讲透compiler-projects／deepseek-ai | 各 2 | 无 |
+| 讲透gnn／mit-han-lab／Reverse／crossborder-projects／Awesome-RL-Reasoning-Recipes | 各 1 | 无 | 讲透Understand队列／讲透 | 0（占位／空壳） | — |
+
+**③ 03-查 组型单元与顶层未归区组**
+
+| 组 | 路径 | DW 收录 | 备注 |
+|---|---|---|---|
+| 讲透RDMA | `讲透宇宙/03-查/讲透RDMA/` | 25（42 仓组） | 图谱在源仓 |
+| 讲透Termux | `讲透宇宙/03-查/讲透Termux/` | 24（63 仓组） | 四仓图谱+EX 48 |
+| 讲透learn | `讲透宇宙/03-查/讲透learn/` | 2 | 两份清单仓 |
+| 讲透Data2补齐 | `讲透Data2补齐/` | 1,327（实测；38,177 页） | data2/repos 全集群 2,765 仓三层分流，约 1,434 仓 repo-docs 兜底；无组 README，台账 `agent-repos/deepwiki-batch/f22-FINAL-REPORT.md` |
+| 讲透AICompiler | `讲透AICompiler/` | 149（实测；5,092 页） | 有 README；编译器/算子/AI 编译器 171 仓精选 |
+| 讲透CrossBorder | `讲透CrossBorder/` | 89（实测；3,431 页） | 有 README；外贸/跨境 110 仓精选，另 19 未收录 |
+| 讲透huggingface-orgs | `讲透huggingface-orgs/` | 69（实测；1,766 页） | 有 README；四 org 225 仓扫描，目录按 org 分 |
+| 讲透ai-labs | `讲透ai-labs/` | 61（实测；1,469 页） | 有 README |
+| 讲透minimind-panorama | `讲透minimind-panorama/` | 34（实测；1,109 页） | 有 README；38 单元，4 仓 repo-docs |
+| 讲透mem-bench | `讲透mem-bench/` | 8（实测；424 页） | 有 README |
+| 讲透togethercomputer | `讲透togethercomputer/` | 10（实测；191 页） | 有 README |
+| 讲透SWE-agent | `讲透SWE-agent/` | 3（实测；133 页） | 有 README |
+| 讲透Liquid4All | `讲透Liquid4All/` | 3（实测；128 页） | 有 README；另 2 仓 repo-docs |
+| 讲透minimind | `讲透minimind/` | 3（实测；92 页） | 有 README |
+| 讲透wgpu | `讲透wgpu/` | 1（实测；41 页） | 有 README |
+| 讲透mapping-networks | `讲透mapping-networks/` | 0 | DeepWiki 未收录，repo-docs 兜底；有 README（含勘误） |
+| 讲透Awesome-Universe（非 DW） | `讲透宇宙/05-侦/讲透Awesome-Universe/` | — | 开源宇宙弹药库镜像：**按 slug 查「这个仓被社区索引引用几次」→ `src/indexed-universe.tsv`（74,093 行，第 2 列被引次数）；查「AI 且 star≥10k」→ `src/ai-10k/A-10k-ONLY.tsv`（1,008 仓）**；弹药目录／评级／22 项验证记录在 `src/catalog/`、`src/verify/`；智能体导航 `…/讲透Awesome-Universe/_kb/INDEX.tsv`（skill `ammo-library`） |
+| 讲透Voice-Survey（非 DW） | `讲透宇宙/05-侦/讲透Voice-Survey/` | — | 语音知识总汇（语音线总入口，2026-12-09 由 `aiplus/voice-survey/` 迁入）：**查「某语音仓本地有没有、研究过没」→ `REPOS.tsv`（223 行 × 22 列：`slug` / `local_path` / `knowledge` / `research_verdict` / `deepwiki_pages` / `deepwiki_unit`…；末 5 列 = 详版深度档与清单判级）**；选型结论与证据 → `README.md`（20 层语音栈全景、W3 四预设、延迟、许可红线、33 条勘误陷阱）；动手命令 → `PLAYBOOKS.md`；个人学习 → `LEARNING-PATH.md`；TSV 配方与回源抽验 → `PROGRESS.md`；智能体入口 = skill `voice-stack`；详版分册 → `detail/`（01 知识／02 选型／03 仓库地图／04 引擎／05 坑／06 未决／`CONCEPT-CARDS.md` 概念卡与 `demos/`）；索引 → digest → 源件行区间 = `_kb/INDEX.tsv` |
+| 讲透Voice-Landscape | `讲透宇宙/05-侦/讲透Voice-Landscape/` | 60（实测；1,433 页，另 5 repo-docs） | 人声 13 族原「仅克隆」66 仓的 DeepWiki 知识层（2026-12-09 建组，名单取自 Voice-Survey 的 `REPOS.tsv`）；单元名 = `<owner>__<repo>`；有 README 状态表 |
+| 讲透Agent-Survey（非 DW） | `讲透宇宙/05-侦/讲透Agent-Survey/` | — | agent 知识与仓库总汇（agent 线总入口，2026-12-09 由 `aiplus/agent-survey/` 迁入）：**查「某 agent 仓本地有没有、研究过没」→ `survey/REPOS.tsv`（2,016 行 × 25 列：`slug` / `tier` / `stars` / `layer12` / `scope` / `local_path` / `dw` / `dw_pages` / `w4ai_unit` / `graph` / `kg_nodes` / `kg_path` / `depth` / `deep_units`…；`depth` A 深研／B 图谱／C 知识层／D 仅克隆）**；某仓知识层落在哪个讲透目录 → `survey/W4AI-UNITS.tsv`（12,844 单元）；十二层代表仓 → `survey/LAYERS.md`；方法论证据 → `agentic-research/`（先查 `_kb/INDEX.tsv`，再读 `_kb/digest/`）；生态版图 → `ecosystem/REPORT.md`；智能体入口 = skill `agent-atlas` |
+
+> 顶层 13 个讲透组未收进五层（归区待用户裁决），登记表见根 [README.md「增量登记」](README.md)。
 
 ## 附录 · 全章节标题平铺（grep 用）
 

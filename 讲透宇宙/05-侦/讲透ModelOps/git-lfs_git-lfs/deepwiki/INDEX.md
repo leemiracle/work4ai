@@ -1,0 +1,31 @@
+# DeepWiki 索引 — git-lfs/git-lfs
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-28
+> 结构 26 页 · 全文 311911 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Key Concepts](1.1-key-concepts.md)
+  - [1.2 Installation and Setup](1.2-installation-and-setup.md)
+- [2 Command Line Interface](2-command-line-interface.md)
+  - [2.1 Core Commands](2.1-core-commands.md)
+  - [2.2 Track and Untrack Commands](2.2-track-and-untrack-commands.md)
+  - [2.3 Status and ls-files Commands](2.3-status-and-ls-files-commands.md)
+  - [2.4 Migrate Command](2.4-migrate-command.md)
+  - [2.5 Lock and Unlock Commands](2.5-lock-and-unlock-commands.md)
+- [3 Transfer System](3-transfer-system.md)
+  - [3.1 Transfer Queue](3.1-transfer-queue.md)
+  - [3.2 Transfer Adapters](3.2-transfer-adapters.md)
+  - [3.3 Custom Transfer Adapters](3.3-custom-transfer-adapters.md)
+- [4 Git Integration](4-git-integration.md)
+  - [4.1 Git Filters](4.1-git-filters.md)
+  - [4.2 Git Scanner](4.2-git-scanner.md)
+  - [4.3 Prune System](4.3-prune-system.md)
+- [5 Configuration](5-configuration.md)
+  - [5.1 Configuration Sources](5.1-configuration-sources.md)
+  - [5.2 Authentication](5.2-authentication.md)
+  - [5.3 URL Configuration](5.3-url-configuration.md)
+- [6 Development](6-development.md)
+  - [6.1 Build System](6.1-build-system.md)
+  - [6.2 Testing](6.2-testing.md)
+  - [6.3 Release Process](6.3-release-process.md)
+  - [6.4 Dependencies](6.4-dependencies.md)

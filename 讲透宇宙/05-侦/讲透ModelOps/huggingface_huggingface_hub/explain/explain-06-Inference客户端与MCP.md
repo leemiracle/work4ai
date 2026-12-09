@@ -1,0 +1,44 @@
+# explain-06 · Inference 客户端与 MCP
+
+对象：图谱层 10 共 13 个文件。客户端两件半——`src/huggingface_hub/inference/_client.py`（3,365 行）、自动生成的 `src/huggingface_hub/inference/_generated/_async_client.py`（3,423 行）、共享工具 `src/huggingface_hub/inference/_common.py`（432 行）；MCP 七件——`src/huggingface_hub/inference/_mcp/` 下的 `mcp_client.py`、`agent.py`、`cli.py`、`constants.py`、`types.py`、`utils.py`、`_cli_hacks.py`；外加三个 0 字节的包标记 `src/huggingface_hub/inference/__init__.py`、`inference/_generated/__init__.py`、`inference/_mcp/__init__.py`。锚＝仓相对路径:行号。
+
+## 1 角色定位
+
+`InferenceClient` 是「一个客户端打三种后端」的统一推理入口：免费 Inference API、自托管 Inference Endpoint、第三方 Inference Providers（docstring `src/huggingface_hub/inference/_client.py:126-127`）。它的方法面按 Hub 的任务类型铺开（chat、text-generation、图像、语音……各一个方法），同步版手写、异步版整文件自动生成。MCP 线在其上再搭两层：`MCPClient` 把 Model Context Protocol 服务器的能力收进 `available_tools` 列表交给模型；`Agent`（Tiny Agent）在客户端外面包一个「while 循环＋工具调用」的极简 agent，配套 `tiny-agents` CLI 入口（仓根 `setup.py:120` 的 console_script）。定位上这是仓内最「应用层」的一块——别的子系统服务仓库与文件，这里直接消费模型。
+
+## 2 内部结构
+
+**同步客户端**。`InferenceClient`（`src/huggingface_hub/inference/_client.py:122`）AST 实测 **41 个公开 def**——其中 `chat_completion` 4 个重载（`:452`/`:478`/`:504`/`:529`，stream/非 stream 组合）、`text_generation` 6 个重载（`:1945`…`:2089`），去重后 **33 个唯一方法名**（任务方法如 `audio_classification` `:293`、`automatic_speech_recognition` `:402`、`image_to_image` `:1275`、`text_to_speech` `:2653`、`zero_shot_image_classification` `:3185`，加上 `get_endpoint_info` `:3248`、`health_check` `:3306`、`chat` `:3341`）。注意图层摘要的「49 个方法」是把重载各算一个的口径，与 AST 的 41 def 不一致，以 41/33 为准。尾部三个 Proxy 类（`:3345`/`:3352`/`:3360`）让 `client.chat.completion.create(...)` 这种 OpenAI 风格链式调用成立。
+
+**异步客户端**。`AsyncInferenceClient`（`src/huggingface_hub/inference/_generated/_async_client.py:112`）是**整文件自动生成**的镜像：文件头 WARNING 写明「本文件整体改写自 `_client.py`，对 InferenceClient 的任何改动会自动反映到 AsyncInferenceClient；重新生成跑 `make style` 或 `python ./utils/generate_async_inference_client.py --update`」（`_async_client.py:15-19`）。生成器本身在 `utils/generate_async_inference_client.py:31`（维护脚本线，见 explain-11）。所以**改异步行为＝改同步版再生成**，绝不手改此文件。
+
+**共享工具**。`_common.py` 是两个客户端的公共层：类型别名 `UrlT/PathT/ContentT`（`src/huggingface_hub/inference/_common.py:46-48`）、`TASKS_EXPECTING_IMAGES`（`:51`）、`RequestParameters`（`:57`）、带 mime 的字节 `MimeBytes`（`:66`）；输入规范化 `_open_as_mime_bytes`（`:126`，URL/本地路径/原始 bytes 统一成二进制）；编码与解析一排——`_b64_encode`（`:192`）、`_as_url`（`:198`）、`_b64_to_image`（`:215`）、`_bytes_to_list/dict/image`（`:221`/`:232`/`:243`）；流式处理四件套（text_generation 与 chat_completion 各一对同步/异步）`_stream_text_generation_response`（`:259`）、`_async_stream_text_generation_response`（`:273`）、`_stream_chat_completion_response`（`:307`，TGI 服务的 chat 兼容层）、`_async_stream_chat_completion_response`（`:320`），输出格式化 `_format_text_generation_stream_output`（`:287`）与 `_format_chat_completion_stream_output`（`:333`）；`raise_text_generation_error`（`:394`）把 TGI 的错误消息翻译成异常。
+
+**MCPClient**。`src/huggingface_hub/inference/_mcp/mcp_client.py`（399 行）核心是 `MCPClient`（`:55`）。关键事实：**它没有 `list_tools`/`call_tool` 方法**——工具发现发生在 `add_mcp_server` 时：每连上一个 server，遍历其工具，把 `tool.name → session` 的映射存进 `self.sessions`（`:236`），同时把工具描述转成 `ChatCompletionInputTool` 追加进 `self.available_tools`（`:238-250`）；`available_tools` 列表在构造函数初始化为空（`:86`）。推理循环在 `process_single_turn_with_tools`（`:252`）：把 messages 连同 `available_tools` 一起发给模型，流式收 chunk，遇到 tool_call 就查 `sessions` 定位 server、执行、把结果回灌消息列表继续下一轮——工具是「交给模型的菜单」而非客户端的本地 API。模型与 base_url 至少给一个的校验在 `:88-89`（都为空则 ValueError）。
+
+**Agent 与配置**。`Agent(MCPClient)`（`src/huggingface_hub/inference/_mcp/agent.py:13`）自称「简单 agent：建在 MCPClient 上的一个简单 while 循环」，实验性（`:17-18`）；构造参数 model/servers/provider/base_url/api_key/prompt（`:20-34`），provider 默认 "auto"——按用户在 hf.co 设置里的 provider 顺序取第一个可用的（`:27`）。`types.py` 给配置定型：`AgentConfig`（`src/huggingface_hub/inference/_mcp/types.py:40`，TypedDict：model/provider/apiKey/inputs/servers）、`InputConfig`（`:6`）、三种服务器配置 `StdioServerConfig`/`HTTPServerConfig`/`SSEServerConfig`（`:13`/`:22`/`:29`）与别名 `ServerConfig`（`:36`）。`constants.py` 钉默认值：`DEFAULT_SYSTEM_PROMPT`（`src/huggingface_hub/inference/_mcp/constants.py:34`，要求 agent 干到问题解决才停、禁猜答案、调用前规划调用后反思）、`MAX_NUM_TURNS = 10`（`:48`）、`DEFAULT_AGENT`（`:12`）、`FILENAME_CONFIG`/`PROMPT_FILENAMES`/`DEFAULT_REPO_ID`（`:9`/`:10`/`:81`）、`TASK_COMPLETE_TOOL`（`:50`，一个「任务完成」哨兵工具）。
+
+**CLI 与杂件**。`cli.py` 的 `app` 是 click group（`src/huggingface_hub/inference/_mcp/cli.py:15-19`，自述「基于 Inference Client 与 MCP 栈的轻量可组合 AI 应用小队」）；`run_agent`（`:22`）是 Tiny Agent 主循环：先 `_patch_anyio_open_process()`（`:33`）防 Ctrl+C 误杀 stdio 连接，再 `_load_agent_config`（`:35`）读配置；**双击 Ctrl+C 才退出**——第一次设 abort_event 打印「Press Ctrl+C again to quit」（`:47-53`），第二次才 exit_event（`:55-56`）；`run`（`:228`）支持从本地文件夹（含 `agent.json` 与可选 `PROMPT.md`/`AGENTS.md`）或 Hub 数据集加载。`utils.py`：`format_result`（`src/huggingface_hub/inference/_mcp/utils.py:22`）把 `CallToolResult` 内容格式化为人读字符串、`_get_base64_size`（`:74`）、`_load_agent_config`（`:89`，读服务器配置与提示词）。`_cli_hacks.py` 两个补丁：`_patch_anyio_open_process`（`src/huggingface_hub/inference/_mcp/_cli_hacks.py:8`，Windows/Unix 上放行 detached 进程）、`_async_prompt`（`:48`，不阻塞事件循环的 stdin 读取）。三个 0 字节 `__init__.py`（`src/huggingface_hub/inference/__init__.py` 等）只做包标记——公开符号一律从包顶层门面进（`src/huggingface_hub/__init__.py:54` 的 `_SUBMOD_ATTRS`）。
+
+## 3 外部连接
+
+上游：用户经 `from huggingface_hub import InferenceClient, Agent` 使用；`hf` 之外的第二条 console_script `tiny-agents`（仓根 `setup.py:120`）落到 `cli.py` 的 `app`。下游：任务类型的输入/输出全部 typed——`ChatCompletionInputTool` 等来自 `inference/_generated/types/`（见 explain-07），`MCPClient` 的菜单与回灌都靠这套类型；provider 路由经 `inference/_providers/`（见 explain-08）——构造函数里 `provider="auto"` 的解析在那边。HTTP 层复用包基座：headers 用 `build_hf_headers`，错误翻译用 `hf_raise_for_status`（`src/huggingface_hub/utils/_http.py:806`）。MCP 协议实现依赖官方 `mcp` 包的 `ClientSession`（`mcp_client.py:23` 导入、`:84` 会话表）。`_common.py` 的可选依赖按需 `_import_numpy`/`_import_pil_image`（`src/huggingface_hub/inference/_common.py:94`/`:103`）延迟报错。测试约定见 `CONTRIBUTING.md:250`（Inference 测试线）。
+
+## 4 数据流
+
+**一次同步 chat_completion**：`client.chat_completion(messages, model=...)`（`src/huggingface_hub/inference/_client.py:452`）→ provider 路由定 URL 与认证（explain-08）→ 组 payload（类型来自 `_generated/types`）→ 响应经 `_bytes_to_dict`（`src/huggingface_hub/inference/_common.py:232`）解析为 typed 输出；stream=True 时改走 `_stream_chat_completion_response`（`:307`）逐 chunk 产出、`_format_chat_completion_stream_output`（`:333`）整理增量。**一次 Tiny Agent 会话**：`tiny-agents run ./my-agent`（`src/huggingface_hub/inference/_mcp/cli.py:228`）→ `_load_agent_config`（`_mcp/utils.py:89`）解析 `agent.json` 成 `AgentConfig`（`_mcp/types.py:40`）→ `Agent(model, servers, prompt=DEFAULT_SYSTEM_PROMPT)`（`agent.py:13`）逐个 `add_mcp_server`：工具清单汇入 `available_tools`（`mcp_client.py:239`）→ `process_single_turn_with_tools`（`:252`）把工具菜单交模型 → 模型回 tool_call → 查 `sessions`（`:236`）执行 → `format_result`（`_mcp/utils.py:22`）回灌消息列表 → 循环直到模型调 `TASK_COMPLETE_TOOL`（`_mcp/constants.py:50`）或触 `MAX_NUM_TURNS`（`:48`）→ 期间首次 Ctrl+C 只中断当前回答（`cli.py:47-53`）。**异步镜像**：同一调用在 `AsyncInferenceClient`（`_generated/_async_client.py:112`）上语义相同——生成器把同步实现机械翻译（公开方法加 `async`、`self._inner_post(` 前加 `await`、客户端换 `httpx2.AsyncClient`，`utils/generate_async_inference_client.py:271-330`），版本演进靠重新生成而非双头维护。
+
+## 5 设计决策
+
+① **同步手写、异步生成**：一份逻辑两种形态，靠 `make style` 里的生成器（`src/huggingface_hub/inference/_generated/_async_client.py:18`）消除双维护漂移——与包入口「TYPE_CHECKING 镜像」同款思路，但这里是全文级。② **重载显式铺开而非 runtime 分派**：`chat_completion` 四个重载（`_client.py:452`-`:529`）让 stream/非 stream 的返回类型在签名层就分开，类型检查器不用猜。③ **工具是模型的能力而非客户端的 API**：`MCPClient` 不做 `list_tools`/`call_tool` 的对称封装，`available_tools`（`mcp_client.py:238-250`）单向流向模型、调用结果回灌消息流（`:252` 起）——protocol client 与 agent loop 的职责切分点就在这。④ **退出语义双保险**：`TASK_COMPLETE_TOOL` 哨兵（`_mcp/constants.py:50`）管语义退出、`MAX_NUM_TURNS=10`（`:48`）管失控上限、双击 Ctrl+C（`cli.py:47-56`）管交互退出——三层各管一种「该停了」。⑤ **平台坑就地打补丁**：`_cli_hacks.py` 把 anyio 的进程管理补丁（`:8`）与无阻塞 stdin（`:48`）隔离在专属文件，主循环保持干净。⑥ **默认提示词写死工程纪律**：`DEFAULT_SYSTEM_PROMPT`（`_mcp/constants.py:34-46`）把「不猜答案、先规划后反思」直接烧进默认行为，Tiny Agent 的下限由此兜住。
+
+## 6 新人提示
+
+- 改 `AsyncInferenceClient` 的唯一正确姿势：改 `_client.py` 再 `make style` 重新生成（`src/huggingface_hub/inference/_generated/_async_client.py:18`）；手改会在下次生成时被无声覆盖。
+- 数方法别打架：AST 口径 41 个公开 def、唯一名 33 个（chat_completion×4、text_generation×6 重载）；图层摘要的「49」是把重载全算上的另一口径。
+- 找「为什么模型看不到我的工具」：查 `available_tools`（`src/huggingface_hub/inference/_mcp/mcp_client.py:86` 起维护）——`add_mcp_server` 没被调、或 server 启动失败（stdio 命令路径错）都会让菜单为空。
+- `MCPClient` 要求 model 与 base_url 至少一个（`:88-89`）；`payload_model` 始终存 model 并进请求体（`:90`、`:278`），给了 `base_url` 时客户端构造不传 model（`:91-92`）。
+- 输入传图片/音频走 `_open_as_mime_bytes`（`src/huggingface_hub/inference/_common.py:126`）的 URL/路径/bytes 三合一，不用自己 base64。
+- Tiny Agent 配置文件是 `agent.json`＋可选 `PROMPT.md`（`src/huggingface_hub/inference/_mcp/cli.py:30`、`_mcp/utils.py:89`）；`PROMPT_FILENAMES`（`_mcp/constants.py:10`）列了可识别的提示词文件名。
+- Ctrl+C 一次是「打断当前回答」，两次才是退出（`cli.py:52`）——不是 bug。
+- 三个 `__init__.py` 都是 0 字节（`src/huggingface_hub/inference/__init__.py` 等）：别往里加代码，公开导出走包顶层门面的 `_SUBMOD_ATTRS`（`src/huggingface_hub/__init__.py:54`）。

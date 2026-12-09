@@ -1,0 +1,30 @@
+# DeepWiki 索引 — bethgelab/foolbox
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-28
+> 结构 25 页 · 全文 281839 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation & Quick Start](1.1-installation-quick-start.md)
+  - [1.2 Architecture Overview](1.2-architecture-overview.md)
+- [2 Core Concepts](2-core-concepts.md)
+  - [2.1 Models](2.1-models.md)
+  - [2.2 Attacks](2.2-attacks.md)
+  - [2.3 Criteria](2.3-criteria.md)
+  - [2.4 Distance Metrics](2.4-distance-metrics.md)
+- [3 Attack Implementations](3-attack-implementations.md)
+  - [3.1 Gradient-Based Attacks](3.1-gradient-based-attacks.md)
+  - [3.2 Decision-Based Attacks](3.2-decision-based-attacks.md)
+  - [3.3 Score-Based Attacks](3.3-score-based-attacks.md)
+  - [3.4 Other Attacks](3.4-other-attacks.md)
+- [4 Model System](4-model-system.md)
+  - [4.1 Framework Support](4.1-framework-support.md)
+  - [4.2 Model Wrappers](4.2-model-wrappers.md)
+  - [4.3 Model Zoo](4.3-model-zoo.md)
+- [5 Advanced Usage](5-advanced-usage.md)
+  - [5.1 Batch Processing](5.1-batch-processing.md)
+  - [5.2 Gradient Estimation](5.2-gradient-estimation.md)
+  - [5.3 Custom Attacks](5.3-custom-attacks.md)
+- [6 Development](6-development.md)
+  - [6.1 Testing Framework](6.1-testing-framework.md)
+  - [6.2 CI/CD Pipeline](6.2-ci-cd-pipeline.md)
+  - [6.3 Contributing](6.3-contributing.md)

@@ -1,0 +1,33 @@
+# DeepWiki 索引 — neuralmagic/sparseml
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-28
+> 结构 28 页 · 全文 421220 字符
+
+- [1 Overview](1-overview.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+- [3 Core Concepts](3-core-concepts.md)
+  - [3.1 Recipes and Recipe Management](3.1-recipes-and-recipe-management.md)
+  - [3.2 Modifier System and Lifecycle](3.2-modifier-system-and-lifecycle.md)
+  - [3.3 CLI Entry Points and Commands](3.3-cli-entry-points-and-commands.md)
+- [4 Sparsification Techniques](4-sparsification-techniques.md)
+  - [4.1 Pruning Techniques](4.1-pruning-techniques.md)
+  - [4.2 Quantization Techniques](4.2-quantization-techniques.md)
+  - [4.3 Advanced Optimization Methods](4.3-advanced-optimization-methods.md)
+- [5 Framework Integrations](5-framework-integrations.md)
+  - [5.1 PyTorch Integration](5.1-pytorch-integration.md)
+  - [5.2 Transformers Integration](5.2-transformers-integration.md)
+  - [5.3 YOLO Integration](5.3-yolo-integration.md)
+  - [5.4 Framework Registry and Auto-Detection](5.4-framework-registry-and-auto-detection.md)
+- [6 Model Export and Deployment](6-model-export-and-deployment.md)
+  - [6.1 ONNX Export System](6.1-onnx-export-system.md)
+  - [6.2 DeepSparse Deployment](6.2-deepsparse-deployment.md)
+- [7 Examples and Tutorials](7-examples-and-tutorials.md)
+  - [7.1 Transformers and LLM Examples](7.1-transformers-and-llm-examples.md)
+  - [7.2 Computer Vision Examples](7.2-computer-vision-examples.md)
+- [8 Development and Testing](8-development-and-testing.md)
+  - [8.1 CI/CD and Quality Assurance](8.1-ci-cd-and-quality-assurance.md)
+  - [8.2 Integration Testing Framework](8.2-integration-testing-framework.md)
+  - [8.3 Build System and Packaging](8.3-build-system-and-packaging.md)
+- [9 Advanced Topics](9-advanced-topics.md)
+  - [9.1 Creating Custom Modifiers](9.1-creating-custom-modifiers.md)
+  - [9.2 Internal Utilities and Helpers](9.2-internal-utilities-and-helpers.md)

@@ -1,0 +1,32 @@
+# DeepWiki 索引 — deepchecks/deepchecks
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-28
+> 结构 27 页 · 全文 328968 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Core Concepts](1.1-core-concepts.md)
+  - [1.2 When to Use Deepchecks](1.2-when-to-use-deepchecks.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Check and Suite Framework](2.1-check-and-suite-framework.md)
+  - [2.2 Result Visualization System](2.2-result-visualization-system.md)
+  - [2.3 Environment Detection and Progress Tracking](2.3-environment-detection-and-progress-tracking.md)
+- [3 Tabular Module](3-tabular-module.md)
+  - [3.1 Tabular Dataset and Context](3.1-tabular-dataset-and-context.md)
+  - [3.2 Tabular Checks and Suites](3.2-tabular-checks-and-suites.md)
+  - [3.3 Feature Importance and Analysis](3.3-feature-importance-and-analysis.md)
+- [4 Vision Module](4-vision-module.md)
+  - [4.1 Vision Data and Context](4.1-vision-data-and-context.md)
+  - [4.2 Object Detection Metrics](4.2-object-detection-metrics.md)
+  - [4.3 Image Processing Utilities](4.3-image-processing-utilities.md)
+- [5 NLP Module](5-nlp-module.md)
+  - [5.1 Text Data and Context](5.1-text-data-and-context.md)
+  - [5.2 Text Properties System](5.2-text-properties-system.md)
+  - [5.3 NLP Checks](5.3-nlp-checks.md)
+- [6 Core Utilities](6-core-utilities.md)
+  - [6.1 Drift Detection](6.1-drift-detection.md)
+  - [6.2 Metric Utilities](6.2-metric-utilities.md)
+- [7 Development Guide](7-development-guide.md)
+  - [7.1 CI/CD and Build System](7.1-ci-cd-and-build-system.md)
+  - [7.2 Testing Infrastructure](7.2-testing-infrastructure.md)
+  - [7.3 Documentation System](7.3-documentation-system.md)
+  - [7.4 Versioning and Packaging](7.4-versioning-and-packaging.md)

@@ -1,0 +1,30 @@
+# DeepWiki 索引 — dssg/aequitas
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-28
+> 结构 25 页 · 全文 278706 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Quick Start Guide](1.2-quick-start-guide.md)
+- [2 Core Bias Detection System](2-core-bias-detection-system.md)
+  - [2.1 Group Analysis and Metrics](2.1-group-analysis-and-metrics.md)
+  - [2.2 Bias and Disparity Calculation](2.2-bias-and-disparity-calculation.md)
+  - [2.3 Fairness Evaluation](2.3-fairness-evaluation.md)
+- [3 User Interfaces](3-user-interfaces.md)
+  - [3.1 Python API](3.1-python-api.md)
+  - [3.2 Web Application](3.2-web-application.md)
+  - [3.3 Command Line Interface](3.3-command-line-interface.md)
+- [4 Fair ML Methods and Experiments](4-fair-ml-methods-and-experiments.md)
+  - [4.1 Preprocessing Methods](4.1-preprocessing-methods.md)
+  - [4.2 Inprocessing and Postprocessing Methods](4.2-inprocessing-and-postprocessing-methods.md)
+  - [4.3 Experiment Framework](4.3-experiment-framework.md)
+- [5 Data and Datasets](5-data-and-datasets.md)
+  - [5.1 Built-in Datasets](5.1-built-in-datasets.md)
+  - [5.2 Data Requirements and Custom Datasets](5.2-data-requirements-and-custom-datasets.md)
+- [6 Visualization and Reporting](6-visualization-and-reporting.md)
+  - [6.1 Plot Types and Visualization](6.1-plot-types-and-visualization.md)
+  - [6.2 Bias Report Generation](6.2-bias-report-generation.md)
+- [7 Configuration and Advanced Usage](7-configuration-and-advanced-usage.md)
+- [8 Deployment and Infrastructure](8-deployment-and-infrastructure.md)
+- [9 Examples and Tutorials](9-examples-and-tutorials.md)
+- [10 Development and Architecture](10-development-and-architecture.md)

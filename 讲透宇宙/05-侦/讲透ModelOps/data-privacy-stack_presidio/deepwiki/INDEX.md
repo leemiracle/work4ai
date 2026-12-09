@@ -1,0 +1,43 @@
+# DeepWiki 索引 — data-privacy-stack/presidio
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-28
+> 结构 33 页 · 全文 397466 字符
+
+- [1 Presidio Overview](1-presidio-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Architecture and Design](1.2-architecture-and-design.md)
+- [2 Presidio Analyzer](2-presidio-analyzer.md)
+  - [2.1 AnalyzerEngine and Request Pipeline](2.1-analyzerengine-and-request-pipeline.md)
+  - [2.2 Recognizer Framework](2.2-recognizer-framework.md)
+  - [2.3 NLP Engine Layer](2.3-nlp-engine-layer.md)
+  - [2.4 Analyzer Configuration and Deployment](2.4-analyzer-configuration-and-deployment.md)
+- [3 Presidio Anonymizer](3-presidio-anonymizer.md)
+  - [3.1 AnonymizerEngine and Anonymization Pipeline](3.1-anonymizerengine-and-anonymization-pipeline.md)
+  - [3.2 Anonymization Operators](3.2-anonymization-operators.md)
+  - [3.3 DeanonymizeEngine](3.3-deanonymizeengine.md)
+- [4 Presidio Image Redactor](4-presidio-image-redactor.md)
+  - [4.1 Standard Image Redaction](4.1-standard-image-redaction.md)
+  - [4.2 DICOM Image Redaction](4.2-dicom-image-redaction.md)
+- [5 Presidio Structured](5-presidio-structured.md)
+  - [5.1 StructuredEngine and Data Processors](5.1-structuredengine-and-data-processors.md)
+  - [5.2 AnalysisBuilder and Schema Generation](5.2-analysisbuilder-and-schema-generation.md)
+- [6 Presidio CLI](6-presidio-cli.md)
+  - [6.1 CLI Usage and Configuration](6.1-cli-usage-and-configuration.md)
+  - [6.2 CLI Internals](6.2-cli-internals.md)
+- [7 Deployment and Infrastructure](7-deployment-and-infrastructure.md)
+  - [7.1 Docker and Docker Compose](7.1-docker-and-docker-compose.md)
+  - [7.2 Kubernetes and Cloud Deployments](7.2-kubernetes-and-cloud-deployments.md)
+  - [7.3 Spark, Fabric, and Telemetry](7.3-spark-fabric-and-telemetry.md)
+- [8 CI/CD, Testing, and Security](8-ci-cd-testing-and-security.md)
+  - [8.1 CI/CD Workflows](8.1-ci-cd-workflows.md)
+  - [8.2 Testing Strategy](8.2-testing-strategy.md)
+  - [8.3 Security Scanning and Code Quality](8.3-security-scanning-and-code-quality.md)
+- [9 Documentation Infrastructure](9-documentation-infrastructure.md)
+  - [9.1 Tutorials and Sample Notebooks](9.1-tutorials-and-sample-notebooks.md)
+  - [9.2 REST API Reference](9.2-rest-api-reference.md)
+- [10 Glossary](10-glossary.md)
+
+## 附：结构清单外的页
+- [Country-Specific Recognizers](x1-country-specific-recognizers.md)
+- [Generic and NER Recognizers](x2-generic-and-ner-recognizers.md)
+- [Third-Party and LLM Recognizers](x3-third-party-and-llm-recognizers.md)

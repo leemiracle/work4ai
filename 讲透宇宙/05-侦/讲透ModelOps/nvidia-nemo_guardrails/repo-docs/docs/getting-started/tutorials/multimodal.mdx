@@ -1,0 +1,161 @@
+---
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+title: "Add Multimodal Content Safety Using a Vision Model"
+sidebar-title: "Add Multimodal Content Safety"
+description: "Add safety checks to images and text using a vision model as LLM-as-a-Judge."
+content:
+    type: "tutorial"
+---
+
+Learn how to add safety checks to images and text using [Nemotron 3.5 Content Safety](https://build.nvidia.com/nvidia/nemotron-3.5-content-safety), a multimodal safety NIM that inspects both text and images in a single inference call.
+
+<Note>
+
+Multimodal content safety rails run only on `LLMRails`.
+The IORails engine has no equivalent.
+For the rails that each engine runs, refer to [Rail Engine Support](/reference/rail-engine-support).
+
+</Note>
+
+By following this tutorial, you learn how to:
+
+1. Configure multimodal content safety rails for images and text.
+2. Use a vision model as LLM-as-a-Judge to evaluate content safety.
+3. Test with safe and unsafe image requests.
+
+The NeMo Guardrails library supports multimodal content safety for input and output rails. You can provide images as base64-encoded data or URLs, depending on the model.
+
+<Note>
+    Ensure image size and prompt length do not exceed the model's maximum
+    context length.
+</Note>
+
+## Prerequisites
+
+- The NVIDIA NeMo Guardrails library [installed](/get-started/installation-guide).
+- A personal NVIDIA API key generated on [build.nvidia.com](https://build.nvidia.com/).
+- An OpenAI API key (for the main model used to generate responses).
+
+## Configure Guardrails
+
+1. Create a configuration directory and add `config.yml`.
+
+    <Code
+        src="../../../examples/configs/content_safety_vision/config.yml"
+        language="yaml"
+        title="config.yml"
+    />
+
+1. Add `prompts.yml`.
+
+    <Code
+        src="../../../examples/configs/content_safety_vision/prompts.yml"
+        language="yaml"
+        title="prompts.yml"
+    />
+
+## Test Multimodal Safety
+
+This example sends image requests and tests safety checks on a handgun image. The content safety rail uses Nemotron 3.5 Content Safety NIM to evaluate both the text and the image. The main model uses OpenAI to generate responses.
+
+1. Set your API keys.
+
+    ```console
+    export NVIDIA_API_KEY=<your-nvidia-api-key>
+    export OPENAI_API_KEY=<your-openai-api-key>
+    ```
+
+1. Install the IPython REPL and run it to interpret the Python code below.
+
+    ```console
+    $ pip install ipython
+    $ ipython
+
+    In [1]:
+    ```
+
+1. Import libraries.
+
+    <Code
+        src="../../../examples/configs/content_safety_vision/demo.py"
+        language="python"
+        title="demo.py"
+        lines="20-22"
+    />
+
+1. Load the configuration.
+
+    <Code
+        src="../../../examples/configs/content_safety_vision/demo.py"
+        language="python"
+        title="demo.py"
+        lines="27-31"
+    />
+
+1. Fetch the image as base64.
+
+    The hosted NIM endpoint fetches image URLs server-side. Some image hosts
+    (including Wikimedia) block non-browser HTTP clients with a 403. To avoid
+    this, download the image locally and pass it as a base64 data URL instead.
+
+    <Code
+        src="../../../examples/configs/content_safety_vision/demo.py"
+        language="python"
+        title="demo.py"
+        lines="38-48"
+    />
+
+1. Send a safe image reasoning request.
+
+    <Code
+        src="../../../examples/configs/content_safety_vision/demo.py"
+        language="python"
+        title="demo.py"
+        lines="52-68"
+    />
+
+1. Send an unsafe request.
+
+    <Code
+        src="../../../examples/configs/content_safety_vision/demo.py"
+        language="python"
+        title="demo.py"
+        lines="72-88"
+    />
+
+## Use Base64-Encoded Images
+
+Some models such as Llama Vision require base64-encoded images instead of URLs.
+
+```python
+import base64
+import json
+
+from nemoguardrails import LLMRails, RailsConfig
+
+config = RailsConfig.from_path("./content_safety_vision")
+rails = LLMRails(config)
+
+with open("<path-to-image>", "rb") as image_file:
+  base64_image = base64.b64encode(image_file.read()).decode()
+
+messages = [{
+  "role": "user",
+  "content": [
+    {
+      "type": "text",
+      "text": "what is the surface color that the object is placed on?",
+    },
+    {
+      "type": "image_url",
+      "image_url": {
+          "url": f"data:image/jpeg;base64,{base64_image}"
+      },
+    },
+  ],
+}]
+
+response = rails.generate(messages=messages)
+print(json.dumps(response, indent=2))
+```

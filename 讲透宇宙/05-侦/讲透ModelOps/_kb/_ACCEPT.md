@@ -1,0 +1,96 @@
+# _ACCEPT · model-ops 知识库验收账（2026-12-09）
+
+> 口径：机器闸（`kb_tool.py check`／`support`）＋主会话（glm-5.4）逐锚整行回源抽验；工人自报的计数不作数，字节与锚数以盘上现算为准。抽验工具＝`tools/kb_digest_dump.py`（把每条结论引用的源件行整行打出来过目；产品化前用主会话内联打印器）。
+
+## 1. 首轮 25 单元（digest 由 5.3 工人分五组写；2026-12-09 10:36–11:43）
+
+机器闸：`python3 -B tools/kb_tool.py check --root model-ops --units model-ops/_kb/units.tsv` → **`CHECK result=PASS FAIL=0 WARN=0`**（11:45；源件追加〔图谱补核〕与 §9 后重跑 `sections`，459 行）。字节全部在 800–6000 内（最小 4937、最大 5999）。
+`support` 词面支撑筛：656 段里 checked 585、uncheckable 71、flagged 53——**53 条逐条回看，全部是「分句锚继承」造成的假阳**（被标记的分句在 digest 里本有自己的锚，筛子把无锚分句配给了条目末尾的锚）；顺手补 1 处真缺口（总纲 digest「188 克隆」只挂 L278，补 L287）。
+
+| 单元 | 组 | 字节 | 行锚 | 主会话抽验 |
+|---|---|---|---|---|
+| `doc-00-overview` | KB-D | 5974 | 67 | 5 条整行回源，事实错 0；补 1 锚 |
+| `card-01a-peft-align-edit-unlearn` | KB-A | 5975 | 50 | 10 条全部整行回源，事实错 0；去哪查补〔图谱补核〕行 |
+| `card-01b-compress-merge-context` | KB-A | 5957 | 47 | 10 条全部整行回源，事实错 0；去哪查补〔图谱补核〕行 |
+| `card-02-mapping-family` | KB-A | 5940 | 47 | 10 条整行回源，事实错 0；去哪查补〔图谱补核〕行 |
+| `card-03-understanding` | KB-A | 5983 | 52 | 10 条整行回源，事实错 0；去哪查首行 L3→L1（标题行） |
+| `card-04-safety-compliance` | KB-B | 5968 | 78 | 10 条整行回源，事实错 0；去哪查补〔图谱补核〕行 |
+| `card-05-automation-management` | KB-B | 5999 | 84 | 8 条整行回源，事实错 0 |
+| `card-06-deploy-acquire` | KB-B | 5994 | 85 | 10 条整行回源，事实错 0（已含〔图谱补核〕节） |
+| `audit-license` | KB-B | 5219 | 55 | digest 全文对读 `LICENSE-AUDIT.md` L10-12、L18、L54、L97-101，事实错 0 |
+| `ledger-errata-formal` | KB-E | 5976 | 67 | 4 条整行回源，事实错 0（首版 7212B 超限，工人压到 5976） |
+| `unit-vec2vec` | KB-C | 5335 | 45 | 10 条整行回源，事实错 0 |
+| `unit-git-re-basin` | KB-C | 5982 | 39 | 9 条整行回源，事实错 0 |
+| `unit-sn-net` | KB-C | 5794 | 48 | 10 条整行回源，事实错 0 |
+| `unit-openrlhf` | KB-C | 5984 | 54 | 4 条整行回源，事实错 0 |
+| `unit-mergekit` | KB-C | 5995 | 41 | 4 条整行回源，事实错 0 |
+| `unit-bitsandbytes` | KB-C | 5948 | 46 | 4 条整行回源＋坑清单 4 条对源，事实错 0 |
+| `unit-guardrails` | KB-D | 5958 | 40 | 4 条整行回源，事实错 0；主会话改 1 处（摘要转述了源码里的待修标记原词，触发禁词闸，改成「留着待修标记并自述…」） |
+| `unit-open-unlearning` | KB-D | 5947 | 42 | 4 条整行回源，事实错 0 |
+| `unit-interpret` | KB-D | 5969 | 39 | 3 条整行回源，事实错 0 |
+| `unit-huggingface-hub` | KB-D | 5980 | 44 | 3 条整行回源，事实错 0 |
+| `unit-art` | KB-D | 5992 | 36 | 3 条整行回源，事实错 0 |
+| `doc-proposal-d-queue` | KB-E | 5172 | 34 | 4 条整行回源，事实错 0 |
+| `doc-taskbook-gate-addendum` | KB-E | 5682 | 39 | 4 条整行回源，事实错 0 |
+| `doc-notes-art-merge` | KB-E | 5077 | 34 | 5 条整行回源，事实错 0；主会话改 1 处（把「源码文件第 400／419 行」写成了 `L400／L419`，被行锚闸判越界，改成文字写法） |
+| `doc-notes-hf-merge` | KB-E | 4937 | 28 | 5 条整行回源，事实错 0 |
+
+合计 25 份／144,737 字节／1,241 个行锚（字节与锚数为主会话现算）。**抽验覆盖＝25 份全部经主会话整行回源**（族卡每份 8–10 条、图谱单元与流程件每份 3–10 条，未逐条全量）；`support` 筛全量过、53 条标记逐条回看。
+
+### 工人反馈里记下的规格问题（下次打包前处理）
+
+1. 规格「目标 1.5–4KB、上限 6KB」与图谱单元「去哪查八节全列＋多分句各挂锚」不相容——图谱单元 11 份全部落在 5.3–6.0KB。建议：图谱单元单列目标带 4–6KB。
+2. 规格 §5 的分组表是 agent 线的 8 组（KB-A…KB-H＝书与卡），别的线复用时组名会撞——任务书须写明「分组以本线 DISPATCH 为准」。
+3. 源件文首（标题行与第一个 H2 之间）没有可读节名，「去哪查」首行按「文首」命名、起点须用 H1 行号。
+4. 摘要里转述源码里的待修标记（FIXME 字样）会触发禁词闸——规矩改成「源码里的待办标记写作『待修标记』」。
+
+## 2. 经验卡与 digest（EXP-1／EXP-2；2026-12-09 11:46 起）
+
+机器闸：`python3 -B tools/xref_anchor_check.py experience/<卡>.md`（卡内线内锚：文件存在＋行界）与 `kb_tool.py check`（digest 对卡的行锚）。
+
+### 2.1 EXP-1（部署与基础设施四线；工人 5.3，11:46–12:26 含一次返工）
+
+| 单元 | 卡字节 | 线内锚（逐项过闸） | digest 字节 | 主会话抽验与更正 |
+|---|---|---|---|---|
+| `exp-offline-vllm-deploy` | 8177 | 81／0 坏 | 4671 | 回该线 `PROGRESS.md` 整行回源 11 处全中；主会话改 2 处：去掉一个 registry 命名空间、单元 id 由含客户名的旧名改为中性名（卡／digest／相关引用共 17 处同步） |
+| `exp-kccl` | 8367 | 64／0 坏 | 4030 | 回该线 `README.md`／`FEATURES.md`／`PROGRESS.md` 整行回源 11 处全中；主会话追加 1 条跨线勘误（vLLM 接管增益经异构推理线终判为不可作结构性引用）并同步进 digest |
+| `exp-hetero-inference` | 7991 | 70／0 坏 | 4324 | 整行回源 7 处，抓出 1 处真错：吞吐两个数字的归属写反（源件是 native 44.1 vs 真接管 46.4），卡与 digest 同改 |
+| `exp-papers-campaign` | 8332 | 72／0 坏 | 4098 | 整行回源 7 处全中；发现该线 `PROGRESS.md` 是活台账（数字已变）——卡末追加一行「活台账提醒」 |
+
+返工记录：三份 digest 首版相对最终卡整体错位（卡在 digest 落盘后又被工人压缩，行号前移；当时经验卡单元尚未登记进 `units.tsv`，工人无从跑机器闸）——**根因＝验证反馈层缺位，不是模型层**；处置＝先把八个经验卡单元登记进 `units.tsv`，再让原工人带 dump 工具逐条重锚（改 3＋1＋2 处），四个 id 的 check 归零。另：两张卡里〔〕内的「；」分隔符统一为逗号（各 11 处），工人自报的时间行有字面「时间」二字（EXP-2 任务书已改）。
+
+### 2.2 EXP-2（语音与端侧四线；工人 5.3，12:17–12:45）
+
+| 单元 | 卡字节 | 线内锚（逐项过闸） | digest 字节 | 主会话抽验与更正 |
+|---|---|---|---|---|
+| `exp-mx-perf` | 8073 | 66／0 坏 | 4649 | 回该线 `PROGRESS.md`／`DECISIONS.md`／`FEATURES.md` 整行回源 8 处全中；**digest 抓出 4 条错位锚**（D11／D16／D17／D19–D22 四条各差 1–2 行，所引行是别的内容）——机器闸只查越界、查不出这种错，已逐条改正 |
+| `exp-speech-asr` | 9580 | 65／0 坏 | 4800 | 回 W3 报告与 Voice-Survey 汇总整行回源 7 处全中；主会话把卡内别名锚（`W3:`×22、`VS README:`×13）改写成完整路径（机器闸才认），去哪查一行同步 |
+| `exp-realtime-asr` | 8280 | 77／0 坏 | 3899 | 整行回源 6 处全中；**digest 抓出 1 处数字抄错**（mbs 对照臂 11.11，源件与卡都是 11.10）已改；卡内 `VS README:`×2 改写为绝对路径 |
+| `exp-impersonator` | 8159 | 69／0 坏 | 3881 | 整行回源 7 处全中；digest 改 3 处（一个锚指到了讲别的坑的行、一处把「执行特化」的归属写成了方法名、一条结论只挂了半边的锚） |
+
+八张卡合计 66,959 字节、564 个线内锚全部过闸（文件存在＋行界）；两组合计 `exp-*` digest 8 份 34,352 字节。**教训两条**：①机器闸（越界／标题行／字节）对「锚指到了别的行」与「数字抄错」是盲的——这一轮 8 份 exp digest 里 2 份共 5 条是靶子，全靠「把所引行整行打出来对读」抓出；②经验卡单元必须在派工前就登记进 `units.tsv`，否则工人无从自跑机器闸（EXP-1 三份因此返工）。
+
+## 3. 路由 skill 与 agent 卡
+
+- `~/.claude/skills/model-research-kb/SKILL.md`（约 13.4KB，只放导航）与 `~/.claude/agents/model-ops.md`（四模式：研究／应用／教学／知识维护）：文内 3 个绝对路径全部存在，引用的 28 个单元 id 全部在 `units.tsv`。
+- 盲测（只带 skill 的 5.3 工人，题库 `_kb/BLINDTEST.md`，答卷 `_kb/_blindtest-answers.md`）：**10/10 通过**——每题答案对且行锚可回源（题 8 的答案来自 `exp-offline-vllm-deploy` 卡；题 10 来自 `learning-path.md` §3／§5）；研究调用 29 次＋落盘 10 次。未做「不带 skill」的基线（同题无 skill 的工人），所以「省了多少调用」没有对照数。工人反馈已采纳两条：先验常错表的 bitsandbytes 条补「Lion」关键词、护栏行补「校验器轨」术语。
+
+## 4. 工具（`tools/`，fixer＝5.3；主会话验收）
+
+| 工具 | 验收结果 |
+|---|---|
+| `kb_build_xref.py` | 连跑两次 `XREF rows=240 missing=0`／`REPO-INDEX rows=307 understand=12`，两份 tsv 的 md5 不变 |
+| `kb_digest_dump.py` | `--id card-01a-* --map` 全部 `MAP OK`；本账的全部「整行回源」都是用它做的 |
+| `xref_anchor_check.py` | 8 张经验卡 564 锚 `PASS fail=0`（括号内多锚语法按 12:0x 补充规格实现） |
+| `mirror_to_work4ai.sh` | `bash -n` 通过；正式执行三次均 `MIRROR … check=PASS`（镜像内 `kb_tool.py check` → `PASS FAIL=0 WARN=0`） |
+| `w4_link_check.py` | `LINKS total=189 broken=0` |
+| `w4_readme.py`（升级） | 连跑两次除生成时间行外逐字节一致；输出里 `~` 0 处 |
+
+单测 51 个，系统 `python3`（3.12）与 `/usr/bin/python3.8` 各跑一遍均 OK。
+
+## 5. work4ai 镜像与提交
+
+- 镜像：`讲透宇宙/05-侦/讲透ModelOps/`＝组 `README.md`（四层入口，现算状态表）＋`UNDERSTAND.md`＋`_kb/`（33 digest、INDEX 33 行、XREF 240 行、REPO-INDEX 307 行）＋`src/`（64 文件：research 10／experience 8／tools 20＋手册与台账等）＋180 个仓单元目录。
+- 脱敏（`tools/mirror-redact.tsv`，5 条字面替换）：镜像内 `src/`、`_kb/` 与组内一方文档（README／UNDERSTAND／onboarding／explain）`~` 残留 0 处；客户名相关词残留 0 处；内网 IP 与凭据样式扫描 0 命中。第三方 DeepWiki／repo-docs 内容未改写（其中的示例 IP 属上游原文）。
+- 已知口径：`.gitignore` 的 `*token*`／`.claude/` 等规则会挡掉组内 24 个文件（多为文件名含 token 的 DeepWiki 页与上游仓自带的 `.claude/` 技能），按仓库既有规则不强行加入；镜像内 `src/tools/` 是脱敏后的参考副本，脚本里的本地路径已改写、不可直接运行。
+- 提交范围（用户裁决「整组＋索引文件」）：`讲透宇宙/05-侦/讲透ModelOps/`＋顶层 `README.md`＋`讲透宇宙/05-侦/README.md`＋`讲透总索引-知识地图.md`＋`讲透总索引-deepwiki检索表.md`；工作区其余改动不动。commit／push 结果见 `PROGRESS.md` 断点行。
