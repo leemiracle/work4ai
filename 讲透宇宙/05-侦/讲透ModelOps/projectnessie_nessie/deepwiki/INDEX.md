@@ -1,0 +1,30 @@
+# DeepWiki 索引 — projectnessie/nessie
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-28
+> 结构 25 页 · 全文 447268 字符
+
+- [1 Overview](1-overview.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Version Control System](2.1-version-control-system.md)
+  - [2.2 Storage Backends](2.2-storage-backends.md)
+  - [2.3 Catalog Service](2.3-catalog-service.md)
+  - [2.4 Events System](2.4-events-system.md)
+  - [2.5 Authentication & Authorization](2.5-authentication-authorization.md)
+- [3 Deployment Guide](3-deployment-guide.md)
+  - [3.1 Docker Deployment](3.1-docker-deployment.md)
+  - [3.2 Kubernetes Deployment with Helm](3.2-kubernetes-deployment-with-helm.md)
+  - [3.3 Configuration](3.3-configuration.md)
+  - [3.4 Monitoring and Observability](3.4-monitoring-and-observability.md)
+- [4 Client Integration](4-client-integration.md)
+  - [4.1 REST API](4.1-rest-api.md)
+  - [4.2 Java Client](4.2-java-client.md)
+  - [4.3 Spark Integration](4.3-spark-integration.md)
+  - [4.4 Python Client and Demos](4.4-python-client-and-demos.md)
+- [5 Tools](5-tools.md)
+  - [5.1 Command-Line Interface](5.1-command-line-interface.md)
+  - [5.2 Garbage Collection Tool](5.2-garbage-collection-tool.md)
+  - [5.3 Server Admin Tool](5.3-server-admin-tool.md)
+- [6 Developer Guide](6-developer-guide.md)
+  - [6.1 Project Structure](6.1-project-structure.md)
+  - [6.2 Building and Testing](6.2-building-and-testing.md)
+  - [6.3 Release Process](6.3-release-process.md)

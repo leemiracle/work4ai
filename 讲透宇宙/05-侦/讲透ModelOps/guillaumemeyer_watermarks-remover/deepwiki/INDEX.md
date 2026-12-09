@@ -1,0 +1,40 @@
+# DeepWiki 索引 — guillaumemeyer/watermarks-remover
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-28
+> 结构 32 页 · 全文 269640 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Ethics and Intended Use](1.2-ethics-and-intended-use.md)
+- [2 Watermark Classes and Vendor Notes](2-watermark-classes-and-vendor-notes.md)
+  - [2.1 Mark Classes: Layer A, B, and File Metadata](2.1-mark-classes-layer-a-b-and-file-metadata.md)
+  - [2.2 Vendor-Specific Watermarking: Claude, Gemini, OpenAI, and Open-Weight Models](2.2-vendor-specific-watermarking-claude-gemini-openai-and-open-weight-models.md)
+  - [2.3 Removal Matrix](2.3-removal-matrix.md)
+- [3 Core Scripts Architecture](3-core-scripts-architecture.md)
+  - [3.1 Layer A: Unicode and Homoglyph Cleaning](3.1-layer-a-unicode-and-homoglyph-cleaning.md)
+  - [3.2 Layer B: Statistical Watermark Rewriting](3.2-layer-b-statistical-watermark-rewriting.md)
+  - [3.3 Image and Media Metadata Cleaning](3.3-image-and-media-metadata-cleaning.md)
+  - [3.4 Container and Document Metadata Cleaning](3.4-container-and-document-metadata-cleaning.md)
+  - [3.5 Detection, Scoring, and Stylometry](3.5-detection-scoring-and-stylometry.md)
+- [4 HTTP Service and API](4-http-service-and-api.md)
+  - [4.1 Endpoints and Request Handling](4.1-endpoints-and-request-handling.md)
+  - [4.2 Docker and Compose Deployment](4.2-docker-and-compose-deployment.md)
+- [5 Optional Heavy Backends and Harnesses](5-optional-heavy-backends-and-harnesses.md)
+  - [5.1 SynthID Scorers (Pixel and Text)](5.1-synthid-scorers-pixel-and-text.md)
+  - [5.2 MarkLLM, MarkDiffusion, and CtrlRegen](5.2-markllm-markdiffusion-and-ctrlregen.md)
+  - [5.3 Watermark Stealing Research Module (stealer/)](5.3-watermark-stealing-research-module-stealer.md)
+- [6 Auditing, Hooks, and Agent Skills](6-auditing-hooks-and-agent-skills.md)
+  - [6.1 Audit Pipeline (audit_lib, audit_dir, audit_website)](6.1-audit-pipeline-audit-lib-audit-dir-audit-website.md)
+  - [6.2 Git Hooks and Agent Write Hooks](6.2-git-hooks-and-agent-write-hooks.md)
+  - [6.3 Agent Skills and Editor Integrations](6.3-agent-skills-and-editor-integrations.md)
+- [7 Benchmarking and Evaluation](7-benchmarking-and-evaluation.md)
+  - [7.1 bench_synthid_text.py Harness](7.1-bench-synthid-text.py-harness.md)
+  - [7.2 Corpora and Benchmark Scripts](7.2-corpora-and-benchmark-scripts.md)
+- [8 Testing, CI, and Governance](8-testing-ci-and-governance.md)
+  - [8.1 Test Suite and Fixtures](8.1-test-suite-and-fixtures.md)
+  - [8.2 Security Hardening and Robustness Tests](8.2-security-hardening-and-robustness-tests.md)
+  - [8.3 CI Workflows and Repository Governance](8.3-ci-workflows-and-repository-governance.md)
+- [9 Glossary](9-glossary.md)
+
+## 附：结构清单外的页
+- [PDF Cleaning Pipeline](x1-pdf-cleaning-pipeline.md)

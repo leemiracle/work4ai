@@ -1,0 +1,30 @@
+# DeepWiki 索引 — mlfoundations/model-soups
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-28
+> 结构 25 页 · 全文 212154 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Pipeline](2-core-pipeline.md)
+  - [2.1 Model Download and Management](2.1-model-download-and-management.md)
+  - [2.2 Individual Model Evaluation](2.2-individual-model-evaluation.md)
+  - [2.3 Results and Visualization](2.3-results-and-visualization.md)
+- [3 Model Combination Techniques](3-model-combination-techniques.md)
+  - [3.1 Uniform and Greedy Soups](3.1-uniform-and-greedy-soups.md)
+  - [3.2 Learned by Layer Combination](3.2-learned-by-layer-combination.md)
+  - [3.3 WiSE-FT Implementation](3.3-wise-ft-implementation.md)
+- [4 Dataset Management](4-dataset-management.md)
+  - [4.1 Dataset Acquisition](4.1-dataset-acquisition.md)
+  - [4.2 Dataset Classes and Implementations](4.2-dataset-classes-and-implementations.md)
+  - [4.3 ImageNet Variants](4.3-imagenet-variants.md)
+  - [4.4 ObjectNet Integration](4.4-objectnet-integration.md)
+  - [4.5 Class Names and Templates](4.5-class-names-and-templates.md)
+- [5 Utility Functions and Infrastructure](5-utility-functions-and-infrastructure.md)
+  - [5.1 Model Wrapper and Evaluation](5.1-model-wrapper-and-evaluation.md)
+  - [5.2 Learning Rate Scheduling](5.2-learning-rate-scheduling.md)
+- [6 Examples and Demonstrations](6-examples-and-demonstrations.md)
+  - [6.1 Zero-shot Classification](6.1-zero-shot-classification.md)
+  - [6.2 Fine-tuning Example](6.2-fine-tuning-example.md)
+- [7 Environment and Configuration](7-environment-and-configuration.md)
+  - [7.1 Environment Setup](7.1-environment-setup.md)
+  - [7.2 Hyperparameter Configuration](7.2-hyperparameter-configuration.md)
+  - [7.3 Development Environment](7.3-development-environment.md)

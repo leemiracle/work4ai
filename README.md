@@ -14,6 +14,34 @@
 
 近期快报：计算机网络七层追踪实战全链完成（[讲透计算机网络-七层追踪实战](讲透宇宙/01-学/讲透计算机网络-七层追踪实战/README.md)，2026-11-05）· verl-project/uni-agent DeepWiki 收录（[讲透uni-agent/deepwiki](讲透宇宙/03-查/讲透uni-agent/deepwiki/INDEX.md)，2026-10-26）
 
+## 🆕 增量登记（2026-11-12 全量治理之后 · 2026-12-07 对账）
+
+> 上节知识地图与检索表主表是 **2026-11-12 快照**。此后各线新增的产物在两处，**查找时两处都要看**；各层现行数字以 [讲透宇宙/README.md](讲透宇宙/README.md) 为准。
+
+**A. 五层内新增（已补登各层 README）**：02-透 [讲透livekit-agents](讲透宇宙/02-透/讲透livekit-agents/README.md)／[讲透speech-to-speech](讲透宇宙/02-透/讲透speech-to-speech/README.md)（语音 agent 框架全链）· 03-查 讲透speech-projects（空壳占位）· 05-侦 [讲透EdgeSpeech](讲透宇宙/05-侦/讲透EdgeSpeech/README.md)／[讲透PaddleSpeech](讲透宇宙/05-侦/讲透PaddleSpeech/README.md)／[讲透pipecat-ai](讲透宇宙/05-侦/讲透pipecat-ai/README.md)／[讲透pydantic](讲透宇宙/05-侦/讲透pydantic/README.md)／[讲透TEN-framework](讲透宇宙/05-侦/讲透TEN-framework/README.md)（语音生态组）／[讲透ModelOps](讲透宇宙/05-侦/讲透ModelOps/README.md)（模型操作知识库：177 仓单元＋11 仓源码级图谱精讲＋七张深研卡＋人类手册《模型操作手册》＋智能体导航 `_kb`〔33 digest＋跨线指针〕，2026-12-09 补齐知识层）＋ [讲透Awesome-Universe](讲透宇宙/05-侦/讲透Awesome-Universe/README.md)（开源弹药库镜像：人类手册＋智能体导航，2026-12-07 新建）。**2026-12-09 增**：[讲透Voice-Survey](讲透宇宙/05-侦/讲透Voice-Survey/README.md)（语音知识总汇＝语音线总入口：20 层语音栈全景＋选型证据表＋`REPOS.tsv` 223 行机读仓表＋智能体操作手册 `PLAYBOOKS.md`＋个人学习路径 `LEARNING-PATH.md`＋路由 skill `voice-stack`，由 `aiplus/voice-survey/` 迁入，旧位置留转向 stub；同日并入详版分册 `detail/` 与智能体导航 `_kb/`）；[讲透Voice-Landscape](讲透宇宙/05-侦/讲透Voice-Landscape/README.md)（人声 13 族原「仅克隆」66 仓的 DeepWiki 知识层：60 仓 1,433 页＋repo-docs 5，2026-12-09 建组）；[讲透Agent-Survey](讲透宇宙/05-侦/讲透Agent-Survey/README.md)（agent 知识与仓库总汇＝agent 线总入口：人类手册《Agent知识总汇手册》＋`REPOS.tsv` 2,016 行机读仓表〔四档研究深度〕＋139 知识单元＋agentic 方法论知识包镜像 `agentic-research/`＋agent-repos 综合报告 `ecosystem/`＋路由 skill `agent-atlas`，由 `aiplus/agent-survey/` 迁入）。
+
+**B. 顶层新增组（未归区；是否收进五层待裁决）**
+
+| 目录 | 一句话定位 | 规模（2026-12-07 盘上实测：DW＝`deepwiki/INDEX.md` 计数 / 内容页） | 建组 |
+|---|---|---|---|
+| [讲透Data2补齐](讲透Data2补齐/) | data2/repos 全集群补齐（f22 战役）：2,765 仓三层分流 | DW 1,327 仓 / 38,177 页；约 1,434 仓 repo-docs 兜底；无组 README（台账 `agent-repos/deepwiki-batch/f22-FINAL-REPORT.md`） | 2026-11-23 |
+| [讲透AICompiler](讲透AICompiler/README.md) | 编译器／算子／计算图／AI 编译器知识库（GitHub API 实时 171 仓精选，八类） | DW 149 仓 / 5,092 页 | 2026-11-17 |
+| [讲透CrossBorder](讲透CrossBorder/README.md) | 外贸／出海／跨境电商开源工具（110 仓精选，十类） | DW 89 仓 / 3,431 页；19 未收录 | 2026-11-17 |
+| [讲透huggingface-orgs](讲透huggingface-orgs/README.md) | HF 生态四 org（EleutherAI／ggml-org／mlc-ai／QwenLM）225 仓扫描 | DW 69 仓 / 1,766 页 | 2026-11-18 |
+| [讲透ai-labs](讲透ai-labs/README.md) | AI labs／org 增量 DeepWiki 组（InternLM／explosion／HKUDS…） | DW 61 仓 / 1,469 页 | 2026-11-19 |
+| [讲透minimind-panorama](讲透minimind-panorama/README.md) | MiniMind「从零训练 LLM」同类项目全景 38 单元 | DW 34 仓 / 1,109 页；4 仓 repo-docs | 2026-11-26 |
+| [讲透mem-bench](讲透mem-bench/README.md) | agent 记忆仓 DeepWiki 组（graphiti／zep／letta／mem0／MemOS／MIRIX／cognee） | DW 8 仓 / 424 页 | 2026-11-18 |
+| [讲透togethercomputer](讲透togethercomputer/README.md) | Together AI org DeepWiki 组（13 目录） | DW 10 仓 / 191 页 | 2026-12-02 |
+| [讲透SWE-agent](讲透SWE-agent/README.md) | SWE-agent 家族四仓（SWE-agent／mini-swe-agent／SWE-ReX／minimal-agent-tutorial） | DW 3 仓 / 133 页 | 2026-12-02 |
+| [讲透Liquid4All](讲透Liquid4All/README.md) | Liquid AI LFM 组织五仓（cookbook／liquid-finetune／LeapSDK 例程…） | DW 3 仓 / 128 页 | 2026-11-26 |
+| [讲透minimind](讲透minimind/README.md) | minimind 三件套（预训练→多模态→RL 后训练） | DW 3 仓 / 92 页 | 2026-11-26 |
+| [讲透wgpu](讲透wgpu/README.md) | Rust WebGPU 标准实现 gfx-rs/wgpu | DW 1 仓 / 41 页 | 2026-11-18 |
+| [讲透mapping-networks](讲透mapping-networks/README.md) | 《Mapping Networks》论文（arXiv:2602.19134）PyTorch 实现仓 | DeepWiki 未收录；repo-docs 1 件 | 2026-11-28 |
+| [FLEET-PRODUCTS](FLEET-PRODUCTS/README.md) | 舰队产物台账（首拍 2026-11-18；registry.tsv 9 行：小说 508 章／短剧成片 10 mp4 等） | 台账 | 2026-11-18 |
+| nccl-line | NCCL／UCCL 论文调研线任务池与实践记录（无 README） | 2 md | 2026-11-19 |
+
+**按 slug 找仓**：多仓组见 [检索表「群组型单元速查」](讲透总索引-deepwiki检索表.md)。**卫生待裁决（未动）**：根下 `deepwiki/`（空目录，2026-11-26）与 `build/`（CMake 残留，2026-10-22）建议清理。
+
 
 > 一套用「直觉 → 数学 → 代码跑通 → 不足 → 应用」范式写的 AI 讲透系列。
 > 从神经网络地基到大模型全栈，从技术组件到所有学科应用，每个主题都往**底层和本质**钻。
