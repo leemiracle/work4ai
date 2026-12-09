@@ -38,6 +38,11 @@ Atlas 1962（虚拟内存，"一层抽象喂饱一代程序"）；UNIX 1969（Th
 - xv6（MIT 6.1810 教学内核——"自己写一个"的走廊入口）
 - 《Linux 内核设计与实现》（Love，工程侧）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS162: Operating System · HIT OS: Operating System · MIT 6.1810 (原 6.S081): Operating System Engineering · NJU OS: Operating System Design and Implementation · UCB: Sysadmin DeCal · CS431: Concurrent Programming · CS110: Principles of Computer Systems · CMU CS15213: CSAPP → [bridge/操作系统](../../../../../code领域/01-学习路线/csdiy/bridge/操作系统.md) · [bridge/编程入门](../../../../../code领域/01-学习路线/csdiy/bridge/编程入门.md) · [bridge/计算机系统基础](../../../../../code领域/01-学习路线/csdiy/bridge/计算机系统基础.md)
+- 在哪学：[中国大学 MOOC](https://www.icourse163.org/) · [MIT OCW](https://ocw.mit.edu/) · [哔哩哔哩知识区](https://www.bilibili.com/v/knowledge)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法（待产记账）
 
 | # | 章 | 状态 |

@@ -1,5 +1,10 @@
 # 讲透 WeKnora —— 腾讯开源企业级 LLM 知识管理框架全景知识库
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 107 篇 md（目录共 108 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 生成日期：2026-09-20 · 对应仓库 [Tencent/WeKnora](https://github.com/Tencent/WeKnora) commit `5c5d46d9`（v0.8.0）
 > 流水线：DeepWiki 全量抓取（90/90 页）→ understand 中文知识图谱（12951 节点 / 112010 边 / 12 层 / 15 步导览）→ 新人上手指南 → 重要文件精讲
 

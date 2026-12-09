@@ -20,6 +20,11 @@ updated: 2026-08-15
 
 # 讲透概率图模型（Probabilistic Graphical Models）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-概率图模型是什么.md](00-概率图模型是什么.md) / [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 13 篇 md（目录共 13 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **博士级地基**——VAE / 扩散 / 大模型推理的**理论祖父**。
 >
 > 一句话定位：[`讲透生成模型`](../讲透生成模型) 给"扩散怎么 work"，本系列问"**变分推断从哪来**"。
@@ -88,3 +93,7 @@ updated: 2026-08-15
 ## 更新日志
 
 - **2026-08-15**：基础层补齐 04-精确推断/05-MCMC/06-HMM，advanced 层建成 A00-A03；README 篇目对齐实际编号（原 03/04 顺序声明与文件不符），补 frontmatter，收编枢纽笔记。全系列 11 篇 ✅
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU 10-708: Probabilistic Graphical Models · STA 4273 Winter 2021: Minimizing Expectations · Columbia STAT 8201: Deep Generative Models · 机器学习进阶学习路线 → [bridge/机器学习进阶](../../../../code领域/01-学习路线/csdiy/bridge/机器学习进阶.md)
+<!-- /csdiy-bridge -->

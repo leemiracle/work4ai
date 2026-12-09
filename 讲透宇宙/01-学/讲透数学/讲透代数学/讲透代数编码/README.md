@@ -19,6 +19,10 @@
 ## 教材锚
 MacWilliams–Sloane《The Theory of Error-Correcting Codes》(原典)/ Roth《Introduction to Coding Theory》/ Huffman–Pless;列表译码:Guruswami 讲义(免费)。
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT6.050J: Information theory and Entropy → [bridge/数学基础](../../../../../code领域/01-学习路线/csdiy/bridge/数学基础.md)
+<!-- /csdiy-bridge -->
+
 ## 章目宪法(五问→五章,待产记账)
 
 | # | 章 | 要点 | 状态 |

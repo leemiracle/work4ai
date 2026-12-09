@@ -1,5 +1,10 @@
 # 讲透模型可能性 (Beyond Transformer, 透) · 完整版
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-为什么Transformer不是终点.md](00-为什么Transformer不是终点.md) / [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 20 篇 md（目录共 26 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 6 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **AI 圈过度集中在 Transformer+Attention。** 本系列系统探索 O(n²) 复杂度之外的模型设计——State Space Models（Mamba）、Linear Attention（RWKV）、长卷积（Hyena）、Diffusion 架构、能量模型、神经符号、Spiking NN、Predictive Coding、GNN、Memory Networks、推理时计算、量子 ML——**让模型设计的可能性空间重新打开**。
 
 **14 篇主线 + 1 综述，从"O(n²) 复杂度问题"一路讲到"AGI 架构可能性"。**

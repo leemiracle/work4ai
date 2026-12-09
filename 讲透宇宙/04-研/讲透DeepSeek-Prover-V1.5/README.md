@@ -1,5 +1,10 @@
 # 讲透 DeepSeek-Prover-V1.5
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 20 篇 md（目录共 21 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 7B 开源 Lean 4 定理证明模型：训练侧 SFT+RLPAF、推理侧 RMaxTS 树搜索双线改造，把 miniF2F-test 从 50.0% 推到 63.5%、ProofNet 推到 25.3% 双榜 SOTA（2024-08 时点）。commit `2c4ba91`（2024-08-16）· 生成 2026-09-05
 
 ## 产物清单

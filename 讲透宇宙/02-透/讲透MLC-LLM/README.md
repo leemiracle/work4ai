@@ -1,5 +1,10 @@
 # 讲透 MLC-LLM
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 36 篇 md（目录共 36 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 MLC-LLM 深度知识库：基于 Apache TVM 的通用 LLM 部署引擎（编译器视角的 llama.cpp）。
 
 > 源仓：`~/ai/mlc-llm` · 图谱 commit `9fa644f` · 1950 节点 / 4011 边 / 14 架构层 / 15 步导览 · 2026-09-05

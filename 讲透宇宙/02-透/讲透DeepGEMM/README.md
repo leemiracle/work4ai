@@ -1,5 +1,10 @@
 # 讲透 DeepGEMM
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 40 篇 md（目录共 41 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：explain。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek LLM 核心算子 CUDA 内核库：FP8/FP4/BF16 GEMM、融合 MoE（Mega MoE 通信重叠）、MQA indexer 打分等，JIT 运行时编译 · commit `559d79f`（2026-07-15）· 产物生成 2026-09-04/05
 
 ## 产物清单

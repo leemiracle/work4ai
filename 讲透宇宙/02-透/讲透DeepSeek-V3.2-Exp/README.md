@@ -1,5 +1,10 @@
 # 讲透 DeepSeek-V3.2-Exp
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 28 篇 md（目录共 30 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 通往下一代架构的中间实验步：在 V3.1-Terminus（671B MoE）上继续训练引入首个可训练细粒度稀疏注意力 **DSA**——lightning indexer 为每个 query 挑 top-2048 token，复杂度 O(L²)→O(Lk) 而性能与稠密版打平。commit `87e509a`（2025-11-18）· 生成 2026-09-05
 
 ## 产物清单

@@ -1,0 +1,30 @@
+# DeepWiki 索引 — facebookresearch/audiocraft
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-09
+> 结构 25 页 · 全文 285993 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Models](2-core-models.md)
+  - [2.1 MusicGen](2.1-musicgen.md)
+  - [2.2 MusicGen-Style](2.2-musicgen-style.md)
+  - [2.3 MAGNeT](2.3-magnet.md)
+  - [2.4 JASCO](2.4-jasco.md)
+  - [2.5 MultiBand Diffusion](2.5-multiband-diffusion.md)
+- [3 Architecture Components](3-architecture-components.md)
+  - [3.1 EnCodec and Compression Models](3.1-encodec-and-compression-models.md)
+  - [3.2 Language Models](3.2-language-models.md)
+  - [3.3 Streaming Transformer Architecture](3.3-streaming-transformer-architecture.md)
+- [4 Conditioning Systems](4-conditioning-systems.md)
+  - [4.1 Text Conditioning](4.1-text-conditioning.md)
+  - [4.2 Style Conditioning](4.2-style-conditioning.md)
+  - [4.3 JASCO Conditioning](4.3-jasco-conditioning.md)
+- [5 Training Infrastructure](5-training-infrastructure.md)
+  - [5.1 Solvers and Training Pipelines](5.1-solvers-and-training-pipelines.md)
+  - [5.2 FSDP and Distributed Training](5.2-fsdp-and-distributed-training.md)
+  - [5.3 Watermarking with AudioSeal](5.3-watermarking-with-audioseal.md)
+- [6 Demo Applications](6-demo-applications.md)
+  - [6.1 MusicGen and Style Demos](6.1-musicgen-and-style-demos.md)
+  - [6.2 MAGNeT and JASCO Demos](6.2-magnet-and-jasco-demos.md)
+- [7 Utilities and Tools](7-utilities-and-tools.md)
+  - [7.1 Audio Processing](7.1-audio-processing.md)
+  - [7.2 Model Building and Configuration](7.2-model-building-and-configuration.md)

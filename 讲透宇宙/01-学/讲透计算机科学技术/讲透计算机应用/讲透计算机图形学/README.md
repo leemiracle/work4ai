@@ -34,6 +34,11 @@ Utah 四大件年代（1960s-70s：Gouraud/Phong 明暗、隐藏面）→
 
 Shirley《Fundamentals of Computer Graphics》/ "虎书" Hughes et al. / PBRT（代码级圣经）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU 15-462 : COMPUTER GRAPHICS · Stanford CS148 · GAMES101 · GAMES103 · GAMES202 · USTC Computer Graphics → [bridge/计算机图形学](../../../../../code领域/01-学习路线/csdiy/bridge/计算机图形学.md)
+- 在哪学：[哔哩哔哩知识区](https://www.bilibili.com/v/knowledge)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法
 
 | # | 章 | 状态 |

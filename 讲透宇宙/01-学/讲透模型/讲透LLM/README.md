@@ -1,5 +1,10 @@
 # 讲透 LLM（大语言模型）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-LLM是什么.md](00-LLM是什么.md)。
+> 🌤 正文 8 篇 md（目录共 8 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **LLM 是 2024-2026 AI 的绝对中心**——ChatGPT/Claude/Gemini/DeepSeek 都是 LLM。但"LLM"这个词承载太多：架构（Transformer）、训练（预训练+对齐）、能力（推理/Agent/多模态）、工程（推理优化/部署）。
 >
 > **本系列是 LLM 方向的整合枢纽**——不是单点深挖（那些已有专题目录），而是把 LLM 的**完整生命周期 + 能力地图 + 工程全栈**串成一条线，让你看清 LLM 的全貌，单点深入时知道去哪。
@@ -94,3 +99,8 @@
 ## 更新日志
 
 - **2026-08-13**：新建本目录作为 LLM 方向整合枢纽——00 LLM 是什么 / 01 完整生命周期 / 02 能力地图 / 03 工程全栈 / 04 训练数据 / 05 前沿。明确与 Transformer/NLP/微调/Agent 的边界，做"整合叙事 + 导航 + 补空白"。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CSE234: Data Systems for Machine Learning · 神经网络：从零到英雄 · 深度生成模型学习路线 · CMU11-667: Large Language Models: Methods and Applications · CMU 11-868: Large Language Model Systems · CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition) → [bridge/人工智能](../../../../code领域/01-学习路线/csdiy/bridge/人工智能.md) · [bridge/机器学习系统](../../../../code领域/01-学习路线/csdiy/bridge/机器学习系统.md) · [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+- 在哪学：[Andrej Karpathy（YouTube）](https://www.youtube.com/@AndrejKarpathy)
+<!-- /csdiy-bridge -->

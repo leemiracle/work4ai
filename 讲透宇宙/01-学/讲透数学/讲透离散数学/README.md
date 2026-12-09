@@ -1,5 +1,10 @@
 # 讲透离散数学 · CS 视角的结构数学——连续世界之外的一切数学地基
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-体系结构.md](00-体系结构.md)。
+> 🌤 正文 10 篇 md（目录共 11 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 1 个 py / 五幕「直觉」节。 子家族 3（各读其 README）：讲透Boole代数、讲透关系与序、讲透递推与生成函数。
+<!-- L2-MANIFEST:END -->
+
 > **本质一句话**:离散数学=把"结构"从连续数学里提纯出来——关系、序、格、Boole 代数、递推,
 > 这些不靠极限靠**有限组合**说话的对象,恰好是计算机能直接吞下的全部数学。
 >
@@ -73,3 +78,8 @@
 - 2026-09-06 建族(GB13745 全景 lane):三章+实验+SKILL+三支宪法同批产出
 - 就地成员零迁移零改写(D5);迁移待办见 [../GB-T13745全景.md](../GB-T13745全景.md) §四
 - 各支 README 篇目表=各自宪法;本 README=家族导航宪法
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT 6.042J: Mathematics for Computer Science · UCB CS70 : discrete Math and probability theory → [bridge/数学进阶](../../../../code领域/01-学习路线/csdiy/bridge/数学进阶.md)
+- 在哪学：[MIT OCW 数学](https://ocw.mit.edu/search/?d=Mathematics) · [Brilliant](https://brilliant.org/)
+<!-- /csdiy-bridge -->

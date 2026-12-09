@@ -1,5 +1,10 @@
 # 讲透NLP (Speech and Language Processing, 透) · 完整版
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-开场.md](00-开场.md) / [00-算法经验库总枢纽.md](00-算法经验库总枢纽.md)。
+> 🌤 正文 51 篇 md（目录共 89 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 34 个 py / 五幕「直觉」节。 子家族 1（各读其 README）：math。
+<!-- L2-MANIFEST:END -->
+
 > 用「直觉 → 数学 → 代码跑通 → 不足 → 应用」的方式，基于 **Jurafsky & Martin《Speech and Language Processing》3rd edition**（2026-01-06 release, https://web.stanford.edu/~jurafsky/slp3/），把 NLP/语音从第一性原理讲透。
 >
 > 不写广度综述（教材本身已经是 NLP 领域 25 年来最好的综述），只往**底层和本质**钻。每一篇配一个能跑出反直觉结论的 Python 实验。
@@ -134,3 +139,8 @@ python3 -u experiments/10_mlm_bert.py             # MLM/BERT
 - `../讲透RAG/` —— 第 11 章的深度版
 - `../../../../讲透宇宙/01-学/讲透Prompt//` `../讲透微调/` —— 第 9 章的深度版
 - `../讲透分词器/`（笔记在 `../notes/`）—— 第 2 章的深化版
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS224n: Natural Language Processing · CMU 11-711: Advanced Natural Language Processing (ANLP) → [bridge/深度学习](../../../../code领域/01-学习路线/csdiy/bridge/深度学习.md) · [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+- 在哪学：[Stanford CS224n 官网](https://web.stanford.edu/class/cs224n/) · [Stanford Online](https://online.stanford.edu/)
+<!-- /csdiy-bridge -->

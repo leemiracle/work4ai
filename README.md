@@ -320,6 +320,7 @@ work4ai 的治理升级到**四视角合一**：还原论（细节）+ 动力学
 - 02 数理计算机神课（30+ 门）
 - 03 AI Infra 源码导读（20+ 项目）
 - 04 全领域学习路径
+- **平台级索引**：[`code领域/01-学习路线/自学站点全景.md`](code领域/01-学习路线/自学站点全景.md)——160+ 自学站点 × 10 类（含国外慕课 / 开放教材 / 名校官网），每站「顶级课程 + 学了能干什么」，157 链 curl 实测 0 死链
 - 06-CS336 语言建模从零造·全解 + **[06-CS336论文精读/](讲透宇宙/01-学/讲透公开课//06-CS336论文精读)（12 个主题文件 × 114 篇论文全覆盖 + verify_soul_papers.py 实验验证）** ⭐ 2026-08-14
 
 ### 2. 前沿：[`前沿与媒体/`](前沿与媒体)
@@ -545,6 +546,20 @@ work4ai 的治理升级到**四视角合一**：还原论（细节）+ 动力学
 ### 16a. code领域总宇宙（16 源收编）⭐ 2026-09-10
 
 > 把 C:\workspace 下 16 个项目/知识库/克隆仓（csdiy · LLVM研究+llvm_experiments+IT平台 · paper-os · math · math-expert-pro · leemiracle · ML-Interviews · deepseek-harness · infoq×2 · neo-os · essence · fastisslow · economy）收编为 **code 领域九区总宇宙**，~46,000 文件入库、逐源对账、原文件夹删除。总入口：[`code领域/README.md`](code领域/README.md)（九区导航 + 对账总表 + 4 张"不迁物"索引卡：LLVM monorepo 2.14GiB / csdiy github-repos 21G / csdiy books PDF / fastisslow 段永平 PDF）。配套：[`neo-os知识桥梁.md`](neo-os知识桥梁.md)（已改指新家）。
+
+---
+
+### 18. GitHub 生态索引：[`GitHub生态索引/`](GitHub生态索引/README.md) ⭐ 2026-12-01 新增
+
+> 13 个 GitHub topic 种子（8 清单型**全量**递归切片 + 5 主题型 Top-150）+ `github/explore` 策展 topic 骨架，按 47 赛道归类，对接 55 个讲透宇宙做覆盖实测与缺口清单，并给后续 agent 会话一个零网络的查询 CLI。数字见 [`data/fetch_manifest.json`](GitHub生态索引/data/fetch_manifest.json)（三重校验 A≈B（<1%）· C 唯一）。
+
+| 文件 | 定位 |
+|---|---|
+| [`01-awesome赛道全景.md`](GitHub生态索引/01-awesome赛道全景.md) | 47 赛道 × Top15 列表 + 分布/活跃度 |
+| [`02-topic全景与共现.md`](GitHub生态索引/02-topic全景与共现.md) | 策展骨架 + 长尾 Top200 + 共现簇 + 种子交叉表 |
+| [`03-对接矩阵.md`](GitHub生态索引/03-对接矩阵.md) | 赛道 → 讲透宇宙 ✅🟡❌ 实测覆盖 + 缺口 Top30 + 宇宙反向表 |
+| [`04-角色学习路径.md`](GitHub生态索引/04-角色学习路径.md) | 8 角色 × 赛道 × Top5 列表 + 仓库篇目 + 能力检查点 |
+| [`scripts/query.py`](GitHub生态索引/scripts/query.py) | agent CLI：`topic / track / find / map / stats`（只读 data/，零网络） |
 
 ---
 

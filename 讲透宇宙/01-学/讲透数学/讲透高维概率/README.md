@@ -1,5 +1,10 @@
 # 讲透高维概率 · ML 理论的核心武器（基于 Vershynin HDP）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-高维概率是什么.md](00-高维概率是什么.md)。
+> 🌤 正文 6 篇 md（目录共 9 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 3 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 用「直觉 → 数学 → Python 数值实验 → ML 应用 → 不足」的方式，把 Roman Vershynin《High-Dimensional Probability: An Introduction with Applications in Data Science》（免费 PDF）讲透。
 >
 > 这本书是 **ML 理论的标配**——Bartlett、Belkin、Montanari 等都用它。掌握它 = 看懂 ML 顶会理论 track 论文。

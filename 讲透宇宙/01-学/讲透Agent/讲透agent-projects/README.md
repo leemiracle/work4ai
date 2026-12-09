@@ -1,5 +1,10 @@
 # 讲透agent-projects —— agent-projects 组知识库（63 仓）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 3562 篇 md（目录共 3623 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 12（各读其 README）：CV、JARVIS、MetaGPT、Open-AutoGLM、OpenHands、agents-towards-production 等 12 个。
+<!-- L2-MANIFEST:END -->
+
 > 来源：/usr-data/data2/repos/agent-repos/agent-projects（2026-10-29 deepwiki 全量轮）
 > 通道：mcp.deepwiki.com MCP（网页端 Vercel 盾不可用）· 53/53 全层级对账 TRUE_100
 > 组内 deepwiki 51 仓 100%；12 仓此前已有独立 讲透 目录（见指针列）

@@ -40,6 +40,11 @@ Rust 2010s（所有权——类型系统吞下内存安全）。七十年一场"
 - Scott《Programming Language Pragmatics》（全景）
 - 《Crafting Interpreters》（Nystrom——动手走廊）
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS50: This is CS50x · Introductory C Programming Specialization · Amirkabir University of Technology 1400-2: Advanced Programming Course · Stanford CS106B/X: Programming Abstractions in C++ · CS106L: Standard C++ Programming · CS3110：OCaml Programming Correct + Efficient + Beautiful · Haskell MOOC · MIT 6.092: Introduction To Programming In Java · CS50P Introduction to Programming with Python · MIT6.100L: Introduction to CS and Programming using Python · CS110L: Safety in Systems Programming · CS220: Programming Principles · Cambridge: Semantics of Programming Languages · CS242 Programming Languages → [bridge/编程入门](../../../../../code领域/01-学习路线/csdiy/bridge/编程入门.md) · [bridge/编程语言设计与分析](../../../../../code领域/01-学习路线/csdiy/bridge/编程语言设计与分析.md)
+- 在哪学：[CS50x 官网](https://cs50.harvard.edu/x/) · [edX](https://www.edx.org/) · [网易公开课](https://open.163.com/) · [哔哩哔哩知识区](https://www.bilibili.com/v/knowledge) · [Coursera](https://www.coursera.org/) · [MOOC.fi](https://mooc.fi/) · [MIT OCW](https://ocw.mit.edu/) · [CS50P 官网](https://cs50.harvard.edu/python/) · [Harvard Online](https://www.harvardonline.harvard.edu/) · [MIT Open Learning Library](https://openlearninglibrary.mit.edu/)
+<!-- /csdiy-bridge -->
+
 ## 五问章目宪法（待产记账）
 
 | # | 章 | 状态 |

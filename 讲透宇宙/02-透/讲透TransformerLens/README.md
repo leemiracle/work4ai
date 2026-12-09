@@ -1,5 +1,10 @@
 # 讲透 TransformerLens · 深度知识库
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 52 篇 md（目录共 52 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 基于 DeepWiki 全量文档 + understand-anything 中文知识图谱 + 核心源码深解的 TransformerLens 学习知识库。
 > 生成于 2026-09-05，对应源码 commit `2a05c15`（2026-09-01）。
 

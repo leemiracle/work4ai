@@ -1,5 +1,10 @@
 # 讲透生成模型
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-统一视角.md](00-统一视角.md) / [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 13 篇 md（目录共 28 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 8 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **机器怎么学会「无中生有」？**
 >
 > 判别模型学的是 $p(y\mid x)$——给一张图，告诉我是不是猫。生成模型学的是 $p(x)$——数据本身长什么样，从而能**凭空造出**新的猫、新的句子、新的视频。
@@ -196,3 +201,7 @@ graph TB
 ## 🔗 与其他宇宙的连接
 
 - **[`../../../../讲透宇宙/01-学/讲透视频//`](讲透宇宙/01-学/讲透视频)**：视频生成=生成模型五族的时序巅峰（Sora=DiT 的视频化）
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：Columbia STAT 8201: Deep Generative Models · MIT6.S184: Generative AI with Stochastic Differential Equations · 深度生成模型学习路线 → [bridge/机器学习进阶](../../../../code领域/01-学习路线/csdiy/bridge/机器学习进阶.md) · [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->

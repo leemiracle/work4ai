@@ -1,5 +1,10 @@
 # 讲透 vLLM · 深度知识库
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 202 篇 md（目录共 474 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 基于 DeepWiki 全量文档 + understand-anything 中文知识图谱 + 核心源码深解的 vLLM 学习知识库。
 > 初版 2026-09-03 @ `7894394b` · **增量更新 2026-10-31 @ `06e172b5cf`**（3222 commits 增量：图谱 11615→14454 节点，DeepWiki 74 页全刷新）· **ONBOARDING 重写 + explain 13 篇刷新 2026-11-01**（详见 [FINAL-REPORT.md](FINAL-REPORT.md) 更新章节）。
 
@@ -89,3 +94,8 @@ L1 Python 定义 ──→ L2 算子图 ──→ L3 算子 ──→ L4 硬件�
 ```
 
 **两仓交汇点**：PyTorch 仓 ch5.5 = vLLM CI。总索引：`~/ai/hpc-agent/docs/FOUR-LAYER-PIPELINE.md`（hpc-agent 06 规则库各层已挂本专区锚点）。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU 15-442/642: Machine Learning Systems · CSE234: Data Systems for Machine Learning · MIT6.5940: TinyML and Efficient Deep Learning Computing → [bridge/机器学习系统](../../../code领域/01-学习路线/csdiy/bridge/机器学习系统.md)
+- 在哪学：[MIT OCW](https://ocw.mit.edu/)
+<!-- /csdiy-bridge -->

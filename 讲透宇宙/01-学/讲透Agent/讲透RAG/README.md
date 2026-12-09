@@ -1,5 +1,10 @@
 # 讲透 RAG (检索增强生成, 透) · 完整版
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-为什么需要RAG.md](00-为什么需要RAG.md) / [00-讲透笔记-算法经验版.md](00-讲透笔记-算法经验版.md)。
+> 🌤 正文 11 篇 md（目录共 15 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 4 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 用「直觉 → 数学 → 代码跑通 → 不足 → 应用」讲透 RAG。从"为什么 LLM 需要 RAG"到"chunk/rerank/混合检索"再到"GraphRAG/Agentic RAG 高级架构"。姊妹项目：`../讲透激活函数/`、`../讲透基础模型/`、`../讲透微调/`。
 
 **5 篇全部完成**（00 原理 + 01 数学 + 02 工程 + 03 高级 + 04 评估）。
@@ -79,3 +84,7 @@ for f in experiments/0*.py; do echo "=== $f ==="; python3 -u "$f"; done
 ## 🔗 与其他宇宙的连接
 
 - **[`讲透记忆/`](../讲透记忆)**：检索是最简单的记忆原语——长期/情景/语义记忆的完整谱系见记忆宇宙
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU11-667: Large Language Models: Methods and Applications → [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->

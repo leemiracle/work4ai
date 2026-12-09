@@ -1,5 +1,10 @@
 # 讲透 DeepSeek-VL2
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 20 篇 md（目录共 22 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 第二代 MoE 多模态模型：动态 tiling（任意宽高比切片）+ DeepSeekMoE/MLA，以 4.5B 激活参数打赢一票 7-8B dense 模型，并新增视觉 grounding 能力线。commit `ef9f91e`（2025-02-26）· 生成 2026-09-05
 
 ## 产物清单

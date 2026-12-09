@@ -1,5 +1,10 @@
 # 讲透 Tai-e
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 58 篇 md（目录共 59 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 [pascal-lab/Tai-e](https://github.com/pascal-lab/Tai-e)（太阿）——南京大学 pascal-lab 出品的**现代 Java 静态分析框架**（ISSTA 2023 论文 *"Tai-e: A Developer-Friendly Static Analysis Framework for Java by Harnessing the Good Designs of Classics"*）。汲取 Soot/WALA/Doop/SpotBugs 四大经典的设计精华并做速度与精度优化：输入字节码/源码 → World 类层次 → 自研三地址码 IR → 指针分析（on-the-fly call graph）→ 污点分析/缺陷检测。本地仓 `/usr-data/data1/repos/Tai-e`（master `8f22e4196925c21e`，2026-09-19 快照，src/main/java 758 文件）。
 
 ## 产物

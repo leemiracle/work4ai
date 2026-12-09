@@ -1,5 +1,10 @@
 # 讲透GPU内核（D4 学区首单元 · 2026-11-12 孵化）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 6 篇 md（目录共 7 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 知识地图治理清单"学区断层"第三单元（继 [讲透集合通信](../讲透集合通信/README.md)/[讲透推理服务](../讲透推理服务/README.md) 之后）：D4 编译与内核层此前零教学单元，本单元从 02-透 区代表作 [讲透Triton](../../02-透/讲透Triton/README.md)/[讲透FlashMLA](../../02-透/讲透FlashMLA/README.md)/[讲透DeepGEMM](../../02-透/讲透DeepGEMM/README.md) 反向蒸馏成五幕教学体。
 
 ## 篇目表

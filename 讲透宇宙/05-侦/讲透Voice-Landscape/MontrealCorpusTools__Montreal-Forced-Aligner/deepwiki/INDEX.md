@@ -1,0 +1,31 @@
+# DeepWiki 索引 — MontrealCorpusTools/Montreal-Forced-Aligner
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-09
+> 结构 26 页 · 全文 322450 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Quick Start Guide](1.2-quick-start-guide.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Core Components](2.1-core-components.md)
+  - [2.2 Database Schema](2.2-database-schema.md)
+  - [2.3 Processing Pipeline](2.3-processing-pipeline.md)
+- [3 User Guide](3-user-guide.md)
+  - [3.1 Command Line Interface](3.1-command-line-interface.md)
+  - [3.2 Corpus Management](3.2-corpus-management.md)
+  - [3.3 Dictionary Management](3.3-dictionary-management.md)
+  - [3.4 Model Management](3.4-model-management.md)
+  - [3.5 Alignment and Transcription](3.5-alignment-and-transcription.md)
+  - [3.6 Configuration](3.6-configuration.md)
+- [4 Core Processing Systems](4-core-processing-systems.md)
+  - [4.1 Feature Processing](4.1-feature-processing.md)
+  - [4.2 Acoustic Modeling](4.2-acoustic-modeling.md)
+  - [4.3 Grapheme-to-Phoneme Processing](4.3-grapheme-to-phoneme-processing.md)
+  - [4.4 Speaker Diarization](4.4-speaker-diarization.md)
+- [5 Data Formats and I/O](5-data-formats-and-i-o.md)
+  - [5.1 TextGrid Processing](5.1-textgrid-processing.md)
+  - [5.2 Input and Output Formats](5.2-input-and-output-formats.md)
+- [6 Development Guide](6-development-guide.md)
+  - [6.1 Testing Infrastructure](6.1-testing-infrastructure.md)
+  - [6.2 Building and Packaging](6.2-building-and-packaging.md)
+  - [6.3 Contributing](6.3-contributing.md)

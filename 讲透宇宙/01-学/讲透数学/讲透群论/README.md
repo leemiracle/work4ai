@@ -1,5 +1,10 @@
 # 讲透群论 · 对称性的代数（基于 Milne Group Theory）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-群论是什么.md](00-群论是什么.md)。
+> 🌤 正文 6 篇 md（目录共 8 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 2 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 用「直觉 → 数学 → Python 实验 → Lean 形式化 → 应用」的方式，把 J.S. Milne《Group Theory》（免费 PDF，https://www.jmilne.org/math/CourseNotes/GT.pdf）讲透。
 >
 > Milne 是纯代数方向的"David Tong"——免费、权威、覆盖全。

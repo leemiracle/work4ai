@@ -1,5 +1,10 @@
 # 讲透Termux — termux org 全量知识库（2026-10-26）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 623 篇 md（目录共 647 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 源：github.com/termux 全部 63 公开仓（含 fork/archived，本地克隆 /usr-data/data2/repos/termux-repo，--depth 1，63/63 零失败）。
 
 ## 三步流水线状态

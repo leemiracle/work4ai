@@ -1,5 +1,10 @@
 # 讲透调和分析 · Fourier 与分解的艺术（含小波/群上调和）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-体系结构.md](00-体系结构.md)。
+> 🌤 正文 6 篇 md（目录共 7 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 1 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 把函数拆成波，再从波里读信息。decoupling 与限制性猜想是本支的前线。
 > 家族：[讲透分析](../README.md)（分析书架·主干支）｜五问模板家族成员
 
@@ -24,6 +29,10 @@
 - Stein & Shakarchi 卷一（Fourier）
 - Grafakos《Classical/Modern Fourier Analysis》
 - 工程锚：FFT（家族04章走廊3）
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：UCB EE120: Signal and Systems · MIT 6.007 Signals and Systems → [bridge/电子基础](../../../../../code领域/01-学习路线/csdiy/bridge/电子基础.md)
+<!-- /csdiy-bridge -->
 
 ## 关系
 

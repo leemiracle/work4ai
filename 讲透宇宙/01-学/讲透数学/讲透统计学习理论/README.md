@@ -1,5 +1,10 @@
 # 讲透统计学习理论（Statistical Learning Theory）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-统计学习理论是什么.md](00-统计学习理论是什么.md) / [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 7 篇 md（目录共 7 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **博士级地基**——所有 ML 理论的最深底层。Scaling law 物理解释、双层下降、过参数化为什么泛化、VC 维、Rademacher 复杂度——都从这里开始。
 >
 > 一句话定位：[`讲透泛化`](讲透宇宙/01-学/讲透模型//讲透泛化) 给现象（过参数化不崩），本系列给**严格数学**（为什么）。
@@ -90,3 +95,8 @@
 ## 🔗 与其他宇宙的连接
 
 - **`讲透因果推断/`**：i.i.d. 假设崩塌之后：因果结构是 SLT 的出口
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS189: Introduction to Machine Learning · CS229: Machine Learning · Coursera: Machine Learning · STATS214 / CS229M: Machine Learning Theory · 机器学习进阶学习路线 → [bridge/机器学习](../../../../code领域/01-学习路线/csdiy/bridge/机器学习.md) · [bridge/机器学习进阶](../../../../code领域/01-学习路线/csdiy/bridge/机器学习进阶.md)
+- 在哪学：[Stanford CS229 官网](https://cs229.stanford.edu/) · [Stanford Online](https://online.stanford.edu/) · [Coursera](https://www.coursera.org/) · [网易云课堂](https://study.163.com/) · [哔哩哔哩知识区](https://www.bilibili.com/v/knowledge)
+<!-- /csdiy-bridge -->

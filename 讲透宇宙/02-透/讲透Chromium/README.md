@@ -1,5 +1,10 @@
 # 讲透 Chromium · 深度知识库
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 1889 篇 md（目录共 1901 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 基于 understand-anything 中文知识图谱 + 官方文档 + 核心源码深解的 Chromium 学习知识库。
 > 生成于 2026-10-10，对应源码 GitHub 官方镜像 chromium/chromium @`8fe2331`（2026-10-08 main）。
 

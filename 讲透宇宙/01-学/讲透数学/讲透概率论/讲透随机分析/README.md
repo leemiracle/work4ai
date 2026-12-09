@@ -36,6 +36,10 @@ Lyons 1998 粗糙路径、Hairer 2014 正则性结构(Fields)把「新微积分�
 - Karatzas & Shreve《Brownian Motion and Stochastic Calculus》(家族指定主锚)
 - 入门:Shreve《Stochastic Calculus for Finance II》;粗糙路径:Friz & Hairer《A Course on Rough Paths》
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT6.S184: Generative AI with Stochastic Differential Equations → [bridge/深度生成模型](../../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->
+
 ## 章目宪法(五问 → 五章,待产记账)
 
 | # | 章 | 对应五问 | 状态 |

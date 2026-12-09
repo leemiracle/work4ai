@@ -1,5 +1,10 @@
 # 讲透openJiuwen-ai — openJiuwen-ai org 全量知识库（2026-11-02）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 957 篇 md（目录共 982 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 GitHub org [openJiuwen-ai](https://github.com/orgs/openJiuwen-ai/repositories) 全部 **26 仓**，2026-11-02 单轮完成 DeepWiki 流水线（MCP 通道批量抓取 + 全层级终判 + repo-docs 兜底）。
 
 ## 状态表

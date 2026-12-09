@@ -43,6 +43,11 @@
 - Peterson《Computer Networks: A Systems Approach》(开源)
 - Tanenbaum《Computer Networks》
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS144: Computer Network · CS 168：Introduction to the Internet: Architecture and Protocols · Computer Networking: A Top-Down Approach · USTC Computer Networking:A Top-Down Approach → [bridge/计算机网络](../../../../../code领域/01-学习路线/csdiy/bridge/计算机网络.md)
+- 在哪学：[Coursera](https://www.coursera.org/) · [中国大学 MOOC](https://www.icourse163.org/)
+<!-- /csdiy-bridge -->
+
 ## 章目宪法(五问→五章,待产记账)
 
 | # | 章 | 内容 | 状态 |

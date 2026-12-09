@@ -1,5 +1,10 @@
 # 讲透 F-Stack
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 16 篇 md（目录共 17 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：understand。
+<!-- L2-MANIFEST:END -->
+
 > f-stack/f-stack @52514377b（2026-10-28，每日跟踪中）· 产物 2026-11-07
 > 真源：/usr-data/data2/kylin/network/f-stack/（活体克隆）· DeepWiki 未收录（钉版），**本消化文档是唯一结构化知识源**（TIRx 先例同型）
 

@@ -1,5 +1,10 @@
 # 讲透 awesome-opencode/awesome-opencode
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 38 篇 md（目录共 39 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > A 层清库 #9（13 批标准通道+手写 layers）· 2026-11-02 · 讲透 worker 死于 1302 压字尾段盘上采纳
 
 | 链路 | 状态 |

@@ -1,5 +1,10 @@
 # 讲透 agent-router
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 58 篇 md（目录共 59 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > theagentrouter/agent-router —— agent 路由器（Go，K8s 原生）：CRD+控制面+Envoy ext_proc 数据面，MCP Gateway+provider fallback+模型虚拟化。
 > 本地仓：/usr-data/data2/repos/aaif-projects/repos/agent-router（HEAD 7bcb4547，2026-10-21 聚合）
 

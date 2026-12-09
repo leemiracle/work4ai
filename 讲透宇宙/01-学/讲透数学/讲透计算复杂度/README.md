@@ -1,5 +1,10 @@
 # 讲透计算复杂度
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-复杂度动物园地图.md](00-复杂度动物园地图.md)。
+> 🌤 正文 16 篇 md（目录共 21 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 5 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 610 个复杂度类的全量图鉴 + 8 章讲透：资源×模型×算子的完整地图。
 > 宇宙第 16 系列 · 跨向书架 · 2026-09-06 创刊
 
@@ -63,3 +68,7 @@
 ---
 
 *系列谱系：2026-09-06 由 complexityzoo.net 全量中文化创刊（设计文档：[specs/2026-09-06-讲透计算复杂度-design](../../docs/superpowers/specs/2026-09-06-讲透计算复杂度-design.md)；计划：[plans/2026-09-06-讲透计算复杂度](../../docs/superpowers/plans/2026-09-06-讲透计算复杂度.md)）。*
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS170: Efficient Algorithms and Intractable Problems → [bridge/数据结构与算法](../../../../code领域/01-学习路线/csdiy/bridge/数据结构与算法.md)
+<!-- /csdiy-bridge -->

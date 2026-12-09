@@ -1,5 +1,10 @@
 # 讲透openai · DeepWiki 批量抓取（2026-10-26）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 3525 篇 md（目录共 3658 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 2（各读其 README）：CLIP、symphony。
+<!-- L2-MANIFEST:END -->
+
 范围：/usr-data/data1/agent 下 openai 组 · 收录 107 仓 · 真一百分 107 · 有缺口 0
 
 | 仓 | 状态 | 页数 | 结构外 | 明细 |

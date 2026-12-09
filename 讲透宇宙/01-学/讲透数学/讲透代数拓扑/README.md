@@ -1,5 +1,10 @@
 # 讲透代数拓扑 · 用代数研究"形状"（基于 Hatcher AT）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-代数拓扑是什么.md](00-代数拓扑是什么.md)。
+> 🌤 正文 5 篇 md（目录共 8 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 2 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 用「直觉 → 数学 → Python 实验 → Lean 形式化 → 应用」的方式，把 Allen Hatcher《Algebraic Topology》（免费 PDF，https://pi.math.cornell.edu/~hatcher/AT/AT.pdf）讲透。
 >
 > Hatcher 是代数拓扑的**全球标准教材**——免费 + 配图丰富 + 写得清晰。

@@ -1,6 +1,7 @@
 # DISPATCH-digest · model-ops 知识库逐单元 digest 派发任务书（5 组；2026-12-09）
 
 > 规格全文见 `/usr-data/data2/aiplus/agentic-books/KB-PACKAGE-SPEC.md`（§4 模板＋8 条写作规矩是硬条款）。本文件＝公共部分＋分组表。派发提示只指明「读本文件＋你的组名」。
+> **适用范围（2026-12-09 收官后补注）**：下方分组表是 2026-12-09 首轮 25 单元这一轮的（KB-A…KB-E），**下次给新单元打包时分组表要重写**；公共部分可沿用。三条已踩过的坑：①新单元先写进 `units.tsv` 再派工（否则工人跑不了 `kb_tool.py check`）；②族卡等源件若会被主会话追加内容，只追加、不改旧行；③验收不能只看闸——用 `tools/kb_digest_dump.py --id <id>` 把每条结论所引的行整行打出来对读（闸查不出「锚指到别的行」与数字抄错）。经验卡的派发任务书另见 `../TASKBOOK-EXPERIENCE.md`。
 > 语料根＝`/usr-data/data2/aiplus/model-ops/`（下文相对路径都相对它；`units.tsv` 里的路径才是准的，本文表格只作速览）。
 
 ## 公共部分（每组都适用）

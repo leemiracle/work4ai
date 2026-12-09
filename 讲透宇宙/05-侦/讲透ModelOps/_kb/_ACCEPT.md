@@ -73,7 +73,23 @@
 ## 3. 路由 skill 与 agent 卡
 
 - `~/.claude/skills/model-research-kb/SKILL.md`（约 13.4KB，只放导航）与 `~/.claude/agents/model-ops.md`（四模式：研究／应用／教学／知识维护）：文内 3 个绝对路径全部存在，引用的 28 个单元 id 全部在 `units.tsv`。
-- 盲测（只带 skill 的 5.3 工人，题库 `_kb/BLINDTEST.md`，答卷 `_kb/_blindtest-answers.md`）：**10/10 通过**——每题答案对且行锚可回源（题 8 的答案来自 `exp-offline-vllm-deploy` 卡；题 10 来自 `learning-path.md` §3／§5）；研究调用 29 次＋落盘 10 次。未做「不带 skill」的基线（同题无 skill 的工人），所以「省了多少调用」没有对照数。工人反馈已采纳两条：先验常错表的 bitsandbytes 条补「Lion」关键词、护栏行补「校验器轨」术语。
+- 盲测（只带 skill 的 5.3 工人，题库 `_kb/BLINDTEST.md`，答卷 `_kb/_blindtest-answers.md`）：**10/10 通过**——每题答案对且行锚可回源（题 8 的答案来自 `exp-offline-vllm-deploy` 卡；题 10 来自 `learning-path.md` §3／§5）；研究调用 29 次＋落盘 10 次。工人反馈已采纳两条：先验常错表的 bitsandbytes 条补「Lion」关键词、护栏行补「校验器轨」术语。
+- **基线（20:34–20:45 补做；不带 skill、不告诉知识库位置、禁读 `model-ops/` 与该 skill／agent 卡的 5.3 工人；答卷 `_kb/_blindtest-baseline.md`）：3.5/10**，研究调用 14 次＋落盘 10 次（比带 skill 的少，因为大半题目它找不到可查的仓、只能凭记忆）。逐题（带 skill 全为「通过」）：
+
+| 题 | 基线得分 | 基线错在哪 |
+|---|---|---|
+| 1 | 0 | 换成了另一个库（一个机器遗忘竞赛的评分码），没答到配置层的坑 |
+| 2 | 0.5 | 工具与「以注册表为准」对；「README 漏了什么」凭记忆答错 |
+| 3 | 0 | 「跑不了」对，原因编错（说成缺 ImageNet 权重、jax 双实现）；真实原因是缺一个源码文件＋四处悬空导入 |
+| 4 | 0 | 说能做 Permutation Importance（实为死功能）；「没有 Fast 开关」答对 |
+| 5 | 0.5 | 两条轨对；脚手架的坑凭记忆说了另一条 |
+| 6 | 0.5 | 把 Katib 当作 K8s 场景的推荐（官方已自述 DEPRECATED） |
+| 7 | 0.5 | 第一问与仓大致对；Lion 的坑没答到（只给了用法提示） |
+| 8 | 1 | 自己在部署线的台账里找到了（该线目录不在禁读区） |
+| 9 | 0.5 | lakeFS 说成 Apache-2.0（实为 BSL 1.1 源码可得） |
+| 10 | 0 | 顺序凭记忆且不同；自评阈值如实答「不确定」，没编数字 |
+
+读法：基线的失分集中在「凭记忆的自信错」（题 3／4／6／9 正是 skill「先验常错」表里的条目）；代价是带 skill 的研究调用多一倍（29 对 14）。口径限制：两个工人各只跑了一次、不是同一批提示（基线的题干直接贴在提示里，带 skill 的工人自己读题库），调用数不可当严格的成本比。
 
 ## 4. 工具（`tools/`，fixer＝5.3；主会话验收）
 
@@ -93,4 +109,5 @@
 - 镜像：`讲透宇宙/05-侦/讲透ModelOps/`＝组 `README.md`（四层入口，现算状态表）＋`UNDERSTAND.md`＋`_kb/`（33 digest、INDEX 33 行、XREF 240 行、REPO-INDEX 307 行）＋`src/`（64 文件：research 10／experience 8／tools 20＋手册与台账等）＋180 个仓单元目录。
 - 脱敏（`tools/mirror-redact.tsv`，5 条字面替换）：镜像内 `src/`、`_kb/` 与组内一方文档（README／UNDERSTAND／onboarding／explain）`~` 残留 0 处；客户名相关词残留 0 处；内网 IP 与凭据样式扫描 0 命中。第三方 DeepWiki／repo-docs 内容未改写（其中的示例 IP 属上游原文）。
 - 已知口径：`.gitignore` 的 `*token*`／`.claude/` 等规则会挡掉组内 24 个文件（多为文件名含 token 的 DeepWiki 页与上游仓自带的 `.claude/` 技能），按仓库既有规则不强行加入；镜像内 `src/tools/` 是脱敏后的参考副本，脚本里的本地路径已改写、不可直接运行。
-- 提交范围（用户裁决「整组＋索引文件」）：`讲透宇宙/05-侦/讲透ModelOps/`＋顶层 `README.md`＋`讲透宇宙/05-侦/README.md`＋`讲透总索引-知识地图.md`＋`讲透总索引-deepwiki检索表.md`；工作区其余改动不动。commit／push 结果见 `PROGRESS.md` 断点行。
+- 提交范围（用户裁决「整组＋索引文件」）：`讲透宇宙/05-侦/讲透ModelOps/`＋顶层 `README.md`＋`讲透宇宙/05-侦/README.md`＋`讲透总索引-知识地图.md`＋`讲透总索引-deepwiki检索表.md`；工作区其余改动不动。
+- **提交与推送（2026-12-09 19:35）**：远端 `main`＝`c67601065`（`ad4ff7016..c67601065`，push rc=0），6316 文件／+2,013,828 行，其中 ModelOps 6312 个文件（`src/`＋`_kb/` 139 个）。做法说明：work4ai 本地 `main` 落后远端 61 个提交（12-01 有 60 个提交从别的克隆推送、本地工作区另有 294 项未提交改动），直接 push 会被拒——**没有动工作区与本地分支**，用临时索引（`GIT_INDEX_FILE`＋`read-tree origin/main`＋`read-tree --prefix`＋`update-index --cacheinfo`＋`commit-tree`）把同一提交重放到远端最新之上；顶层 `README.md` 两边都改过，三方合并干净（我的 28 行与远端的 15 行各保留、零丢失），其余三个索引文件远端未动。本地 `main` 上的 `cf9b95327` 与远端 `c67601065` 内容等价、哈希不同（README 多了远端 15 行），**本地分叉的收口待用户在场处理**。

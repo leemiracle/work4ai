@@ -1,5 +1,10 @@
 # 讲透证明 · 从天书到 Gentzen（证明的科学与美学）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-体系结构.md](00-体系结构.md)。
+> 🌤 正文 7 篇 md（目录共 11 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 4 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 证明是什么？数学家有两种回答。
 > **美学回答**（Erdős）：存在一本"天书"，里面记着每个定理最美的证明——
 > Aigner–Ziegler《数学天书中的证明》就是人类对天书的临摹。
@@ -72,3 +77,8 @@ python3 -u experiments/04_resolution_cdl.py      # SAT=证明搜索
 ```
 
 📌 **下一步**：读完 00 章建立版图 → 02 章吃透"规范化"双关 → 04 章看证明如何变成产业。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT 6.042J: Mathematics for Computer Science → [bridge/数学进阶](../../../../code领域/01-学习路线/csdiy/bridge/数学进阶.md)
+- 在哪学：[MIT OCW 数学](https://ocw.mit.edu/search/?d=Mathematics) · [Brilliant](https://brilliant.org/)
+<!-- /csdiy-bridge -->

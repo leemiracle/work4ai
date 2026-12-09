@@ -1,5 +1,10 @@
 # 讲透 KV Cache
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-为什么KV Cache是推理的生命线.md](00-为什么KV Cache是推理的生命线.md) / [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 12 篇 md（目录共 19 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 4 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 自回归 LLM 推理的"记忆体"。**没有它每步重算（O(n²)），有了它增量计算（O(n)）；但它本身随上下文线性膨胀，到 2024-2026 成了推理显存第一大头**——vLLM 的 PagedAttention、SGLang 的 RadixAttention、DeepSeek 的 MLA、KV 量化全围绕它转。本系列把 KV Cache 从概念钻到工业实现。
 >
 > 配套实验：`experiments/`（纯 CPU + numpy，全部已实跑验证，数字都是跑出来的）
@@ -74,3 +79,6 @@ python3 08_kv_notes.py              # 复用等价性/块拼接/字段编辑（�
 - **`../../../../讲透宇宙/01-学/讲透Agent//讲透上下文缓存/`**：08 章的 Agent/产品侧镜像——同一范式的缓存经济学（厂商计价/命中率/TTL），08 站模型/机制视角，它站工程/经济视角
 - **`../../../../讲透宇宙/01-学/讲透Agent//04-记忆机制`**：08 章第五动词"归档"的对照面——KV 记忆（存笔记本身）vs 向量库记忆（存原文重新阅读）的策略分野
 
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU 11-868: Large Language Model Systems · CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition) → [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->

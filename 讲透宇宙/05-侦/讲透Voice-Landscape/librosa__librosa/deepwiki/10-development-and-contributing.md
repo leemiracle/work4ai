@@ -1,0 +1,454 @@
+<!-- source: DeepWiki mcp.deepwiki.com · repo librosa/librosa · page 10 Development and Contributing · fetched 2026-12-09 -->
+
+# Development and Contributing
+
+<details>
+<summary>Relevant source files</summary>
+
+The following files were used as context for generating this wiki page:
+
+- [.github/environment-ci.yml](.github/environment-ci.yml)
+- [.github/environment-docs.yml](.github/environment-docs.yml)
+- [.github/environment-minimal.yml](.github/environment-minimal.yml)
+- [.github/workflows/ci.yml](.github/workflows/ci.yml)
+- [AUTHORS.md](AUTHORS.md)
+- [README.md](README.md)
+- [docs/changelog.rst](docs/changelog.rst)
+- [docs/conf.py](docs/conf.py)
+- [librosa/version.py](librosa/version.py)
+- [setup.cfg](setup.cfg)
+
+</details>
+
+
+
+This document provides a comprehensive guide for developers who want to contribute to the librosa library. It covers the development infrastructure, contribution workflow, and best practices. The development infrastructure consists of three main components:
+
+- [Package Configuration and Build System](#10.1) - Modern Python packaging with `setup.cfg`, dependency management, and distribution
+- [Testing and CI Pipeline](#10.2) - pytest-based testing across multiple Python versions and platforms
+- [Documentation System](#10.3) - Sphinx with multi-version support, gallery examples, and API reference generation
+
+## Development Infrastructure Overview
+
+The librosa development infrastructure provides a modern, comprehensive system for package development, testing, and documentation. The diagram below shows the key components and their relationships:
+
+**Development Infrastructure Components**
+
+```mermaid
+graph TB
+    subgraph "Source Code"
+        SRC["librosa/*<br/>Python modules"]
+        TESTS["tests/*<br/>Test suite"]
+        DOCS["docs/*<br/>Documentation"]
+        EXAMPLES["examples/*<br/>Gallery examples"]
+    end
+    
+    subgraph "Package Configuration"
+        SETUP_CFG["setup.cfg<br/>metadata, dependencies"]
+        SETUP_PY["setup.py<br/>build entry point"]
+        VERSION["librosa/version.py<br/>version info"]
+    end
+    
+    subgraph "CI/CD Pipeline"
+        CI_WORKFLOW[".github/workflows/ci.yml<br/>test matrix"]
+        ENV_MINIMAL[".github/environment-minimal.yml<br/>Python 3.8"]
+        ENV_CI[".github/environment-ci.yml<br/>Python 3.9-3.13"]
+        ENV_DOCS[".github/environment-docs.yml<br/>doc builds"]
+    end
+    
+    subgraph "Testing Infrastructure"
+        PYTEST["pytest<br/>test runner"]
+        COVERAGE["coverage.py<br/>code coverage"]
+        CODECOV["codecov<br/>reporting"]
+    end
+    
+    subgraph "Documentation Build"
+        SPHINX_CONF["docs/conf.py<br/>Sphinx config"]
+        SPHINX_MULTI["sphinx-multiversion<br/>version selector"]
+        SPHINX_GALLERY["sphinx-gallery<br/>example runner"]
+    end
+    
+    subgraph "Distribution"
+        PYPI["PyPI<br/>pip install"]
+        CONDA["conda-forge<br/>conda install"]
+    end
+    
+    SRC --> SETUP_CFG
+    SETUP_CFG --> SETUP_PY
+    VERSION --> SETUP_CFG
+    
+    CI_WORKFLOW --> ENV_MINIMAL
+    CI_WORKFLOW --> ENV_CI
+    CI_WORKFLOW --> ENV_DOCS
+    
+    ENV_MINIMAL --> PYTEST
+    ENV_CI --> PYTEST
+    
+    TESTS --> PYTEST
+    PYTEST --> COVERAGE
+    COVERAGE --> CODECOV
+    
+    DOCS --> SPHINX_CONF
+    EXAMPLES --> SPHINX_GALLERY
+    SPHINX_CONF --> SPHINX_MULTI
+    SPHINX_GALLERY --> SPHINX_CONF
+    
+    SETUP_CFG --> PYPI
+    SETUP_CFG --> CONDA
+```
+
+Sources: [setup.cfg:29-171](), [docs/conf.py:1-419](), [.github/workflows/ci.yml:1-146](), [librosa/version.py:1-73]()
+
+### Package Configuration
+
+Librosa uses modern Python packaging standards with [setup.cfg:29-171]() as the primary configuration file. The package metadata includes:
+
+| Configuration | Location | Purpose |
+|--------------|----------|---------|
+| Package metadata | [setup.cfg:29-61]() | Name, version, description, URLs, classifiers |
+| Dependencies | [setup.cfg:65-81]() | Core runtime dependencies with version constraints |
+| Optional dependencies | [setup.cfg:91-117]() | Grouped extras for `docs`, `tests`, `display` |
+| Package data | [setup.cfg:85-90]() | Includes `py.typed` marker and example data |
+| Type checking config | [setup.cfg:119-170]() | mypy configuration for type annotations |
+
+The version string is defined in [librosa/version.py:8-9]() and imported dynamically by setup.cfg. See [Package Configuration and Build System](#10.1) for detailed information.
+
+### Testing and CI
+
+The testing infrastructure uses pytest with comprehensive coverage across multiple Python versions (3.8-3.13) and operating systems (Ubuntu, macOS, Windows). The CI pipeline is defined in [.github/workflows/ci.yml:1-146]() and uses three conda environment specifications:
+
+- [.github/environment-minimal.yml:1-34]() - Python 3.8 with minimal dependency versions
+- [.github/environment-ci.yml:1-34]() - Python 3.9-3.13 with current dependencies
+- [.github/environment-docs.yml:1-37]() - Documentation build environment
+
+Coverage reports are generated by [setup.cfg:10-17]() and uploaded to Codecov via [.github/workflows/ci.yml:136-145](). See [Testing and CI Pipeline](#10.2) for detailed information.
+
+### Documentation System
+
+The documentation system uses Sphinx with multiple extensions configured in [docs/conf.py:63-76]():
+
+- `sphinx.ext.autodoc` - API reference from docstrings
+- `sphinx.ext.autosummary` - Function indexing
+- `sphinx_gallery.gen_gallery` - Executable example gallery
+- `sphinx_multiversion` - Multi-version documentation builds
+- `numpydoc` - NumPy-style docstring parsing
+- `matplotlib.sphinxext.plot_directive` - Inline plot generation
+
+Gallery examples in [examples/*]() are executed during documentation builds via [docs/conf.py:166-176](). Multi-version builds are controlled by [docs/conf.py:403-414](). See [Documentation System](#10.3) for detailed information.
+
+## Contribution Workflow
+
+The librosa contribution process follows a standard GitHub fork-and-pull-request workflow integrated with the CI/CD pipeline. The diagram below illustrates the complete workflow with specific commands and file references:
+
+**Contribution Workflow with Code Entities**
+
+```mermaid
+flowchart TD
+    A["Fork<br/>github.com/librosa/librosa"] --> B["Clone with submodules<br/>git clone --recursive"]
+    B --> C["Set upstream<br/>git remote add upstream"]
+    C --> D["Create conda env<br/>conda env update -f .github/environment-ci.yml"]
+    D --> E["Install dev mode<br/>pip install -e .[tests]"]
+    E --> F["Create branch<br/>git switch -c feature-branch"]
+    F --> G["Edit librosa/* or tests/*"]
+    G --> H["Run pytest"]
+    H -->|"Pass"| I["Check coverage<br/>pytest --cov"]
+    H -->|"Fail"| G
+    I --> J["Run type checks<br/>mypy librosa"]
+    J --> K["Commit changes<br/>git commit"]
+    K --> L["Push to fork<br/>git push origin"]
+    L --> M["Create PR on GitHub"]
+    M --> N["CI: .github/workflows/ci.yml"]
+    N --> O["Tests on multiple platforms"]
+    O --> P["codecov/codecov-action@v5"]
+    P --> Q["Update docs/changelog.rst"]
+    Q --> R["Add self to AUTHORS.md"]
+    R --> S["Review and merge to main"]
+```
+
+Sources: [README.md:68-96](), [.github/workflows/ci.yml:1-146](), [setup.cfg:10-17]()
+
+## Setting Up the Development Environment
+
+Setting up a development environment involves cloning the repository, configuring dependencies, and installing librosa in editable mode. The development environment uses conda for dependency management as specified in [.github/environment-ci.yml:1-34]().
+
+### Environment Setup Steps
+
+1. **Fork the repository**: Create a fork of https://github.com/librosa/librosa on GitHub.
+
+2. **Clone with submodules**: The repository includes a test data submodule that must be cloned recursively:
+
+   ```bash
+   git clone --recursive git@github.com:YourLogin/librosa.git
+   cd librosa
+   git pull --recurse-submodules
+   ```
+
+3. **Configure upstream remote**: Add the main repository as `upstream` to sync with the latest changes:
+
+   ```bash
+   git remote add upstream git@github.com:librosa/librosa.git
+   ```
+
+4. **Create conda environment**: Use one of the provided environment files based on your needs:
+
+   ```bash
+   # Standard development environment (Python 3.9-3.13)
+   conda create -n librosa-dev python=3.11
+   conda env update -n librosa-dev --file .github/environment-ci.yml
+   conda activate librosa-dev
+   
+   # Minimal environment for Python 3.8 testing
+   conda env update -n librosa-dev --file .github/environment-minimal.yml
+   
+   # Documentation build environment
+   conda env update -n librosa-dev --file .github/environment-docs.yml
+   ```
+
+5. **Install in editable mode**: Install librosa with optional test dependencies as specified in [setup.cfg:106-114]():
+
+   ```bash
+   python -m pip install -e '.[tests]'
+   ```
+
+   This installs librosa in editable mode (`-e`), allowing changes to the source code to be immediately available without reinstallation.
+
+### Dependency Groups
+
+The [setup.cfg:91-117]() file defines several optional dependency groups:
+
+| Group | Installation | Purpose |
+|-------|-------------|---------|
+| `tests` | `pip install -e '.[tests]'` | pytest, coverage, matplotlib, resampy, samplerate |
+| `docs` | `pip install -e '.[docs]'` | Sphinx, sphinx-gallery, numpydoc, theme packages |
+| `display` | `pip install -e '.[display]'` | matplotlib ≥ 3.5.0 for visualization |
+
+### Verifying Installation
+
+After installation, verify the environment using [librosa/version.py:27-73]():
+
+```python
+import librosa
+librosa.show_versions()
+```
+
+This displays the installed versions of librosa and all dependencies, useful for troubleshooting.
+
+Sources: [README.md:68-101](), [setup.cfg:62-117](), [.github/environment-ci.yml:1-34](), [.github/environment-minimal.yml:1-34](), [.github/environment-docs.yml:1-37](), [librosa/version.py:27-73]()
+
+## Git Workflow for Contributions
+
+After setting up your environment, follow these steps to contribute:
+
+```mermaid
+graph TD
+    subgraph "Local Development"
+        A["Create branch"] --> B["Make changes"]
+        B --> C["Run tests"]
+        C -->|"Tests pass"| D["Commit changes"]
+        C -->|"Tests fail"| B
+        D --> E["Push to fork"]
+    end
+    
+    subgraph "GitHub Pull Request"
+        E --> F["Create pull request"]
+        F --> G["Address review feedback"]
+        G --> H["Update changelog.rst"]
+        H --> I["Add yourself to AUTHORS.md"]
+    end
+```
+
+1. **Create a branch**: Never work directly on the `main` branch.
+   ```
+   git switch -c <NAME-NEW-BRANCH>
+   ```
+
+2. **Make your changes**: Implement your feature or bug fix.
+
+3. **Check the status** of your changes:
+   ```
+   git status
+   ```
+
+4. **Add and commit** your changes:
+   ```
+   git add <PATH-TO-MODIFIED-FILES>
+   git commit -m "<COMMIT-MESSAGE>"
+   ```
+
+5. **Push to your fork**:
+   ```
+   git push --set-upstream origin <NAME-NEW-BRANCH>
+   ```
+
+6. **Create a pull request**: Go to your fork on GitHub and click 'Pull request'.
+
+7. **Update documentation**: After your pull request is created, update `docs/changelog.rst` with a summary of your contribution. If you're a first-time contributor, add yourself to `AUTHORS.md`.
+
+Sources: [CONTRIBUTING.md:41-106]()
+
+## Code Quality Standards
+
+Librosa maintains high code quality standards enforced through automated testing and style checks. Contributors must ensure their code meets these standards before submitting pull requests.
+
+### Documentation Requirements
+
+All functions must have docstrings following the [NumPy documentation format](https://numpydoc.readthedocs.io/en/latest/format.html). The documentation system is configured in [docs/conf.py:63-76]() with `numpydoc` extension enabled at [docs/conf.py:71]().
+
+Docstring requirements:
+- Summary line describing the function
+- Parameters section with types and descriptions
+- Returns section with type and description
+- Examples section with runnable code (validated by doctest)
+- References to related functions
+
+### Testing Requirements
+
+Run the test suite with coverage reporting as configured in [setup.cfg:10-17]():
+
+```bash
+# Run all tests with coverage
+pytest
+
+# Run with coverage report
+pytest --cov-report term-missing --cov librosa
+
+# Run specific test file
+pytest tests/test_core.py
+
+# Run with visualization test comparison
+pytest --mpl tests/test_display.py
+```
+
+All new features should include corresponding tests in the `tests/` directory with good coverage. The CI pipeline runs tests across multiple Python versions and platforms as defined in [.github/workflows/ci.yml:20-69]().
+
+### Code Style
+
+Code style is enforced through flake8 configuration in [setup.cfg:19-28]():
+
+```bash
+# Install and run flake8
+python -m pip install flake8
+flake8 librosa
+```
+
+Style guidelines:
+- Maximum line length: 119 characters ([setup.cfg:2]())
+- PEP 8 compliance with exceptions for E203, W503 ([setup.cfg:3]())
+- Docstring conventions from pydocstyle ([setup.cfg:5-8]())
+
+### Type Checking
+
+Librosa includes type annotations and uses mypy for type checking. Configuration is in [setup.cfg:119-170](). The package includes a `py.typed` marker at [setup.cfg:88]() for PEP 561 compliance.
+
+```bash
+# Run type checking
+mypy librosa
+```
+
+See [Testing and CI Pipeline](#10.2) for comprehensive testing documentation.
+
+Sources: [setup.cfg:1-171](), [docs/conf.py:63-76](), [.github/workflows/ci.yml:1-146]()
+
+## Contributing to Documentation
+
+Documentation is a critical part of librosa, built using Sphinx with multiple extensions. The documentation system is comprehensively covered in [Documentation System](#10.3).
+
+### Quick Start for Documentation Contributions
+
+1. **Install documentation dependencies** from [setup.cfg:92-105]():
+   ```bash
+   python -m pip install -e '.[docs]'
+   ```
+
+2. **Edit documentation files** in the `docs/` directory. Documentation uses reStructuredText format.
+
+3. **Build HTML documentation**:
+   ```bash
+   cd docs/
+   make html
+   ```
+
+4. **View the documentation** by opening `docs/_build/html/index.html` in a web browser.
+
+### Documentation Structure
+
+The documentation system configured in [docs/conf.py:1-419]() includes:
+
+| Component | Configuration | Purpose |
+|-----------|--------------|---------|
+| API Reference | [docs/conf.py:64-65]() | `autodoc`, `autosummary` for function documentation |
+| Examples Gallery | [docs/conf.py:69]() | `sphinx-gallery` executes example scripts |
+| Multi-version | [docs/conf.py:73]() | `sphinx-multiversion` builds multiple versions |
+| Math Rendering | [docs/conf.py:68]() | `mathjax` for mathematical formulas |
+| Cross-references | [docs/conf.py:67]() | `intersphinx` links to other projects |
+
+### Gallery Examples
+
+Example scripts in the `examples/` directory are executed during documentation builds via sphinx-gallery configuration at [docs/conf.py:166-176](). Examples must:
+- Be valid Python scripts with `.py` extension
+- Include docstring header with title and description
+- Run within reasonable time limits
+- Reset matplotlib state using the callback at [docs/conf.py:151-162]()
+
+### Multi-version Documentation
+
+Multi-version support is configured at [docs/conf.py:403-414]() with:
+- `smv_branch_whitelist` - Builds main branch ([docs/conf.py:403-405]())
+- `smv_tag_whitelist` - Builds specific release tags ([docs/conf.py:406-408]())
+- `smv_remote_whitelist` - Only builds from origin remote ([docs/conf.py:410]())
+
+Build multi-version docs:
+```bash
+sphinx-multiversion docs/ build/html/
+```
+
+See [Documentation System](#10.3) for complete documentation about the build system.
+
+Sources: [docs/conf.py:1-419](), [setup.cfg:92-105]()
+
+## Filing Bugs and Feature Requests
+
+If you encounter a bug or want to request a feature:
+
+1. **Check existing issues** to make sure it's not already being addressed.
+
+2. **Create a new issue** on the [GitHub issue tracker](https://github.com/librosa/librosa/issues).
+
+3. **Format code snippets and error messages** using appropriate code blocks.
+
+4. **Include system information**:
+   ```python
+   import platform; print(platform.platform())
+   import sys; print("Python", sys.version)
+   import numpy; print("NumPy", numpy.__version__)
+   import scipy; print("SciPy", scipy.__version__)
+   import librosa; print("librosa", librosa.__version__)
+   ```
+
+For general questions about using librosa, use the [discussion forum](https://groups.google.com/forum/#!forum/librosa) instead of the issue tracker.
+
+Sources: [CONTRIBUTING.md:107-133](), [docs/troubleshooting.rst:1-9]()
+
+## Troubleshooting Contribution Issues
+
+### Testing in Isolated Environments
+
+When testing librosa in environments with restricted network access (common in packaging workflows), use the `--librosa-isolation` flag:
+
+```
+pytest --librosa-isolation
+```
+
+This skips any tests that require network access, such as those that fetch example audio files or citation data.
+
+### Numba Caching Issues
+
+If you experience stalling during imports or function execution, it may be due to Numba compilation caching issues:
+
+1. Install librosa as the same user who will be executing code, preferably in a virtual environment.
+2. Set the `NUMBA_CACHE_DIR` environment variable to a directory with appropriate write permissions.
+
+Sources: [docs/troubleshooting.rst:54-74](), [docs/troubleshooting.rst:76-91]()
+
+---
+

@@ -1,5 +1,10 @@
 # 讲透 goose
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 68 篇 md（目录共 69 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > aaif-goose/goose（Block 出品，AAIF 聚合）—— Rust 开源 AI agent 全家桶：crates 架构（agent core/provider/MCP 扩展）+ 桌面端（Electron UI）+ CLI + ACP server + Recipes 调度。
 > 本地仓：/usr-data/data2/repos/aaif-projects/repos/goose（HEAD 390dfb8c，迁移自 ~/ai/explore/ai-trending/goose，原路径软链回读）
 

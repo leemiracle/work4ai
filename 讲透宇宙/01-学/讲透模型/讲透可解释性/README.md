@@ -1,5 +1,10 @@
 # 讲透可解释性（Interpretability）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-为什么AI是黑箱.md](00-为什么AI是黑箱.md) / [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 12 篇 md（目录共 12 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 神经网络是**人类造出却最不被理解的工具**——我们能训练它，能调参，但**说不清它内部在算什么**。可解释性（interpretability）就是要打开这个黑箱。
 >
 > 本系列从"**为什么 AI 是黑箱**"这个第一性问题切入，沿三条研究路径（probing → attribution → mechanistic）钻到底，重点深挖 **mechanistic interpretability**——找神经网络内部的 **circuits**（功能回路），用 sparse autoencoder 把稠密激活分解成可解释特征，最终落到**激活导向（steering）**和**安全应用**。

@@ -1,5 +1,10 @@
 # 讲透 OpenAI-Whisper
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 7 篇 md（目录共 7 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 openai/whisper @ 86098128（版本 20250625）知识库。鲁棒语音识别 ASR 官方 PyTorch 推理实现：编码器-解码器 Transformer，68 万小时弱监督训练，多语言转写/X→英翻译。本仓只有推理代码，24 个 py 文件、11 个核心模块。
 
 图谱：130 节点 / 306 边 / 14 层 / 14 步 tour（`.understand-anything/onboard-input.json`）。

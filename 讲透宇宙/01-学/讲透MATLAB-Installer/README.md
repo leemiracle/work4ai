@@ -1,5 +1,10 @@
 # 讲透 MATLAB R2024b Linux 安装器（REA 逆向精编）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 9 篇 md（目录共 9 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 生成：2026-10-19 · 方法：REA 6.5.0 + Ghidra 12.1.4（aarch64 自编译 decompiler）全静态分析
 > 深报告（证据锚密集版）：/usr-data/data1/reverse/matlab-r2024b/reports/（7 份）
 > 本目录为面向人的精编叙事版；所有事实与深报告一一对应。

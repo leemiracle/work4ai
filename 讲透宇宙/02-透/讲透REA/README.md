@@ -1,5 +1,10 @@
 # 讲透 REA
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 126 篇 md（目录共 129 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 2（各读其 README）：deepwiki、deepwiki-v6.1-archive。
+<!-- L2-MANIFEST:END -->
+
 [morluto/rea](https://github.com/morluto/rea)——REA "Reverse Engineer Anything"：统一逆向工程 **MCP server + CLI**（TypeScript monorepo + turbo + vitest）。让终端用户和 AI agent 在无源码前提下检查原生二进制（Hopper/Ghidra/IDA/Kuna）、JavaScript/Electron 应用、.NET 程序集、网站、EVM 字节码、Android APK 与固件，并给出带 Evidence 的结论（observation/derivation/inference/unknown 四分 + canonical digest + 可追溯 artifact）。本地仓 `/usr-data/data1/reverse/rea`（npm 包 `rea-agents` **v6.5.0**，commit `1bd5c5c8`，2026-10-16 快照）。
 
 ## v6.5.0 大版本同步（2026-10-16）

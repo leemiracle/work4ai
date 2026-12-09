@@ -1,5 +1,10 @@
 # 讲透信息论 (Information Theory, 透) · 完整版
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-为什么需要信息论.md](00-为什么需要信息论.md) / [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 11 篇 md（目录共 19 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 8 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **为什么 1948 年贝尔实验室的一篇论文，会变成 2024 年大模型训练的损失函数？**
 >
 > 用「直觉 → 数学 → 代码跑通 → 不足 → 应用」的方式，把信息论从第一性原理讲透。不写广度综述（那到处都是），只往**底层和本质**钻——把 Shannon 1948 那句"$-\log p$"挖透，让你看清 AI 的**隐形地基**。
@@ -161,3 +166,7 @@ python3 -u experiments/07_attention_info.py      # 信息论视角看 attention
 ## 🔗 与其他宇宙的连接
 
 - **[`讲透高维概率/`](../讲透高维概率)**：集中不等式=熵压缩的概率面；率失真与维数诅咒互为对偶
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：MIT6.050J: Information theory and Entropy · The Information Theory, Pattern Recognition, and Neural Networks → [bridge/数学基础](../../../../code领域/01-学习路线/csdiy/bridge/数学基础.md) · [bridge/数学进阶](../../../../code领域/01-学习路线/csdiy/bridge/数学进阶.md)
+<!-- /csdiy-bridge -->

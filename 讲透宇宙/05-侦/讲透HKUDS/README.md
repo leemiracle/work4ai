@@ -1,5 +1,10 @@
 # 讲透HKUDS · DeepWiki 批量抓取（2026-11-09）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 1696 篇 md（目录共 1719 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 范围：HKUDS org 24 仓（AutoAgent 产物在 讲透agent-projects/AutoAgent 不重复建；AgentPilot/AutoSwarm 未收录→放弃清单-ars2） · 收录 21 仓 · 真一百分 21 · 有缺口 0
 
 | 仓 | 状态 | 页数 | 结构外 | 明细 |

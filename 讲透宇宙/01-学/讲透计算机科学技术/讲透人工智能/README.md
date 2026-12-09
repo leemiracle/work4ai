@@ -1,5 +1,10 @@
 # 讲透人工智能 · 让机器做需要智能的事
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-体系结构.md](00-体系结构.md)。
+> 🌤 正文 13 篇 md（目录共 14 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 1 个 py / 五幕「直觉」节。 子家族 7（各读其 README）：讲透人工智能理论、讲透机器翻译、讲透模式识别、讲透知识工程、讲透自然语言处理、讲透计算机感知 等 7 个。
+<!-- L2-MANIFEST:END -->
+
 > **本质一句话**：人工智能是"让机器做需要人类智能之事"的学科——
 > 六十九年历史上它换过三套引擎（符号推理→连接主义→统计学习+大模型），
 > 但学科宪法从未变过：**智能可以被人工造出来**。
@@ -60,3 +65,8 @@
 - 本 README=家族宪法；七支 README=支宪法（占位种子，内容逐支后批）
 - 与挂靠系列分工：本家族讲"AI 学科的结构与历史"，工程细节正主在 AI 系列群——本家族卡是**地图**，不是领土
 - 2026-09-07 创刊（六学科 GB13745 扩展波1）
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS188: Introduction to Artificial Intelligence · CS50’s Introduction to AI with Python → [bridge/人工智能](../../../../code领域/01-学习路线/csdiy/bridge/人工智能.md)
+- 在哪学：[Harvard Online](https://www.harvardonline.harvard.edu/) · [edX](https://www.edx.org/)
+<!-- /csdiy-bridge -->

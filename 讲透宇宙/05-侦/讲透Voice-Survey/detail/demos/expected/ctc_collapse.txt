@@ -1,0 +1,28 @@
+[1] CTC 折叠（先合并相邻重复，再去 blank）
+  zzhh_h_aaa_o -> zhhao
+  zhhao        -> zhao
+  zh_hao       -> zhhao
+  说明：zzhh_h_aaa_o 的两个 h 之间恰有 blank，折叠后双 h 保留（zhhao）；
+  只有中间没有 blank 的 zhhao 才折叠成 zhao——blank 的作用就是区分
+  「拖长」与「重发」，让双 h 成为可表达的输出。
+
+[2] 流式前缀：只看前 K 帧的折叠结果，前缀可能回改（<-- 标记变化）
+  K= 1   z        
+  K= 2   z        
+  K= 3   zh       <-- 回改
+  K= 4   zh       
+  K= 5   zh       
+  K= 6   zhh      <-- 回改
+  K= 7   zhh      
+  K= 8   zhha     <-- 回改
+  K= 9   zhha     
+  K=10   zhha     
+  K=11   zhha     
+  K=12   zhhao    <-- 回改
+  K=6 处 blank 后的 h 让前缀从 zh 变 zhh——流式输出不是单调追加，可能改写。
+
+[3] 对齐数（DFS 枚举）
+  标签 abc 于 5 帧：10 条合法 CTC 对齐（选 3 帧放 a/b/c，其余补 blank）
+  标签 aa  于 3 帧：1 条（必须 a _ a——重复标签必须 blank 隔开）
+  注意力式 seq2seq：解码器自回归直接吐 3 个 token，无 blank、无帧对齐
+  概念（1 条读出路径）；RNN-T：每帧可发 0..n 个 token，对齐自由度介于两者。

@@ -1,5 +1,10 @@
 # aaif/project-proposals（AAIF 项目提案流程仓）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 3 篇 md（目录共 4 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。 子家族 1（各读其 README）：repo-docs。
+<!-- L2-MANIFEST:END -->
+
 > DeepWiki 未索引 · 仓本身仅 5 文件（提案模板 + 生命周期治理政策），无代码，understand 图谱不适用。
 > 知识全量收割于 repo-docs/（README.md + governance/project-lifecycle-policy.md），_filelist.txt 为全仓清单。2026-10-21。
 

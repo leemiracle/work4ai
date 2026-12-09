@@ -1,5 +1,10 @@
 # 讲透数值线代 · 浮点数下的线性代数（基于 Trefethen & Bau）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-数值线代是什么.md](00-数值线代是什么.md)。
+> 🌤 正文 5 篇 md（目录共 6 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 1 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 用「直觉 → 数学 → Python 实验 → 应用」的方式，把 Trefethen & Bau《Numerical Linear Algebra》（300 页薄书，全球标准）讲透。
 >
 > 这本书是**数值分析的圣经**——薄、精、清晰。掌握它 = 理解为什么 `np.linalg.solve` 有时数值爆炸。

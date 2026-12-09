@@ -1,5 +1,10 @@
 # 讲透 EPLB
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 16 篇 md（目录共 18 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > DeepSeek 专家并行负载均衡器（Expert Parallelism Load Balancer）：冗余专家策略 + 启发式打包，为 MoE 模型均衡各 GPU 负载 · commit `d52c72d`（2025-03-24）· 产物生成 2026-09-04/05
 
 ## 产物清单

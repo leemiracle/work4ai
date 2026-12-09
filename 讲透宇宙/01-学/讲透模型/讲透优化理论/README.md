@@ -1,5 +1,10 @@
 # 讲透优化理论（Optimization Theory）
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-优化理论是什么.md](00-优化理论是什么.md) / [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 10 篇 md（目录共 12 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 2 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **博士级地基**——所有 ML 训练的数学根基。Adam / SGD / Momentum 的收敛性证明、KKT 条件、凸优化、非凸景观、鞍点、critical point 分析。
 >
 > 一句话定位：[`讲透优化器`](../讲透PyTorch/11-损失函数与优化器.md) 给"Adam 怎么用"，本系列问"**为什么 Adam 会收敛、收敛到什么**"。

@@ -1,5 +1,10 @@
 # 讲透微调 (Fine-tuning, 透) · 完整版
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表 + [00-为什么LoRA能用1%参数逼近全参数微调.md](00-为什么LoRA能用1%参数逼近全参数微调.md) / [00-讲透笔记-算法经验枢纽.md](00-讲透笔记-算法经验枢纽.md)。
+> 🌤 正文 11 篇 md（目录共 16 文件），任务命中才读 · ❄️ 勿默认读：`experiments/` 5 个 py / 五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 用「直觉 → 数学 → 代码跑通 → 不足 → 应用」讲透微调。从"为什么 LoRA 用 1% 参数就够"到"QLoRA 单卡训 70B"再到实战骨架。姊妹项目：`../讲透激活函数/`、`../讲透基础模型/`。
 
 **7 篇全部完成**（00 原理 + 01-02 方法 + 03 高效化 + 04 数据 + 05 失败 + 06 实战）。
@@ -75,3 +80,7 @@ for f in experiments/0*.py experiments/1*.py; do echo "=== $f ==="; python3 -u "
 ## 🔗 与其他宇宙的连接
 
 - **[`讲透优化理论/`](../讲透优化理论)**：每一行微调代码背后是一条优化定理——拉格朗日对偶见优化宇宙
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CMU11-667: Large Language Models: Methods and Applications → [bridge/深度生成模型](../../../../code领域/01-学习路线/csdiy/bridge/深度生成模型.md)
+<!-- /csdiy-bridge -->

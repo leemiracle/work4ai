@@ -1,5 +1,10 @@
 # 讲透Android — android org 148 仓 DeepWiki 知识库
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 1146 篇 md（目录共 1196 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > 生成 2026-10-24 · 源 github.com/android 全部 148 公开仓（含 fork/archived）
 > 本地克隆 /usr-data/data2/repos/android-repo/ · 流水线 pipeline-bin/deepwiki（MCP 通道+jina 触发循环）
 

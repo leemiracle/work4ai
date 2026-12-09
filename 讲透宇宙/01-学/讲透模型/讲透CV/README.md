@@ -25,6 +25,11 @@ updated: 2026-08-13
 
 # 👁️ 讲透 CV：视觉的三次范式更迭
 
+<!-- L2-MANIFEST:START (l2_manifest.py 2026-12-01) -->
+> **智能体清单 L2**：🔥 先读 本 README 篇目表。
+> 🌤 正文 7 篇 md（目录共 7 文件），任务命中才读 · ❄️ 勿默认读：五幕「直觉」节。
+<!-- L2-MANIFEST:END -->
+
 > **User Story**：作为一个想看懂机器怎么「看」的人，我想从 CNN 一路走到 SAM/Diffusion/VLM，以便做视觉应用。
 
 ## 🎭 戏剧张力
@@ -91,3 +96,8 @@ updated: 2026-08-13
 ---
 
 📌 **下一步**：`02`（三范式数学统一）和 `03`（三个最小实现）是技术核心。
+
+<!-- csdiy-bridge -->
+- csdiy 对应课程：CS231n: CNN for Visual Recognition · UMich EECS 498-007 / 598-005: Deep Learning for Computer Vision → [bridge/深度学习](../../../../code领域/01-学习路线/csdiy/bridge/深度学习.md)
+- 在哪学：[Stanford CS231n 官网](https://cs231n.stanford.edu/) · [Stanford Online](https://online.stanford.edu/)
+<!-- /csdiy-bridge -->
