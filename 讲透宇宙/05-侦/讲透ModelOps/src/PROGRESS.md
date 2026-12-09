@@ -359,3 +359,4 @@
 - 10:01–12:45 首轮 25 digest＋补核（总纲 §9、六卡〔图谱补核〕）＋skill／agent 卡＋工具六件＋经验卡 8 张＋盲测 10/10；12:45 后 Bash 分类器限流、14:00 禁跑窗拦停（14:33 只落 checkpoint）；19:08–19:42 续做收口。
 - 终态：知识库 33 单元（check PASS）、经验卡 8 张（564 锚 0 坏）、手册 9 节、镜像内 check PASS、脱敏零残留；远端 main＝c67601065（6316 文件）。验收账 `_kb/_ACCEPT.md`；复盘 `PRACTICE-RECORD-KB-20261209.md`。
 - 教训：单元先登记再派工（否则工人无从自跑机器闸）；digest 验收必须把所引行整行打出来（闸对「锚指到别的行」是盲的）；脏工作区里推送用临时索引法；本地 main 与 origin/main 的分叉未收口（待用户）。
+- 20:34–20:45 补做无 skill 基线盲测（fleet-kick 自动续跑消息触发；不需裁决的收尾项）：3.5/10 对带 skill 10/10，研究调用 14 对 29；答卷 `_kb/_blindtest-baseline.md`，评分表在 `_kb/_ACCEPT.md` §3。`_kb/DISPATCH-digest.md` 加适用范围注记（分组表是本轮的）。其余未做项（本地 main 分叉收口／LlamaFactory DOCS／EasyEdit／L 档／.gitignore 口径／禁跑窗放行原因）均须用户裁决，未动。
