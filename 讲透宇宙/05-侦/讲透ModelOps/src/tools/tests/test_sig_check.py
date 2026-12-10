@@ -47,6 +47,15 @@ SRC = (
     "    return eps\n"
     "\n"
     "\n"
+    "def collate_fn(batch, key=lambda x: x, pat=r\"[A-Z]+\"):\n"
+    "    return key(batch) and pat\n"
+    "\n"
+    "\n"
+    "def gsm_filter(regex_pattern: str = r\"#### (\\-?[0-9\\.\\,]+)\",\n"
+    "               fallback: str = \"[invalid]\"):\n"
+    "    return regex_pattern, fallback\n"
+    "\n"
+    "\n"
     "def twice(x):\n"
     "    return x * 2\n"
     "\n"
@@ -263,6 +272,63 @@ class TestSigCheck(unittest.TestCase):
                       'CONST_NOT_IN_RANGE\t0.07\teps', out)
         self.assertNotIn('\t1e-8\t', proc.stdout)
         self.assertIn('const_warn=1', out[-2])
+
+    # —— T11c：lambda 关键字／raw-string 前缀／外层 self·cls ——
+
+    def test_lambda_keyword_not_flagged(self):
+        # 参数表逐字抄 def 行：key=lambda x: x 的 lambda 旧版被当标识符报
+        # PARAM_NOT_IN_DEF（lm-eval Collator.__init__ 场景）；x 在体内名字里，不报
+        part(self.part, [
+            node('function:src/mod.py:collate_fn', 'function',
+                 '(batch, key=lambda x: x) 取默认键。'),
+        ])
+        proc = self.run_tool()
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertNotIn('PARAM_NOT_IN_DEF', proc.stdout)
+        out = proc.stdout.split('\n')
+        self.assertIn('SIG result=PASS files=1 nodes=1 checked=1 param_bad=0 '
+                      'const_warn=0 unresolved=0', out)
+
+    def test_raw_string_prefix_not_flagged(self):
+        # 参数表抄 def 行的 raw-string 默认值：r"[A-Z]+" 的前缀 r 旧版被当标识符
+        part(self.part, [
+            node('function:src/mod.py:collate_fn', 'function',
+                 '(pat=r"[A-Z]+") 正则模式。'),
+        ])
+        proc = self.run_tool()
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertNotIn('PARAM_NOT_IN_DEF', proc.stdout)
+        out = proc.stdout.split('\n')
+        self.assertIn('SIG result=PASS files=1 nodes=1 checked=1 param_bad=0 '
+                      'const_warn=0 unresolved=0', out)
+
+    def test_raw_string_with_paren_truncated(self):
+        # 参数表截取到第一个「)」落在 raw-string 内（lm-eval RegexFilter 场景）：
+        # 引号串不闭合剥不掉，r" 的前缀+开引号要整段抹掉，串内容是纯符号无标识符
+        part(self.part, [
+            node('function:src/mod.py:gsm_filter', 'function',
+                 '(self, regex_pattern: str = r"#### (\\-?[0-9\\.\\,]+)", '
+                 'group_select: int = 0, fallback: str = "[invalid]") 取数。'),
+        ])
+        proc = self.run_tool()
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertNotIn('PARAM_NOT_IN_DEF', proc.stdout)
+        out = proc.stdout.split('\n')
+        self.assertIn('SIG result=PASS files=1 nodes=1 checked=1 param_bad=0 '
+                      'const_warn=0 unresolved=0', out)
+
+    def test_outer_self_cls_not_flagged(self):
+        # 嵌套闭包的参数表里写外层 self（体内未用到 ⇒ 不在名字集）属正常
+        part(self.part, [
+            node('function:src/mod.py:Widget.process.inner', 'function',
+                 '(self, tmp) 内层闭包。'),
+        ])
+        proc = self.run_tool()
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertNotIn('PARAM_NOT_IN_DEF', proc.stdout)
+        out = proc.stdout.split('\n')
+        self.assertIn('SIG result=PASS files=1 nodes=1 checked=1 param_bad=0 '
+                      'const_warn=0 unresolved=0', out)
 
 
 if __name__ == '__main__':

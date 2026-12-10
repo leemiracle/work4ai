@@ -159,6 +159,7 @@ T4–T6 的测试：`test_w4_readme.py`（用临时目录造最小 catalog 与�
 ## T9 派发记录
 
 - 2026-12-10 01:0x：T7＋T8 一并派 fixer（glm-5.3），任务书＝本文件 T7、T8 两节＋「通用约束」；T7 的 `--facts` 先不附（L 档仓的事实节由主会话后补）。
+- 2026-12-10 18:1x：T11c＋T12＋T13 一并派 fixer（glm-5.3），18:26 收工，**三支均已验收**（主会话独立复核：两套解释器各 94 测试 OK；T11c＝lm-eval 终图 `param_bad` 4→0；T12＝13 个终图全 `plus1=0`；T13＝EasyEdit `待补 0／FALSE 0／REV 0`。回溯普查抓出的漏网错与处置见 `PROGRESS.md` 的 12-10 18:50 断点行）。遗留两条不影响运行的提示：`test_imports_truth.py` 里 `ModuleSpec | None` 未收窄、`sys` 导入未用（Pyright）。
 
 ## T10 `tools/sig_check.py` —— 批产物函数摘要的「签名／常量」对账（2026-12-10 01:1x 追加；fixer＝glm-5.3，排在 T7、T8 之后）
 
@@ -198,8 +199,8 @@ T4–T6 的测试：`test_w4_readme.py`（用临时目录造最小 catalog 与�
 
 ### T11c `tools/sig_check.py`——关键字误报（2026-12-10 06:34 追加，下次派 fixer 时一并做）
 - 现象：参数表逐字抄自 def 行时，`lambda` 关键字被当成标识符，报 `PARAM_NOT_IN_DEF lambda`（lm-evaluation-harness 批 2：`lm_eval/models/utils.py:Collator.__init__`，def 行默认值就是 `lambda x: x`）。
-- 修法：抽出的标识符先过 `keyword.iskeyword()`，是关键字就不算；同理豁免 `self`／`cls`（嵌套闭包的参数表里写外层 `self` 属正常）。补 2 条单测。验收＝lm-eval 批 2 六片 `param_bad=0`，EasyEdit 批 1／2 与 LlamaFactory 终图末行不变。
-- **T11c 补充（2026-12-10 07:1x）**：同类误报再加一条——参数表里照抄 def 行的 **raw-string 前缀**（`regex_pattern: str = r"…"` 的 `r`）也会被当成标识符（lm-evaluation-harness 批 6 三处）。修法并入 T11c：抽标识符前先把「引号前缀字母＋引号」即 `[rRbBuUfF]{0,2}["']` 整体抹掉（现有的引号串剥离要先认前缀）。验收加一条：lm-eval 批 6（`.understand-anything/intermediate/batch-6.json`）`param_bad=0`。
+- 修法：抽出的标识符先过 `keyword.iskeyword()`，是关键字就不算；同理豁免 `self`／`cls`（嵌套闭包的参数表里写外层 `self` 属正常）。补 2 条单测。验收＝对 lm-evaluation-harness **终图**跑：`/home/lwz/miniforge3/bin/python -W ignore -B tools/sig_check.py --repo /usr-data/data2/aiplus/harness/repos/EleutherAI/lm-evaluation-harness /usr-data/data2/aiplus/harness/repos/EleutherAI/lm-evaluation-harness/.understand-anything/knowledge-graph.json`——**修前末行 `param_bad=4`（2026-12-10 13:1x 实测：`Collator.__init__` 的 `lambda`＋三处 raw-string 前缀 `r`，批产物的片文件已归档清盘，所以用终图当夹具），修后必须 `param_bad=0`**；EasyEdit 批 1／2（`/usr-data/data2/repos/ai-labs/EasyEdit/.understand-anything/intermediate/batch-1-part-*.json`）与 LlamaFactory 终图的末行数字不变。
+- **T11c 补充（2026-12-10 07:1x）**：同类误报再加一条——参数表里照抄 def 行的 **raw-string 前缀**（`regex_pattern: str = r"…"` 的 `r`）也会被当成标识符（lm-evaluation-harness 批 6 三处）。修法并入 T11c：抽标识符前先把「引号前缀字母＋引号」即 `[rRbBuUfF]{0,2}["']` 整体抹掉（现有的引号串剥离要先认前缀）。（原「lm-eval 批 6 的 `batch-6.json`」一片已并入上面的终图验收。）
 
 ### T12 `tools/linecount_check.py`——文件级节点摘要的「N 行」对账（2026-12-10 12:2x 追加；下次派 fixer 时与 T11c 一并做）
 
@@ -207,5 +208,14 @@ T4–T6 的测试：`test_w4_readme.py`（用临时目录造最小 catalog 与�
 - 做法：对每个 file／config／document／service 节点，取摘要前 120 字符里第一个「（N 行」形态的数字，与该文件真实行数（`nl -ba` 末行＝`wc -l`，末行无换行符时 +1；空文件 0）比：相等 OK；`N == 真实+1` 判 **FAIL（+1 型，不可能的行数）**；其余判 WARN（多为类／函数长度或「约 N 行」，人工看）。`--write` 只改 +1 型（先备份 `<graph>.bak-linecount`）。
 - 用法：`python3 -B tools/linecount_check.py [--write] <repo> <graph.json> [<graph.json>…]`；末行 `LINECOUNT result=PASS|FAIL files=<f> ok=<a> plus1=<b> warn=<c>`，`plus1>0` ⇒ FAIL、退出码 1。
 - 测试：临时目录造三个文件（带尾换行／不带／空）＋图夹具：+1 型 FAIL、相等 PASS、类长度 WARN 不致 FAIL、`--write` 只改 +1 型且备份存在。
-- 主会话参考实现（可照抄）：`/tmp/mo-linecount-fix.py`、`/tmp/mo-linecount-survey.py`（/tmp 会清空）。
+- 主会话参考实现（可照抄）：`/usr-data/data2/aiplus/model-ops/_raw/accept-scripts-20261130/mo-linecount-fix.py-20261210`、`mo-linecount-survey.py-20261210`（`/tmp` 下的原件可能已清空，用这两个带日期后缀的备份；只读，别改）。**验收夹具**＝13 个已收官终图，仓根一律取 `/usr-data/data2/aiplus/model-ops/repos/` 下的软链目录（`--repo` 用它即可），图＝该目录下 `.understand-anything/knowledge-graph.json`：`rjha18/vec2vec`（181n）、`samuela/git-re-basin`（291n）、`ziplab/SN-Net`（348n）、`OpenRLHF/OpenRLHF`（395n）、`arcee-ai/mergekit`（517n）、`bitsandbytes-foundation/bitsandbytes`（487n）、`guardrails-ai/guardrails`（859n）、`locuslab/open-unlearning`（558n）、`interpretml/interpret`（1276n）、`huggingface/huggingface_hub`（2226n）、`Trusted-AI/adversarial-robustness-toolbox`（2500n）、`hiyouga/LlamaFactory`（1560n）、`EleutherAI/lm-evaluation-harness`（893n）——现跑应全部 `plus1=0`（12-10 已就地改正过；`warn` 里会有一批「N＝真实−1」的 `wc -l` 口径条目，属已知口径歧义，不算失败）；把其中任一终图复制到临时目录、把一个文件级节点的「N 行」改大 1，应报 FAIL `plus1=1`，`--write` 后恢复且备份 `<graph>.bak-linecount` 存在。**只读这些终图，验收时不要对真实终图跑 `--write`**。
 - 入闸：批工人落盘前对本批 part 跑一遍（附录 §10）；merge 后对 assembled-graph.json 再跑一遍。
+
+### T13 `~/ai/pipeline-bin/understand/imports_truth.py`——裸包名被解析到「嵌在包里的」包根（2026-12-10 18:0x 追加；与 T11c／T12 一并派 fixer）
+
+- 现象：`resolve(mod)` 对**全部**包根逐个试 `根/模块路径.py`、`根/模块路径/__init__.py`。EasyEdit 里 vendored 的 `easyeditor/models/melo/peft_egg/src/peft/` 自成一个包根（`src/` 往上没有 `__init__.py`），于是 `easyeditor/models/qlora/qlora_main.py:5`、`easyeditor/models/lora/lora_main.py:3` 的裸 `from peft import …`（pip 安装的外部库）被解析到 vendored 副本——先报 MISSING「待补」，工人照补就成了假边（批 6 五条＋批 10 三条，主会话 12-10 13:2x 已删；现跑「待补 9」全是这一类）。
+- 根因：并不是所有包根都在 `sys.path` 上。「嵌在别的包里的包根」（根目录的任一真上级目录有 `__init__.py`，如 `…/melo/peft_egg/src`）只对它自己目录树里的文件生效；对树外的文件，绝对导入只从仓根与非嵌套的包根解析。
+- 修法：`resolve(mod, src)`——先算每个包根的性质 `nested(R)`＝R 的某个真上级目录里存在 `__init__.py`；对源文件 `src` 的候选根＝`{仓根（空串）} ∪ {pkg_root(src)[0]} ∪ {R : not nested(R)}`（去重）。`from P import N` 的再导出追源（`provider` 里的 `resolve(st['base'] …)`）传同一个 `src`。不在扫描集里的绝对导入（外部库）→ 零候选 → 不进 MISSING。
+- **要保住的既有真边**：`src/` 布局的仓（LlamaFactory：包根是 `src/`，仓根脚本 `cli.py` 的 `from llamafactory.chat import …` 靠「非嵌套包根」解析——`src/` 的上级没有 `__init__.py`，所以仍是候选根）；vendored 树内部的绝对导入（`peft_egg/src/peft/mapping.py` 里的 `from peft.utils import …`，源文件自身包根就是那个嵌套根）；相对导入（只按源文件自身包根）。
+- 验收：①EasyEdit 现跑末段 `MISSING … 待补 0`、`FALSE=0 / REV=0`、`TRUE=802`（修前 13:2x 实测 `SKIP=6 TRUE=802 待补 9`；**18:2x 验收实测**：同盘修前是 800 条边 `TRUE=794`——802 是 13:2x 批产物态的旧快照——修后 `TRUE=793 DYN=1 待补 0`，降为 DYN 的那一条是 `easyeditor/trainer/algs/ft.py -> easyeditor/trainer/algs/higher_utils/utils.py`：裸名 `from utils import …` 靠运行时 sys.path 才成立，按 DYN 保留、不删）；②夹具三组（单测各一条）：(a) 仓根下 `a/pkg/__init__.py`＋`a/vendor/src/pkg/__init__.py`（`a/`、`a/vendor/` 带 `__init__.py`），`a/use.py` 写 `from pkg import x` → 零候选、不报 MISSING；(b) `cli.py` 在仓根、包在 `src/pkg/__init__.py`（`src/` 不带 `__init__.py`），`cli.py` 写 `from pkg import x` → TRUE；(c) `a/vendor/src/pkg/m.py` 写 `from . import x` 与 `from pkg.k import y` → 都 TRUE。③手上有批产物的仓（修的时候是哪个仓就用哪个）修前修后末行对照，TRUE 条数不减。
+- 纪律：pipeline-bin 里只改这一个文件；改前 `cp -p imports_truth.py imports_truth.py.bak-20261210b`（`.bak-20261210` 是 T11b 之前的版本，别覆盖）；改后 `diff` 给主会话看。

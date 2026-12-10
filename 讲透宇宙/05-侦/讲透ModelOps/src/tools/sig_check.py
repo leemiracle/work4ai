@@ -34,12 +34,20 @@ param_bad／const_warn／unresolved 均按**节点**计。只读；仅标准库�
 import argparse
 import ast
 import json
+import keyword
 import os
 import re
 import sys
 
 IDENT_RE = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
-STRIP_STR_RE = re.compile(r'"[^"]*"|\'[^\']*\'')
+# 剥引号串要先认字符串前缀（r/b/u/f 组合，<=2 个）：参数表照抄 def 行的
+# r"…" 默认值时，前缀 r 若不连引号一起剥会被当成标识符误报（T11c）
+STRIP_STR_RE = re.compile(r'[rRbBuUfF]{0,2}"[^"]*"'
+                          r'|[rRbBuUfF]{0,2}\'[^\']*\'')
+# 参数表截到第一个「)」可能正好落在 raw-string 内（如 r"#### (\-?[0-9\.]+)"），
+# 引号串不闭合、上面的完整串剥不掉——把孤立的「前缀字母＋引号」整段抹掉
+# （串内容多为纯符号正则，抹后无可抽标识符）
+PREFIX_QUOTE_RE = re.compile(r'[rRbBuUfF]{0,2}["\']')
 STR_RE = re.compile(r'"([^"\n]{3,})"' r"|'([^'\n]{3,})'")
 NUM_RE = re.compile(r'\d+(?:\.\d+)+(?:[eE][+-]?\d+)?'
                     r'|\d+(?:[eE][+-]?\d+)'
@@ -126,15 +134,20 @@ def parse_args(argv):
 def param_table_ids(summary):
     """摘要以「(」开头 ⇒ 取到第一个「)」的参数表，返回其中标识符；否则 None。
 
-    先剥引号串、再抹科学计数法（eps=1e-8／.5e-8／1E+8——否则其中的 e/E 会被
-    当成标识符误报 PARAM_NOT_IN_DEF），最后抽标识符。"""
+    先剥引号串（连同 r/b/u/f 前缀）、再抹科学计数法（eps=1e-8／.5e-8／1E+8——
+    否则其中的 e/E 会被当成标识符误报 PARAM_NOT_IN_DEF）、再抹孤立的
+    「前缀字母＋引号」（参数表截到第一个「)」落在 raw-string 内时串不闭合），
+    最后抽标识符；标识符是 Python 关键字（如照抄 def 行默认值 lambda x: x 的
+    lambda）或 self／cls（嵌套闭包参数表里写外层 self 属正常）的豁免（T11c）。"""
     s = summary.strip()
     if not s.startswith('('):
         return None
     head = s[1:s.find(')')] if ')' in s else s[1:]
-    seg = SCI_RE.sub(' ', STRIP_STR_RE.sub(' ', head))
+    seg = PREFIX_QUOTE_RE.sub(' ', SCI_RE.sub(' ',
+            STRIP_STR_RE.sub(' ', head)))
     return [x for x in IDENT_RE.findall(seg)
-            if x not in ('True', 'False', 'None')]
+            if x not in ('True', 'False', 'None', 'self', 'cls')
+            and not keyword.iskeyword(x)]
 
 
 class DefMap(object):

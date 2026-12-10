@@ -43,3 +43,4 @@ LlamaFactory：大模型微调框架，仓内**两代架构并行**——v0（�
 ## 勘误（2026-12-10）
 
 - 图谱节点摘要里 **30 处文件级行数多计 1**（批分析工人用 `split('\n')` 计数，文件以换行结尾时多算一行；主会话对 12 个终图做行数普查时抓出）——已按 `nl -ba` 末行口径就地改正（`data/parser.py` 150→149、`extras/logging.py` 161→160、`extras/misc.py` 399→398、`model/patcher.py` 545→544、`hparams/finetuning_args.py` 673→672 等）。节点／边数不变（1560／2978），validator 仍 0 issues 0 warnings；intermediate 归档包里的旧数字未回改。精讲文档不受影响（当时验收已按 `wc -l` 核过）。
+- **同日晚二次更正 2 处（不是多计 1 的那类）**：量具 `model-ops/tools/linecount_check.py` 落盘后对 13 个终图回溯普查抓出——`v1/config/training_args.py` 的文件级摘要原写「177 行」，那是 dataclass 本体（`src/llamafactory/v1/config/training_args.py:28-204`）的长度，文件是 204 行，已改写明；`model/model_utils/misc.py` 77→86（精讲 explain-04 当时写的就是 86）。节点／边数不变，validator 仍 0 issues 0 warnings。

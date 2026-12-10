@@ -54,3 +54,4 @@ ART：IBM／Trusted-AI／LF AI 的机器学习安全 Python 库——逃逸／�
 
 - 图谱节点摘要里 **9 处文件级行数多计 1**（批分析工人的计数口径问题，同 LlamaFactory 单元）——`conftest.py` 936→935、`art/evaluations/evaluation.py` 37→36、deep_z／interval 四件各 −1 等，已按 `nl -ba` 末行口径就地改正；节点／边数不变（2500／4130），validator 仍 0/0。
 - explain-03 新人提示里 `fast_gradient.py`「约 700 行」更正为 622 行。
+- 图谱节点摘要里另有 **2 处文件级行数写错**（同日晚，量具 `model-ops/tools/linecount_check.py` 落盘后回溯普查抓出）：`examples/adversarial_training_FBF.py`「约 186 行」实为 233、`examples/adversarial_training_oaat.py`「约 280 行」实为 301（原数的来历未查明：两份文件的非空行数分别是 184 与 251）；已就地改正，节点／边数不变（2500／4130），validator 仍 0 issues 0 warnings。

@@ -32,5 +32,9 @@ LLM 机器遗忘（machine unlearning）研究框架：`src/train.py` / `src/eva
 - **`src/evals/lm_eval.py` 与外部包同名**，importMap 里有一条自环按口径不发，真实仓内导入只有 `evals.base`。
 - **任务书七处勘误**（工人按源码纠正）：QAwithEntityDataset 直接继承 Dataset 非 QADataset 子类（`src/data/qa.py:158`）；RMU.yaml `:13` 的列表项不是 defaults 第二项；withIndex collator 39/51 非 41；Dockerfile `nl` 28（wc 27）；UNDIAL defaults `- finetune`；Qwen2.5 模型 yaml ×4 非 ×5（共 14 份）；`muse_unlearn.sh:70` 笔误为任务书未记的自发现。
 
+## 勘误（2026-12-10）
+
+- 图谱节点摘要里 **1 处文件级行数写错**：`config:configs/data/finetune.yaml` 原写「5 行」，文件实为 3 行（`defaults:` 加两条列表项，末行无换行符）；由 `model-ops/tools/linecount_check.py` 落盘后的回溯普查抓出，已就地改正。节点／边数不变（558／1232），validator 仍 0 issues 0 warnings。精讲文档不受影响（explain-03 只引 `:2-3` 的两条 defaults）。
+
 ## 任务书与事实素材
 - 批分析 `TASKBOOK-D-open-unlearning.md`、LT `TASKBOOK-D-open-unlearning-LT.md`、DOCS `TASKBOOK-D-open-unlearning-DOCS.md`（均在 `/usr-data/data2/aiplus/model-ops/`）；事实素材 `NOTES-D-open-unlearning.md`（NOTES B 五条已由 DOCS 工人逐条裁定，结论见上）。
