@@ -1,0 +1,144 @@
+{
+ "question": "sst/opencode@031f82a：packages/llm/test/fixtures/recordings/ 的 40 枚磁带里多少已不被回放",
+ "method": "静态推导、未跑测试。磁带名＝options.cassette ?? `${prefix}/${options.id ?? kebab(name)}`（test/recorded-utils.ts:52-56）；golden 用例的 id＝`${kebab(target.name)}-${scenario.id}`（test/recorded-golden.ts:77）；回放模式下载上没有对应文件即 test.skip（test/recorded-runner.ts:73-74）",
+ "derived_at": "2026-12-10",
+ "consumers": [
+  {
+   "file": "provider/golden.recorded.test.ts",
+   "targets": 18,
+   "cases": 35
+  },
+  {
+   "file": "provider/anthropic-messages-cache.recorded.test.ts",
+   "prefix": "anthropic-messages-cache",
+   "cases": 1
+  },
+  {
+   "file": "provider/anthropic-messages.recorded.test.ts",
+   "prefix": "anthropic-messages",
+   "cases": 1
+  },
+  {
+   "file": "provider/bedrock-converse-cache.recorded.test.ts",
+   "prefix": "bedrock-converse-cache",
+   "cases": 1
+  },
+  {
+   "file": "provider/bedrock-converse.test.ts",
+   "prefix": "bedrock-converse",
+   "cases": 3
+  },
+  {
+   "file": "provider/gemini-cache.recorded.test.ts",
+   "prefix": "gemini-cache",
+   "cases": 1
+  },
+  {
+   "file": "provider/openai-responses-cache.recorded.test.ts",
+   "prefix": "openai-responses-cache",
+   "cases": 1
+  }
+ ],
+ "counts": {
+  "expected": 43,
+  "on_disk": 40,
+  "active": 15,
+  "legacy": 25,
+  "missing": 28
+ },
+ "legacy_by_prefix": {
+  "anthropic-messages": 5,
+  "gemini": 2,
+  "openai-chat": 4,
+  "openai-compatible-chat": 11,
+  "openai-responses": 3
+ },
+ "missing_by_prefix": {
+  "anthropic-messages": 4,
+  "bedrock-converse-cache": 1,
+  "gemini": 2,
+  "openai-chat": 3,
+  "openai-compatible-chat": 11,
+  "openai-responses-websocket": 1,
+  "openai-responses": 3,
+  "xai": 3
+ },
+ "active": [
+  "anthropic-messages-cache/writes-then-reads-cache-control-on-identical-second-call",
+  "anthropic-messages/anthropic-opus-4-7-image-tool-result",
+  "bedrock-converse/drives-a-tool-loop",
+  "bedrock-converse/streams-a-tool-call",
+  "bedrock-converse/streams-text",
+  "cloudflare-ai-gateway/cloudflare-ai-gateway-workers-ai-gpt-oss-20b-tools-tool-call",
+  "cloudflare-ai-gateway/cloudflare-ai-gateway-workers-ai-llama-3-1-8b-text",
+  "cloudflare-workers-ai/cloudflare-workers-ai-gpt-oss-20b-tools-tool-call",
+  "cloudflare-workers-ai/cloudflare-workers-ai-llama-3-1-8b-text",
+  "gemini-cache/reports-cachedcontenttokencount-on-identical-second-call",
+  "gemini/gemini-2-5-flash-image",
+  "openai-responses-cache/reports-cached-tokens-on-identical-second-call",
+  "openai-responses/openai-responses-gpt-5-5-image-tool-result",
+  "openai-responses/openai-responses-gpt-5-5-reasoning",
+  "openai-responses/openai-responses-gpt-5-5-reasoning-continuation"
+ ],
+ "legacy": [
+  "anthropic-messages/accepts-malformed-assistant-tool-order-with-default-patch",
+  "anthropic-messages/claude-opus-4-7-drives-a-tool-loop",
+  "anthropic-messages/rejects-malformed-assistant-tool-order-without-patch",
+  "anthropic-messages/streams-text",
+  "anthropic-messages/streams-tool-call",
+  "gemini/streams-text",
+  "gemini/streams-tool-call",
+  "openai-chat/continues-after-tool-result",
+  "openai-chat/drives-a-tool-loop-end-to-end",
+  "openai-chat/streams-text",
+  "openai-chat/streams-tool-call",
+  "openai-compatible-chat/deepseek-streams-text",
+  "openai-compatible-chat/groq-llama-3-3-70b-drives-a-tool-loop",
+  "openai-compatible-chat/groq-streams-text",
+  "openai-compatible-chat/groq-streams-tool-call",
+  "openai-compatible-chat/openrouter-claude-opus-4-7-drives-a-tool-loop",
+  "openai-compatible-chat/openrouter-gpt-4o-mini-drives-a-tool-loop",
+  "openai-compatible-chat/openrouter-gpt-5-5-drives-a-tool-loop",
+  "openai-compatible-chat/openrouter-streams-text",
+  "openai-compatible-chat/openrouter-streams-tool-call",
+  "openai-compatible-chat/togetherai-streams-text",
+  "openai-compatible-chat/togetherai-streams-tool-call",
+  "openai-responses/gpt-5-5-drives-a-tool-loop",
+  "openai-responses/gpt-5-5-streams-text",
+  "openai-responses/gpt-5-5-streams-tool-call"
+ ],
+ "missing": [
+  "anthropic-messages/anthropic-haiku-4-5-text",
+  "anthropic-messages/anthropic-haiku-4-5-tool-call",
+  "anthropic-messages/anthropic-opus-4-7-tool-loop",
+  "anthropic-messages/rejects-malformed-assistant-tool-order",
+  "bedrock-converse-cache/writes-then-reads-cachepoint-on-identical-second-call",
+  "gemini/gemini-2-5-flash-text",
+  "gemini/gemini-2-5-flash-tool-call",
+  "openai-chat/openai-chat-gpt-4o-mini-text",
+  "openai-chat/openai-chat-gpt-4o-mini-tool-call",
+  "openai-chat/openai-chat-gpt-4o-mini-tool-loop",
+  "openai-compatible-chat/deepseek-chat-text",
+  "openai-compatible-chat/groq-llama-3-3-70b-text",
+  "openai-compatible-chat/groq-llama-3-3-70b-tool-call",
+  "openai-compatible-chat/groq-llama-3-3-70b-tool-loop",
+  "openai-compatible-chat/openrouter-claude-opus-4-7-tool-loop",
+  "openai-compatible-chat/openrouter-gpt-4o-mini-text",
+  "openai-compatible-chat/openrouter-gpt-4o-mini-tool-call",
+  "openai-compatible-chat/openrouter-gpt-4o-mini-tool-loop",
+  "openai-compatible-chat/openrouter-gpt-5-5-tool-loop",
+  "openai-compatible-chat/togetherai-llama-3-3-70b-text",
+  "openai-compatible-chat/togetherai-llama-3-3-70b-tool-call",
+  "openai-responses-websocket/openai-responses-websocket-gpt-4-1-mini-tool-loop",
+  "openai-responses/openai-responses-gpt-5-5-text",
+  "openai-responses/openai-responses-gpt-5-5-tool-call",
+  "openai-responses/openai-responses-gpt-5-5-tool-loop",
+  "xai/xai-grok-3-mini-text",
+  "xai/xai-grok-3-mini-tool-call",
+  "xai/xai-grok-4-3-tool-loop"
+ ],
+ "source_claims": {
+  "ONBOARDING.md L109": "遗留 23（现场计数）",
+  "explain/09-http-recorder与录像.md L24": "活跃 10／遗留 30／缺失 9（静态推导）"
+ }
+}
