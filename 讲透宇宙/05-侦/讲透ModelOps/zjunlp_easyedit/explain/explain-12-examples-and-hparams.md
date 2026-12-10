@@ -1,0 +1,36 @@
+# explain-12 · examples 示例层与 hparams 配置网（图谱层 14-16，346 文件）
+
+## 1. 角色定位
+
+图谱层 14（60 文件）是 `examples/` 的可运行示例：28 个 py 脚本＋12 个 shell＋20 个说明 md，每个算法一篇上手材料；层 15（250 文件）是 `hparams/` 主配置网（Steer 之外）：237 份 yaml＋5 份 json，编辑 yaml 的 `alg_name` 键（`hparams/` 下全部 yaml 里共 384 处；TRAINING 子网用旧键 `alg`，见下）是运行时分派的唯一依据；层 16（36 文件）是 `hparams/Steer/`：2.0 线的十方法配置＋158 份实验 yaml（experiment_hparams，部分未入图）——`hparams/` 全目录合计 430 份 yaml。这三层不含代码逻辑，但**坏引用的密度全仓最高**——README 与 shell 里指错的文件名/目录名/yaml 路径都在这层（详见第 5 节），新手第一个跑不通的实验几乎都断在这里而非算法层。
+
+## 2. 内部结构
+
+**examples 三种形态**：py 脚本是标准模板——以 `examples/run_AlphaEdit_editing.py:1`-`examples/run_AlphaEdit_editing.py:15` 为例：`sys.path.append('..')`（靠仓根相对解析，与全仓无 setup.py 一致）→ `easyeditor` 具名导入（`examples/run_AlphaEdit_editing.py:9`-`examples/run_AlphaEdit_editing.py:15`）→ `examples/run_AlphaEdit_editing.py:23` 起的 `URL_DICT` 把数据集指到 `https://memit.baulab.info/data/dsets`（counterfact/zsre/multi_counterfact 三件）→ `if __name__` 里 argparse（`examples/run_AlphaEdit_editing.py:38` 的 `--sequential_edit` 开关直通 `editor.edit` 的同名参数，结果文件名也编码该开关 `examples/run_AlphaEdit_editing.py:128`）＋`BaseEditor.from_hparams` 主链，收尾 `examples/run_AlphaEdit_editing.py:149` `summary_metrics` 汇总。28 个 py 按目标分四族：通用编辑（run_AlphaEdit/run_zsre_llama2/run_SPHERE_editing/run_SimIE_editing/run_wise_editing/run_ultraedit_editing 等）、数据集专项（run_AKEW_both/run_WikiBigEdit/run_Hallueditbench/run_knowedit_llama2/run_longform）、任务专项（run_concept_editing/run_personality_editing/run_safety_editing/run_santinization_llama2——注意拼写 santinization）、评测与训练（run_LLM_evaluation/test_InstructEdit/train_DINM_for_NLPCC/test_detoxify_generate_for_NLPCC）＋2.0 的 `examples/steer_eval.py` 与 axbench 两件；另有 `run_SPILT.py` 与 `conceptedit_transform_check.py` 不进族。AKEW 脚本的 yaml 入口是 `examples/run_AKEW_both.py:148` `editing_hparams.from_hparams(args.hparams_dir)`（编辑器构造在 `examples/run_AKEW_both.py:149`）。shell 是 py 的薄包装（12 个，多为一行 `python run_X.py ...`）；md 是算法说明文档（20 个，含 `examples/PersonalityEdit.md`、`examples/KnowEdit.md`、`examples/SafeEdit.md`、CCKS 三年篇）。专例子目录按算法分家（Rome/MEND/knowledge_neurons 等附加材料）。
+
+**hparams 主网（层 15）**：`hparams/` 顶层 37 个条目＝36 个目录（34 个算法目录＋`hparams/TRAINING/`＋`hparams/Steer/`）＋`hparams/config.yaml`。yaml 样例 `hparams/ROME/llama-7b.yaml:1` 首行 `alg_name: "ROME"`，第 2 行起全是该算法超参（model_name/stats_dir/layers/fact_token/v_num_grad_steps…）。**每目录 yaml 数差异大**：IKE 19、MEND 18、FT 16、ROME/WISE 各 15（按模型×数据集组合铺开），KN 13、LoRA/MEMIT-FE 各 12、MEMIT/GRACE 各 11，另七个目录各只 1 份——目录厚度粗略反映该算法被作者调过的模型面广度；`hparams/Steer/` 顶层只 7 份（方法 yaml 在九个 `*_hparams` 子目录里）。**目录名大小写不统一**：`hparams/UltraEdit/`（驼峰）与 `hparams/AlphaEdit/` 并存、`hparams/MEMIT-FE/` 带连字符、`hparams/FT-Api/` 带 `-Api` 后缀、`hparams/FT_uns/` 带下划线——脚本里手写路径极易踩大小写（见坏引用清单）。json 只有 5 份，集中在四个遗忘线目录：FT_uns／LoRA_uns／UnKE（2 份）／UnKE_ARE——from_hparams 的 json 支持就是为它们开的。
+
+**TRAINING 子网**：`hparams/TRAINING/` 下仅 KE／MALMEN／MEND／SERAC 四目录——`easyeditor/util/alg_train_dict.py:14` 的 ALG_TRAIN_DICT 四键是 MEND／SERAC／SERAC_MULTI／MALMEN：`KE/` 的 3 份 yaml 有配置但表里没有 KE，`SERAC/` 的 7 份里 2 份用 `alg: SERAC_MULTI`；30 份 yaml 全用旧键 `alg`（非 alg_name）＋训练超参类校验（assert-or-print）。**Steer 子网（层 16）**：`hparams/Steer/config.yaml` 是顶层开关（`hparams/Steer/config.yaml:13` 生成清单、`hparams/Steer/config.yaml:22` 应用清单），`hparams/Steer/vector_generate.yaml`/`hparams/Steer/vector_apply.yaml` 是只生成／只应用的两份分步顶层配置，同样作为 top_cfg 进 `steer/utils/load_hparams.py:51`/`steer/utils/load_hparams.py:92` 两个加载器；九个方法目录（caa_hparams/lm_steer_hparams/merge_hparams/prompt_hparams/reps_hparams/sae_feature_hparams/sft_hparams/sta_hparams/vector_prompt_hparams）＋experiment_hparams 实验矩阵＋ccks2026_hparams／prism_hparams（prism 的两份 yaml 写 `alg_name: prism`，但 `steer/utils/alg_dict.py` 里零处注册）＋dataset_format.yaml 数据集格式约定。
+
+## 3. 外部连接
+
+examples 的 28 个 py 里 22 个消费 `easyeditor` 包门面（`easyeditor/__init__.py:1`-`easyeditor/__init__.py:6` 的星号导出）——具名导入表就是「公开 API 面」的事实清单；不导入 easyeditor 的 6 个＝2.0 线四件（`steer_eval.py`／`axbench_generate.py`／`axbench_apply.py` 走 `steer.datasets.dataset_loader`，`run_SPILT.py` 只起子进程）＋`test_detoxify_generate_for_NLPCC.py`＋`conceptedit_transform_check.py`。yaml 消费链：`XHyperParams.from_hparams('./hparams/X/model.yaml')` → `easyeditor/util/hparams.py:36` `load_hparams_config` 读文件 → `easyeditor/util/hparams.py:54` `normalize_alg_name` 兼容旧 `alg` 键 → `easyeditor/editors/editor.py:108` `ALG_DICT[alg_name]` 分派。steer 线 yaml 消费 `steer/utils/load_hparams.py` 两加载器。examples 的数据 URL 指向外部服务器（memit.baulab.info、huggingface）——断网/搬家即失效。`examples/run_adsedit.py:30`/`examples/run_adsedit.py:67` 两处多模态入口喂 `*Multimodal*` 超参类。
+
+## 4. 数据流
+
+一次典型实验的配置流：选 `hparams/ROME/llama-7b.yaml`（或复制改 model_name 指向本地权重）→ 跑 `examples/run_AKEW_both.py` 类脚本（argparse 收数据集路径与编辑数量）→ 脚本内 `BaseEditor.from_hparams` 读 yaml → edit → evaluate → 结果落 `results_dir`（yaml 里配置）。shell 包装层只做「拼 python 命令」：`examples/run_AlphaEdit_editing.sh` 一行流，参数与 py 脚本的 argparse 对齐。Steer 线：改 `hparams/Steer/config.yaml` 两清单 → `python steering.py`（仓根）→ 自动完成生成＋应用＋评测三段。md 文档不进数据流，但内嵌命令行是用户复制的第一来源——**md 里的命令与脚本名错位是高频故障源**。
+
+## 5. 设计决策（坏引用全清单）
+
+①**文档即代码的腐化差**：md 文档写于旧版本、脚本改名后未同步——`examples/PersonalityEdit.md:65` 写 `python run_personality.py`（实际 `run_personality_editing.py`）、`examples/SafeEdit.md:185` 写 `test_detoxify_generate.py`（实际 `test_detoxify_generate_for_NLPCC.py`）、`examples/KnowEdit.md:310`/`examples/KnowEdit.md:324` 写 `KnoweEitDataset`（类名实为 `KnowEditDataset`，拼写错）、`README_2.md:318` 引用不存在的 `vector_applier.yaml`（实际 `hparams/Steer/vector_apply.yaml`）。②**shell 指错文件名**：`examples/run_AlphaEdit_editing.sh:1` 调不存在的 `run_AlphaEdit_llama3.py`、`examples/run_ultraedit_editing.sh:3` 写 `hparams/ULTRAEDIT/`（实际 `hparams/UltraEdit/`）、`examples/run_wise_editing.sh:3` 写 `llama-3-8b.yaml`（实际 `llama3-8b.yaml`）、`examples/run_SPILT.sh:92` 调不存在的 `run_SPLIT.py`（实际 `run_SPILT.py`，全文件唯一未注释命令）。③**yaml 自身坏值**：`hparams/EMMET/llama3.2-3b.yaml:27` model_name 指 llama-2-7b（文不对题）、`hparams/FT/chatglm4-9b.yaml:13` 拼写 `promptz_last`（合法值 prompt_last/target_new 之外，运行中段才 NotImplementedError）、`hparams/MEMIT-FE/llama3.2-3b.yaml:1` `alg_name: "MEMIT"`（名义 MEMIT-FE 实际派发到 MEMIT）、`hparams/Steer/multimodal_config.yaml:56` 写 Python 表达式（yaml 解析直接失败）、`hparams/Steer/config_test_reps.yaml:13`/`hparams/Steer/config_test_reps.yaml:22` 指向不存在目录。④**配置即注册表的双刃**：alg_name 直查 ALG_DICT 意味着 yaml 抄错一个字母就在运行时分派失败——但错误暴露点在 `easyeditor/editors/editor.py:108`，离配置文件很远；五个坏 yaml 里三个（EMMET/FT/MEMIT-FE）属于「能启动、错在深处」的静默型。⑤**数据外链依赖**：URL_DICT 硬编码 memit.baulab.info——示例的可复现性系于第三方服务器存活。
+
+## 6. 新人提示
+
+- 跑任何 example 前先做三查：shell 里的 py 文件名存在否（`ls examples/`）、yaml 路径大小写对否（`ls hparams/`）、md 里的命令与实际文件名对否——本篇第 5 节清单是已知雷区，新雷区同型。
+- 复制 yaml 改配置时先改 `model_name`（大量默认指 `./hugging_cache/` 相对路径，须在仓根跑）与 `stats_dir`（ROME 系要预统计协方差，首次跑会下载数据集重算）。
+- json 超参只在那四个遗忘目录出现——别在 ROME/MEMIT 目录里放 json（from_hparams 虽兼容，但仓内惯例是 yaml）。
+- `hparams/Steer/experiment_hparams/` 的 158 份实验 yaml 是研究产物快照，多数含绝对路径与特定模型名——当参考可以，直接跑先全查 model_name。
+- examples 的 md 与 py 是「两套真相」：md 讲原理与流程，py 是可运行事实——冲突时永远信 py（本篇锚全部指 py/sh/yaml 实体）。
+- 结果文件名即实验指纹：`examples/run_AlphaEdit_editing.py:128` 的 `{model}_{method}_N={size}_Sequential={bool}.json` 命名约定把关键变量编进文件名——自己写脚本时沿用，避免事后分不清哪份结果对应哪组配置。
+- `--sequential_edit` 开关（`examples/run_AlphaEdit_editing.py:38`）对记忆型算法（GRACE/WISE）是「效果有无」的分水岭：关掉它每次编辑后 restore，记忆被清空，测出来的不是算法真实能力。
+- 想加新算法的最小配置网：建 `hparams/<ALG>/` 放 model.yaml → alg_dict 注册 → examples 加 run_<ALG>.py——对照最简目录（`hparams/DeCo/`、`hparams/DoLa/` 等七个各只 1 份 yaml 的目录）抄结构。

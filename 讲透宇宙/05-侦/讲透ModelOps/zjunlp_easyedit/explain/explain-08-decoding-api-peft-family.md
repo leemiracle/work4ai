@@ -1,0 +1,41 @@
+# explain-08 · 解码期与 API 型编辑＋vendored PEFT：deco/dola/ft_api/deepedit_api/melo（图谱层 6，41 文件）
+
+## 1. 角色定位
+
+本层是「不动权重或不在本机动权重」的编辑路线，五个逻辑单元共 41 个图谱文件：**deco**（3 文件）与 **dola**（3 文件）在解码时对比早退层与末层 logits，权重零改动——配合 `easyeditor/editors/steer_editor.py:137`-`easyeditor/editors/steer_editor.py:147` 的 monkey-patch 机制替换 `GenerationMixin.generate` 生效；**ft_api**（3 文件）把编辑请求写成 OpenAI 微调文件、云端训练；**deepedit_api**（3 文件）用智谱 GLM＋Contriever 检索做多跳问答评测；**melo**（6 文件本体＋peft_egg vendored 子树入图 21 个文件）带着一份深度魔改的 PEFT 0.4.0.dev0 完整副本（`easyeditor/models/melo/peft_egg/src/peft/__init__.py:20` 的版本号），在本机 LoRA 注入＋GRACE 记忆混合编辑。除 melo 在 `easyeditor/editors/utils.py:15` 的 KEEP_EDITED_MODEL_ALGS 里外，本层算法都在 `easyeditor/util/alg_dict.py:31`-`easyeditor/util/alg_dict.py:59` 注册。
+
+## 2. 内部结构
+
+**deco（3 文件）**：`easyeditor/models/deco/generate.py:72` `generate`——整文件 1346 行是对 transformers generation/utils 的 fork，模块级函数以 `self` 为首参、设计成绑定到 PreTrainedModel 实例替换原生 generate；贪心/采样/束搜三个嵌套循环共享「末层 logits＋alpha 加权早退层 logits」的校准逻辑（图谱层摘要）。收尾工具 `easyeditor/models/deco/generate.py:1208` `stack_model_outputs`／`easyeditor/models/deco/generate.py:1256` `_split`／`easyeditor/models/deco/generate.py:1287` `_split_model_inputs`。超参 `easyeditor/models/deco/deco_hparams.py`（九字段：device/alg_name/model_name/model_parallel/alpha/threshold_top_p/threshold_top_k/early_exit_layers）。门面 `easyeditor/models/deco/__init__.py:1` 导出 generate＋DeCoHyperParams。
+
+**dola（3 文件）**：`easyeditor/models/dola/generate.py:46` `generate`（623 行，同款 fork 手法，按层间 JS 散度挑早退层做对比解码）。超参 `easyeditor/models/dola/dola_hparams.py`（六字段：device/alg_name/model_name/model_parallel/dola_layers/final_layer）。
+
+**ft_api（3 文件）**：`easyeditor/models/ft_api/ft_api_main.py:14` `apply_ft_api_to_model(requests, hparams, …)`——签名没有 model/tok（编辑发生在云端）。样本凑数逻辑：requests 少于 10 条时循环复制补足（`easyeditor/models/ft_api/ft_api_main.py:21`-`easyeditor/models/ft_api/ft_api_main.py:26`，OpenAI 微调最低样本要求）；写 jsonl（`easyeditor/models/ft_api/ft_api_main.py:40` 起，**system prompt 硬编码为 "Marv is a factual chatbot that is also sarcastic."**——`easyeditor/models/ft_api/ft_api_main.py:50`，上游示例残留）；旧 SDK 调用链 `openai.File.create`（`easyeditor/models/ft_api/ft_api_main.py:57`）→轮询 uploaded（`easyeditor/models/ft_api/ft_api_main.py:65`）→`openai.FineTuningJob.create`（`easyeditor/models/ft_api/ft_api_main.py:68`）→轮询 `fine_tuned_model`（`easyeditor/models/ft_api/ft_api_main.py:72`）。超参 `easyeditor/models/ft_api/ft_api_hparams.py`（api_key/results_dir/alg_name/model_name＋可选 proxy）。
+
+**deepedit_api（3 文件）**：`easyeditor/models/deepedit_api/deepedit_api_main.py:13` `apply_deepedit_api_to_model`——`easyeditor/models/deepedit_api/deepedit_api_main.py:48` `call_glm` 走 ZhipuAI glm-4-plus；`easyeditor/models/deepedit_api/deepedit_api_main.py:64` `mean_pooling`＋`easyeditor/models/deepedit_api/deepedit_api_main.py:69` `get_sent_embeddings`＋`easyeditor/models/deepedit_api/deepedit_api_main.py:81` `retrieve_facts` 组成 Contriever 检索三件套；`easyeditor/models/deepedit_api/deepedit_api_main.py:90`-`easyeditor/models/deepedit_api/deepedit_api_main.py:161` 一串判断器（searchFact/newEntity/entityExist/judgeConflict1/judgeConflict2/judgeConflict）；`easyeditor/models/deepedit_api/deepedit_api_main.py:162` `oneStep` 驱动多跳问答循环。超参 `easyeditor/models/deepedit_api/deepedit_api_hparams.py`（api_key/results_dir/prompts_dir/contriever_dir/tokenizer_dir 等）。
+
+**melo 本体（6 文件）**：`easyeditor/models/melo/melo_main.py:12` `apply_melo_to_model`——注释自认 "only support single edit. we will support sequence edit soon"（`easyeditor/models/melo/melo_main.py:22`）；`easyeditor/models/melo/melo_main.py:28`-`easyeditor/models/melo/melo_main.py:31` isinstance 幂等包装（与 defer 同款）；返回 `(editor, weights_copy={})`（`easyeditor/models/melo/melo_main.py:38`）。主体 `easyeditor/models/melo/melo.py:31` `class LORA(torch.nn.Module)`：`easyeditor/models/melo/melo.py:26` `translate_tokens` 跨 tokenizer 翻 token id；`easyeditor/models/melo/melo.py:88` `load_from_checkpoint`／`easyeditor/models/melo/melo.py:100` `reset_lora`／`easyeditor/models/melo/melo.py:112` `named_grace_layer`（GRACE 记忆层定位）／`easyeditor/models/melo/melo.py:126` `disable_melo`。模型件 `easyeditor/models/melo/models.py:13` `CastModule`（dtype 包装）＋`easyeditor/models/melo/models.py:46` `BertClassifier`＋`easyeditor/models/melo/models.py:76` `get_hf_model`。工具 `easyeditor/models/melo/util.py`（151 行 13 符号，随 GRACE 原仓而来）。超参 `easyeditor/models/melo/melo_hparams.py`。
+
+**melo/peft_egg（vendored PEFT 深度改造）**：包根 `easyeditor/models/melo/peft_egg/src/peft/__init__.py:20` `__version__ = "0.4.0.dev0"`；MELO 主实现 `easyeditor/models/melo/peft_egg/src/peft/tuners/melo.py`（1379 行，`MeloConfig` 带 grace_layer/grace_config 等 melo_modified 字段；另有 `peft_egg/src/peft/tuners/melo_backup.py` 1309 行备份副本）；LoRA 基座 `peft_egg/src/peft/tuners/lora.py`（1053 行，含 melo_modified 三字段 grace_layer/grace_key_id/grace_config）；`peft_egg/src/peft/peft_model.py` PeftModel 家族（1528 行）；映射表 `peft_egg/src/peft/mapping.py`（MODEL_TYPE_TO_PEFT_MODEL_MAPPING 等注册）；配置层 `peft_egg/src/peft/utils/config.py`（PeftType 枚举七值含 MELO）；存取 `peft_egg/src/peft/utils/save_and_load.py`。子树还带完整 tests/（约 7 个测试文件）与 scripts/——上游库全量拷贝，仓内无消费者。
+
+## 3. 外部连接
+
+deco/dola 与 `easyeditor/editors/steer_editor.py:9`-`easyeditor/editors/steer_editor.py:10` 的直接 import 相连：SteerEditor 在编辑时把 `GenerationMixin.generate` 整体替换成 `easyeditor/models/deco/generate.py:72` 或 `easyeditor/models/dola/generate.py:46` 的实现（`easyeditor/editors/steer_editor.py:137`-`easyeditor/editors/steer_editor.py:147`），编辑结束后不还原——全局副作用（同进程其他模型也会被换头）。ft_api/deepedit_api 是「模型不在本机」的两条 API 线：ft_api 依赖旧版 openai SDK（与 `colab_requirements.txt:7` openai==0.27.9 同代，与主 `requirements.txt:22` openai==2.8.1 **不同代**——版本冲突点）；deepedit_api 依赖 zhipuai SDK（`requirements.txt:30`）与 Contriever 权重目录。melo 被三处特殊对待：KEEP_EDITED_MODEL_ALGS（`easyeditor/editors/utils.py:15`，恢复时什么都不做保留编辑态）、peft_egg 与外部 peft 库并存（lora/qlora/dpo 用 pip 的 peft，melo 用 vendored 魔改版——同名模块两套实现）。
+
+## 4. 数据流
+
+deco/dola 流：SteerEditor.edit → 替换 generate → 用户调 `model.generate(...)` 时进入 fork 版解码——DoLa 在每个解码步算「选定早退层与末层的 logits 差」作为对比信号修正下一个 token 分布；DeCo 用 alpha 加权多早退层。**编辑＝换解码器**，模型权重与 KV 缓存逻辑原样。ft_api 流：requests（不足 10 条自动复制凑数）→ 写 jsonl（system/user/assistant 三段消息）→ openai.File.create 上传 → FineTuningJob.create → 轮询拿 fine_tuned_model 名字返回——「编辑结果」是一个云端模型 id，后续推理要再走 API。deepedit_api 流：多跳问题 → call_glm 生成推理步 → Contriever 检索相关事实 → judgeConflict 判冲突 → oneStep 循环直到答案收敛——本质是检索增强的 agent 评测而非编辑。melo 流：apply → LORA 包装（注入 vendored peft 的 MeloModel 适配器）→ tokenizer 翻译 tokens → `editor.edit(tokens)`（LoRA 梯度＋GRACE 记忆键写入）→ 返回 editor。
+
+## 5. 设计决策
+
+①**fork 整个 generate**：deco/dola 不 hook 而是整体替换（`easyeditor/models/deco/generate.py:72`）——对比解码需要侵入每一步的 logits 计算，hook 粒度不够；代价是这两个文件随 transformers 版本漂移腐化（钉在 `requirements.txt:19` transformers==5.5.4 附近的行为）。②**API 线的「编辑」是异质的**：ft_api 返回云端模型 id、deepedit_api 干脆是问答 agent——它们进 ALG_DICT 只为共享 yaml/评测入口，签名却收不下 model/tok（ft_api 的签名就没有这两参，`easyeditor/models/ft_api/ft_api_main.py:14`）。③**vendored PEFT 只为 melo 活着**：peft_egg 40+ 文件的完整拷贝（含测试）只服务 MELO 的 LoRA×GRACE 混合，其余算法用 pip 版 peft——两套 peft 同名不同源，import 路径决定行为。④**凑数上传**：ft_api 的复制凑 10 条（`easyeditor/models/ft_api/ft_api_main.py:21`-`easyeditor/models/ft_api/ft_api_main.py:26`）说明该线从未按真实批量设计，微调结果里同一样本重复出现还会过拟合。⑤**melo 单条限制写进注释**（`easyeditor/models/melo/melo_main.py:22`）——终局能力边界以注释为准。
+
+## 6. 新人提示
+
+- 跑 deco/dola 后**同进程内其他模型的 generate 也被换了**（`easyeditor/editors/steer_editor.py:137` 的类级 monkey-patch）——实验脚本要按「一算法一进程」隔离，或编辑完手动把 `GenerationMixin.generate` 指回原实现。
+- ft_api 在新 openai SDK（`requirements.txt:22` 的 2.8.1）下直接崩：`openai.File.create`/`FineTuningJob` 是 0.x 旧接口（`easyeditor/models/ft_api/ft_api_main.py:57`-`easyeditor/models/ft_api/ft_api_main.py:68`），要用它得装旧 SDK（同 `colab_requirements.txt:7` 的 0.27.9 一代）。
+- ft_api 的 system prompt 是写死的 Marv 讽刺模板（`easyeditor/models/ft_api/ft_api_main.py:47`）——改这个字符串才能让它像知识编辑而不是性格扮演。
+- deepedit_api 跑之前确认 `contriever_dir`/`tokenizer_dir`/`prompts_dir` 三个本地路径（`easyeditor/models/deepedit_api/deepedit_api_hparams.py`）都就位，它的「编辑」完全绕开本机模型。
+- melo 不要用于顺序编辑（`easyeditor/models/melo/melo_main.py:22` 注释明说 single edit）；批量场景换 WISE/GRACE。
+- 改 melo 行为先分清两套 peft：`easyeditor/models/melo/peft_egg/src/peft/tuners/melo.py` 是 MELO 真身，`pip show peft` 装的是 lora/dpo 线用的另一份——别改错对象。
+- deco/dola 的 yaml 关键字段不同：deco 调 `alpha`/`early_exit_layers`，dola 调 `dola_layers`/`final_layer`（两个 hparams 文件对照），混用会静默走默认值。

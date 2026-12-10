@@ -111,3 +111,17 @@
 - 已知口径：`.gitignore` 的 `*token*`／`.claude/` 等规则会挡掉组内 24 个文件（多为文件名含 token 的 DeepWiki 页与上游仓自带的 `.claude/` 技能），按仓库既有规则不强行加入；镜像内 `src/tools/` 是脱敏后的参考副本，脚本里的本地路径已改写、不可直接运行。
 - 提交范围（用户裁决「整组＋索引文件」）：`讲透宇宙/05-侦/讲透ModelOps/`＋顶层 `README.md`＋`讲透宇宙/05-侦/README.md`＋`讲透总索引-知识地图.md`＋`讲透总索引-deepwiki检索表.md`；工作区其余改动不动。
 - **提交与推送（2026-12-09 19:35）**：远端 `main`＝`c67601065`（`ad4ff7016..c67601065`，push rc=0），6316 文件／+2,013,828 行，其中 ModelOps 6312 个文件（`src/`＋`_kb/` 139 个）。做法说明：work4ai 本地 `main` 落后远端 61 个提交（12-01 有 60 个提交从别的克隆推送、本地工作区另有 294 项未提交改动），直接 push 会被拒——**没有动工作区与本地分支**，用临时索引（`GIT_INDEX_FILE`＋`read-tree origin/main`＋`read-tree --prefix`＋`update-index --cacheinfo`＋`commit-tree`）把同一提交重放到远端最新之上；顶层 `README.md` 两边都改过，三方合并干净（我的 28 行与远端的 15 行各保留、零丢失），其余三个索引文件远端未动。本地 `main` 上的 `cf9b95327` 与远端 `c67601065` 内容等价、哈希不同（README 多了远端 15 行），**本地分叉的收口待用户在场处理**。
+
+## 6. 增量单元（D 阶段每仓收官回流；2026-12-10～11）
+
+机器闸每次重跑后均 `CHECK result=PASS FAIL=0 WARN=0`（12-11 06:10：36 digest、SECTIONS 571 行、INDEX 36 单元、XREF 240 行 missing=0、REPO-INDEX 307 行 understand=14）。抽验口径不变：`tools/kb_digest_dump.py --id <id> --width 3000 --map` 把每条结论所引源行整行打出来对读。
+
+| 单元 | 字节 | 行锚 | 主会话抽验 |
+|---|---|---|---|
+| `unit-llamafactory`（12-10 01:1x） | 5971 | — | 逐条对读，事实错 0 |
+| `unit-lm-evaluation-harness`（12-10 12:4x） | 5960 | 54 | 逐条对读后改 2 处（「32 文件」补挂 L35；「静态核实未运行」源件无此语→改「各条未运行（见单元 README）」） |
+| `unit-easyedit`（12-11 03:20） | 5467 | 27 | 9 条关键结论逐条整行对读（L7／L11-12／L14／L18-24／L23／L59／L47／L49／L51／L57／L71-72／L73／L79／L67），事实错 0；八节去哪查与 `SECTIONS.tsv` 行区间一致 |
+| `doc-00-overview`（12-11 06:08 就地改准，源件文末追加 §9.7） | 5961→5996 | — | 新增与改动结论对读 L311／L313／L341／L362／L364／L368／L369／L374／L375／L377，事实错 0；§9 子节区间按 `SECTIONS.tsv` 对齐 |
+| `card-01a-peft-align-edit-unlearn`（12-11 06:08 就地改准，源件 §10 追加 EasyEdit 条） | 5990→5975 | — | 新增结论对读 L382，事实错 0；§10 区间改 L373-383 |
+
+- **路由 skill 与 agent 卡的行号指针改成稳定写法（12-11）**：`~/.claude/skills/model-research-kb/SKILL.md` 与 `~/.claude/agents/model-ops.md` 原先写 `UNDERSTAND.md L33-44／L37…L44`，`UNDERSTAND.md` 增行后已整体漂一行（12-10 插 lm-eval 行时漏改）；现改成「末节『源码级勘误与坑』的 **<仓名>** 条」并补 EasyEdit 一行与路由（`unit-easyedit`），8 个仓名指针逐一 `grep` 命中。改动前的两件备份在 `~/.claude/backups/20261211-model-research-kb/`。盲测材料（`_kb/BLINDTEST.md`／`_blindtest-key.md`／`_blindtest-answers.md`）保留 2026-12-09 的行号口径不改；**这次改动后未重跑盲测**。
