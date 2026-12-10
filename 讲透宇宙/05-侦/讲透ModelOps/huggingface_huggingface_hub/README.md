@@ -37,3 +37,7 @@ huggingface_hub：Hugging Face Hub 官方 Python 客户端库——`HfApi`（仓
 ## 任务书与事实素材
 - 批分析 `TASKBOOK-D-huggingface_hub.md`、LT `TASKBOOK-D-huggingface_hub-LT.md`、DOCS `TASKBOOK-D-huggingface_hub-DOCS.md`、E3 边回补 `TASKBOOK-D-HF-E3-BACKFILL.md`；事实素材 `NOTES-D-hf-merge-20261130.md`（merge 链全账＋已知口径局限）、`NOTES-D-hf-calls-b4.md`、`NOTES-D-hf-leads.md`；DOCS 验收账 `_HF-DOCS_MAIN-ACCEPT.md`（均在 `/usr-data/data2/aiplus/model-ops/`）。
 - 23 份逐节点复核笔记与闸门记录在 `/usr-data/data2/aiplus/model-ops/_raw/hf-rv-notes-20261130/`（29 文件，`_RV-batch-*.md` ＋ `_RV_progress.txt` ＋ `_HF-{A,B,C}_progress.txt` ＋ `_GATE_ALLOW.json` ＋ `_RV_1b_b7p1.txt`）；intermediate 全量归档 `_raw/hf-understand-intermediate-20261130.tar.gz`（4,118,477 B，md5 `0d7bc012006033e156789578efef7b25`，325 个条目、35 片批 JSON）；DOCS 更正脚本与改前快照 `_raw/accept-scripts-20261130/`（`_hf_e*_fix*.py`、`explain-snap/`）。
+
+## 勘误（2026-12-10）
+
+- 图谱节点摘要里 **1 处文件级行数多计 1**（`src/huggingface_hub/utils/_safetensors.py` 112→111）——已就地改正；节点／边数不变（2226／3855），validator 仍 0/0。

@@ -54,7 +54,7 @@
 
 ## 6. 新人提示
 
-- 从 `fast_gradient.py`（FGSM，约 700 行含注释）入门最快：一个类讲清 requirements／参数白名单／generate 全流程。
+- 从 `fast_gradient.py`（FGSM，622 行含注释）入门最快：一个类讲清 requirements／参数白名单／generate 全流程。
 - 用 PGD 前先确认估计器的 `all_framework_preprocessing`——它决定走哪条实现路径（`art/attacks/evasion/projected_gradient_descent/projected_gradient_descent.py:139-171`），性能差数倍。
 - 黑盒三件（Boundary/HSJ/Square）查询量以万计，先在小数据集上试；`ZooAttack` 的有限差分每步要 2×维度次查询，高维输入慎用。
 - `PixelAttack`/`ThresholdAttack` 的进化求解器（`art/attacks/evasion/pixel_threshold.py:831`）是搬入代码且 pragma no cover——行为异常先查 scipy 版本兼容性。

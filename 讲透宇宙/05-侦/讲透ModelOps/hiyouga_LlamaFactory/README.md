@@ -39,3 +39,7 @@ LlamaFactory：大模型微调框架，仓内**两代架构并行**——v0（�
 
 ## 任务书与事实素材
 - 批分析 `TASKBOOK-D-LlamaFactory.md`、LT `TASKBOOK-D-LlamaFactory-LT.md`、DOCS `TASKBOOK-D-LlamaFactory-DOCS.md`、合并笔记 `NOTES-D-lf-merge-20261207.md`（均在 `/usr-data/data2/aiplus/model-ops/`）；批产物无 notes 字段，本仓无 NOTES-DIGEST；intermediate 归档件在 `model-ops/_raw/accept-scripts-20261130/lf-understand-intermediate-20261210.tar.gz`（可由 `scan-result.json` 重跑再生）。
+
+## 勘误（2026-12-10）
+
+- 图谱节点摘要里 **30 处文件级行数多计 1**（批分析工人用 `split('\n')` 计数，文件以换行结尾时多算一行；主会话对 12 个终图做行数普查时抓出）——已按 `nl -ba` 末行口径就地改正（`data/parser.py` 150→149、`extras/logging.py` 161→160、`extras/misc.py` 399→398、`model/patcher.py` 545→544、`hparams/finetuning_args.py` 673→672 等）。节点／边数不变（1560／2978），validator 仍 0 issues 0 warnings；intermediate 归档包里的旧数字未回改。精讲文档不受影响（当时验收已按 `wc -l` 核过）。

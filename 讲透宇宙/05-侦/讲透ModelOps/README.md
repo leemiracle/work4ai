@@ -15,12 +15,12 @@
 
 | 产物 | 状态 | 规模 |
 |---|---|---|
-| 人类手册 `src/模型操作手册.md` | ✅ | 40535 B |
-| 深研卡 `src/research/*.md` | ✅ | 9 卡 · 571638 B |
-| 知识库 `_kb/` | ✅ | digest 34 份 · INDEX.tsv 34 行 |
+| 人类手册 `src/模型操作手册.md` | ✅ | 40565 B |
+| 深研卡 `src/research/*.md` | ✅ | 9 卡 · 574228 B |
+| 知识库 `_kb/` | ✅ | digest 35 份 · INDEX.tsv 35 行 |
 | 跨线指针 `_kb/XREF.tsv` | ✅ | 240 行 |
 | 仓索引 `_kb/REPO-INDEX.tsv` | ✅ | 307 行 |
-| understand 图谱 | ✅ | 全链 12 仓 · 仅图谱 0 仓 · 合计节点 11198n／边 19916e（`UNDERSTAND.md` 现加） |
+| understand 图谱 | ✅ | 全链 13 仓 · 仅图谱 0 仓 · 合计节点 12091n／边 21178e（`UNDERSTAND.md` 现加） |
 | DeepWiki／repo-docs | ✅ | TRUE_100 85 · REPO_DOCS 92 · NOT_INDEXED 且无 docs 0 · EXIT1（已终判）11→0 |
 
 ## 目录
@@ -218,6 +218,7 @@ src/          research/ · experience/ · tools/ · 模型操作手册.md · cat
 
 图谱 JSON 落各仓 `.understand-anything/`（本地克隆里），本目录只放文档；仓级明细见 [UNDERSTAND.md](UNDERSTAND.md)。全链单元（ONBOARDING＋explain 齐备）：
 
+- [EleutherAI_lm-evaluation-harness](EleutherAI_lm-evaluation-harness/)
 - [OpenRLHF_OpenRLHF](OpenRLHF_OpenRLHF/)
 - [arcee-ai_mergekit](arcee-ai_mergekit/)
 - [bitsandbytes-foundation_bitsandbytes](bitsandbytes-foundation_bitsandbytes/)

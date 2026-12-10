@@ -49,3 +49,8 @@ ART：IBM／Trusted-AI／LF AI 的机器学习安全 Python 库——逃逸／�
 ## 任务书与事实素材
 - 批分析 `TASKBOOK-D-ART.md`、质量闸附录 `TASKBOOK-D-GATE-ADDENDUM.md`、E3 回补 `TASKBOOK-D-ART-E3-BACKFILL.md`、LT `TASKBOOK-D-ART-LT.md`、DOCS `TASKBOOK-D-ART-DOCS.md`；merge 链全账 `NOTES-D-art-merge-20261202.md`、b1 part-2 语义审计 `NOTES-D-art-b1p2-audit.md`；验收账 `_ART-A_MAIN-ACCEPT.md`（在 `intermediate/`，随归档包）、`_ART-E_MAIN-ACCEPT.md`、`_ART-REST_MAIN-ACCEPT.md`、`_ART-DOCS_MAIN-ACCEPT.md`（均在 `/usr-data/data2/aiplus/model-ops/`）。
 - intermediate 全量归档 `/usr-data/data2/aiplus/model-ops/_raw/accept-scripts-20261130/art-understand-intermediate-20261207.tar.gz`（3,059,705 B，md5 `1877c89283b5`，398 个条目，含 63 个批 JSON、`_RV_*` 复核笔记、`_anchors/`、`layers.json`／`tour.json`／`assembled-graph.json`／`phase4-input.json`）；批文件 merge 前快照 `art-batch-files-pre-merge-1202.tar.gz`；终图 calls 假边更正与「同名定义」复核的规格／快照 `_raw/finalized-audit-20261129/`。
+
+## 勘误（2026-12-10）
+
+- 图谱节点摘要里 **9 处文件级行数多计 1**（批分析工人的计数口径问题，同 LlamaFactory 单元）——`conftest.py` 936→935、`art/evaluations/evaluation.py` 37→36、deep_z／interval 四件各 −1 等，已按 `nl -ba` 末行口径就地改正；节点／边数不变（2500／4130），validator 仍 0/0。
+- explain-03 新人提示里 `fast_gradient.py`「约 700 行」更正为 622 行。

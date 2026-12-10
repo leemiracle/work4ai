@@ -110,3 +110,11 @@ cd <仓根> && /home/lwz/miniforge3/bin/python -W ignore -B \
 - 落盘前跑 `tools/sig_check.py`（`/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data2/aiplus/model-ops/tools/sig_check.py --repo <仓根> <part.json>…`）：`param_bad` 必须为 0；`const_warn` 逐条回源（摘要里的数字、引号串要在该节点行段里原样出现）。
 - 工具还没落盘之前的等价做法：对每个以 `(` 开头的摘要，把 `def` 行整行打出来对读。
 - 回执加一行：`sig_check` 末行原样。
+
+## 10. 文件级节点的「N 行」怎么数（2026-12-10 12:2x 增补，批产工人都适用）
+
+> 起因：工人用 `len(text.split('\n'))` 数行数，文件以换行结尾时多算 1。13 个终图里 63 处「（N 行）」多计 1（LlamaFactory 30、ART 9、lm-eval 21…），结构闸与摘要闸全绿。
+
+- 行数口径＝**`nl -ba <文件> | tail -1` 的行号**（＝`wc -l`；文件末行没有换行符时比 `wc -l` 大 1；空文件写 0 字节不写行数）。「单函数 N 行」「N 行薄壳」这类说的是**文件**长度时同口径；说类或函数的长度就写清是哪个类／函数（如「`TemplateAPI` 类体 776 行〔L105-880〕，文件共 880 行」），别让它落在文件级节点摘要开头的「（N 行）」位置上。
+- 落盘前跑 `python3 -B /usr-data/data2/aiplus/model-ops/tools/linecount_check.py --repo <仓根> <part.json>`（工具落盘前用等价办法：对每个文件级节点摘要里的第一个「N 行」与 `wc -l` 对一遍），`plus1` 必须为 0。
+- 精讲／ONBOARDING 里写「某文件 N 行」同样现取；照抄节点摘要里的数字前先核——lm-eval 的文档工人就撞到过节点摘要写 988、实测 987。

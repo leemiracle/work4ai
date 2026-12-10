@@ -178,3 +178,34 @@ T4–T6 的测试：`test_w4_readme.py`（用临时目录造最小 catalog 与�
 
 ## 派发记录（续）
 - 2026-12-10 01:1x：T10 追加给同一 fixer，排在 T7、T8 之后；批分析工人侧的配套口径写进 `TASKBOOK-D-GATE-ADDENDUM.md` §9。
+
+## T11 两处量具修补（2026-12-10 05:2x 追加；fixer＝glm-5.3；排在 L 档批工人之后，有空槽就派）
+
+**背景**：EasyEdit 批分析实测出两个量具假阳，都会让后续每个批工人多花时间甄别。
+
+### T11a `tools/sig_check.py`——科学计数法被当成标识符
+- 现象：摘要参数表里写 `eps=1e-8`，工具把其中的 `e` 当标识符，报 `PARAM_NOT_IN_DEF e`（EasyEdit 批 2 五片唯一一条 FAIL 就是它：`easyeditor/models/eamet/compute_z.py:keep_cs_structure`，def 行 `eps: float = 1e-8`）。
+- 修法：抽标识符前先把科学计数法整体抹掉——正则 `(?<![A-Za-z_])[0-9]*\.?[0-9]+[eE][+-]?[0-9]+` 命中的子串替换成空格；再抽 `[A-Za-z_]\w*`。`1.5e-3`、`1E+8`、`.5e-8` 都要认。
+- 单测：补 2 条（参数表含 `eps=1e-8` ⇒ 不报；摘要正文里 `tau=0.07, eps=1e-8` 的常量检查仍把 `0.07` 与 `1e-8` 当数字去行段里找）。
+- 验收：对 EasyEdit 批 2 五片（`/usr-data/data2/repos/ai-labs/EasyEdit/.understand-anything/intermediate/batch-2-part-{1..5}.json`）重跑，`param_bad` 必须为 0；批 1 四片与 LlamaFactory 终图的末行不变（`param_bad=0`）。
+
+### T11b `~/ai/pipeline-bin/understand/imports_truth.py`——扁平包仓整段假阳
+- 现象：EasyEdit 是 `easyeditor/` 与 `steer/` 两个顶层包平铺、仓内脚本靠仓根 `sys.path[0]` 解析的形态，`imports_truth.py` 对它报 `FALSE=275/288`；主会话抽 8 条回源全是相对导入真边（如 `steer/trainer/SFTModelTrainer.py:8` 的 `from .utils.model_utils import get_lr`）。
+- 根因（已定位）：第 96 行 `for q in (r + '/' + rel + '.py', r + '/' + rel + '/__init__.py')`——包根 `r` 为空串（模块相对仓根解析）时拼出 `/rel.py`（前导斜杠），永远匹配不上。
+- 修法（一行，照抄已在别处验证过的本地副本 `/usr-data/data2/repos/ai-labs/EasyEdit/.understand-anything/intermediate/_EE-B_imports_truth_fixed.py` 第 96–97 行）：先 `base = (r + '/') if r else ''`，再用 `base + rel + '.py'` 与 `base + rel + '/__init__.py'`。
+- 纪律：这是 pipeline-bin 里**唯一**允许改的文件，只动这一处；改前 `cp -p` 备份到 `~/ai/pipeline-bin/understand/imports_truth.py.bak-20261210`；改后 `diff` 给主会话看。
+- 回归（必须全过）：① EasyEdit 全仓重跑，`FALSE` 应从 275 降到个位数（主会话 02:3x 的口径：批 1–5 落盘态下真边 275 条全部应转 TRUE；若仍有残余 FALSE，逐条列出来不要自己删边）；② 已收官终图不能变差——对 LlamaFactory（`/usr-data/data2/aiplus/model-ops/repos/hiyouga/LlamaFactory`）、huggingface_hub（`/usr-data/data2/repos/agent-repos/huggingface/huggingface_hub`）、interpret（`/usr-data/data2/aiplus/model-ops/repos/interpretml/interpret`）三个仓各跑一次（`python3 -B imports_truth.py --repo <仓根>`），`FALSE/REV/MISSING` 各段计数与改前逐项一致（改前先各跑一遍留底）。
+
+### T11c `tools/sig_check.py`——关键字误报（2026-12-10 06:34 追加，下次派 fixer 时一并做）
+- 现象：参数表逐字抄自 def 行时，`lambda` 关键字被当成标识符，报 `PARAM_NOT_IN_DEF lambda`（lm-evaluation-harness 批 2：`lm_eval/models/utils.py:Collator.__init__`，def 行默认值就是 `lambda x: x`）。
+- 修法：抽出的标识符先过 `keyword.iskeyword()`，是关键字就不算；同理豁免 `self`／`cls`（嵌套闭包的参数表里写外层 `self` 属正常）。补 2 条单测。验收＝lm-eval 批 2 六片 `param_bad=0`，EasyEdit 批 1／2 与 LlamaFactory 终图末行不变。
+- **T11c 补充（2026-12-10 07:1x）**：同类误报再加一条——参数表里照抄 def 行的 **raw-string 前缀**（`regex_pattern: str = r"…"` 的 `r`）也会被当成标识符（lm-evaluation-harness 批 6 三处）。修法并入 T11c：抽标识符前先把「引号前缀字母＋引号」即 `[rRbBuUfF]{0,2}["']` 整体抹掉（现有的引号串剥离要先认前缀）。验收加一条：lm-eval 批 6（`.understand-anything/intermediate/batch-6.json`）`param_bad=0`。
+
+### T12 `tools/linecount_check.py`——文件级节点摘要的「N 行」对账（2026-12-10 12:2x 追加；下次派 fixer 时与 T11c 一并做）
+
+- 背景：批分析工人给文件级节点写「（N 行）」时用 `len(text.split('\n'))` 计数，文件以换行结尾时多算 1。主会话普查 13 个终图：LlamaFactory 30 处、ART 9 处、OpenRLHF／interpret／huggingface_hub 各 1 处、lm-evaluation-harness 21 处（批产物与合并图各一份）——机器闸全绿，没人发现；是给 lm-eval 写文档的工人报「实测 987、你们说 988」才暴露。
+- 做法：对每个 file／config／document／service 节点，取摘要前 120 字符里第一个「（N 行」形态的数字，与该文件真实行数（`nl -ba` 末行＝`wc -l`，末行无换行符时 +1；空文件 0）比：相等 OK；`N == 真实+1` 判 **FAIL（+1 型，不可能的行数）**；其余判 WARN（多为类／函数长度或「约 N 行」，人工看）。`--write` 只改 +1 型（先备份 `<graph>.bak-linecount`）。
+- 用法：`python3 -B tools/linecount_check.py [--write] <repo> <graph.json> [<graph.json>…]`；末行 `LINECOUNT result=PASS|FAIL files=<f> ok=<a> plus1=<b> warn=<c>`，`plus1>0` ⇒ FAIL、退出码 1。
+- 测试：临时目录造三个文件（带尾换行／不带／空）＋图夹具：+1 型 FAIL、相等 PASS、类长度 WARN 不致 FAIL、`--write` 只改 +1 型且备份存在。
+- 主会话参考实现（可照抄）：`/tmp/mo-linecount-fix.py`、`/tmp/mo-linecount-survey.py`（/tmp 会清空）。
+- 入闸：批工人落盘前对本批 part 跑一遍（附录 §10）；merge 后对 assembled-graph.json 再跑一遍。

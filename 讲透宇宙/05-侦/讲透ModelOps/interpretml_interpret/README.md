@@ -40,3 +40,7 @@ InterpretML：可解释机器学习包——C++ 内核 **libebm**（`ctypes` 纯
 
 ## 任务书与事实素材
 - 批分析 `TASKBOOK-D-interpret.md`、LT `TASKBOOK-D-interpret-LT.md`、DOCS `TASKBOOK-D-interpret-DOCS.md`（均在 `/usr-data/data2/aiplus/model-ops/`）；本仓无 `NOTES-D-*` 事实素材（批阶段未产 NOTES）；imports 真值材料 `_IMP_in_edges.json` 由主会话内联脚本从 `import-map.json` ＋ C++ 重扫现场生成，随 intermediate 一并清理（可由 `scan-result.json` 重跑再生）。
+
+## 勘误（2026-12-10）
+
+- 图谱节点摘要里 **1 处文件级行数多计 1**（`python/interpret-core/setup.py` 257→256）与 explain-12 的 `bench/store.py` 1486→1485，已就地改正；节点／边数不变（1276／2293），validator 仍 0/0。另：13 处「N 行」按 `wc -l` 口径写（这些文件末行无换行符，`nl -ba` 会多 1），未改。

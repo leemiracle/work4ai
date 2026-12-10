@@ -56,6 +56,7 @@ LINE_NO_RES = (
 MEASURE_WORDS = u'个处条项类种层批件步位列张份组路段家字节篇倍维'
 ORDINAL_PRE = u'第约共近超逾'
 CODE_PREV = '=:,([*/'
+SCI_RE = re.compile(r'(?<![A-Za-z_])[0-9]*\.?[0-9]+[eE][+-]?[0-9]+')
 
 
 def _has_cjk(text):
@@ -123,12 +124,15 @@ def parse_args(argv):
 
 
 def param_table_ids(summary):
-    """摘要以「(」开头 ⇒ 取到第一个「)」的参数表，返回其中标识符；否则 None。"""
+    """摘要以「(」开头 ⇒ 取到第一个「)」的参数表，返回其中标识符；否则 None。
+
+    先剥引号串、再抹科学计数法（eps=1e-8／.5e-8／1E+8——否则其中的 e/E 会被
+    当成标识符误报 PARAM_NOT_IN_DEF），最后抽标识符。"""
     s = summary.strip()
     if not s.startswith('('):
         return None
     head = s[1:s.find(')')] if ')' in s else s[1:]
-    seg = STRIP_STR_RE.sub(' ', head)
+    seg = SCI_RE.sub(' ', STRIP_STR_RE.sub(' ', head))
     return [x for x in IDENT_RE.findall(seg)
             if x not in ('True', 'False', 'None')]
 

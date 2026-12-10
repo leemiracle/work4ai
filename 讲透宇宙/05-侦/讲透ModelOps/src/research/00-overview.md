@@ -315,30 +315,30 @@ flowchart LR
 ### 9.2 图谱实证对七卡的影响（按族；选型速查 §3.3 全部维持，新增的是「能用但有坑」的使用级警告）
 
 **A 族·改造（卡 01a）**
-- **OpenRLHF**：卡 01a 的「后端耦合矩阵」在源码层得到佐证——vLLM 侧扩展点全是字符串挂载（点分路径挂 `WorkerWrap`、agent 线 `.py` 路径 `importlib` 加载），静态 import 图上看不到；`openrlhf/trainer/__init__.py` 首行明禁隐式导入 deepspeed。同批钉下四处坑：README 顶部横幅推荐的是另一个框架（NVIDIA Molt）；`serve_rm` 的 `app` 建在 `__main__` 里，`uvicorn openrlhf.cli.serve_rm:app` 起不来；多轮 gem 示例是 `async def __init__`（实例化即 TypeError）；`--eval_dataset` 校验文案写的 flag 名与真实 flag 不符（U:L37）。
-- **open-unlearning**：卡 01a L265 列的 18 个方法在配置层有坑——UNDIAL 的配置注释把类指到 `grad_diff.py`（实际在 `undial.py`）且 defaults 不是 `- GradDiff`；`sustainabilty.yaml` 文件名拼错并把 forget_split 覆盖成 forget_4；SatImp 的 `run.sh` 让 alphas／betas 各只含一个元素，README 宣称的网格实际只跑单组合（U:L41）。**复现论文数字前先核配置。**
+- **OpenRLHF**：卡 01a 的「后端耦合矩阵」在源码层得到佐证——vLLM 侧扩展点全是字符串挂载（点分路径挂 `WorkerWrap`、agent 线 `.py` 路径 `importlib` 加载），静态 import 图上看不到；`openrlhf/trainer/__init__.py` 首行明禁隐式导入 deepspeed。同批钉下四处坑：README 顶部横幅推荐的是另一个框架（NVIDIA Molt）；`serve_rm` 的 `app` 建在 `__main__` 里，`uvicorn openrlhf.cli.serve_rm:app` 起不来；多轮 gem 示例是 `async def __init__`（实例化即 TypeError）；`--eval_dataset` 校验文案写的 flag 名与真实 flag 不符（U:L38）。
+- **open-unlearning**：卡 01a L265 列的 18 个方法在配置层有坑——UNDIAL 的配置注释把类指到 `grad_diff.py`（实际在 `undial.py`）且 defaults 不是 `- GradDiff`；`sustainabilty.yaml` 文件名拼错并把 forget_split 覆盖成 forget_4；SatImp 的 `run.sh` 让 alphas／betas 各只含一个元素，README 宣称的网格实际只跑单组合（U:L42）。**复现论文数字前先核配置。**
 
 **M 族·Mapping（卡 02）**
 - 知识层升级：vec2vec／git-re-basin／SN-Net 三仓现在都有图谱＋ONBOARDING＋explain（卡 02 全景表「知识源」列的 `TRUE_100`／`REPO_DOCS` 是 11-28 口径）。
-- **vec2vec**：8 种 translator style 只有 identity／linear／res_mlp 三种能装配；训练循环没有对比损失（`contrastive_loss_fn`／`uni_loss_fn` 全仓零消费者）；similarity GAN 的判别器输入宽度与 `latent_dim` 不一致（被配置里的 0 系数掩盖）（U:L34）。**当论文参考实现读，不当生产件。**
-- **git-re-basin**：四处悬空导入（`from mnist_mlp_run import …`，现名 `mnist_mlp_train.py`）import 即 ImportError；`src/resnet.py` 引用不存在的 `src/common.py`，ImageNet 线整条断；CIFAR-10/100 两个 weight matching 的 `__main__` 入口整段被注释；`parallel_cifar10_run.py` 的 clever 分支没做置换（U:L35）。核心算法可读、脚本层需修——与 §0 第 3 条「论文→库收编律」同向。
-- **SN-Net**：四条线四套实现并存、文件名大量重名（`main.py`×5／`README.md`×5），读任何锚先归线；DeiT 线是模块级副作用设计（`import params` 即 `parse_args()` 并建输出目录）；`main.py` 调不存在的 `reset_latency_level`；`in_chanes` 拼写；随仓 timm fork 里 `if C1 != C1` 恒 False（U:L36）。卡 02 L187「stitchable 红利依赖同源训练配方」的判断不受影响。
+- **vec2vec**：8 种 translator style 只有 identity／linear／res_mlp 三种能装配；训练循环没有对比损失（`contrastive_loss_fn`／`uni_loss_fn` 全仓零消费者）；similarity GAN 的判别器输入宽度与 `latent_dim` 不一致（被配置里的 0 系数掩盖）（U:L35）。**当论文参考实现读，不当生产件。**
+- **git-re-basin**：四处悬空导入（`from mnist_mlp_run import …`，现名 `mnist_mlp_train.py`）import 即 ImportError；`src/resnet.py` 引用不存在的 `src/common.py`，ImageNet 线整条断；CIFAR-10/100 两个 weight matching 的 `__main__` 入口整段被注释；`parallel_cifar10_run.py` 的 clever 分支没做置换（U:L36）。核心算法可读、脚本层需修——与 §0 第 3 条「论文→库收编律」同向。
+- **SN-Net**：四条线四套实现并存、文件名大量重名（`main.py`×5／`README.md`×5），读任何锚先归线；DeiT 线是模块级副作用设计（`import params` 即 `parse_args()` 并建输出目录）；`main.py` 调不存在的 `reset_latency_level`；`in_chanes` 拼写；随仓 timm fork 里 `if C1 != C1` 恒 False（U:L37）。卡 02 L187「stitchable 红利依赖同源训练配方」的判断不受影响。
 
 **A 族·压缩与合并（卡 01b）**
-- **mergekit**：README 方法表漏两个已注册方法（`ram`／`ramplus_tl`，以 `merge_methods/registry.py` 为准）；tokensurgeon 三处潜在 bug；CLI 入口名三坑（`mergekit-multimerge`／`bakllama`／`fill_missing_params.py`）；evolve 的非 wandb 路径遇 `{"score": None}` 会炸（U:L38）。卡 01b L51「方法最全的一站式合并器」维持。
-- **bitsandbytes**：8-bit blockwise 优化器里注释写 `# LION` 的分支，条件用的是 Adagrad 的优化器 id（疑似解耦衰减打错目标）；`AdEMAMix32bit` 直接继承 `Optimizer2State`，`t_alpha`／`t_beta3` 失效；两棵解码树在 CPU 侧零调用（U:L39）。**覆盖口径**：7 个后端文件里 66 个同名 kernel `def _` 实现只有 7 个入图（U:L13）——查优化器 kernel 实现要回源码，别只看图谱。卡 01b L63「运行时内核层」维持；量化权重路径不受上述影响，用 8-bit 优化器的 Lion／AdEMAMix 前先自查。
+- **mergekit**：README 方法表漏两个已注册方法（`ram`／`ramplus_tl`，以 `merge_methods/registry.py` 为准）；tokensurgeon 三处潜在 bug；CLI 入口名三坑（`mergekit-multimerge`／`bakllama`／`fill_missing_params.py`）；evolve 的非 wandb 路径遇 `{"score": None}` 会炸（U:L39）。卡 01b L51「方法最全的一站式合并器」维持。
+- **bitsandbytes**：8-bit blockwise 优化器里注释写 `# LION` 的分支，条件用的是 Adagrad 的优化器 id（疑似解耦衰减打错目标）；`AdEMAMix32bit` 直接继承 `Optimizer2State`，`t_alpha`／`t_beta3` 失效；两棵解码树在 CPU 侧零调用（U:L40）。**覆盖口径**：7 个后端文件里 66 个同名 kernel `def _` 实现只有 7 个入图（U:L13）——查优化器 kernel 实现要回源码，别只看图谱。卡 01b L63「运行时内核层」维持；量化权重路径不受上述影响，用 8-bit 优化器的 Lion／AdEMAMix 前先自查。
 
 **B 族·理解（卡 03）**
-- **interpret**：Permutation Importance 是死功能（`blackbox/_permutationimportance.py` 210 行逐行注释）；5 个 Objective 头从未登记即死代码；C API 没有 Fast 开关；差分隐私下砍掉 inner bags 并改用非确定性熵源，「同 seed 同模型」不成立（U:L42）。卡 03 L108 的 EBM（glassbox）定位维持——**不要承诺 PI 与 fast 模式**。
+- **interpret**：Permutation Importance 是死功能（`blackbox/_permutationimportance.py` 210 行逐行注释）；5 个 Objective 头从未登记即死代码；C API 没有 Fast 开关；差分隐私下砍掉 inner bags 并改用非确定性熵源，「同 seed 同模型」不成立（U:L43）。卡 03 L108 的 EBM（glassbox）定位维持——**不要承诺 PI 与 fast 模式**。
 
 **C 族·安全合规（卡 04）**
-- **guardrails-ai**：RAIL 的纯 `allOf` 分支把子 schema 属性并进 `factored_schema` 后，递归传的仍是原 schema，合并结果被丢下（疑似 bug）；`guardrails create` 生成的新项目配置仍用已标 deprecated 的 `from guardrails.hub import …`；Hub token 双份维护；TODO 写「≥0.6.x 移除 Runner」而 0.11.0 仍在（U:L40）。卡 04 L74「结构化输出＋校验护栏」维持。
-- **ART**：SmoothAdv 的 warmup 赋值落在 PGD 门面属性上、内层攻击不读（warmup 未生效）；`KerasNeuralCleanse.loss_gradient`／`class_gradient` 自调用无限递归；`PyTorchRegressor.fit_generator` 对回归标签做 `torch.argmax`（U:L44）。卡 04 L57「攻击＋防御＋毒化＋抽头全栈」维持；Keras 侧的 Neural Cleanse 与 SmoothAdv 要预期不工作。
+- **guardrails-ai**：RAIL 的纯 `allOf` 分支把子 schema 属性并进 `factored_schema` 后，递归传的仍是原 schema，合并结果被丢下（疑似 bug）；`guardrails create` 生成的新项目配置仍用已标 deprecated 的 `from guardrails.hub import …`；Hub token 双份维护；TODO 写「≥0.6.x 移除 Runner」而 0.11.0 仍在（U:L41）。卡 04 L74「结构化输出＋校验护栏」维持。
+- **ART**：SmoothAdv 的 warmup 赋值落在 PGD 门面属性上、内层攻击不读（warmup 未生效）；`KerasNeuralCleanse.loss_gradient`／`class_gradient` 自调用无限递归；`PyTorchRegressor.fit_generator` 对回归标签做 `torch.argmax`（U:L45）。卡 04 L57「攻击＋防御＋毒化＋抽头全栈」维持；Keras 侧的 Neural Cleanse 与 SmoothAdv 要预期不工作。
 
 **D 族·自动化管理（卡 05）**：本轮 11 个图谱单元里没有 D 族仓（Optuna／DSPy／mlflow 等在 L 档），**卡 05 无图谱增量**。
 
 **E/F 族·部署与获取（卡 06）**
-- **huggingface_hub**：`validate_hf_hub_args` 只装饰 `HfApi` 105/176 个公开方法；`EntryNotFoundError` 是公共基类，远端 404 实走 `RemoteEntryNotFoundError`；上传链只用 `SliceFileObj` 不加文件锁，`WeakFileLock` 是缓存／本地文件夹／沙箱缓存／令牌文件的共用锁；`HfFileSystem` 不经 `hf_hub_download`、读内容直接 `http_get`；`StringIO` 在 `CommitOperationAdd` 被拒；发版说明链依赖仓外 `opencode` 二进制（U:L43）。卡 06 L101／L355 的定位维持；做 SDK 封装时按上面几条设计异常捕获、并发上传与重试。
+- **huggingface_hub**：`validate_hf_hub_args` 只装饰 `HfApi` 105/176 个公开方法；`EntryNotFoundError` 是公共基类，远端 404 实走 `RemoteEntryNotFoundError`；上传链只用 `SliceFileObj` 不加文件锁，`WeakFileLock` 是缓存／本地文件夹／沙箱缓存／令牌文件的共用锁；`HfFileSystem` 不经 `hf_hub_download`、读内容直接 `http_get`；`StringIO` 在 `CommitOperationAdd` 被拒；发版说明链依赖仓外 `opencode` 二进制（U:L44）。卡 06 L101／L355 的定位维持；做 SDK 封装时按上面几条设计异常捕获、并发上传与重试。
 
 ### 9.3 方法层：图谱阶段钉下的量具教训（复用流水线前必读）
 
@@ -352,13 +352,19 @@ flowchart LR
 
 | 想知道 | 去哪 |
 |---|---|
-| 某仓 internals（架构／子系统／坑） | `讲透ModelOps/<单元>/onboarding/ONBOARDING.md`（八节）→ `explain/*.md` → 图谱 JSON（在各仓 `.understand-anything/`，U:L21-31） |
-| 某仓最重的源码级坑 | U:L33-44（逐仓一行，带仓内锚）→ 该单元 `README.md` |
+| 某仓 internals（架构／子系统／坑） | `讲透ModelOps/<单元>/onboarding/ONBOARDING.md`（八节）→ `explain/*.md` → 图谱 JSON（在各仓 `.understand-anything/`，U:L22-32） |
+| 某仓最重的源码级坑 | U:L34-45（逐仓一行，带仓内锚）→ 该单元 `README.md` |
 | 让 agent 查 | `model-ops/_kb/`：`INDEX.tsv` → `digest/<id>.md` → 源件行区间；路由 skill `model-research-kb` |
 | 人读 | `model-ops/模型操作手册.md` |
 
 ### 9.5 LlamaFactory 全链收官后的增量（2026-12-10 追加）
 
-- **收官状态更新**：§9.1 的「LlamaFactory 仅图谱」已成历史——2026-12-10 ONBOARDING＋explain 12 篇验收完成，D 阶段全链 **12 仓**（合计 11,198 节点／19,916 边，validator 全 0；U:L19）。M 档只剩 EasyEdit（55 批，批分析进行中）；**L 档 7 仓**（peft／trl／dspy／optuna／shap／lm-evaluation-harness／verl）用户已于 12-09 晚明示「继续做完所有」，7 仓均已 prepare（合计 135 批），批分析未开。§0 第 5 条的图谱口径因此读作 **19＋12（12 个全部全链）**；`UNDERSTAND.md` 现 45 行（新增 LlamaFactory 的「图谱文件位置」并进 L31、坑条在 L45）。
-- **A 族·改造（卡 01a）**：LlamaFactory 源码层佐证「应用框架」定位（workflow 薄装配、trainer 继承 transformers／trl 基类）；使用级警告——decision 阶段 WebUI 选不到、CLI `eval` 已停用、`hparams/parser.py` import 即版本检查、v1 实验代占位多且高级后端是窄白名单（卡 01a §10 末条、U:L45）。
+- **收官状态更新**：§9.1 的「LlamaFactory 仅图谱」已成历史——2026-12-10 ONBOARDING＋explain 12 篇验收完成，D 阶段全链 **12 仓**（合计 11,198 节点／19,916 边，validator 全 0；U:L19）。M 档只剩 EasyEdit（55 批，批分析进行中）；**L 档 7 仓**（peft／trl／dspy／optuna／shap／lm-evaluation-harness／verl）用户已于 12-09 晚明示「继续做完所有」，7 仓均已 prepare（合计 135 批），批分析未开。§0 第 5 条的图谱口径因此读作 **19＋12（12 个全部全链）**；`UNDERSTAND.md` 现 47 行（LlamaFactory 的「图谱文件位置」并进 L32、坑条在 L46；lm-evaluation-harness 的表格行在 L20、位置并进 L32、坑条在 L47——本节与各卡里的 `U:L` 行号已随表格增行整体顺延）。
+- **A 族·改造（卡 01a）**：LlamaFactory 源码层佐证「应用框架」定位（workflow 薄装配、trainer 继承 transformers／trl 基类）；使用级警告——decision 阶段 WebUI 选不到、CLI `eval` 已停用、`hparams/parser.py` import 即版本检查、v1 实验代占位多且高级后端是窄白名单（卡 01a §10 末条、U:L46）。
 - **方法层（本轮文档验收新钉）——短锚归属错**：精讲文档里「全路径不带行号＋其后的短锚 `:N`」是合法写法，但短锚左邻的路径必须就是它所指的文件；`anchor_verify.py` 只查全锚界内，查不到这类错。LlamaFactory 12 篇里有 6 处左邻路径不是所指文件（如「换 `PackedSupervisedDatasetProcessor`（`:146`）」左邻是 `template.py`，实指 `processor/supervised.py:146`），靠把短锚按同行左邻路径归位、再把所引源码行整行打出来对读才抓出来。配套纪律：工人的回修与主会话验收并发写盘时，先 `cp -a` 拍快照，收工后按快照 diff 只审差异（本轮 165 处缩写锚展开即如此复核）。
+
+### 9.6 lm-evaluation-harness 全链收官（2026-12-10 追加）
+
+- **D 阶段 13 仓全链**（合计 12,091 节点／21,178 边）：lm-evaluation-harness 九批批分析 → merge → 13 层／14 步导览 → finalize（893 节点／1262 边，validator 0/0）→ ONBOARDING 八节＋explain 12 篇（981 锚全界内）。§0 第 5 条的图谱口径因此读作 **19＋13**（13 个全部全链；EasyEdit 与 L 档其余 6 仓在做）。克隆按默认 (a) 就地钉在 2026-09-14 的 `d6de8164`、不 pull。
+- **它是 L 档里第一个全链的仓，也把量具问题暴露得最全**：①文件级节点的「N 行」系统性多 1（批工人按换行切分数行）——回溯普查 13 个终图，LlamaFactory 30 处、ART 9 处、OpenRLHF／interpret／huggingface_hub 各 1 处、本仓 21 处，已全部按 `nl -ba` 末行口径改正并重新校验；②带装饰器的类节点行段起点要统一成 def／class 行；③文档锚机器闸全绿仍可有成片「锚指到别的行」，必须把每个锚所指源码行整行打出来对读。
+- **选型结论**：做 LLM 评测仍以它为事实标准，但要知道四处现状——模型惰性注册表有两条类名失配（`hf-audiolm-qwen`、`ipex` 实例化即报错）、去污染过滤器和两个采样器是存根、去污染存档函数存错了对象、`tasks/<task>/` 任务子目录与 `tests/` 不在图谱里（查具体任务定义要回仓）。

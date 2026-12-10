@@ -43,6 +43,10 @@ SRC = (
     "        return inner(data)\n"
     "\n"
     "\n"
+    "def keep_cs(eps=1e-8):\n"
+    "    return eps\n"
+    "\n"
+    "\n"
     "def twice(x):\n"
     "    return x * 2\n"
     "\n"
@@ -231,6 +235,34 @@ class TestSigCheck(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertNotIn('CONST_NOT_IN_RANGE', proc.stdout)
         self.assertIn('const_warn=0', proc.stdout.split('\n')[-2])
+
+    # —— T11a：科学计数法 ——
+
+    def test_sci_notation_in_param_table(self):
+        # 参数表里的 eps=1e-8：旧版把其中的 e 当标识符报 PARAM_NOT_IN_DEF
+        part(self.part, [
+            node('function:src/mod.py:keep_cs', 'function', '(eps=1e-8) 结构保持。'),
+        ])
+        proc = self.run_tool()
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertNotIn('PARAM_NOT_IN_DEF', proc.stdout)
+        out = proc.stdout.split('\n')
+        self.assertIn('SIG result=PASS files=1 nodes=1 checked=1 param_bad=0 '
+                      'const_warn=0 unresolved=0', out)
+
+    def test_sci_notation_consts_still_checked(self):
+        # 常量检查不受影响：tau=0.07 不在行段 ⇒ WARN；eps=1e-8 在 def 行 ⇒ 不报
+        part(self.part, [
+            node('function:src/mod.py:keep_cs', 'function',
+                 '(eps) 步长 tau=0.07, eps=1e-8。'),
+        ])
+        proc = self.run_tool()
+        self.assertEqual(proc.returncode, 0)      # WARN 不致 FAIL
+        out = proc.stdout.split('\n')
+        self.assertIn('WARN\tfunction:src/mod.py:keep_cs\t'
+                      'CONST_NOT_IN_RANGE\t0.07\teps', out)
+        self.assertNotIn('\t1e-8\t', proc.stdout)
+        self.assertIn('const_warn=1', out[-2])
 
 
 if __name__ == '__main__':

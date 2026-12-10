@@ -19,3 +19,7 @@ RLHF / RLAIF 训练与推理框架（Ray ＋ DeepSpeed ＋ vLLM ＋ HuggingFace�
 - **vLLM 侧扩展点全是字符串挂载**：`openrlhf/trainer/ray/vllm_engine.py:267` 用点分字符串挂 `WorkerWrap`，agent 线用 `.py` 路径 `importlib` 加载——静态图上看不到常规 import 边。
 - **import 卫生是硬约束**：`openrlhf/trainer/__init__.py:1`（及 `trainer/ray/__init__.py:1`）一行注释钉死「不许隐式 import deepspeed」，否则污染 vLLM 进程环境。
 - **图谱摘要行号差一**：`onboard-input.json` 的层摘要行号普遍比 `nl -ba` 口径大 1，用前先对齐（本单元锚一律 `nl -ba`）。
+
+## 勘误（2026-12-10）
+
+- 图谱节点摘要里 **1 处文件级行数多计 1**（`requirements.txt` 30→29，批分析工人的计数口径问题）——已就地改正；节点／边数不变（395／673），validator 仍 0/0。
