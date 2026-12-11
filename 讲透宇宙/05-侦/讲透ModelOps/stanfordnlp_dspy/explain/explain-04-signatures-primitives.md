@@ -1,0 +1,46 @@
+# explain-04 · 签名、字段与原语核心（图谱层 4＋层 5 核心，9 文件）
+
+## 1. 角色定位
+
+DSPy 的「Programming—not prompting」落到代码上，就是本篇的九个文件：**Signature 把「给什么、要什么」声明成类型**（`dspy/signatures/signature.py` 836 行，层 4 唯一大件），**Module／BaseModule 把程序组成可优化、可保存、可遍历参数的对象树**（353＋292 行），**Example／Prediction 是贯穿训练集与推理输出的数据容器**（352＋173 行）。层 4 另三个文件是字段工厂 field.py（127 行）与两个薄壳；层 5 的 `dspy/primitives/__init__.py` 把沙箱五件（explain-05 详述）与本篇四件统一导出。预测模块（层 10）与优化器（层 14）都站在这组原语上。
+
+## 2. 内部结构
+
+**Signature 的元类魔法（dspy/signatures/signature.py）**：`SignatureMeta` 继承 `type(BaseModel)`，其 `__call__` 拦截对 Signature 本身的调用——`dspy/signatures/signature.py:42-51` 判断 `cls is Signature` 时转手 `make_signature`，所以 `dspy.Signature("q -> a")` 得到的是**新类**而非实例。字符串形态里的自定义类型名由 `_detect_custom_types_from_caller` 沿调用栈逐帧查找（最多 100 帧，`dspy/signatures/signature.py:54` 与 `dspy/signatures/signature.py:97`），找不到只打 warning（`dspy/signatures/signature.py:120-123`）。`__new__`（`dspy/signatures/signature.py:138`）做四件事：无类型注解的字段默认 str 并打上 `IS_TYPE_UNDEFINED` 哨兵（`dspy/signatures/signature.py:167-169`）；按声明序重排注解（`dspy/signatures/signature.py:171-174`）；Python 3.14 走 annotationlib 并关闭 pydantic 父帧捕获以保住 cloudpickle（`dspy/signatures/signature.py:142-159`、`dspy/signatures/signature.py:176-182`）；docstring 缺失时先继承基类、再退到 `_default_instructions` 的「Given the fields ..., produce the fields ...」（`dspy/signatures/signature.py:35-38`、`dspy/signatures/signature.py:189-199`）——**instructions 就是类 docstring**（读写经 `dspy/signatures/signature.py:223-229` 的 property）。校验：字段必须声明成 InputField 或 OutputField，否则 TypeError（`dspy/signatures/signature.py:213-221`）；prefix 缺省用 `infer_prefix` 推（camelCase／snake_case／数字边界都处理，`dspy/signatures/signature.py:792-836`），desc 缺省是 `${字段名}`（`dspy/signatures/signature.py:204-209`）。
+
+**字段代数**：Signature 类提供一套不可变变换——`with_instructions`（`dspy/signatures/signature.py:278`）、`prepend`／`append` 都委托 `insert`（`dspy/signatures/signature.py:357` 与 `dspy/signatures/signature.py:384`）、`delete` 字段不存在也不报错（`dspy/signatures/signature.py:390`）、`insert` 支持负索引、越界抛 ValueError（`dspy/signatures/signature.py:468-474`）；`equals` 逐字段比 json_schema_extra 加 instructions（`dspy/signatures/signature.py:481-492`）；序列化只存 instructions＋每字段 prefix／desc（`dspy/signatures/signature.py:495-505`）。字符串解析链：`make_signature`（`dspy/signatures/signature.py:529`）→ `_parse_signature` 要求恰好一个 `->` 且输入输出字段不得重名（`dspy/signatures/signature.py:616-617`、`dspy/signatures/signature.py:623-630`）→ `_parse_field_string` 用 `ast.parse("def f(...): pass")` 技巧解析字段串（`dspy/signatures/signature.py:649`）→ `_parse_type_node` 递归解析类型，未知名字尝试动态 import（`dspy/signatures/signature.py:701-705`），最后用 pydantic 的 `create_model` 造类（`dspy/signatures/signature.py:607-612`）；类型 None 的字段静默转 str，为的是不破坏 program of thought 与 teleprompter（`dspy/signatures/signature.py:590-593`）。
+
+**字段工厂（dspy/signatures/field.py）**：`InputField`／`OutputField`（`dspy/signatures/field.py:79` 与 `dspy/signatures/field.py:84`）只是给 pydantic.Field 加 `__dspy_field_type` 标记；DSPy 专属参数表 `DSPY_FIELD_ARG_NAMES` 六项（`dspy/signatures/field.py:10`），prefix／format／parser 三个已 deprecated 且无效果（`dspy/signatures/field.py:12-25`）；pydantic 八种数值约束被翻译成人类可读文本塞进 desc（`dspy/signatures/field.py:27-36`）。文件后半的 `OldField` 家族（`dspy/signatures/field.py:89-127`）仓内除 `dspy/signatures/__init__.py:1` 的再导出外已无消费者，纯遗留。
+
+**Example（dspy/primitives/example.py）**：行式数据容器，内部就一个 `_store` dict 加 `_demos`、`_input_keys`（`dspy/primitives/example.py:107-109`）；属性读写被重定向到 `_store`（`dspy/primitives/example.py:122-133`）；`dspy_` 前缀的内部字段默认从 keys／len／repr 里隐去（`dspy/primitives/example.py:147-148`）。训练集语义靠 `with_inputs` 标输入字段（返回副本，`dspy/primitives/example.py:223-247`），`inputs()` 未标记时抛 ValueError（`dspy/primitives/example.py:263-264`），`labels()` 取其余字段（`dspy/primitives/example.py:273-288`）。`toDict` 递归序列化，嵌套 pydantic 模型走 model_dump（`dspy/primitives/example.py:324-352`）。
+
+**Prediction（dspy/primitives/prediction.py）**：Example 的子类（全仓唯一，`dspy/primitives/prediction.py:4`），构造时删掉 `_demos`／`_input_keys`（`dspy/primitives/prediction.py:21-22`）。入口 `from_completions`（`dspy/primitives/prediction.py:33-39`）把多候选补全包成 `Completions`（`dspy/primitives/prediction.py:119`，断言所有值是等长 list，`dspy/primitives/prediction.py:131` 与 `dspy/primitives/prediction.py:135`），`_store` 取每个字段的第一条（`dspy/primitives/prediction.py:37`），int 索引再从候选里切出新 Prediction（`dspy/primitives/prediction.py:142-147`）。带 `score` 字段的 Prediction 支持全套比较与算术，无 score 转 float 抛 ValueError（`dspy/primitives/prediction.py:54-55`）。
+
+**Module（dspy/primitives/module.py）**：`ProgramMeta` 保证子类忘了调 `super().__init__` 也拥有 `_compiled`／`callbacks`／`history`（`dspy/primitives/module.py:18-37`）。`__call__`（`dspy/primitives/module.py:93-110`）被 `@with_callbacks` 包住，把 self 追加进 `settings.caller_modules` 链再调 forward（`dspy/primitives/module.py:97-101`）；settings.track_usage 开启且当前上下文没有 tracker 时自动包一层 `track_usage` 并把 token 用量挂回输出（`dspy/primitives/module.py:102-106`，GEPA 给 forward 打补丁返回 tuple 的场景也在 `_set_lm_usage` 里兼容，`dspy/primitives/module.py:319-330`）。工具面：`named_predictors`（`dspy/primitives/module.py:131`）、`get_lm` 在多个不同 LM 时抛 ValueError（`dspy/primitives/module.py:215`）、`batch` 并行入口（`dspy/primitives/module.py:269`，timeout=120／straggler_limit=3 与 ParallelExecutor 同款，`dspy/primitives/module.py:277-278`）。防呆：`__getattribute__` 检测绕过 `__call__` 直接调 `forward` 并打 warning（`dspy/primitives/module.py:335-349`）。
+
+**BaseModule（dspy/primitives/base_module.py）**：参数树遍历——`named_parameters` 递归收 Parameter 与未编译子模块（`_compiled` 的子模块视为冻结，`dspy/primitives/base_module.py:41-44`），list／tuple／dict 容器都展开（`dspy/primitives/base_module.py:59-65`）；`named_sub_modules` 是 BFS 版（`dspy/primitives/base_module.py:69-105`），文件顶部注释明说两者行为暂时刻意不同（`dspy/primitives/base_module.py:12-13`）。`deepcopy` 先试标准 deepcopy、失败后逐属性深拷贝→浅拷贝→引用三级回退（`dspy/primitives/base_module.py:110-145`）；`reset_copy` 在深拷贝后逐参数 reset，是优化器的标配起点（消费者见 §3）。保存／加载三通道：json 状态（`dspy/primitives/base_module.py:232-237`）、pickle 状态（`dspy/primitives/base_module.py:244-250`）、整程序目录（`dspy/primitives/base_module.py:202-228`）；`load` 对 .pkl 默认拒绝（`dspy/primitives/base_module.py:271-275`），依赖版本不匹配只 warning 不阻断（`dspy/primitives/base_module.py:281-291`）。`load_state` 先在 `self.deepcopy()` 上试运行再动真身（`dspy/primitives/base_module.py:169-170`）。
+
+## 3. 外部连接
+
+- `ensure_signature` 是字符串签名进 predict 家族的统一入口，消费者九个 predict 模块（predict／chain_of_thought／react／react_v2／program_of_thought／multi_chain_comparison／code_act／rlm／avatar，grep 实证）；字段代数消费者同片：`dspy/predict/avatar/avatar.py`、`chain_of_thought.py`、`multi_chain_comparison.py`、`refine.py` 用 append／prepend 加推理或反馈字段（`retry.py` 里也有两处 append，但那是注释掉的历史实现）；仓内没有谁直接调 `insert`，prepend 与 append 在内部委托它。
+- `make_signature` 在 predict 之外的唯一仓内消费者是 `dspy/adapters/two_step_adapter.py`；`get_dspy_field_type`（`dspy/signatures/utils.py:6`）被 `dspy/adapters/utils.py:17` 消费；`Prediction.from_completions` 调用方是 `dspy/predict/predict.py:234` 与 `dspy/predict/aggregation.py:54`（检索器 `dspy/retrievers/retrieve.py:65` 是直接构造 `Prediction(passages=passages)`）。
+- `reset_copy` 是优化器复制的标准姿势：`dspy/teleprompt/vanilla.py:11`、`dspy/teleprompt/bootstrap.py:97`、`dspy/teleprompt/teleprompt_optuna.py:49` 等。
+- `Module.batch` 交给 `dspy/predict/parallel.py` 的 Parallel；`Parameter` 抽象在 `dspy/predict/parameter.py`（层 10），`named_parameters` 递归以它为终点；`dspy/primitives/__init__.py:9-20` 的 `__all__` 十项同时导出沙箱五件（见 explain-05）。
+
+## 4. 数据流
+
+一条训练样本走完全程：`Example(q, a).with_inputs("q")` 标记输入（`dspy/primitives/example.py:223`），进 `Evaluate` 或优化器时被 `example.inputs()` 切成只含输入的副本（`dspy/primitives/example.py:249`）；模块 `__call__` 记入 caller_modules 链后调 forward，Predict 家族把输入按 Signature 字段格式化（inputs 在前，`dspy/signatures/signature.py:240-242`），LM 候选经 `Prediction.from_completions` 装箱（`dspy/primitives/prediction.py:33`），第一条成为可点访问的输出，其余留在 `completions`（`dspy/primitives/prediction.py:114-116`）。优化阶段：teleprompter 先 `student.reset_copy()` 拿干净副本（`dspy/primitives/base_module.py:147`），bootstrap 的 demo 存进各 Predict 参数，`dump_state`（`dspy/primitives/base_module.py:156`）把参数连同 Signature 的 prefix／desc 写成 json；改指令走 `instructions` setter 改 `__doc__`（`dspy/signatures/signature.py:227-229`）。
+
+## 5. 设计决策
+
+- **Signature 是类不是实例**：字段、类型、指令全活在类属性与元类里，pydantic 校验免费获得；代价是所有变换都要新建类，`with_instructions` 一律不可变（`dspy/signatures/signature.py:278-304` 明言 does not mutate）。
+- **instructions 寄存在 docstring**：零新增字段就能让优化器改指令，但 Signature 类不能随手写 docstring——基类特意留空并注释警告（`dspy/signatures/signature.py:274-275`）。
+- **两层 Module 分工**：BaseModule 管参数树与序列化，Module 管调用协议（caller_modules／usage／回调）；load_state 先在 deepcopy 上试运行（`dspy/primitives/base_module.py:169`），坏状态不会半写进原对象。
+- **已知毛边**：docstring 提到的 `signature_to_template` 全仓已无定义（`dspy/signatures/signature.py:15` 是唯一出处，docstring 腐化）；`OldField` 家族零消费者；`load_state` 里 zip 用 `strict=False`（`dspy/signatures/signature.py:512`），字段数与存档不一致时静默截断。
+
+## 6. 新人提示
+
+- 写自定义 Signature 别写 docstring，除非那就是你想要的 instructions；要改指令用 `with_instructions` 或 setter。判断「字段用户写类型没」别看注解是不是 str——看 `json_schema_extra` 里的 `IS_TYPE_UNDEFINED`（`dspy/signatures/signature.py:169` 打标、`dspy/predict/predict.py:207` 消费）。
+- 调模块永远 `program(**inputs)`，别 `program.forward(...)`——会被 `dspy/primitives/module.py:343-347` 抓住打 warning，还绕过 caller_modules 与用量统计。
+- 拿多候选别只看 `prediction.answer`，用 `prediction.completions`（`dspy/primitives/prediction.py:114`）——前者只是第一条；组装 trainset 记得 `with_inputs`，否则 `inputs()` 直接 ValueError（`dspy/primitives/example.py:263-264`）。
+- 保存优先 json（`module.save("m.json")`）；pkl 与整程序模式都打「可执行任意代码」警告，`load` 默认拒 pkl，别图省事开 allow_pickle。

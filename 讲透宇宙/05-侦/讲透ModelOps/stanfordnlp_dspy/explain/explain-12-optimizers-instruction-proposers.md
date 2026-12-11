@@ -1,0 +1,50 @@
+# explain-12 · 优化器与指令提议：teleprompt 四象限与 propose 基座（图谱层 13＋层 14，5＋24 文件）
+
+## 1. 角色定位
+
+`dspy/teleprompt/`（24 文件 6,461 行，含 gepa/ 子包 1,270 行）是「把程序变好」的发动机，共同基座是 Teleprompter——抽象 compile(student, *, trainset, teacher=None, valset=None, **kwargs) 只抛 NotImplementedError（`dspy/teleprompt/teleprompt.py:10`）。优化器按手段分四象限：**demo 基**（往 predictor.demos 塞示例）、**指令基**（改写 signature.instructions）、**权重基**（真的微调 LM）、**元**（编排其他优化器）。`dspy/propose/`（5 文件 723 行）是指令族的提议基座，包门面只出 GroundedProposer 一名（`dspy/propose/__init__.py:3-5`）。teleprompt 门面 `__all__` 恰 15 项（`dspy/teleprompt/__init__.py:19-35`）；**GRPO 与 SignatureOptimizer 都不在其中**——GRPO 是零导出孤儿（须 `from dspy.teleprompt.grpo import GRPO`），SignatureOptimizer 是 deprecated 壳（`dspy/teleprompt/signature_opt.py:46-48` 红字警告后转发 COPRO）。
+
+## 2. 内部结构
+
+**demo 基族**：BootstrapFewShot 七参（max_bootstrapped_demos=4／max_labeled_demos=16／max_rounds=1，`dspy/teleprompt/bootstrap.py:37-46`）；teacher 未给则 student.deepcopy()（`dspy/teleprompt/bootstrap.py:100`），未编译的 teacher 先被 LabeledFewShot 预编译（`dspy/teleprompt/bootstrap.py:104-105`）。多轮 bootstrap 用 `lm.copy(rollout_id=round_idx, temperature=1.0)` 绕缓存采样（`dspy/teleprompt/bootstrap.py:191`）；成功轨迹包 `Example(augmented=True, **inputs, **outputs)`（`dspy/teleprompt/bootstrap.py:226`）；错误预算在 error_lock 里计数超限即抛（`dspy/teleprompt/bootstrap.py:215-220`）。LabeledFewShot 只做 k=16 切样（`dspy/teleprompt/vanilla.py:7`）；KNNFewShot 每次调用现场 KNN 检索再新起 BootstrapFewShot（`dspy/teleprompt/knn_fewshot.py:55-69`）。BootstrapFewShotWithRandomSearch 的候选生成是一套 seed 分类学：`range(-3, num_candidate_sets)`（`dspy/teleprompt/random_search.py:67`）——−3 零样本、−2 LabeledFewShot、−1 不洗牌、≥0 洗牌＋randint 定尺寸（`dspy/teleprompt/random_search.py:98-99`）。Optuna 变体每 predictor 恰选 1 个 demo（`dspy/teleprompt/teleprompt_optuna.py:54-56`）。
+
+**指令族**：COPRO 按 breadth=10／depth=3／init_temperature=1.4 逐层贪心（`dspy/teleprompt/copro_optimizer.py:61-78`）；零样本种子一次提议 n=breadth−1 条、原始指令随后追加保底（`dspy/teleprompt/copro_optimizer.py:156-171`）。MIPROv2 是集大成者：auto 三档 6／12／18 候选（`dspy/teleprompt/mipro_optimizer_v2.py:46-50`）；num_trials 公式 `int(max(2*num_vars*log2(n), 1.5*n))`（`dspy/teleprompt/mipro_optimizer_v2.py:285`）；指令提议后把每 predictor 候选 0 钉成原始指令（`dspy/teleprompt/mipro_optimizer_v2.py:500`）；搜索用 TPESampler(multivariate=True)（`dspy/teleprompt/mipro_optimizer_v2.py:658-659`）、默认程序经 add_trial 注入为第 0 个 trial（`dspy/teleprompt/mipro_optimizer_v2.py:666-671`）、逐 predictor suggest_categorical 选指令＋demo（`dspy/teleprompt/mipro_optimizer_v2.py:766-777`）。GEPA 是外部 gepa 包的适配层：metric 五参 arity 用 inspect.signature().bind 检查（`dspy/teleprompt/gepa/gepa.py:373-379`）；预算三选一（`dspy/teleprompt/gepa/gepa.py:384-389`）；teacher 显式禁用（`dspy/teleprompt/gepa/gepa.py:498`）；valset>35 建议缩小防过拟合（`dspy/teleprompt/gepa/gepa.py:523-526`）。SIMBA 走轨迹级进化：策略集含 append_a_demo 与 append_a_rule（`dspy/teleprompt/simba.py:81-84`）；并行执行器是 `dspy.Parallel(access_examples=False, ...)`（`dspy/teleprompt/simba.py:169`）；变异时用泊松分布决定丢几个 demo（`dspy/teleprompt/simba.py:269`）；终评从获胜序列均匀取样后全 trainset 验证（`dspy/teleprompt/simba.py:337-347`）。配套 simba_utils：resampling 模型全部 `lm.copy(rollout_id=r, temperature=1.0)`（`dspy/teleprompt/simba_utils.py:30`）；metric 返 Prediction 必含 score 否则 ValueError（`dspy/teleprompt/simba_utils.py:52-54`）；append_a_rule 用 OfferFeedback 签名生成 advice 追加进 instructions（`dspy/teleprompt/simba_utils.py:159-166`）。
+
+**权重族**：BootstrapFinetune 先 bootstrap_trace_data 收轨迹（`dspy/teleprompt/bootstrap_finetune.py:76`）；pred.lm 为 None 给手把手 ValueError（`dspy/teleprompt/bootstrap_finetune.py:82-87`）；微调前 `lm.kill()`——注释自认「This is a hack」（`dspy/teleprompt/bootstrap_finetune.py:146-154`）。**_prepare_finetune_data 有变量遮蔽 bug**：`for pred_ind, _ in enumerate(item["trace"])` 重绑同名参数，`include_data = pred_ind is None or pred_ind == pred_ind` 恒真（`dspy/teleprompt/bootstrap_finetune.py:179-180`）——multitask=False 仍收全部 predictor 轨迹。GRPO 十七参带三断言：failure_score>format_failure_score（`dspy/teleprompt/grpo.py:63`）、exclude_demos 必须 True（`dspy/teleprompt/grpo.py:68`）、multitask 必须 True（`dspy/teleprompt/grpo.py:69`）；训练全程禁缓存、结束恢复（`dspy/teleprompt/grpo.py:317-320`）；`pred.lm.reinforce(train_kwargs=...)` 拿 RL 任务句柄（`dspy/teleprompt/grpo.py:339`）；解析失败轨迹按分数式 format_reward 充当奖励（`dspy/teleprompt/grpo.py:478-488`）；`job.step(train_data_format=TrainDataFormat.GRPO_CHAT)` 推进训练（`dspy/teleprompt/grpo.py:589`）。
+
+**元族**：Ensemble 的 deterministic=True 直接 assert 拒绝——「TODO: Implement example hashing」（`dspy/teleprompt/ensemble.py:14`）；InferRules 继承 BootstrapFewShot，无 valset 就 50/50 对半切（`dspy/teleprompt/infer_rules.py:24-26`），诱导失败逐个丢 demo 重试、只剩单例抛 RuntimeError（`dspy/teleprompt/infer_rules.py:61-80`），诱导 LM 同样走 rollout_id＋temperature=1.0（`dspy/teleprompt/infer_rules.py:146-148`）。BetterTogether 缺省注册 p=BootstrapFewShotWithRandomSearch＋w=BootstrapFinetune（`dspy/teleprompt/bettertogether.py:181-184`）；默认策略串 "p -> w -> p"（`dspy/teleprompt/bettertogether.py:208`）；**无 valset 时返回最新程序而非最高分**（`dspy/teleprompt/bettertogether.py:494-496`）；子优化器抹掉 predictor 的 LM 时警告并恢复——TODO 点名 BootstrapFewShotWithRandomSearch（`dspy/teleprompt/bettertogether.py:553-563`）。
+
+**共享底座**：bootstrap_trace_data 是「轨迹→训练数据」公共出口：Evaluate 的 max_errors=len(dataset)*10 挂 TODO(check with team)（`dspy/teleprompt/bootstrap_trace.py:49`）；forward 补丁绕过 Module 钩子取原始函数——`object.__getattribute__(program, "forward")`（`dspy/teleprompt/bootstrap_trace.py:61`）；解析失败给线性分数奖励 `format_failure_score+(failure_score−format_failure_score)×(present/expected)`（`dspy/teleprompt/bootstrap_trace.py:88-91`）。teleprompt/utils.py 是公共件二：seed 分类学的第二实现 create_n_fewshot_demo_sets，docstring 自认「copied from random_search.py」（`dspy/teleprompt/utils.py:344`）；eval_candidate_program 吞异常返 `Prediction(score=0.0)`（`dspy/teleprompt/utils.py:59-62`）；**模块级 monkey patch `inspect.getfile = new_getfile`**（`dspy/teleprompt/utils.py:447-464`）——为 jupyter `__main__` 里的自定义类能取源码，副作用却是全局的。
+
+**propose 基座**：Proposer ABC 只有一个抽象方法 propose_instructions_for_program（`dspy/propose/propose_base.py:8-10`）。GroundedProposer 是唯一实现：构造期取 dspy 源码串与数据集摘要，两路失败都降级不炸（`dspy/propose/grounded_proposer.py:283-304`）；generate_instruction_class 按 5 个开关动态拼签名再包 Predict（`dspy/propose/grounded_proposer.py:64-110`）；use_instruct_history 由 `rng.random() < 0.5` 掷硬币（`dspy/propose/grounded_proposer.py:318-321`）；提议 LM 走 `prompt_model.copy(rollout_id=rng.randint(0, 10**9), temperature=init_temperature)`（`dspy/propose/grounded_proposer.py:395-398`）。数据集摘要生成 max_calls=10 封顶（`dspy/propose/dataset_summary_generator.py:62`）；get_dspy_source_code 里还留着一发生产 print（`dspy/propose/utils.py:178`）。
+
+## 3. 外部连接
+
+- **Evaluate 是全层共用评测后端**：teleprompt 内九个文件共 11 处构造（grep 实证），grpo 独占三处、MIPROv2（`dspy/teleprompt/mipro_optimizer_v2.py:219`）等其余各一处，另有 bootstrap.py 一处被注释的调用。
+- bootstrap_trace_data 活消费者恰三：GRPO（`dspy/teleprompt/grpo.py:376`）、BootstrapFinetune（`dspy/teleprompt/bootstrap_finetune.py:76`）、GEPA 适配器（`dspy/teleprompt/gepa/gepa_utils.py:157`）；再经 `dspy/teleprompt/__init__.py:5` 上门面。
+- GroundedProposer 全仓唯一消费者是 MIPROv2（`dspy/teleprompt/mipro_optimizer_v2.py:9` 导入、`dspy/teleprompt/mipro_optimizer_v2.py:471` 构造）——propose 整包只服务这一个调用方。
+- predict 层握手：SIMBA 的 dspy.Parallel（`dspy/teleprompt/simba.py:169`）、KNNFewShot（`dspy/teleprompt/knn_fewshot.py:52`）、append_a_rule 与 Refine 的 OfferFeedback 骨架同款；GRPO 断言 adapter 必须 ChatAdapter（`dspy/teleprompt/grpo.py:468`）并走 clients 层 lm.reinforce 接口；GEPA 依赖外部 gepa 包（`dspy/teleprompt/gepa/gepa_utils.py:126-132`）。
+
+## 4. 数据流
+
+以 MIPROv2 一次 auto compile 为主线：trainset 进来，无 valset 就按 `min(1000, int(len*0.80))` 切验证集（`dspy/teleprompt/mipro_optimizer_v2.py:326`）；Step1 create_n_fewshot_demo_sets 产 demo 候选池（seed 分类学各占坑）；Step2 GroundedProposer 逐 predictor 提议指令——auto 非零样本模式候选数砍半（`dspy/teleprompt/mipro_optimizer_v2.py:312`）；Step3 optuna 逐 trial 组装程序、minibatch 评分、每 N 步全量复评（`dspy/teleprompt/mipro_optimizer_v2.py:637`）且全评结果作为新 trial 塞回 study（`dspy/teleprompt/mipro_optimizer_v2.py:830-835`）；最高均分程序回填，best_program 挂 trial_logs／candidate_programs（`dspy/teleprompt/mipro_optimizer_v2.py:676-688`）。GEPA 线换主角：DspyAdapter（`dspy/teleprompt/gepa/gepa_utils.py:77`）把 dspy 程序包成外部库组件，evaluate 走 bootstrap_trace_data 抓轨迹，反射 LM 对差轨迹给反馈，候选由 gepa.optimize 进化（`dspy/teleprompt/gepa/gepa.py:577-607`）。GRPO 线最重：逐 teacher 收 rollout 轨迹（连解析失败一起收）→ ChatAdapter format → 组装 GRPO_CHAT 训练数据 → job.step 推进 → terminate 收尾。
+
+## 5. 设计决策
+
+- **四象限＋统一产物协议**：一切优化器共享 Teleprompter.compile 门面；COPRO／MIPROv2／SIMBA／BetterTogether／RandomSearch 五家的最优程序都挂 candidate_programs，下游消费形态一致。
+- **rollout_id＋temperature=1.0 是探索范式**：四处在场——bootstrap 多轮（`dspy/teleprompt/bootstrap.py:191`）、SIMBA resampling（`dspy/teleprompt/simba_utils.py:30`）、InferRules 诱导（`dspy/teleprompt/infer_rules.py:146-148`）、GroundedProposer 提议（`dspy/propose/grounded_proposer.py:395-398`）；缓存键含 rollout_id，优化期采样不被缓存吞掉，正式评测照常吃缓存。
+- **seed 分类学双实现有意为之**：teleprompt/utils 的复刻与 random_search 同 seed——MIPROv2 与 RandomSearch 的 demo 候选严格可比。
+- **失败语义连续化**：bootstrap_trace 的分数式 format_reward 把「格式错」从硬失败变成区间奖励；eval_candidate_program 吞异常给 0 分——搜索不因单次崩溃停摆，代价是错误静默。
+- **懒依赖三件套**：optuna／gepa／numpy 全部按需导入。
+- **已知毛边（本层重灾区）**：GRPO 孤儿零导出；AvatarOptimizer 的 TypedPredictor 断链（`dspy/teleprompt/avatar_optimizer.py:90`）构造即崩；bootstrap_finetune 的 pred_ind 遮蔽恒真；gepa_utils 全空时裸 `raise Exception`（`dspy/teleprompt/gepa/gepa_utils.py:317`）；inspect.getfile 全局 monkey patch；propose/utils 生产 print。
+
+## 6. 新人提示
+
+- import 陷阱：`dspy.GRPO` 是 AttributeError——用 `from dspy.teleprompt.grpo import GRPO`；SignatureOptimizer 已废弃，直接用 COPRO。
+- MIPROv2 的 auto 档就是预算旋钮：light/medium/heavy＝6/12/18 候选（`dspy/teleprompt/mipro_optimizer_v2.py:46-50`）；零样本模式要求两个 demo 上限同时为 0（`dspy/teleprompt/mipro_optimizer_v2.py:151`）。
+- requires_permission_to_run 传 True 直接 ValueError（`dspy/teleprompt/mipro_optimizer_v2.py:135-136`）——用户确认机制已移除，老代码迁移时删掉这个参数。
+- bootstrap 报错先看错误预算：BootstrapFewShot 继承 settings.max_errors，bootstrap_trace 版默认 len(dataset)*10（`dspy/teleprompt/bootstrap_trace.py:49`）。
+- BetterTogether 不传 valset 拿到的是最后一个策略的产物而非最高分（`dspy/teleprompt/bettertogether.py:494-496`）——要选优必须给 valset 或设 valset_ratio（默认 0.1）。
+- GEPA 的 valset 超 35 条会收到过拟合警告（`dspy/teleprompt/gepa/gepa.py:523`）；teacher 参数被禁（`dspy/teleprompt/gepa/gepa.py:498`）。
+- BootstrapFinetune 想按 predictor 分开训别信 multitask=False——`dspy/teleprompt/bootstrap_finetune.py:179-180` 的遮蔽 bug 使其无效。
+
