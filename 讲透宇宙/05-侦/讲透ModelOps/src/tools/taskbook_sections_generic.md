@@ -22,6 +22,8 @@
 ### 3.4 calls 与 documents／configures 口径
 - `calls`（0.8）只建**真实调用**且只建**裸名调用**：按「def 上 4 行到函数末」找名字；`self.xxx(...)`、`super().xxx(...)`、实例方法调用（`obj.method(...)`）不建；装饰器用法（`@name`）不算；字典／注册表取值后再调用的**动态调用不建**；别名调用要回源核。
 - `documents`（0.5）：`.md` 里出现的图内文件路径（带路径的提及）→ 从 `document:` 节点指向该文件节点，行号＝在该 md 里**首次出现**的行；裸名词（不带路径）不建边，摘要里可提。
+  - **（2026-12-13 增补，trl 合并后查出 20 条漏边）无扩展名文件的提及同样建边**——`Makefile`／`VERSION`／`docker/*/Dockerfile` 这类图内文件在 md 里出现（含 DeepWiki 页尾源文件清单的 `- [Makefile](Makefile)`），此前工人只枚举带扩展名的路径，整类漏建；仓根无扩展名文件按整词匹配、带目录的按全路径匹配。
+  - 目标节点在你写盘时还不存在（别的批负责、尚未落盘）的提及：先不建（端点必须已在图内），在回执里列成「待 merge 后补」清单；主会话 merge 之后会用 `tools/documents_backfill_audit.py <仓根>` 全图对账补边。
 - `configures`（0.6）：配置文件（yaml／json 等）按其内容里的算法／类型键指向对应的超参类或功能类节点，**仅当目标节点在图内**；目标不在图内（孤儿配置、外部路径）不建，摘要写明。
 - 配置／脚本／md 节点的 summary 写法：读文件后用一两句写「这是什么、关键键值、被谁引用」——**数字现读，不凭记忆**。
 
@@ -46,6 +48,7 @@
    - `cd {REPO} && /home/lwz/miniforge3/bin/python -W ignore -B ~/ai/pipeline-bin/understand/calls_check.py --repo {REPO} <批号>`——未证实的边逐条回源（附录 §5：装饰器／实例化／别名导入／子类名调父类方法／实例方法调用是真边；「未证实」≠「存疑」，拿不准的留着写进回执由主会话定）；
    - `python3 /usr-data/data2/aiplus/model-ops/tools/summary_gate.py --repo {REPO} --vocab . --anchors {REPO}/.understand-anything/intermediate/_anchors --allow {REPO}/.understand-anything/intermediate/_GATE_ALLOW.json {REPO}/.understand-anything/intermediate/<part>.json`——**每片落盘前必跑**，要 `GATE result=PASS`（FAIL=0，WARN 逐条处置；锚点表按附录 §2 交）。
    - `/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data2/aiplus/model-ops/tools/sig_check.py --repo {REPO} <part.json> [<part.json> …]`——**每片落盘前必跑**，`param_bad` 必须为 0（摘要以「(参数表)：」开头的，参数表逐字抄 `def` 行，附录 §9）；`const_warn` 逐条回源（摘要里的数字与引号串要在该节点行段里原样出现）。
+   - `/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data2/aiplus/model-ops/tools/param_prefix_check.py {REPO} <part.json> [<part.json> …]`——**每片落盘前必跑**，要 `PARAM-PREFIX result=PASS`（「参数表：`name(…)`。」这种前缀 `sig_check` 看不见；参数表同样逐字抄 `def` 行，不许缩写或简化注解，附录 §9）。
 
 ## 5. 纪律
 - 每做完一批在 `intermediate/_UG-<代号>_progress.txt` 追加一行（时间 `date` 取、批号、节点 / 边数、imports 对账数、下一步），**写完立即落盘**；30 分钟没完成一批也要报一次进度。
@@ -58,5 +61,5 @@
 ## 7. 回执（最终消息的格式）
 - 每批一行：「批号 ｜ 文件数 ｜ 节点数 ｜ 边数（imports / inherits / calls / contains / depends_on / configures / documents）｜ verify FAIL 数 ｜ py-symbol MISSING 数 ｜ imports_truth 本批 FALSE/MISSING」。
 - 任务书／事实节与源码不符之处（哪条与源码不符、实际是什么）逐条列出。
-- 每片的 `summary_gate` 与 `sig_check` 末行原样（各一行）。
+- 每片的 `summary_gate`、`sig_check` 与 `param_prefix_check` 末行原样（各一行）。
 - 收工时间：`date` 现取贴在末行。

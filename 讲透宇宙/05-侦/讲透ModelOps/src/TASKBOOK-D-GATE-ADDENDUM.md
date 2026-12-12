@@ -110,6 +110,8 @@ cd <仓根> && /home/lwz/miniforge3/bin/python -W ignore -B \
 - 落盘前跑 `tools/sig_check.py`（`/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data2/aiplus/model-ops/tools/sig_check.py --repo <仓根> <part.json>…`）：`param_bad` 必须为 0；`const_warn` 逐条回源（摘要里的数字、引号串要在该节点行段里原样出现）。
 - 工具还没落盘之前的等价做法：对每个以 `(` 开头的摘要，把 `def` 行整行打出来对读。
 - 回执加一行：`sig_check` 末行原样。
+- **「参数表：`name(…)`。」前缀同样受管（2026-12-12 增补，T14）**：`sig_check` 只解析以 `(` 开头的摘要，看不见「参数表：…」这种前缀——huggingface/trl 批 6 的 `RewardTrainer.__init__`／`evaluate` 就这样带着被简化的注解过了闸。每片再跑 `/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data2/aiplus/model-ops/tools/param_prefix_check.py <仓根> <part.json>…`，要 `PARAM-PREFIX result=PASS`（AST 对读参数表；数值字面量已归一）。参数表**逐字抄 `def` 行**：不许缩写（把多个 constexpr 形参写成斜杠并列、把八个 stride 形参写成「八个 stride」）、不许简化注解（`DataCollator | None` 写成 `None`、`Callable[[A], B]` 写成 `Callable`）、不许丢 `dict[str, Dataset]` 的类型参数。类节点的「参数表：`Class.__init__(…)`」同样对读。
+- **分句里的文内行锚必须现取（2026-12-12 增补）**：`summary_gate` 只查锚界内与紧邻标识符，「（L639）」指到别的语句它抓不到——trl 批 6 的 `SDPOConfig.__post_init__` 七个分句里三个行锚分别指到另一处抛错与错误消息行。写每个文内 `L` 锚前 `nl -ba <文件> | sed -n '<a>,<b>p'` 把那几行打出来确认就是分句所说的语句；锚区间取完整语句（含 `raise ValueError(` 到它的右括号）。
 
 ## 10. 文件级节点的「N 行」怎么数（2026-12-10 12:2x 增补，批产工人都适用）
 

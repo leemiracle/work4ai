@@ -7,7 +7,7 @@
 
 | 族 | 要会什么（核心概念） | 本机能动手的 | 深读入口 |
 |---|---|---|---|
-| **A 改造**（PEFT／对齐／编辑／遗忘） | LoRA／QLoRA／DoRA 的低秩分解与秩–alpha 关系；PPO-RLHF 的四个模型；DPO／GRPO 各去掉了什么；知识编辑（ROME／MEMIT→EasyEdit）；机器遗忘（NPO／RMU）与评测（MUSE／TOFU／WMDP）；「编辑↔遗忘对偶」 | `unit-openrlhf`、`unit-open-unlearning`（各带「新人第一周路线」）；LLaMA-Factory（图谱已 finalize、文档未做）；PEFT／TRL 只有 DeepWiki | `card-01a-peft-align-edit-unlearn` → 两份 unit digest → 族卡 §2–§5 |
+| **A 改造**（PEFT／对齐／编辑／遗忘） | LoRA／QLoRA／DoRA 的低秩分解与秩–alpha 关系；PPO-RLHF 的四个模型；DPO／GRPO 各去掉了什么；知识编辑（ROME／MEMIT→EasyEdit）；机器遗忘（NPO／RMU）与评测（MUSE／TOFU／WMDP）；「编辑↔遗忘对偶」 | `unit-openrlhf`、`unit-open-unlearning`、`unit-trl`、`unit-easyedit`、`unit-dspy`（各带「新人第一周路线」）；LLaMA-Factory 见 `unit-llamafactory`；PEFT 只有 DeepWiki | `card-01a-peft-align-edit-unlearn` → 两份 unit digest → 族卡 §2–§5 |
 | **A 压缩合并** | PTQ vs QAT；GPTQ／AWQ／SmoothQuant；INT8／NF4／FP8；GGUF；剪枝三形态与硬件落差；知识蒸馏；SVD-LLM；Model Soup→TIES→DARE；PI／YaRN；「算法层／运行时内核层／交换格式层」三层 | `unit-bitsandbytes`、`unit-mergekit`；llm-compressor／AutoGPTQ 等只有 repo-docs | `card-01b-compress-merge-context` → 两份 unit digest → 族卡 §2–§7 |
 | **M Mapping 族** | 置换对称性与 linear mode connectivity；weight／activation matching；stitching（SN-Net）；超网络；CKA；OT fusion；「mapping network」四义 | `unit-vec2vec`、`unit-git-re-basin`、`unit-sn-net` | `card-02-mapping-family` → 三份 unit digest → 族卡 §2–§7 |
 | **B 理解评测** | 归因五类与 SHAP 公理；sanity checks（相关性≠因果）；SAE／Transcoder 争议；LLM-as-judge 四偏差；评测六层与同源校验红线 | `unit-interpret`；TransformerLens／SAELens 的 DeepWiki（见 `XREF.tsv`） | `card-03-understanding` → unit digest → 族卡 §2–§6 |
@@ -71,5 +71,5 @@
 
 - 书的 id 取自 `/usr-data/data2/book/_agent/INDEX.tsv`（ai-ml 类 25 本）；引用书页前先读 `_agent/digest/<id>.md`。
 - 课程行号是 2026-12-09 目录文件的行号；目录更新后以课程号为准。
-- 图谱单元的仓清单以 `讲透ModelOps/UNDERSTAND.md` 为准（17 仓全链；L 档其余 3 仓 trl／peft／verl 待开）；未做图谱的仓只有 DeepWiki／repo-docs（查 `_kb/REPO-INDEX.tsv`）。
+- 图谱单元的仓清单以 `讲透ModelOps/UNDERSTAND.md` 为准（18 仓全链；L 档其余 2 仓 peft／verl 待开）；未做图谱的仓只有 DeepWiki／repo-docs（查 `_kb/REPO-INDEX.tsv`）。
 - 族卡是 2026-11-28 的研究快照，各卡末尾的〔图谱补核〕是 2026-12-09 起逐仓追加的源码级实证；两者不一致时以图谱补核为准并回 `UNDERSTAND.md` 末节「源码级勘误与坑」的 **<仓名>** 条（行号随增行漂移，按仓名找）。
