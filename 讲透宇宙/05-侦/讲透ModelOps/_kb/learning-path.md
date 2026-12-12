@@ -53,7 +53,7 @@
 | 模型合并 | `card-01b-*` | `unit-mergekit` | 01b §2 | — | — |
 | 上下文扩展 | `card-01b-*` | —（HF `rope_scaling` 既有 DeepWiki） | 01b §7 | — | — |
 | 模型缝合与重基准 | `card-02-*` | `unit-sn-net`、`unit-git-re-basin`、`unit-vec2vec` | 02 §3–§7 | `189b3cb09c`（The Principles of Deep Learning Theory） | — |
-| 可解释性与归因 | `card-03-*` | `unit-interpret` | 03 §2–§3 | `12011ef806`（NLP with Transformers） | CMU 11-711（`CMU-CS.md` L2612） |
+| 可解释性与归因 | `card-03-*` | `unit-interpret`、`unit-shap` | 03 §2–§3 | `12011ef806`（NLP with Transformers） | CMU 11-711（`CMU-CS.md` L2612） |
 | 评测方法与 LLM-as-judge | `card-03-*` | —（lm-eval／OpenCompass 的 repo-docs） | 03 §6 | — | Stanford CS 329T Trustworthy ML（`STANFORD-CS.md` L2083） |
 | 水印／对抗／红队／护栏 | `card-04-*` | `unit-art`、`unit-guardrails` | 04 §2–§5 | — | Stanford CS 329T（同上） |
 | 公平与隐私 | `card-04-*`、`audit-license` | — | 04 §6–§7、许可审计 | `7dadc5e2a0`（Fairness and Machine Learning） | — |
@@ -71,5 +71,5 @@
 
 - 书的 id 取自 `/usr-data/data2/book/_agent/INDEX.tsv`（ai-ml 类 25 本）；引用书页前先读 `_agent/digest/<id>.md`。
 - 课程行号是 2026-12-09 目录文件的行号；目录更新后以课程号为准。
-- 图谱单元的仓清单以 `讲透ModelOps/UNDERSTAND.md` 为准（15 仓全链；L 档其余 5 仓 2026-12-10 起在做）；未做图谱的仓只有 DeepWiki／repo-docs（查 `_kb/REPO-INDEX.tsv`）。
+- 图谱单元的仓清单以 `讲透ModelOps/UNDERSTAND.md` 为准（16 仓全链；L 档其余 4 仓 2026-12-10 起在做）；未做图谱的仓只有 DeepWiki／repo-docs（查 `_kb/REPO-INDEX.tsv`）。
 - 族卡是 2026-11-28 的研究快照，各卡末尾的〔图谱补核〕是 2026-12-09 起逐仓追加的源码级实证；两者不一致时以图谱补核为准并回 `UNDERSTAND.md` 末节「源码级勘误与坑」的 **<仓名>** 条（行号随增行漂移，按仓名找）。

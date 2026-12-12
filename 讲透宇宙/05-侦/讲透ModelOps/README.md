@@ -15,12 +15,12 @@
 
 | 产物 | 状态 | 规模 |
 |---|---|---|
-| 人类手册 `src/模型操作手册.md` | ✅ | 40645 B |
-| 深研卡 `src/research/*.md` | ✅ | 9 卡 · 583769 B |
-| 知识库 `_kb/` | ✅ | digest 37 份 · INDEX.tsv 37 行 |
+| 人类手册 `src/模型操作手册.md` | ✅ | 40674 B |
+| 深研卡 `src/research/*.md` | ✅ | 9 卡 · 589475 B |
+| 知识库 `_kb/` | ✅ | digest 38 份 · INDEX.tsv 38 行 |
 | 跨线指针 `_kb/XREF.tsv` | ✅ | 240 行 |
 | 仓索引 `_kb/REPO-INDEX.tsv` | ✅ | 307 行 |
-| understand 图谱 | ✅ | 全链 15 仓 · 仅图谱 0 仓 · 合计节点 15798n／边 27740e（`UNDERSTAND.md` 现加） |
+| understand 图谱 | ✅ | 全链 16 仓 · 仅图谱 0 仓 · 合计节点 16526n／边 29003e（`UNDERSTAND.md` 现加） |
 | DeepWiki／repo-docs | ✅ | TRUE_100 85 · REPO_DOCS 92 · NOT_INDEXED 且无 docs 0 · EXIT1（已终判）11→0 |
 
 ## 目录
@@ -229,6 +229,7 @@ src/          research/ · experience/ · tools/ · 模型操作手册.md · cat
 - [locuslab_open-unlearning](locuslab_open-unlearning/)
 - [rjha18_vec2vec](rjha18_vec2vec/)
 - [samuela_git-re-basin](samuela_git-re-basin/)
+- [shap_shap](shap_shap/)
 - [stanfordnlp_dspy](stanfordnlp_dspy/)
 - [trusted-ai_adversarial-robustness-toolbox](trusted-ai_adversarial-robustness-toolbox/)
 - [ziplab_sn-net](ziplab_sn-net/)
