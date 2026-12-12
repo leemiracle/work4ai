@@ -57,7 +57,7 @@
 | 评测方法与 LLM-as-judge | `card-03-*` | —（lm-eval／OpenCompass 的 repo-docs） | 03 §6 | — | Stanford CS 329T Trustworthy ML（`STANFORD-CS.md` L2083） |
 | 水印／对抗／红队／护栏 | `card-04-*` | `unit-art`、`unit-guardrails` | 04 §2–§5 | — | Stanford CS 329T（同上） |
 | 公平与隐私 | `card-04-*`、`audit-license` | — | 04 §6–§7、许可审计 | `7dadc5e2a0`（Fairness and Machine Learning） | — |
-| 自动化管理（HPO／跟踪／合成数据） | `card-05-*` | —（clearml 既有图谱） | 05 全卡 | `9b09d563f9`（AI Engineering） | Stanford CS 329S ML Systems Design（`STANFORD-CS.md` L2077） |
+| 自动化管理（HPO／跟踪／合成数据） | `card-05-*` | `unit-optuna`、`unit-dspy`（clearml 既有图谱） | 05 全卡 | `9b09d563f9`（AI Engineering） | Stanford CS 329S ML Systems Design（`STANFORD-CS.md` L2077） |
 | 推理服务与分布式 | `card-06-*` | `unit-huggingface-hub`；vLLM／SGLang 既有图谱 | 06 §2–§4 | `9b09d563f9` | CMU 11-868 LLM Systems（`CMU-CS.md` L2900）、Stanford CS 229S Systems for ML（`STANFORD-CS.md` L1477） |
 | 模型获取与版本治理 | `card-06-*` | `unit-huggingface-hub` | 06 §6 | — | — |
 
@@ -71,5 +71,5 @@
 
 - 书的 id 取自 `/usr-data/data2/book/_agent/INDEX.tsv`（ai-ml 类 25 本）；引用书页前先读 `_agent/digest/<id>.md`。
 - 课程行号是 2026-12-09 目录文件的行号；目录更新后以课程号为准。
-- 图谱单元的仓清单以 `讲透ModelOps/UNDERSTAND.md` 为准（16 仓全链；L 档其余 4 仓 2026-12-10 起在做）；未做图谱的仓只有 DeepWiki／repo-docs（查 `_kb/REPO-INDEX.tsv`）。
+- 图谱单元的仓清单以 `讲透ModelOps/UNDERSTAND.md` 为准（17 仓全链；L 档其余 3 仓 trl／peft／verl 待开）；未做图谱的仓只有 DeepWiki／repo-docs（查 `_kb/REPO-INDEX.tsv`）。
 - 族卡是 2026-11-28 的研究快照，各卡末尾的〔图谱补核〕是 2026-12-09 起逐仓追加的源码级实证；两者不一致时以图谱补核为准并回 `UNDERSTAND.md` 末节「源码级勘误与坑」的 **<仓名>** 条（行号随增行漂移，按仓名找）。

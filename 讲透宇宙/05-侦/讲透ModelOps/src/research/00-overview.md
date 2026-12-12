@@ -315,30 +315,30 @@ flowchart LR
 ### 9.2 图谱实证对七卡的影响（按族；选型速查 §3.3 全部维持，新增的是「能用但有坑」的使用级警告）
 
 **A 族·改造（卡 01a）**
-- **OpenRLHF**：卡 01a 的「后端耦合矩阵」在源码层得到佐证——vLLM 侧扩展点全是字符串挂载（点分路径挂 `WorkerWrap`、agent 线 `.py` 路径 `importlib` 加载），静态 import 图上看不到；`openrlhf/trainer/__init__.py` 首行明禁隐式导入 deepspeed。同批钉下四处坑：README 顶部横幅推荐的是另一个框架（NVIDIA Molt）；`serve_rm` 的 `app` 建在 `__main__` 里，`uvicorn openrlhf.cli.serve_rm:app` 起不来；多轮 gem 示例是 `async def __init__`（实例化即 TypeError）；`--eval_dataset` 校验文案写的 flag 名与真实 flag 不符（U:L41）。
-- **open-unlearning**：卡 01a L265 列的 18 个方法在配置层有坑——UNDIAL 的配置注释把类指到 `grad_diff.py`（实际在 `undial.py`）且 defaults 不是 `- GradDiff`；`sustainabilty.yaml` 文件名拼错并把 forget_split 覆盖成 forget_4；SatImp 的 `run.sh` 让 alphas／betas 各只含一个元素，README 宣称的网格实际只跑单组合（U:L45）。**复现论文数字前先核配置。**
+- **OpenRLHF**：卡 01a 的「后端耦合矩阵」在源码层得到佐证——vLLM 侧扩展点全是字符串挂载（点分路径挂 `WorkerWrap`、agent 线 `.py` 路径 `importlib` 加载），静态 import 图上看不到；`openrlhf/trainer/__init__.py` 首行明禁隐式导入 deepspeed。同批钉下四处坑：README 顶部横幅推荐的是另一个框架（NVIDIA Molt）；`serve_rm` 的 `app` 建在 `__main__` 里，`uvicorn openrlhf.cli.serve_rm:app` 起不来；多轮 gem 示例是 `async def __init__`（实例化即 TypeError）；`--eval_dataset` 校验文案写的 flag 名与真实 flag 不符（U:L42）。
+- **open-unlearning**：卡 01a L265 列的 18 个方法在配置层有坑——UNDIAL 的配置注释把类指到 `grad_diff.py`（实际在 `undial.py`）且 defaults 不是 `- GradDiff`；`sustainabilty.yaml` 文件名拼错并把 forget_split 覆盖成 forget_4；SatImp 的 `run.sh` 让 alphas／betas 各只含一个元素，README 宣称的网格实际只跑单组合（U:L46）。**复现论文数字前先核配置。**
 
 **M 族·Mapping（卡 02）**
 - 知识层升级：vec2vec／git-re-basin／SN-Net 三仓现在都有图谱＋ONBOARDING＋explain（卡 02 全景表「知识源」列的 `TRUE_100`／`REPO_DOCS` 是 11-28 口径）。
-- **vec2vec**：8 种 translator style 只有 identity／linear／res_mlp 三种能装配；训练循环没有对比损失（`contrastive_loss_fn`／`uni_loss_fn` 全仓零消费者）；similarity GAN 的判别器输入宽度与 `latent_dim` 不一致（被配置里的 0 系数掩盖）（U:L38）。**当论文参考实现读，不当生产件。**
-- **git-re-basin**：四处悬空导入（`from mnist_mlp_run import …`，现名 `mnist_mlp_train.py`）import 即 ImportError；`src/resnet.py` 引用不存在的 `src/common.py`，ImageNet 线整条断；CIFAR-10/100 两个 weight matching 的 `__main__` 入口整段被注释；`parallel_cifar10_run.py` 的 clever 分支没做置换（U:L39）。核心算法可读、脚本层需修——与 §0 第 3 条「论文→库收编律」同向。
-- **SN-Net**：四条线四套实现并存、文件名大量重名（`main.py`×5／`README.md`×5），读任何锚先归线；DeiT 线是模块级副作用设计（`import params` 即 `parse_args()` 并建输出目录）；`main.py` 调不存在的 `reset_latency_level`；`in_chanes` 拼写；随仓 timm fork 里 `if C1 != C1` 恒 False（U:L40）。卡 02 L187「stitchable 红利依赖同源训练配方」的判断不受影响。
+- **vec2vec**：8 种 translator style 只有 identity／linear／res_mlp 三种能装配；训练循环没有对比损失（`contrastive_loss_fn`／`uni_loss_fn` 全仓零消费者）；similarity GAN 的判别器输入宽度与 `latent_dim` 不一致（被配置里的 0 系数掩盖）（U:L39）。**当论文参考实现读，不当生产件。**
+- **git-re-basin**：四处悬空导入（`from mnist_mlp_run import …`，现名 `mnist_mlp_train.py`）import 即 ImportError；`src/resnet.py` 引用不存在的 `src/common.py`，ImageNet 线整条断；CIFAR-10/100 两个 weight matching 的 `__main__` 入口整段被注释；`parallel_cifar10_run.py` 的 clever 分支没做置换（U:L40）。核心算法可读、脚本层需修——与 §0 第 3 条「论文→库收编律」同向。
+- **SN-Net**：四条线四套实现并存、文件名大量重名（`main.py`×5／`README.md`×5），读任何锚先归线；DeiT 线是模块级副作用设计（`import params` 即 `parse_args()` 并建输出目录）；`main.py` 调不存在的 `reset_latency_level`；`in_chanes` 拼写；随仓 timm fork 里 `if C1 != C1` 恒 False（U:L41）。卡 02 L187「stitchable 红利依赖同源训练配方」的判断不受影响。
 
 **A 族·压缩与合并（卡 01b）**
-- **mergekit**：README 方法表漏两个已注册方法（`ram`／`ramplus_tl`，以 `merge_methods/registry.py` 为准）；tokensurgeon 三处潜在 bug；CLI 入口名三坑（`mergekit-multimerge`／`bakllama`／`fill_missing_params.py`）；evolve 的非 wandb 路径遇 `{"score": None}` 会炸（U:L42）。卡 01b L51「方法最全的一站式合并器」维持。
-- **bitsandbytes**：8-bit blockwise 优化器里注释写 `# LION` 的分支，条件用的是 Adagrad 的优化器 id（疑似解耦衰减打错目标）；`AdEMAMix32bit` 直接继承 `Optimizer2State`，`t_alpha`／`t_beta3` 失效；两棵解码树在 CPU 侧零调用（U:L43）。**覆盖口径**：7 个后端文件里 66 个同名 kernel `def _` 实现只有 7 个入图（U:L13）——查优化器 kernel 实现要回源码，别只看图谱。卡 01b L63「运行时内核层」维持；量化权重路径不受上述影响，用 8-bit 优化器的 Lion／AdEMAMix 前先自查。
+- **mergekit**：README 方法表漏两个已注册方法（`ram`／`ramplus_tl`，以 `merge_methods/registry.py` 为准）；tokensurgeon 三处潜在 bug；CLI 入口名三坑（`mergekit-multimerge`／`bakllama`／`fill_missing_params.py`）；evolve 的非 wandb 路径遇 `{"score": None}` 会炸（U:L43）。卡 01b L51「方法最全的一站式合并器」维持。
+- **bitsandbytes**：8-bit blockwise 优化器里注释写 `# LION` 的分支，条件用的是 Adagrad 的优化器 id（疑似解耦衰减打错目标）；`AdEMAMix32bit` 直接继承 `Optimizer2State`，`t_alpha`／`t_beta3` 失效；两棵解码树在 CPU 侧零调用（U:L44）。**覆盖口径**：7 个后端文件里 66 个同名 kernel `def _` 实现只有 7 个入图（U:L13）——查优化器 kernel 实现要回源码，别只看图谱。卡 01b L63「运行时内核层」维持；量化权重路径不受上述影响，用 8-bit 优化器的 Lion／AdEMAMix 前先自查。
 
 **B 族·理解（卡 03）**
-- **interpret**：Permutation Importance 是死功能（`blackbox/_permutationimportance.py` 210 行逐行注释）；5 个 Objective 头从未登记即死代码；C API 没有 Fast 开关；差分隐私下砍掉 inner bags 并改用非确定性熵源，「同 seed 同模型」不成立（U:L46）。卡 03 L108 的 EBM（glassbox）定位维持——**不要承诺 PI 与 fast 模式**。
+- **interpret**：Permutation Importance 是死功能（`blackbox/_permutationimportance.py` 210 行逐行注释）；5 个 Objective 头从未登记即死代码；C API 没有 Fast 开关；差分隐私下砍掉 inner bags 并改用非确定性熵源，「同 seed 同模型」不成立（U:L47）。卡 03 L108 的 EBM（glassbox）定位维持——**不要承诺 PI 与 fast 模式**。
 
 **C 族·安全合规（卡 04）**
-- **guardrails-ai**：RAIL 的纯 `allOf` 分支把子 schema 属性并进 `factored_schema` 后，递归传的仍是原 schema，合并结果被丢下（疑似 bug）；`guardrails create` 生成的新项目配置仍用已标 deprecated 的 `from guardrails.hub import …`；Hub token 双份维护；TODO 写「≥0.6.x 移除 Runner」而 0.11.0 仍在（U:L44）。卡 04 L74「结构化输出＋校验护栏」维持。
-- **ART**：SmoothAdv 的 warmup 赋值落在 PGD 门面属性上、内层攻击不读（warmup 未生效）；`KerasNeuralCleanse.loss_gradient`／`class_gradient` 自调用无限递归；`PyTorchRegressor.fit_generator` 对回归标签做 `torch.argmax`（U:L48）。卡 04 L57「攻击＋防御＋毒化＋抽头全栈」维持；Keras 侧的 Neural Cleanse 与 SmoothAdv 要预期不工作。
+- **guardrails-ai**：RAIL 的纯 `allOf` 分支把子 schema 属性并进 `factored_schema` 后，递归传的仍是原 schema，合并结果被丢下（疑似 bug）；`guardrails create` 生成的新项目配置仍用已标 deprecated 的 `from guardrails.hub import …`；Hub token 双份维护；TODO 写「≥0.6.x 移除 Runner」而 0.11.0 仍在（U:L45）。卡 04 L74「结构化输出＋校验护栏」维持。
+- **ART**：SmoothAdv 的 warmup 赋值落在 PGD 门面属性上、内层攻击不读（warmup 未生效）；`KerasNeuralCleanse.loss_gradient`／`class_gradient` 自调用无限递归；`PyTorchRegressor.fit_generator` 对回归标签做 `torch.argmax`（U:L49）。卡 04 L57「攻击＋防御＋毒化＋抽头全栈」维持；Keras 侧的 Neural Cleanse 与 SmoothAdv 要预期不工作。
 
 **D 族·自动化管理（卡 05）**：本轮 11 个图谱单元里没有 D 族仓（Optuna／DSPy／mlflow 等在 L 档），**卡 05 无图谱增量**。
 
 **E/F 族·部署与获取（卡 06）**
-- **huggingface_hub**：`validate_hf_hub_args` 只装饰 `HfApi` 105/176 个公开方法；`EntryNotFoundError` 是公共基类，远端 404 实走 `RemoteEntryNotFoundError`；上传链只用 `SliceFileObj` 不加文件锁，`WeakFileLock` 是缓存／本地文件夹／沙箱缓存／令牌文件的共用锁；`HfFileSystem` 不经 `hf_hub_download`、读内容直接 `http_get`；`StringIO` 在 `CommitOperationAdd` 被拒；发版说明链依赖仓外 `opencode` 二进制（U:L47）。卡 06 L101／L355 的定位维持；做 SDK 封装时按上面几条设计异常捕获、并发上传与重试。
+- **huggingface_hub**：`validate_hf_hub_args` 只装饰 `HfApi` 105/176 个公开方法；`EntryNotFoundError` 是公共基类，远端 404 实走 `RemoteEntryNotFoundError`；上传链只用 `SliceFileObj` 不加文件锁，`WeakFileLock` 是缓存／本地文件夹／沙箱缓存／令牌文件的共用锁；`HfFileSystem` 不经 `hf_hub_download`、读内容直接 `http_get`；`StringIO` 在 `CommitOperationAdd` 被拒；发版说明链依赖仓外 `opencode` 二进制（U:L48）。卡 06 L101／L355 的定位维持；做 SDK 封装时按上面几条设计异常捕获、并发上传与重试。
 
 ### 9.3 方法层：图谱阶段钉下的量具教训（复用流水线前必读）
 
@@ -352,15 +352,15 @@ flowchart LR
 
 | 想知道 | 去哪 |
 |---|---|
-| 某仓 internals（架构／子系统／坑） | `讲透ModelOps/<单元>/onboarding/ONBOARDING.md`（八节）→ `explain/*.md` → 图谱 JSON（在各仓 `.understand-anything/`，U:L25-35） |
-| 某仓最重的源码级坑 | U:L37-48（逐仓一行，带仓内锚）→ 该单元 `README.md` |
+| 某仓 internals（架构／子系统／坑） | `讲透ModelOps/<单元>/onboarding/ONBOARDING.md`（八节）→ `explain/*.md` → 图谱 JSON（在各仓 `.understand-anything/`，U:L26-36） |
+| 某仓最重的源码级坑 | U:L38-49（逐仓一行，带仓内锚）→ 该单元 `README.md` |
 | 让 agent 查 | `model-ops/_kb/`：`INDEX.tsv` → `digest/<id>.md` → 源件行区间；路由 skill `model-research-kb` |
 | 人读 | `model-ops/模型操作手册.md` |
 
 ### 9.5 LlamaFactory 全链收官后的增量（2026-12-10 追加）
 
 - **收官状态更新**：§9.1 的「LlamaFactory 仅图谱」已成历史——2026-12-10 ONBOARDING＋explain 12 篇验收完成，D 阶段全链 **12 仓**（合计 11,198 节点／19,916 边，validator 全 0；U:L19）。M 档只剩 EasyEdit（55 批，批分析进行中）；**L 档 7 仓**（peft／trl／dspy／optuna／shap／lm-evaluation-harness／verl）用户已于 12-09 晚明示「继续做完所有」，7 仓均已 prepare（合计 135 批），批分析未开。§0 第 5 条的图谱口径因此读作 **19＋12（12 个全部全链）**；`UNDERSTAND.md` 现 47 行（LlamaFactory 的「图谱文件位置」并进 L32、坑条在 L46；lm-evaluation-harness 的表格行在 L20、位置并进 L32、坑条在 L47——本节与各卡里的 `U:L` 行号已随表格增行整体顺延）。
-- **A 族·改造（卡 01a）**：LlamaFactory 源码层佐证「应用框架」定位（workflow 薄装配、trainer 继承 transformers／trl 基类）；使用级警告——decision 阶段 WebUI 选不到、CLI `eval` 已停用、`hparams/parser.py` import 即版本检查、v1 实验代占位多且高级后端是窄白名单（卡 01a §10 末条、U:L49）。
+- **A 族·改造（卡 01a）**：LlamaFactory 源码层佐证「应用框架」定位（workflow 薄装配、trainer 继承 transformers／trl 基类）；使用级警告——decision 阶段 WebUI 选不到、CLI `eval` 已停用、`hparams/parser.py` import 即版本检查、v1 实验代占位多且高级后端是窄白名单（卡 01a §10 末条、U:L50）。
 - **方法层（本轮文档验收新钉）——短锚归属错**：精讲文档里「全路径不带行号＋其后的短锚 `:N`」是合法写法，但短锚左邻的路径必须就是它所指的文件；`anchor_verify.py` 只查全锚界内，查不到这类错。LlamaFactory 12 篇里有 6 处左邻路径不是所指文件（如「换 `PackedSupervisedDatasetProcessor`（`:146`）」左邻是 `template.py`，实指 `processor/supervised.py:146`），靠把短锚按同行左邻路径归位、再把所引源码行整行打出来对读才抓出来。配套纪律：工人的回修与主会话验收并发写盘时，先 `cp -a` 拍快照，收工后按快照 diff 只审差异（本轮 165 处缩写锚展开即如此复核）。
 
 ### 9.6 lm-evaluation-harness 全链收官（2026-12-10 追加）
@@ -385,7 +385,14 @@ flowchart LR
 
 ### 9.9 shap 全链收官（2026-12-12 追加）
 
-- **D 阶段 16 仓全链**（合计 16,526 节点／29,003 边）：shap 14 批 32 片批分析（SHAP-A＋SHAP-B）→ 批 3 升级全读订正 34 节点（全仓批阶段共订正 47 节点）→ merge（728 节点／1,263 边：drop 6 条指向 `<10 行` 辅助函数的悬空 calls 边，AST 验真保留 3 条 importMap 回补边）→ 14 层／16 步导览 → finalize（双 validator 0/0，fingerprints 154 文件 `@146a3317`）→ ONBOARDING 八节＋explain 12 篇（112,322 不计空格字符，1,326 锚全界内、路径逐字存在 0 缺，主会话全量整行对读施加 28 处精修）。§0 第 5 条的图谱口径因此读作 **19＋16**（16 个全部全链）；L 档只剩 4 仓（optuna 已完成全 13 批分析与 merge，trl／peft／verl 待开）。`UNDERSTAND.md` 现 53 行（shap 表格行在 U:L23、「图谱文件位置」并进 U:L35、坑条在 U:L53——本节之前各节与各卡里的 `U:L` 行号已随表格增行整体顺延）。
+- **D 阶段 16 仓全链**（合计 16,526 节点／29,003 边）：shap 14 批 32 片批分析（SHAP-A＋SHAP-B）→ 批 3 升级全读订正 34 节点（全仓批阶段共订正 47 节点）→ merge（728 节点／1,263 边：drop 6 条指向 `<10 行` 辅助函数的悬空 calls 边，AST 验真保留 3 条 importMap 回补边）→ 14 层／16 步导览 → finalize（双 validator 0/0，fingerprints 154 文件 `@146a3317`）→ ONBOARDING 八节＋explain 12 篇（112,322 不计空格字符，1,326 锚全界内、路径逐字存在 0 缺，主会话全量整行对读施加 28 处精修）。§0 第 5 条的图谱口径因此读作 **19＋16**（16 个全部全链）；L 档只剩 4 仓（optuna 已完成全 13 批分析与 merge，trl／peft／verl 待开）。`UNDERSTAND.md` 现 53 行（shap 表格行在 U:L23、「图谱文件位置」并进 U:L36、坑条在 U:L54——本节之前各节与各卡里的 `U:L` 行号已随表格增行整体顺延）。
 - **它把「加性特征归因事实标准」重做成了现代多语言构建栈**（族卡 03 §2 的 attrib 枢纽）：`scikit-build-core`＋`nanobind>=2.0` 编译双 CPU 扩展 `_cext`（TreeSHAP，含 `quadrature_tree_shap.h` 与 `interventional_tree_shap.h` 两实验重写）与 `_cutils`（取代旧 numba 内核并刻意复刻 `[-1]` 回绕与先乘后除舍入逐位一致）；`backends/shap-cuda/` 作为 uv 工作区独立包经 `shap.tree_backends` 入口点注册 `GPUTreeExplainer`（四个算法头符号链接共用 `shap/cext/`）；前端 `javascript/`（React 19＋D3 v7）经 `Makefile` 跑完 jest 后回拷 `bundle.js`。
-- **选型与使用警告（源码实证，均静态核实未运行，见 U:L53 与族卡 03 §11）**：①**CUDA 后端 `transform` 全链路死码**——`_gpu_tree.py:95,119` 传变换码、`_cext_gpu.cu:406` 取函数指针传入三个 GPU 入口（`:257`/`:304`/`:354`）但函数体内从未调用，非 `raw` 模式（如 `probability`/`log_loss`）静默返回 raw margin 值；②**TreeSHAP 两处静默失效**——`_tree.py:877` 断言被注释，CPU 与 GPU 对 `independent + interactions` 均只向 stderr 打警告即 return 返回全零矩阵；`tree_shap.h:276-282` 的 `tree_saabas` 不查 `threshold_types`，把 LightGBM 类别位掩码阈值当数值比较；③**`other/` 对照组与 `benchmark/` 科研遗留体整体失修**——`methods.py` 七处引用 6 个不存在的 `other.*Explainer` 旧名、`LimeTabular` 1D 分类无限递归、`TreeMaple` `fe_type="gbdt"` 致 `feature_scores` 静默全零、`framework.py:7` 断链、`_explanation_error.py:191` 只返末行、`KerasWrap.fit` 未缩放 `X`、`remove_retrain`/`keep_retrain` 缺 `axis=0`、`old_seed = np.random.seed()` 恒 None 跨 5 文件。
+- **选型与使用警告（源码实证，均静态核实未运行，见 U:L54 与族卡 03 §11）**：①**CUDA 后端 `transform` 全链路死码**——`_gpu_tree.py:95,119` 传变换码、`_cext_gpu.cu:406` 取函数指针传入三个 GPU 入口（`:257`/`:304`/`:354`）但函数体内从未调用，非 `raw` 模式（如 `probability`/`log_loss`）静默返回 raw margin 值；②**TreeSHAP 两处静默失效**——`_tree.py:877` 断言被注释，CPU 与 GPU 对 `independent + interactions` 均只向 stderr 打警告即 return 返回全零矩阵；`tree_shap.h:276-282` 的 `tree_saabas` 不查 `threshold_types`，把 LightGBM 类别位掩码阈值当数值比较；③**`other/` 对照组与 `benchmark/` 科研遗留体整体失修**——`methods.py` 七处引用 6 个不存在的 `other.*Explainer` 旧名、`LimeTabular` 1D 分类无限递归、`TreeMaple` `fe_type="gbdt"` 致 `feature_scores` 静默全零、`framework.py:7` 断链、`_explanation_error.py:191` 只返末行、`KerasWrap.fit` 未缩放 `X`、`remove_retrain`/`keep_retrain` 缺 `axis=0`、`old_seed = np.random.seed()` 恒 None 跨 5 文件。
 - **方法层（本轮验收新钉）**：①**多语言仓暴露 `docs_anchor_check.py` 扩展名盲区**——该工具 `PATH_RE` 不认 `.h`/`.cc`/`.cpp`/`.cu`/`.js`/`.jsx`/`.snap`，会把 C++/CUDA/JS 行号锚携带误配到前一个 `.py` 文件报假 OOB（本仓 ONBOARDING 与 explain-08/09/10/11 均复现）；多语言仓须以 `anchor_verify.py`＋「路径逐字存在且界内」机械闸＋主会话逐锚整行对读为硬准绳。②**逐批审查纠偏机制再验有效**——SHAP-B 批 3 首轮抽样即命中 9 处凭印象编造摘要，升级全量回源订正 34 节点并发紧急纠偏令后，后续批 7（仅 4 处精修）与批 5／10／11／13 全部零错一次通过。
+
+### 9.10 optuna 全链收官（2026-12-12 追加）
+
+- **D 阶段 17 仓全链**（合计 17,802 节点／31,362 边）：optuna 13 批 30 片批分析（OPTUNA-A 批 1/2/6/7/8/10/13＋OPTUNA-B 批 4/3/5/9/11/12，2026-12-12 03:2x 首批 → 07:42 全部落盘）→ 主会话逐批抽验（全仓 `verify_batches` 13 批 FAIL 0 WARN 0、`_GATE_ALLOW.json` 零豁免、累计仅订正 26 处微小偏差）→ merge（1,276 节点／2,359 边：0 条悬空边；merge 回补的 36 条 importMap 推断边经 AST 逐条核实 **36/36 全假**——7 条 stdlib `import logging`/`threading` 被同名误映到仓内文件、29 条 `from pkg import 子模块` 被归一到包 `__init__`，全删）→ 16 层／16 步导览 → finalize（双 validator 0/0，fingerprints 235 文件 `@0f1cc4c5`）→ ONBOARDING 八节＋explain 12 篇（82,093 不计空格字符，858 锚全界内、`docs_anchor_check` 13/13 PASS、路径逐字存在 0 缺，主会话全量整行对读施加 28 处精修）。§0 第 5 条的图谱口径因此读作 **19＋17**（17 个全部全链）；**L 档只剩 3 仓**（trl→peft→verl，批分析未开）。克隆按默认 (a) 就地钉在 `0f1cc4c5`（提交日期 2026-10-20，v5.1.0.dev）、不 pull。`UNDERSTAND.md` 现 55 行（optuna 的表格行在 U:L24、「图谱文件位置」并进 U:L36、坑条在 U:L55——本节之前各节与各卡里的 `U:L` 行号已随表格增行整体顺延）。
+- **它是 HPO 三极里唯一纯 Python 核心仓**（族卡 05 §2 的 hpo 枢纽；§12 候选 3 至此完成）：本提交（v5.1.0.dev）把「默认即优」做到极致——运行依赖仅 7 项（`pyproject.toml:33-41`，仅 `PyYAML` 带「只供 CLI」注释），TPE 用内嵌的 FreeBSD `s_erf.c` 与 SciPy 截断正态实现零 SciPy 运行时依赖，GP 采样器是自研纯 PyTorch+SciPy 栈（含 `torch.set_num_threads(1)` 治 OpenBLAS/OpenMP 争核、可选 `greenlet` 批量 L-BFGS-B），原仓内 19 个外部集成模块全部退化为 `optuna_integration` 重定向壳。
+- **选型与使用警告（源码实证，均静态核实未运行，见 U:L55 与族卡 05 §13）**：①**v5 的默认值反转**——`TPESampler` 现默认 `constant_liar=True`、单目标默认 `multivariate=True`（`optuna/samplers/_tpe/sampler.py:345,414-429`），旧教程「默认 independent TPE 且 constant_liar=False」作废；7 个 TPE 超参走弃用线统一 v6.0.0 移除；②**重要性评估默认已换代 PED-ANOVA**（`optuna/importance/__init__.py:127-128`，自定义 `target` 强制按最小化处理）——fANOVA/MDI 仍在但拒绝动态搜索空间（`optuna/importance/_base.py:99-106`）；③**Alembic 降级三残缺**——`v3.0.0.c.py:191` 误引不存在的 `FloatTypeEnum` 必 AttributeError、`v3.2.0.a_.py:24-28` MySQL 不可 DROP INDEX、`v2.4.0.a.py:185-187` downgrade 空 pass；④**`optuna.terminator` 整模块已弃用**（v4.9.0→v6.0.0）、`journal/_redis.py:63-69` 读缺号是无限退避不超时抛错、`_grpc/server.py:75-78` 不支持 JournalStorage。
+- **方法层（本轮验收新钉）**：①**merge 回补边必须逐条验真**——dspy 轮 5 条回补全假、shap 轮 3 条全真、本轮 36 条全假；importMap 推断边的假率无规律，AST 取 import 语句对账是唯一可靠判据（stdlib 同名误映与 `from pkg import 子模块` 归一是两大假型）。②**文档工人的同句短锚靠「机械闸＋反馈」两道清零**——ONBOARDING 初稿仍有 3 处 `:NNN` 短锚，反馈后 12 篇 explain 全部自觉写全路径，终盘零短锚。③**工人自查能抓幻觉**——explain-11 初稿的「CLI importance 子命令」与 explain-12 的「`optuna/testing/distributions.py`」均由工人 `grep` 零命中自删，explain-10 的「terminator 整模块弃用」框架性遗漏由工人对照 NOTES 自补。

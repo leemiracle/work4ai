@@ -15,12 +15,12 @@
 
 | 产物 | 状态 | 规模 |
 |---|---|---|
-| 人类手册 `src/模型操作手册.md` | ✅ | 40674 B |
-| 深研卡 `src/research/*.md` | ✅ | 9 卡 · 589475 B |
-| 知识库 `_kb/` | ✅ | digest 38 份 · INDEX.tsv 38 行 |
+| 人类手册 `src/模型操作手册.md` | ✅ | 40646 B |
+| 深研卡 `src/research/*.md` | ✅ | 9 卡 · 594967 B |
+| 知识库 `_kb/` | ✅ | digest 39 份 · INDEX.tsv 39 行 |
 | 跨线指针 `_kb/XREF.tsv` | ✅ | 240 行 |
 | 仓索引 `_kb/REPO-INDEX.tsv` | ✅ | 307 行 |
-| understand 图谱 | ✅ | 全链 16 仓 · 仅图谱 0 仓 · 合计节点 16526n／边 29003e（`UNDERSTAND.md` 现加） |
+| understand 图谱 | ✅ | 全链 17 仓 · 仅图谱 0 仓 · 合计节点 17802n／边 31362e（`UNDERSTAND.md` 现加） |
 | DeepWiki／repo-docs | ✅ | TRUE_100 85 · REPO_DOCS 92 · NOT_INDEXED 且无 docs 0 · EXIT1（已终判）11→0 |
 
 ## 目录
@@ -227,6 +227,7 @@ src/          research/ · experience/ · tools/ · 模型操作手册.md · cat
 - [huggingface_huggingface_hub](huggingface_huggingface_hub/)
 - [interpretml_interpret](interpretml_interpret/)
 - [locuslab_open-unlearning](locuslab_open-unlearning/)
+- [optuna_optuna](optuna_optuna/)
 - [rjha18_vec2vec](rjha18_vec2vec/)
 - [samuela_git-re-basin](samuela_git-re-basin/)
 - [shap_shap](shap_shap/)
