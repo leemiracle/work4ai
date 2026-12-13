@@ -16,11 +16,11 @@
 | 产物 | 状态 | 规模 |
 |---|---|---|
 | 人类手册 `src/模型操作手册.md` | ✅ | 40664 B |
-| 深研卡 `src/research/*.md` | ✅ | 9 卡 · 600512 B |
-| 知识库 `_kb/` | ✅ | digest 40 份 · INDEX.tsv 40 行 |
+| 深研卡 `src/research/*.md` | ✅ | 9 卡 · 606714 B |
+| 知识库 `_kb/` | ✅ | digest 41 份 · INDEX.tsv 41 行 |
 | 跨线指针 `_kb/XREF.tsv` | ✅ | 240 行 |
 | 仓索引 `_kb/REPO-INDEX.tsv` | ✅ | 307 行 |
-| understand 图谱 | ✅ | 全链 18 仓 · 仅图谱 0 仓 · 合计节点 19089n／边 33730e（`UNDERSTAND.md` 现加） |
+| understand 图谱 | ✅ | 全链 19 仓 · 仅图谱 0 仓 · 合计节点 21063n／边 37576e（`UNDERSTAND.md` 现加） |
 | DeepWiki／repo-docs | ✅ | TRUE_100 85 · REPO_DOCS 92 · NOT_INDEXED 且无 docs 0 · EXIT1（已终判）11→0 |
 
 ## 目录
@@ -225,6 +225,7 @@ src/          research/ · experience/ · tools/ · 模型操作手册.md · cat
 - [guardrails-ai_guardrails](guardrails-ai_guardrails/)
 - [hiyouga_LlamaFactory](hiyouga_LlamaFactory/)
 - [huggingface_huggingface_hub](huggingface_huggingface_hub/)
+- [huggingface_peft](huggingface_peft/)
 - [huggingface_trl](huggingface_trl/)
 - [interpretml_interpret](interpretml_interpret/)
 - [locuslab_open-unlearning](locuslab_open-unlearning/)

@@ -118,5 +118,5 @@ cd <仓根> && /home/lwz/miniforge3/bin/python -W ignore -B \
 > 起因：工人用 `len(text.split('\n'))` 数行数，文件以换行结尾时多算 1。13 个终图里 63 处「（N 行）」多计 1（LlamaFactory 30、ART 9、lm-eval 21…），结构闸与摘要闸全绿。
 
 - 行数口径＝**`nl -ba <文件> | tail -1` 的行号**（＝`wc -l`；文件末行没有换行符时比 `wc -l` 大 1；空文件写 0 字节不写行数）。「单函数 N 行」「N 行薄壳」这类说的是**文件**长度时同口径；说类或函数的长度就写清是哪个类／函数（如「`TemplateAPI` 类体 776 行〔L105-880〕，文件共 880 行」），别让它落在文件级节点摘要开头的「（N 行）」位置上。
-- 落盘前跑 `python3 -B /usr-data/data2/aiplus/model-ops/tools/linecount_check.py --repo <仓根> <part.json>`（工具落盘前用等价办法：对每个文件级节点摘要里的第一个「N 行」与 `wc -l` 对一遍），`plus1` 必须为 0。
+- 落盘前跑 `python3 -B /usr-data/data2/aiplus/model-ops/tools/linecount_check.py <仓根> <part.json>…`（**位置参数**，与 `param_prefix_check.py` 同形、不接受 `--repo`；2026-12-13 PEFT-D 批 1 回报后勘误，此前写成 `--repo` 是错的）（工具落盘前用等价办法：对每个文件级节点摘要里的第一个「N 行」与 `wc -l` 对一遍），`plus1` 必须为 0。
 - 精讲／ONBOARDING 里写「某文件 N 行」同样现取；照抄节点摘要里的数字前先核——lm-eval 的文档工人就撞到过节点摘要写 988、实测 987。
