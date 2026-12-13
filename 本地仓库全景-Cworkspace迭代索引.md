@@ -26,6 +26,8 @@ updated: 2026-08-15
 
 > ⭐ **2026-09-10 收编落地**：本文件点名的 16 个源（csdiy/essence/neo-os/paper-os/math/math-expert-pro/leemiracle/LLVM项目研究/llvm_experiments/infoq×2/deepseek-harness/ML-Interviews/fastisslow/economy 等）已整体收编进 [`code领域/`](code领域/README.md)（九区总宇宙，~46,000 文件入库，逐源对账，原文件夹已删除；csdiy github-repos 21G、LLVM monorepo 2.14GiB、两批 PDF 按用户决策留索引卡不迁）。本文的下表对这 16 源而言已是**历史快照**；其余 5 仓（growth-hub/ai-atlas/mips-sim/world-ai4sci-math/gongwen-mastery 等）状态不变。
 
+> ⭐ **2026-12-13 收编落地**：`network/`（2026-09-23 新建的网络 / Unix 系统知识体系，本 v1 快照未收录；v2 账本在 `feature/github-eco-index` 分支）已**完整收编后删除**——知识本体进 [`network-systems/`](network-systems/README.md)（五层体系 + 36 个纯 stdlib 协议实验），学科地图补进[讲透计算机网络](讲透宇宙/01-学/讲透计算机科学技术/讲透计算机系统结构/讲透计算机网络/README.md)（五问五章），前沿横切成[前沿卡 109](前沿与媒体/109-AI与网络前沿专题.md)，审计方法论成[知识库审计手册](工程化手册库/知识库审计手册/README.md)；语料 / 未发表研究 / 全史 bundle 留本地 `network-private/`。设计：[2026-12-13 spec](docs/superpowers/specs/2026-12-13-network完整收编-design.md)。
+
 ## 0. 一句话总纲
 
 **C:\workspace 不是 20 个孤立文件夹，是一个"AI 辅助知识生产实验室"的化石层**：几乎每个库都是 1-4 天单日冲刺的爆发产物，work4ai 是其中被显式依赖的方法论 hub——资产已经存在，缺的是边。

@@ -29,7 +29,7 @@ ACTIVE_DAYS = 30
 LAYER = {}
 for n in "rl rl-v2 model model-v2 ai-os ai agent-guide AI基础设施研究 AI编译器研究 AI学习路线_深度版 Paper2Agent agi-venture ai-atlas ai-os-dd ai-lab-landscape aiplugin-starkylin".split():
     LAYER[n] = "A"
-for n in "essence growth-hub gongwen-mastery master-equivalent sci sci-os 政治 社科 自然科学 math exam harness-meta k8s network hpc".split():
+for n in "essence growth-hub gongwen-mastery master-equivalent sci sci-os 政治 社科 自然科学 math exam harness-meta k8s network-private hpc".split():
     LAYER[n] = "B"
 for n in "CNTK Foundations-of-LLMs cracking-the-data-science-interview earthly mips-sim aima-experiments gluon-api tvm-test kylinos phytium jetbra qiubaiying.github.io 图形学 compute-network".split():
     LAYER[n] = "C"

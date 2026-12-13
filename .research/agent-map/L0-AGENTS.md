@@ -77,7 +77,7 @@
 | `社科/` | 社科·认知与自我实现 | 🌤 | 冻结 09-08 | `README.md` |
 | `自然科学/` | 自然科学·理解世界与科学认知 | 🌤 | 冻结 07-27 | `README.md` |
 | `k8s/` | CNCF Landscape 知识库（本地镜像，2.5 万文件） | 🌤 | 冻结(未提交) 09-29 | `README.md` → `PROGRESS.md` |
-| `network/` | 网络 / Unix 系统知识体系 | 🌤 | 活跃 11-14 | `README.md` → `PROGRESS.md` |
+| `network-private/` | network 仓 2026-12-13 清除后的本地留存（知识本体已入 `work4ai/network-systems/`）：语料库 7 GB（RFC 全量 + 顶会 PDF，版权不入库）· 未发表研究项目（`network-private/sys1-decision-plane/`，独立 git）· 源仓全史 bundle | ❄️ | 冻结 12-13 | `README.md` |
 | `hpc/` | Hyperscan 原理详解 + 知识图谱 | 🌤 | 冻结 10-29 | `Hyperscan-原理详解.md` |
 
 ### C · 外部参考（14）
@@ -122,6 +122,8 @@
 ## 已不存在（旧档幽灵清单 · 旧档本身已入隔离区 `_archive-2026-12/project-doc.md`）
 
 `linux/` `llvm/` `rust-work/` `leemiracle/` `trending-repos/` `learning/` `Machine-Learning-Interviews/` `SatellinkALG/` `fastisslow/` 等 2026-06 旧档条目已不在顶层；已知 `trending-repos → work4ai/code-projects/GitHub热门仓分析/`，其余去向见 `work4ai/本地仓库全景` 附录（v2 待补，**查无实据标 [不确定]**）。
+
+`network/`（2026-09-23～12-13，网络 / Unix 系统知识体系）已于 2026-12-13 **完整收编后删除**：知识本体 → `work4ai/network-systems/` + `讲透宇宙/01-学/…/讲透计算机网络/`；语料 / 未发表研究 / 全史 bundle → `network-private/`（账本 `work4ai/PROGRESS.md` 2026-12 批）。
 
 ## L1 清单状态
 

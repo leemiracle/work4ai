@@ -18,7 +18,7 @@
 
 > 上节知识地图与检索表主表是 **2026-11-12 快照**。此后各线新增的产物在两处，**查找时两处都要看**；各层现行数字以 [讲透宇宙/README.md](讲透宇宙/README.md) 为准。
 
-**A. 五层内新增（已补登各层 README）**：02-透 [讲透livekit-agents](讲透宇宙/02-透/讲透livekit-agents/README.md)／[讲透speech-to-speech](讲透宇宙/02-透/讲透speech-to-speech/README.md)（语音 agent 框架全链）· 03-查 讲透speech-projects（空壳占位）· 05-侦 [讲透EdgeSpeech](讲透宇宙/05-侦/讲透EdgeSpeech/README.md)／[讲透PaddleSpeech](讲透宇宙/05-侦/讲透PaddleSpeech/README.md)／[讲透pipecat-ai](讲透宇宙/05-侦/讲透pipecat-ai/README.md)／[讲透pydantic](讲透宇宙/05-侦/讲透pydantic/README.md)／[讲透TEN-framework](讲透宇宙/05-侦/讲透TEN-framework/README.md)（语音生态组）／[讲透ModelOps](讲透宇宙/05-侦/讲透ModelOps/README.md)（模型操作知识库：177 仓单元＋11 仓源码级图谱精讲＋七张深研卡＋人类手册《模型操作手册》＋智能体导航 `_kb`〔33 digest＋跨线指针〕，2026-12-09 补齐知识层）＋ [讲透Awesome-Universe](讲透宇宙/05-侦/讲透Awesome-Universe/README.md)（开源弹药库镜像：人类手册＋智能体导航，2026-12-07 新建）。**2026-12-09 增**：[讲透Voice-Survey](讲透宇宙/05-侦/讲透Voice-Survey/README.md)（语音知识总汇＝语音线总入口：20 层语音栈全景＋选型证据表＋`REPOS.tsv` 223 行机读仓表＋智能体操作手册 `PLAYBOOKS.md`＋个人学习路径 `LEARNING-PATH.md`＋路由 skill `voice-stack`，由 `aiplus/voice-survey/` 迁入，旧位置留转向 stub；同日并入详版分册 `detail/` 与智能体导航 `_kb/`）；[讲透Voice-Landscape](讲透宇宙/05-侦/讲透Voice-Landscape/README.md)（人声 13 族原「仅克隆」66 仓的 DeepWiki 知识层：60 仓 1,433 页＋repo-docs 5，2026-12-09 建组）；[讲透Agent-Survey](讲透宇宙/05-侦/讲透Agent-Survey/README.md)（agent 知识与仓库总汇＝agent 线总入口：人类手册《Agent知识总汇手册》＋`REPOS.tsv` 2,016 行机读仓表〔四档研究深度〕＋139 知识单元＋agentic 方法论知识包镜像 `agentic-research/`＋agent-repos 综合报告 `ecosystem/`＋路由 skill `agent-atlas`，由 `aiplus/agent-survey/` 迁入）。
+**A. 五层内新增（已补登各层 README）**：02-透 [讲透livekit-agents](讲透宇宙/02-透/讲透livekit-agents/README.md)／[讲透speech-to-speech](讲透宇宙/02-透/讲透speech-to-speech/README.md)（语音 agent 框架全链）· 03-查 讲透speech-projects（空壳占位）· 05-侦 [讲透EdgeSpeech](讲透宇宙/05-侦/讲透EdgeSpeech/README.md)／[讲透PaddleSpeech](讲透宇宙/05-侦/讲透PaddleSpeech/README.md)／[讲透pipecat-ai](讲透宇宙/05-侦/讲透pipecat-ai/README.md)／[讲透pydantic](讲透宇宙/05-侦/讲透pydantic/README.md)／[讲透TEN-framework](讲透宇宙/05-侦/讲透TEN-framework/README.md)（语音生态组）／[讲透ModelOps](讲透宇宙/05-侦/讲透ModelOps/README.md)（模型操作知识库：177 仓单元＋11 仓源码级图谱精讲＋七张深研卡＋人类手册《模型操作手册》＋智能体导航 `_kb`〔33 digest＋跨线指针〕，2026-12-09 补齐知识层）＋ [讲透Awesome-Universe](讲透宇宙/05-侦/讲透Awesome-Universe/README.md)（开源弹药库镜像：人类手册＋智能体导航，2026-12-07 新建）。**2026-12-09 增**：[讲透Voice-Survey](讲透宇宙/05-侦/讲透Voice-Survey/README.md)（语音知识总汇＝语音线总入口：20 层语音栈全景＋选型证据表＋`REPOS.tsv` 223 行机读仓表＋智能体操作手册 `PLAYBOOKS.md`＋个人学习路径 `LEARNING-PATH.md`＋路由 skill `voice-stack`，由 `aiplus/voice-survey/` 迁入，旧位置留转向 stub；同日并入详版分册 `detail/` 与智能体导航 `_kb/`）；[讲透Voice-Landscape](讲透宇宙/05-侦/讲透Voice-Landscape/README.md)（人声 13 族原「仅克隆」66 仓的 DeepWiki 知识层：60 仓 1,433 页＋repo-docs 5，2026-12-09 建组）；[讲透Agent-Survey](讲透宇宙/05-侦/讲透Agent-Survey/README.md)（agent 知识与仓库总汇＝agent 线总入口：人类手册《Agent知识总汇手册》＋`REPOS.tsv` 2,016 行机读仓表〔四档研究深度〕＋139 知识单元＋agentic 方法论知识包镜像 `agentic-research/`＋agent-repos 综合报告 `ecosystem/`＋路由 skill `agent-atlas`，由 `aiplus/agent-survey/` 迁入）。**2026-12-13 增**：01-学 [讲透计算机网络](讲透宇宙/01-学/讲透计算机科学技术/讲透计算机系统结构/讲透计算机网络/README.md) 由单 README 骨架补厚为**五问五章成稿**（体系结构／近五年创新／语言特征／可构造与结构／转代码）——知识本体是同日完整收编的原独立仓 `network` → 顶层 [`network-systems/`](network-systems/README.md)（见 §11a）。
 
 **B. 顶层新增组（未归区；是否收进五层待裁决）**
 
@@ -405,7 +405,7 @@ work4ai 的治理升级到**四视角合一**：还原论（细节）+ 动力学
 |---|---|---|---|---|
 | [`algorithms/`](algorithms) | 算法设计 | Princeton COS 226 × MIT 6.006 × CMU 15-251 | `algo_integration.py` + `algo_weekly.py` | 可视化 / 数学严谨 / 思想史 三极 |
 | [`database-systems/`](database-systems) | 数据库系统 | CMU 15-445 × MIT 6.830 × UCB CS186 × Stanford CS145 | `db_integration.py` + `db_weekly.py` | 实现 / 抽象 / 实战 / 分布 四视角 |
-| [`network-systems/`](network-systems) | 网络系统 | Stanford CS144 × Berkeley CS162 × 路由(OSPF/BGP) | `mini_tcp.py` + `routing.py` | mini-TCP 项目 + 路由协议 |
+| [`network-systems/`](network-systems) | 网络系统 | Stanford CS144 × Berkeley CS162 × 路由(OSPF/BGP)；**2026-12-13 起兼网络知识库本体**（见 §11a） | `README.md`（知识库总览）+ `mini_tcp.py` + `routing.py` | mini-TCP 项目 + 路由协议 + 五层知识体系 |
 | [`cs224n/`](./top-cs-projects/cs224n) | NLP + 深度学习 | Stanford CS224N **Winter 2026**（Diyi Yang + Yejin Choi）| `cs224n_assignments.py` + `gpt2_project.py` | 4 作业 + GPT-2 项目（2026最新版）|
 
 每个模块含：① 整合层/作业层（可跑代码）② README（对比矩阵 + 学习路径）。纯标准库/numpy，零外部依赖。`cs224n/` 对应**最新 2026 schedule**（A4 改 LLM 评测、默认项目改 GPT-2），与 work4ai「讲透」系列深度互补。
@@ -428,6 +428,9 @@ work4ai 的治理升级到**四视角合一**：还原论（细节）+ 动力学
 > 2026-08-15 起九校库全部归拢至 [`top-cs-projects/`](./top-cs-projects/README.md)（9 校 × 12-13 主题 + ~250 微项目 + 60,567 行代码，含统一路线图与 4 跨迹计划）。
 
 > **两种用法**：想横向对比"同主题不同讲法" → 跨校整合模块；想纵深单校完整课程 → `top-cs-projects/*-cs-projects/`。两者衔接（整合模块的 README 标注了对应单校文件路径）。
+
+### 11a. 计算机网络知识库：[`network-systems/`](network-systems/README.md) + [讲透计算机网络](讲透宇宙/01-学/讲透计算机科学技术/讲透计算机系统结构/讲透计算机网络/README.md) ⭐ 2026-12-13 完整收编
+> 原独立仓 `network`（2026-09-23 起，952 提交）收编入库：**五层知识体系**——15 本经典书笔记（全量审计修正）→ T1–T8 主题域 → 前沿精读 123 篇 + 十年论文地图 143 篇 → RFC 三层解析（L0 全量索引 10035 条 / L1 深度解析 258 篇 / L2 综合）→ 36 个纯 stdlib 协议实验 + 27 个 bash 实验脚本。**地图在本仓讲透叶单元**（五问五章成稿），**领土在 `network-systems/`**；横切入口：[前沿卡 109 · AI × 网络](前沿与媒体/109-AI与网络前沿专题.md)、[知识库审计手册](工程化手册库/知识库审计手册/README.md)。随时可复跑的验收：`python network-systems/labs/py/run_all.py`（36/36）· `python network-systems/tools/rfc/verify_analysis.py`（258/258，须在 `network-systems/` 目录下执行）。
 
 ### 12. 数学家资源中心：[`top-math-courses/`](top-math-courses) ⭐ 2026-08-13 新增
 
