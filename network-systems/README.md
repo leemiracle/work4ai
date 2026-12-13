@@ -127,6 +127,7 @@ python mini_tcp.py && python routing.py
 - 书笔记经**全量事实审计**：共查出错误 43 / 存疑约 82 / 补充 42（[audits/AUDIT-REPORT.md](audits/AUDIT-REPORT.md)）；❌ 级错误已按审计报告最小修正并经独立复检（A2 批次 34 条）；71 处〔待核〕已回书核对——67 处带页码落定、5 处合理残留。
 - **来源标注纪律**（全库强制）：`[书号]` 指明出处；`[YYYY·作者]` 区分历史与现代；书外知识标 `〔延伸〕`；审计未闭合存疑标 `〔待核〕`（核对后转 `〔已核·页码〕`）。方法论文档见 [知识库审计手册](../工程化手册库/知识库审计手册/README.md)。
 - 两份读书报告：[BBR 论文（技术方案 × 协议双框架）](reports/bbr-paper-reading-report.md) · [Kurose 第 8 版](reports/kurose-book-reading-report.md)。
+- 收编成稿的独立复核实录：[audits/ingest-review-2026-12-13.md](audits/ingest-review-2026-12-13.md)——五问五章与两张桥接卡逐条回源复核的结论，及由此触发的本库勘误（含 Crossref 核验）。
 
 ## 七、工程账本与设计文档
 

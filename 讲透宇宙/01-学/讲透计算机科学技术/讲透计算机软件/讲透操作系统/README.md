@@ -37,6 +37,7 @@ Atlas 1962（虚拟内存，"一层抽象喂饱一代程序"）；UNIX 1969（Th
 - OSTEP（Arpaci-Dusseau 三部曲，免费在线，实验配套最佳）
 - xv6（MIT 6.1810 教学内核——"自己写一个"的走廊入口）
 - 《Linux 内核设计与实现》（Love，工程侧）
+- **Unix 侧系统编程实战底座**（姊妹知识库 `network-systems/`）：[APUE 笔记](../../../../../network-systems/knowledge/books/09-apue.md) · [UNP v1](../../../../../network-systems/knowledge/books/07-unp-vol1-sockets.md) · [UNP v2](../../../../../network-systems/knowledge/books/08-unp-vol2-ipc.md) · [TAOUP](../../../../../network-systems/knowledge/books/10-taoup.md) → 跨书主题 [T4 Unix 设计哲学](../../../../../network-systems/knowledge/topics/T4-unix-design-philosophy.md)
 
 <!-- csdiy-bridge -->
 - csdiy 对应课程：CS162: Operating System · HIT OS: Operating System · MIT 6.1810 (原 6.S081): Operating System Engineering · NJU OS: Operating System Design and Implementation · UCB: Sysadmin DeCal · CS431: Concurrent Programming · CS110: Principles of Computer Systems · CMU CS15213: CSAPP → [bridge/操作系统](../../../../../code领域/01-学习路线/csdiy/bridge/操作系统.md) · [bridge/编程入门](../../../../../code领域/01-学习路线/csdiy/bridge/编程入门.md) · [bridge/计算机系统基础](../../../../../code领域/01-学习路线/csdiy/bridge/计算机系统基础.md)
@@ -53,4 +54,4 @@ Atlas 1962（虚拟内存，"一层抽象喂饱一代程序"）；UNIX 1969（Th
 
 - 上游：[../讲透软件理论/](../讲透软件理论)（并发语义）、计算机基础家族（52010）
 - 下游：[../讲透数据库/](../讲透数据库)（存储引擎建在文件与页缓存上）、
-  [讲透高性能计算](讲透宇宙/01-学/讲透高性能计算)（性能的地板）、[讲透vLLM](讲透宇宙/02-透/讲透vLLM)
+  [讲透GPU与系统级](../../../讲透GPU与系统级/README.md)（性能的地板；原「讲透高性能计算」在 main 已并入此单元）、[讲透vLLM](../../../../02-透/讲透vLLM/README.md)
