@@ -18,7 +18,7 @@ import sys
 import tempfile
 import unittest
 
-TOOL = "/usr-data/data2/aiplus/model-ops/tools/sig_check.py"
+TOOL = "/usr-data/data1/aiplus/model-ops/tools/sig_check.py"
 
 SRC = (
     "import functools\n"

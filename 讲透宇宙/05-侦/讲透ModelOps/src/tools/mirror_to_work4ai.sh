@@ -19,13 +19,13 @@
 set -euo pipefail
 
 # ---------- 路径变量（全部集中于此） ----------
-R="${R:-/usr-data/data2/aiplus/model-ops}"
+R="${R:-/usr-data/data1/aiplus/model-ops}"
 W="${W:-~/ai/work4ai}"
 G="${G:-$W/讲透宇宙/05-侦/讲透ModelOps}"
 SRC_DEST="$G/src"
 KB_SRC="$R/_kb"
 KB_DEST="$G/_kb"
-KB_TOOL="/usr-data/data2/aiplus/tools/kb_tool.py"
+KB_TOOL="${KB_TOOL:-/usr-data/data1/aiplus/tools/kb_tool.py}"
 PY="${PY:-python3}"
 
 # 路径前缀改写（步骤 4）：图谱单元源件在镜像里位于 src/ 的上一级

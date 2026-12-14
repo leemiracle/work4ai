@@ -1,6 +1,6 @@
 # NOTES-D-lf-merge · LlamaFactory merge 链（主会话 2026-12-07 12:27–12:40）
 
-> 对象：`/usr-data/data2/aiplus/model-ops/repos/hiyouga/LlamaFactory`（HEAD `aef9c06`）。执行者＝TUI session `0f874413`＝PID 31123 pts/5。数字全部工具现算；快照与脚本在 `/usr-data/data2/aiplus/model-ops/_raw/accept-scripts-20261130/`（下称 `$A`）。
+> 对象：`/usr-data/data1/aiplus/model-ops/repos/hiyouga/LlamaFactory`（HEAD `aef9c06`）。执行者＝TUI session `0f874413`＝PID 31123 pts/5。数字全部工具现算；快照与脚本在 `/usr-data/data1/aiplus/model-ops/_raw/accept-scripts-20261130/`（下称 `$A`）。
 
 ## 1. 步骤与读数
 

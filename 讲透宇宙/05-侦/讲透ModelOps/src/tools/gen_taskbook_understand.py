@@ -34,7 +34,7 @@ from datetime import datetime
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(TOOLS_DIR, 'taskbook_sections_generic.md')
 COVERAGE = '~/ai/pipeline-bin/understand/py_symbol_coverage.py'
-ADDENDUM = '/usr-data/data2/aiplus/model-ops/TASKBOOK-D-GATE-ADDENDUM.md'
+ADDENDUM = '/usr-data/data1/aiplus/model-ops/TASKBOOK-D-GATE-ADDENDUM.md'
 ANALYZER_SPEC = '/home/lwz/.understand-anything-plugin/agents/file-analyzer.md'
 DISPATCH_TEMPLATE = '~/ai/pipeline-bin/understand/DISPATCH-TEMPLATE.md'
 DEFAULT_PY = '/home/lwz/miniforge3/bin/python'

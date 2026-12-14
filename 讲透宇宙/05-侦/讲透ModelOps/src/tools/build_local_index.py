@@ -7,7 +7,7 @@
 import os, re, subprocess, sys, time, glob
 from collections import OrderedDict
 
-M = "/usr-data/data2/aiplus/model-ops"
+M = "/usr-data/data1/aiplus/model-ops"
 INV = "~/ai/pipeline-bin/git/local-repos-inventory.tsv"
 RAW = f"{M}/_raw"
 NICE = ["ionice", "-c3", "nice", "-n", "19"]
@@ -53,7 +53,7 @@ def scan_gitroots():
         print(f"[cache] 复用 {cands[-1]}: {len(paths)} roots (mtime<24h)")
         return paths
     paths = []
-    for root in ("/usr-data/data2/aiplus", "/usr-data/data2/repos"):
+    for root in ("/usr-data/data1/aiplus", "/usr-data/data2/repos"):
         cmd = NICE + ["find", root, "-maxdepth", "5", "-name", ".git", "-print", "-prune"]
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=1200)
         n = len(r.stdout.splitlines())

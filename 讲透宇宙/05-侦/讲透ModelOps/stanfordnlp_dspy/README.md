@@ -1,6 +1,6 @@
 # stanfordnlp/dspy 知识单元（2026-12-12，commit ccf375e）
 
-DSPy：「Programming—not prompting」的 LLM 程序框架——用签名声明输入输出、把模块组成程序、再用优化器（teleprompter）自动改提示词／示例／权重。本提交版本 `3.3.0b1`（`pyproject.toml:11`），单一顶层包 `dspy/`（`pyproject.toml:72` 只收 `dspy` 与 `dspy.*`），可 pip 安装；`dspy/dsp/` 是沿旧项目名留下的子包但仍是活代码（全仓配置中心 `dspy/dsp/utils/settings.py` 在这里）。本地克隆 `/usr-data/data2/repos/agent-repos/repo/agent/awesome-agents/repos/dspy`（model-ops D 阶段 L 档；克隆停在 `ccf375e`〔提交日期 2026-05-28〕，就地钉、不 pull；`/usr-data/data2/aiplus/model-ops/repos/stanfordnlp/dspy` 是指向它的软链）。
+DSPy：「Programming—not prompting」的 LLM 程序框架——用签名声明输入输出、把模块组成程序、再用优化器（teleprompter）自动改提示词／示例／权重。本提交版本 `3.3.0b1`（`pyproject.toml:11`），单一顶层包 `dspy/`（`pyproject.toml:72` 只收 `dspy` 与 `dspy.*`），可 pip 安装；`dspy/dsp/` 是沿旧项目名留下的子包但仍是活代码（全仓配置中心 `dspy/dsp/utils/settings.py` 在这里）。本地克隆 `/usr-data/data2/repos/agent-repos/repo/agent/awesome-agents/repos/dspy`（model-ops D 阶段 L 档；克隆停在 `ccf375e`〔提交日期 2026-05-28〕，就地钉、不 pull；`/usr-data/data1/aiplus/model-ops/repos/stanfordnlp/dspy` 是指向它的软链）。
 
 | 层 | 状态 | 位置 |
 |---|---|---|
@@ -38,5 +38,5 @@ DSPy：「Programming—not prompting」的 LLM 程序框架——用签名声�
 - **精讲文档**：`anchor_verify.py`／`docs_anchor_check.py` 只查行号界内，查不出「锚指到别的行」；且两者都按文件名唯一匹配兜底解析——**目录前缀写错的锚（如 `dspy/lm.py:453`，真身 `dspy/clients/lm.py`）会被判「好」**，须另跑「每个锚的路径逐字存在」；`docs_anchor_check.py` 不认 `.js` 扩展（`.js` 全锚被记成 carried）。
 
 ## 任务书与事实素材
-- 批分析任务书 `TASKBOOK-D-L-dspy.md`＋通用补充件 `TASKBOOK-D-L-WORKERS.md`＋审查件 `TASKBOOK-D-L-REVIEW.md`＋`TASKBOOK-D-GATE-ADDENDUM.md`、分层导览 `TASKBOOK-D-dspy-LT.md`、文档 `TASKBOOK-D-dspy-DOCS.md`、审查时记下的 97 条源码级事实 `NOTES-D-dspy-findings-20261211.md`（均在 `/usr-data/data2/aiplus/model-ops/`）；订正清单与施加工具 `dspy-b*-fixlist-*-20261211.md`、`fixlist_apply.py`、`inherits_audit.py`、`dspy-fix-round2-20261211.py` 在 `model-ops/_raw/accept-scripts-20261130/`（同目录有批件快照 `dspy-batch-files-{pre,post-tagfix}-merge-20261211.tar.gz`、预删快照 `dspy-assembled-graph.pre-prune-20261211.json`、层与导览 `dspy-{layers,tour}-20261211.json`）。
+- 批分析任务书 `TASKBOOK-D-L-dspy.md`＋通用补充件 `TASKBOOK-D-L-WORKERS.md`＋审查件 `TASKBOOK-D-L-REVIEW.md`＋`TASKBOOK-D-GATE-ADDENDUM.md`、分层导览 `TASKBOOK-D-dspy-LT.md`、文档 `TASKBOOK-D-dspy-DOCS.md`、审查时记下的 97 条源码级事实 `NOTES-D-dspy-findings-20261211.md`（均在 `/usr-data/data1/aiplus/model-ops/`）；订正清单与施加工具 `dspy-b*-fixlist-*-20261211.md`、`fixlist_apply.py`、`inherits_audit.py`、`dspy-fix-round2-20261211.py` 在 `model-ops/_raw/accept-scripts-20261130/`（同目录有批件快照 `dspy-batch-files-{pre,post-tagfix}-merge-20261211.tar.gz`、预删快照 `dspy-assembled-graph.pre-prune-20261211.json`、层与导览 `dspy-{layers,tour}-20261211.json`）。
 - intermediate 归档件 `model-ops/_raw/accept-scripts-20261130/dspy-understand-intermediate-20261212.tar.gz`（183 件逐件 md5 对账一致；可由 `scan-result.json` 重跑再生）。

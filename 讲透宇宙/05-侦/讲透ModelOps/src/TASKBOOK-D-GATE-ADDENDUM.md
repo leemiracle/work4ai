@@ -30,7 +30,7 @@
 ## 3. 机械闸（每片落盘前必跑，必须 PASS）
 
 ```bash
-python3 /usr-data/data2/aiplus/model-ops/tools/summary_gate.py \
+python3 /usr-data/data1/aiplus/model-ops/tools/summary_gate.py \
   --repo <仓根> --vocab . \
   --anchors <仓根>/.understand-anything/intermediate/_anchors \
   --allow <仓根>/.understand-anything/intermediate/_GATE_ALLOW.json \
@@ -107,10 +107,10 @@ cd <仓根> && /home/lwz/miniforge3/bin/python -W ignore -B \
 > 起因：EasyEdit 批 1 四片，结构闸与摘要闸全绿，主会话抽验发现 `kl_loc_loss` 的摘要写「(pre, post, q_mask, labels, correction=1.0)」，真实签名是 `def kl_loc_loss(pre, post, mask=None)`。用 AST 对账：124 个以参数表开头的 function 摘要里 55 个（44%）参数表含该函数里不存在的名字——这些名字在仓的别处都存在，所以 `IDENT_NOT_IN_REPO` 不触发；锚点表也齐。**参数表写错的节点，正文多半也是凭印象写的**（同一个函数的别的版本），要整条重写而不是只改参数表。
 
 - 摘要以「(参数表)：」开头时，参数表**逐字抄 `def` 行**（含默认值），不写没把握的参数；拿不准就不写参数表，改用「做什么、返回什么、抛什么」的散文。
-- 落盘前跑 `tools/sig_check.py`（`/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data2/aiplus/model-ops/tools/sig_check.py --repo <仓根> <part.json>…`）：`param_bad` 必须为 0；`const_warn` 逐条回源（摘要里的数字、引号串要在该节点行段里原样出现）。
+- 落盘前跑 `tools/sig_check.py`（`/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data1/aiplus/model-ops/tools/sig_check.py --repo <仓根> <part.json>…`）：`param_bad` 必须为 0；`const_warn` 逐条回源（摘要里的数字、引号串要在该节点行段里原样出现）。
 - 工具还没落盘之前的等价做法：对每个以 `(` 开头的摘要，把 `def` 行整行打出来对读。
 - 回执加一行：`sig_check` 末行原样。
-- **「参数表：`name(…)`。」前缀同样受管（2026-12-12 增补，T14）**：`sig_check` 只解析以 `(` 开头的摘要，看不见「参数表：…」这种前缀——huggingface/trl 批 6 的 `RewardTrainer.__init__`／`evaluate` 就这样带着被简化的注解过了闸。每片再跑 `/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data2/aiplus/model-ops/tools/param_prefix_check.py <仓根> <part.json>…`，要 `PARAM-PREFIX result=PASS`（AST 对读参数表；数值字面量已归一）。参数表**逐字抄 `def` 行**：不许缩写（把多个 constexpr 形参写成斜杠并列、把八个 stride 形参写成「八个 stride」）、不许简化注解（`DataCollator | None` 写成 `None`、`Callable[[A], B]` 写成 `Callable`）、不许丢 `dict[str, Dataset]` 的类型参数。类节点的「参数表：`Class.__init__(…)`」同样对读。
+- **「参数表：`name(…)`。」前缀同样受管（2026-12-12 增补，T14）**：`sig_check` 只解析以 `(` 开头的摘要，看不见「参数表：…」这种前缀——huggingface/trl 批 6 的 `RewardTrainer.__init__`／`evaluate` 就这样带着被简化的注解过了闸。每片再跑 `/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data1/aiplus/model-ops/tools/param_prefix_check.py <仓根> <part.json>…`，要 `PARAM-PREFIX result=PASS`（AST 对读参数表；数值字面量已归一）。参数表**逐字抄 `def` 行**：不许缩写（把多个 constexpr 形参写成斜杠并列、把八个 stride 形参写成「八个 stride」）、不许简化注解（`DataCollator | None` 写成 `None`、`Callable[[A], B]` 写成 `Callable`）、不许丢 `dict[str, Dataset]` 的类型参数。类节点的「参数表：`Class.__init__(…)`」同样对读。
 - **分句里的文内行锚必须现取（2026-12-12 增补）**：`summary_gate` 只查锚界内与紧邻标识符，「（L639）」指到别的语句它抓不到——trl 批 6 的 `SDPOConfig.__post_init__` 七个分句里三个行锚分别指到另一处抛错与错误消息行。写每个文内 `L` 锚前 `nl -ba <文件> | sed -n '<a>,<b>p'` 把那几行打出来确认就是分句所说的语句；锚区间取完整语句（含 `raise ValueError(` 到它的右括号）。
 
 ## 10. 文件级节点的「N 行」怎么数（2026-12-10 12:2x 增补，批产工人都适用）
@@ -118,5 +118,5 @@ cd <仓根> && /home/lwz/miniforge3/bin/python -W ignore -B \
 > 起因：工人用 `len(text.split('\n'))` 数行数，文件以换行结尾时多算 1。13 个终图里 63 处「（N 行）」多计 1（LlamaFactory 30、ART 9、lm-eval 21…），结构闸与摘要闸全绿。
 
 - 行数口径＝**`nl -ba <文件> | tail -1` 的行号**（＝`wc -l`；文件末行没有换行符时比 `wc -l` 大 1；空文件写 0 字节不写行数）。「单函数 N 行」「N 行薄壳」这类说的是**文件**长度时同口径；说类或函数的长度就写清是哪个类／函数（如「`TemplateAPI` 类体 776 行〔L105-880〕，文件共 880 行」），别让它落在文件级节点摘要开头的「（N 行）」位置上。
-- 落盘前跑 `python3 -B /usr-data/data2/aiplus/model-ops/tools/linecount_check.py <仓根> <part.json>…`（**位置参数**，与 `param_prefix_check.py` 同形、不接受 `--repo`；2026-12-13 PEFT-D 批 1 回报后勘误，此前写成 `--repo` 是错的）（工具落盘前用等价办法：对每个文件级节点摘要里的第一个「N 行」与 `wc -l` 对一遍），`plus1` 必须为 0。
+- 落盘前跑 `python3 -B /usr-data/data1/aiplus/model-ops/tools/linecount_check.py <仓根> <part.json>…`（**位置参数**，与 `param_prefix_check.py` 同形、不接受 `--repo`；2026-12-13 PEFT-D 批 1 回报后勘误，此前写成 `--repo` 是错的）（工具落盘前用等价办法：对每个文件级节点摘要里的第一个「N 行」与 `wc -l` 对一遍），`plus1` 必须为 0。
 - 精讲／ONBOARDING 里写「某文件 N 行」同样现取；照抄节点摘要里的数字前先核——lm-eval 的文档工人就撞到过节点摘要写 988、实测 987。

@@ -1,6 +1,6 @@
 # EleutherAI/lm-evaluation-harness 知识单元（2026-12-10，commit d6de8164，包版本 0.4.14.dev0）
 
-lm-evaluation-harness（包名 `lm_eval`）：开源 LLM 评测框架——一组 YAML 定义的任务 × 任意模型后端（HF 系／推理引擎／远端 API 共 32 个后端文件），统一到「请求（四种 `Instance` 类型）→ 过滤 → 指标聚合 → 落盘」一条管线；入口是 `lm-eval` 命令与 `simple_evaluate` Python API。本地克隆 `/usr-data/data2/aiplus/harness/repos/EleutherAI/lm-evaluation-harness`（model-ops D 阶段 L 档；克隆停在 2026-09-14，按默认 (a) 就地钉、不 pull）。
+lm-evaluation-harness（包名 `lm_eval`）：开源 LLM 评测框架——一组 YAML 定义的任务 × 任意模型后端（HF 系／推理引擎／远端 API 共 32 个后端文件），统一到「请求（四种 `Instance` 类型）→ 过滤 → 指标聚合 → 落盘」一条管线；入口是 `lm-eval` 命令与 `simple_evaluate` Python API。本地克隆 `/usr-data/data1/aiplus/harness/repos/EleutherAI/lm-evaluation-harness`（model-ops D 阶段 L 档；克隆停在 2026-09-14，按默认 (a) 就地钉、不 pull）。
 
 | 层 | 状态 | 位置 |
 |---|---|---|
@@ -34,4 +34,4 @@ lm-evaluation-harness（包名 `lm_eval`）：开源 LLM 评测框架——一�
 - **模型注册三条通道并存**：`@register_model` 装饰器（`lm_eval/api/registry.py:587`）、`MODEL_MAPPING` 37 条「注册名→module:Class」惰性路径（`lm_eval/models/__init__.py:26`-`lm_eval/models/__init__.py:62`，`_register_all_models` 在 `lm_eval/models/__init__.py:66`、模块导入时 `:81` 调用）、entry-point 插件（`lm_eval/models/__init__.py:77` 的 `load_plugins("lm_eval.models", …)`）；`get_model` 见注册表空时会先 `import lm_eval.models`（`lm_eval/api/registry.py:627`）。
 
 ## 任务书与事实素材
-- 批分析 `TASKBOOK-D-L-lm-evaluation-harness.md`（生成器产）＋附录 `TASKBOOK-D-GATE-ADDENDUM.md`、分层导览 `TASKBOOK-D-lm-eval-LT.md`、文档 `TASKBOOK-D-lm-eval-DOCS.md`、批分析工人的源码级甄别转录 `NOTES-D-lm-eval-findings-20261210.md`（均在 `/usr-data/data2/aiplus/model-ops/`）；批产物无 notes 字段，本仓无 NOTES-DIGEST；intermediate 归档件在 `model-ops/_raw/accept-scripts-20261130/lm-eval-understand-intermediate-20261210.tar.gz`（可由 `scan-result.json` 重跑再生）。
+- 批分析 `TASKBOOK-D-L-lm-evaluation-harness.md`（生成器产）＋附录 `TASKBOOK-D-GATE-ADDENDUM.md`、分层导览 `TASKBOOK-D-lm-eval-LT.md`、文档 `TASKBOOK-D-lm-eval-DOCS.md`、批分析工人的源码级甄别转录 `NOTES-D-lm-eval-findings-20261210.md`（均在 `/usr-data/data1/aiplus/model-ops/`）；批产物无 notes 字段，本仓无 NOTES-DIGEST；intermediate 归档件在 `model-ops/_raw/accept-scripts-20261130/lm-eval-understand-intermediate-20261210.tar.gz`（可由 `scan-result.json` 重跑再生）。

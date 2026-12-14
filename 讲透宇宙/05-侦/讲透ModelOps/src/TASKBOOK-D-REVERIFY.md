@@ -1,7 +1,7 @@
 # model-ops · D 阶段批产物复核工人任务书（RV，2026-11-29 起）
 
 > **一句话**：已经落盘的 understand 批产物，摘要里有相当比例是工人凭印象写的、和源码对不上（结构闸查不出来）。你来做独立复核：**逐节点对着带行号的源码把摘要核一遍——错的就地改对，对的补锚点凭证**，最后过机械闸和结构闸。
-> 必读附录：`/usr-data/data2/aiplus/model-ops/TASKBOOK-D-GATE-ADDENDUM.md`（写摘要的四条硬规矩、锚点表格式、机械闸 flag 表）。
+> 必读附录：`/usr-data/data1/aiplus/model-ops/TASKBOOK-D-GATE-ADDENDUM.md`（写摘要的四条硬规矩、锚点表格式、机械闸 flag 表）。
 
 ## 0. 派发时主会话给的输入
 
@@ -11,7 +11,7 @@
 | `VOCAB` | 词汇口径，统一填 `.`（整仓文本源都算词汇：.py/.md/.toml/…；子目录口径只收 .py，会把注释、文档里才有的词误报成 FAIL） |
 | `PARTS` | 要复核的分片清单（`batch-N.json` 或 `batch-N-part-K.json`） |
 | `PB` | `~/ai/pipeline-bin/understand`（**只读，禁改**） |
-| `G` | `/usr-data/data2/aiplus/model-ops/tools/summary_gate.py` |
+| `G` | `/usr-data/data1/aiplus/model-ops/tools/summary_gate.py` |
 | `I` | `$REPO/.understand-anything/intermediate` |
 | 审计笔记 | 主会话已经逐行回源核过的结论（如有），在你的分片里出现就照改，但**仍要自己 `--dump` 一遍** |
 

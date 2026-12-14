@@ -5,7 +5,7 @@
 | 层 | 状态 | 位置 |
 |---|---|---|
 | DeepWiki | ✅（上游快照） | `deepwiki/` |
-| understand 图谱 | ✅ 181 节点 / 403 边 / 14 层 / 14 步 tour，validator 0 issues 0 warnings，fingerprints 41 文件 | 本地克隆 `/usr-data/data2/aiplus/model-ops/repos/rjha18/vec2vec/.understand-anything/knowledge-graph.json`（同目录 `NOTES-DIGEST.md` 收 4 条批阶段甄别笔记） |
+| understand 图谱 | ✅ 181 节点 / 403 边 / 14 层 / 14 步 tour，validator 0 issues 0 warnings，fingerprints 41 文件 | 本地克隆 `/usr-data/data1/aiplus/model-ops/repos/rjha18/vec2vec/.understand-anything/knowledge-graph.json`（同目录 `NOTES-DIGEST.md` 收 4 条批阶段甄别笔记） |
 | ONBOARDING | ✅ 8 节 | `onboarding/ONBOARDING.md` |
 | explain | ✅ 6 篇（翻译器家族 / GAN 引擎 / 训练主循环 / 数据与编码器 / 评测与 OT 基线 / fMRI 与外围） | `explain/explain-0N-*.md` |
 

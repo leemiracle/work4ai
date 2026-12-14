@@ -1,6 +1,6 @@
 # Trusted-AI/adversarial-robustness-toolbox（ART）知识单元（2026-12-07，commit 691f253，1.20.1）
 
-ART：IBM／Trusted-AI／LF AI 的机器学习安全 Python 库——逃逸／投毒／推理（隐私）／抽取四族攻击＋估计器（分类／回归／检测／跟踪／语音／生成／认证／毒缓解）＋防御（预处理器／后处理／转换器／检测器／训练器）＋预处理库与 EoT＋评测与指标＋示例与 MLOps。本地克隆 `/usr-data/data2/aiplus/model-ops/repos/Trusted-AI/adversarial-robustness-toolbox`（`catalog.tsv` 的 C 族「adv」代表仓，D 阶段 M 档第 4 仓）。
+ART：IBM／Trusted-AI／LF AI 的机器学习安全 Python 库——逃逸／投毒／推理（隐私）／抽取四族攻击＋估计器（分类／回归／检测／跟踪／语音／生成／认证／毒缓解）＋防御（预处理器／后处理／转换器／检测器／训练器）＋预处理库与 EoT＋评测与指标＋示例与 MLOps。本地克隆 `/usr-data/data1/aiplus/model-ops/repos/Trusted-AI/adversarial-robustness-toolbox`（`catalog.tsv` 的 C 族「adv」代表仓，D 阶段 M 档第 4 仓）。
 
 | 层 | 状态 | 位置 |
 |---|---|---|
@@ -14,7 +14,7 @@ ART：IBM／Trusted-AI／LF AI 的机器学习安全 Python 库——逃逸／�
 验收（2026-11-29 → 12-07 主会话独立复核，全程未执行仓内任何代码）：
 - **`文件:行` 锚 755 个**（ONBOARDING 138 ＋ explain 617）`anchor_verify.py` 全界内 0 坏；该工具是宽判（同名文件任一界内即好），目录前缀由主会话逐锚回源核对——**同名文件极多**（`pytorch.py` ×25、`utils.py` ×6、`__init__.py` ×85），约 30 处短路径锚已补全目录。
 - **批阶段**：23 批 63 件；批产物在 11-29 质量闸（`summary_gate.py`＋锚点表＋步骤 1b 逐行过目）之前落盘的摘要大面积凭印象写（ART b1 part-2 抽 40 节点 19 条错）→ 六片逐节点复核（`_RV-batch-*.md`）＋ ART-A 六批与 ART-D 十一片逐节点验收（更正 50＋105＋42＋15 条摘要、补 calls 9＋documents 17 边）＋ 余批抽样；E3 回补 3 节点＋7 边（`PoisoningAttackWhiteBox`／`ExtractionAttack`／`get_default_framework`）后 `verify --final` FAIL 0 再 merge；merge 前 `verify --final` 的「E3 pending」清零是硬步骤（严禁让 merge 静默 drop）。
-- **DOCS 文字修正**：ONBOARDING＋explain-01～03 更正 3＋2＋1 处（`is_estimator_valid` 顶层「且」语义、Makefile 六目标、根目录文档节点无边）；explain-04 更正 22 处（事实错 10 类，最重＝Overload 写成「视频拖尾」实为延迟攻击、「层 5 依赖预处理 EoT 包」不成立、ImperceptibleASR「硬约束」实为软惩罚、GRAPHITE 黑盒「CMA-ES」实为零阶优化、估计器契约写错）；explain-05～12 更正 24 处（见下表）。改前快照 `/usr-data/data2/aiplus/model-ops/_raw/accept-scripts-20261130/art-docs-snap-1207/`，更正脚本 `art_docs_e04_fix.py`／`art_docs_e0512_anchor_fix.py`＋内联。
+- **DOCS 文字修正**：ONBOARDING＋explain-01～03 更正 3＋2＋1 处（`is_estimator_valid` 顶层「且」语义、Makefile 六目标、根目录文档节点无边）；explain-04 更正 22 处（事实错 10 类，最重＝Overload 写成「视频拖尾」实为延迟攻击、「层 5 依赖预处理 EoT 包」不成立、ImperceptibleASR「硬约束」实为软惩罚、GRAPHITE 黑盒「CMA-ES」实为零阶优化、估计器契约写错）；explain-05～12 更正 24 处（见下表）。改前快照 `/usr-data/data1/aiplus/model-ops/_raw/accept-scripts-20261130/art-docs-snap-1207/`，更正脚本 `art_docs_e04_fix.py`／`art_docs_e0512_anchor_fix.py`＋内联。
 - 字节：ONBOARDING 26KB；explain 10.6–14.3KB。
 
 | explain | 更正 | 最重的 |
@@ -47,8 +47,8 @@ ART：IBM／Trusted-AI／LF AI 的机器学习安全 Python 库——逃逸／�
 - **防御文档里的「已知绕过」**：`ActivationDefence`／`SpectralSignatureDefense` 链 arXiv 1905.13409（Bypassing Backdoor Detection），13 个预处理防御链 1803.09868（Bypassing Feature Squeezing）。
 
 ## 任务书与事实素材
-- 批分析 `TASKBOOK-D-ART.md`、质量闸附录 `TASKBOOK-D-GATE-ADDENDUM.md`、E3 回补 `TASKBOOK-D-ART-E3-BACKFILL.md`、LT `TASKBOOK-D-ART-LT.md`、DOCS `TASKBOOK-D-ART-DOCS.md`；merge 链全账 `NOTES-D-art-merge-20261202.md`、b1 part-2 语义审计 `NOTES-D-art-b1p2-audit.md`；验收账 `_ART-A_MAIN-ACCEPT.md`（在 `intermediate/`，随归档包）、`_ART-E_MAIN-ACCEPT.md`、`_ART-REST_MAIN-ACCEPT.md`、`_ART-DOCS_MAIN-ACCEPT.md`（均在 `/usr-data/data2/aiplus/model-ops/`）。
-- intermediate 全量归档 `/usr-data/data2/aiplus/model-ops/_raw/accept-scripts-20261130/art-understand-intermediate-20261207.tar.gz`（3,059,705 B，md5 `1877c89283b5`，398 个条目，含 63 个批 JSON、`_RV_*` 复核笔记、`_anchors/`、`layers.json`／`tour.json`／`assembled-graph.json`／`phase4-input.json`）；批文件 merge 前快照 `art-batch-files-pre-merge-1202.tar.gz`；终图 calls 假边更正与「同名定义」复核的规格／快照 `_raw/finalized-audit-20261129/`。
+- 批分析 `TASKBOOK-D-ART.md`、质量闸附录 `TASKBOOK-D-GATE-ADDENDUM.md`、E3 回补 `TASKBOOK-D-ART-E3-BACKFILL.md`、LT `TASKBOOK-D-ART-LT.md`、DOCS `TASKBOOK-D-ART-DOCS.md`；merge 链全账 `NOTES-D-art-merge-20261202.md`、b1 part-2 语义审计 `NOTES-D-art-b1p2-audit.md`；验收账 `_ART-A_MAIN-ACCEPT.md`（在 `intermediate/`，随归档包）、`_ART-E_MAIN-ACCEPT.md`、`_ART-REST_MAIN-ACCEPT.md`、`_ART-DOCS_MAIN-ACCEPT.md`（均在 `/usr-data/data1/aiplus/model-ops/`）。
+- intermediate 全量归档 `/usr-data/data1/aiplus/model-ops/_raw/accept-scripts-20261130/art-understand-intermediate-20261207.tar.gz`（3,059,705 B，md5 `1877c89283b5`，398 个条目，含 63 个批 JSON、`_RV_*` 复核笔记、`_anchors/`、`layers.json`／`tour.json`／`assembled-graph.json`／`phase4-input.json`）；批文件 merge 前快照 `art-batch-files-pre-merge-1202.tar.gz`；终图 calls 假边更正与「同名定义」复核的规格／快照 `_raw/finalized-audit-20261129/`。
 
 ## 勘误（2026-12-10）
 

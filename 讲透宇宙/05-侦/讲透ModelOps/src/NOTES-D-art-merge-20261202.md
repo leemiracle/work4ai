@@ -1,6 +1,6 @@
 # NOTES-D-art-merge · adversarial-robustness-toolbox merge 链收口（主会话 2026-12-02 10:4x–10:58）
 
-> 对象：`/usr-data/data2/aiplus/model-ops/repos/Trusted-AI/adversarial-robustness-toolbox`（HEAD `691f253`）。执行者＝TUI `a0480ec2`＝PID 513047 pts/10。数字全部工具现算；快照与脚本在 `/usr-data/data2/aiplus/model-ops/_raw/accept-scripts-20261130/`（下称 `$A`）。
+> 对象：`/usr-data/data1/aiplus/model-ops/repos/Trusted-AI/adversarial-robustness-toolbox`（HEAD `691f253`）。执行者＝TUI `a0480ec2`＝PID 513047 pts/10。数字全部工具现算；快照与脚本在 `/usr-data/data1/aiplus/model-ops/_raw/accept-scripts-20261130/`（下称 `$A`）。
 
 ## 1. 步骤与读数
 

@@ -1,6 +1,6 @@
 # TASKBOOK-EXPERIENCE · 真实项目经验卡＋digest（两组；2026-12-09）
 
-> 配套：digest 规格 `/usr-data/data2/aiplus/agentic-books/KB-PACKAGE-SPEC.md` §4（硬条款）；派发提示只指明「读本文件＋你的组名」。语料根＝`/usr-data/data2/aiplus/model-ops/`（下称 `$R`）。
+> 配套：digest 规格 `/usr-data/data1/aiplus/agentic-books/KB-PACKAGE-SPEC.md` §4（硬条款）；派发提示只指明「读本文件＋你的组名」。语料根＝`/usr-data/data1/aiplus/model-ops/`（下称 `$R`）。
 > 冲刺合同：范围＝每条线一份**经验卡**（`$R/experience/exp-<id>.md`）＋一份 **digest**（`$R/_kb/digest/exp-<id>.md`）；排除＝不改任何线的台账与代码、不运行线内脚本、不联网、不读 `.env`／`*token*`／`settings.json`／含凭据的配置。完成判定以主会话逐锚回源为准。
 
 ## 为什么要做
@@ -42,7 +42,7 @@ sources: [PROGRESS.md, DECISIONS.md, …]
 - **脱敏（卡会进公开镜像）**：内网 IP／主机名／账号／口令／token 一律不写，写「内网地址见源件 L<行号>」；镜像名里的 registry 命名空间（形如 `某账号/镜像:标签` 的「某账号」部分）与内网验证节点名也不写，只写镜像基名与标签；节点别名（如节点 13／节点 16）、仓名、模型名照写。**部署线那张卡（`exp-offline-vllm-deploy`）的客户名一律写「某能源客户」**，部署目录的绝对路径不写（写「部署套件目录见源件 L<行号>」）。
 - 大台账（speech-asr `PROGRESS.md` 626KB）别通读：先 `grep -n` 定位章节再按行段读。
 - 禁「待补」「TODO」「FIXME」字样。写文件用 Write 工具；需要脚本用 `/home/lwz/miniforge3/bin/python`。
-- 每写完一张卡**立即落盘**，再写它的 digest 并落盘；然后向 `$R/_kb/_progress/<组名>.txt` 追加一行 `时间｜exp-<id>｜卡字节｜digest 字节｜卡内锚数`（时间用 `date '+%F %H:%M'` 现取，别写字面的「时间」二字）。**卡定稿之后再写 digest，写完 digest 就不要再改卡**；若回头改了卡，必须把 digest 的行锚全部重验。落盘后自跑两道机器闸：`cd /usr-data/data2/aiplus && python3 -B model-ops/tools/xref_anchor_check.py model-ops/experience/exp-<id>.md`（卡内锚，末行须 `PASS … fail=0`）与 `python3 -B tools/kb_tool.py check --root model-ops --units model-ops/_kb/units.tsv | grep 'exp-<id>'`（digest 对卡，须无 FAIL／WARN 行）。
+- 每写完一张卡**立即落盘**，再写它的 digest 并落盘；然后向 `$R/_kb/_progress/<组名>.txt` 追加一行 `时间｜exp-<id>｜卡字节｜digest 字节｜卡内锚数`（时间用 `date '+%F %H:%M'` 现取，别写字面的「时间」二字）。**卡定稿之后再写 digest，写完 digest 就不要再改卡**；若回头改了卡，必须把 digest 的行锚全部重验。落盘后自跑两道机器闸：`cd /usr-data/data1/aiplus && python3 -B model-ops/tools/xref_anchor_check.py model-ops/experience/exp-<id>.md`（卡内锚，末行须 `PASS … fail=0`）与 `python3 -B tools/kb_tool.py check --root model-ops --units model-ops/_kb/units.tsv | grep 'exp-<id>'`（digest 对卡，须无 FAIL／WARN 行）。
 - 遇 429／1302 限流：等 45–60 秒后原样重试当前这一步；连续三次仍被限流再停下回报。超过 30 分钟还没落第一张卡 → SendMessage 向主会话报一句进度。
 - **13:45 是硬停线**（14:00–18:00 禁跑窗）：到点停手，回报「已落盘清单＋未做的 id」。
 
@@ -52,19 +52,19 @@ sources: [PROGRESS.md, DECISIONS.md, …]
 
 | id | 线根 | 主源（先读） | 次源 |
 |---|---|---|---|
-| `exp-offline-vllm-deploy` | `/usr-data/data2/aiplus/offline-vllm-deploy-doc` | `PROGRESS.md`（54.6KB／192 行） | `一键部署脚本/`（`deploy.sh`、检查脚本）、`draft/`（部署文档 md）、`review/` |
+| `exp-offline-vllm-deploy` | `/usr-data/data1/aiplus/offline-vllm-deploy-doc` | `PROGRESS.md`（54.6KB／192 行） | `一键部署脚本/`（`deploy.sh`、检查脚本）、`draft/`（部署文档 md）、`review/` |
 | `exp-kccl` | `/usr-data/data2/kylin/kccl` | `README.md`（93KB／1661 行）的头部与设计节、`FEATURES.md`（20KB／49 行） | `PROGRESS.md`（82KB／744 行）、`SOURCE-GUIDE.md`（50KB／430 行）、`infra-analysis/`、`docs/` |
-| `exp-hetero-inference` | `/usr-data/data2/aiplus/research-direction/hetero-inference` | `REPORT.md`（14.9KB／119 行）、`README.md` | `FLAGCX-VS-UCCL.md`、`HARVEST-UCCL.md`、`HARVEST-KCCL-NCCL.md`、`FRONTIER-2026.md`、`PRACTICE-RECORD.md` |
+| `exp-hetero-inference` | `/usr-data/data1/aiplus/research-direction/hetero-inference` | `REPORT.md`（14.9KB／119 行）、`README.md` | `FLAGCX-VS-UCCL.md`、`HARVEST-UCCL.md`、`HARVEST-KCCL-NCCL.md`、`FRONTIER-2026.md`、`PRACTICE-RECORD.md` |
 | `exp-papers-campaign` | `/usr-data/data2/papers/_campaign` | `RUNBOOK.md`（14.6KB／110 行）、`DECISIONS.md`（25KB／124 行） | `PLAN.md`、`SPEC.md`、`PRACTICE-RECORD-20261123/1124/1204.md` |
 
 ### EXP-2——语音与端侧四线
 
 | id | 线根 | 主源（先读） | 次源 |
 |---|---|---|---|
-| `exp-mx-perf` | `/usr-data/data2/aiplus/mx-perf` | `PROGRESS.md`（31KB／130 行）、`DECISIONS.md`（16.7KB／47 行） | `FEATURES.md`、`README.md`、`docs/`、`_judge/` |
-| `exp-speech-asr` | `/usr-data/data2/aiplus/speech-asr` | `bench/W3-SELECTION-REPORT.md`（§0 选型结论）＋汇总 `~/ai/work4ai/讲透宇宙/05-侦/讲透Voice-Survey/README.md`（用绝对路径写锚） | `PRACTICE-RECORD.md`；`PROGRESS.md`（626KB，只 grep 定位） |
-| `exp-realtime-asr` | `/usr-data/data2/aiplus/realtime-asr-agent` | `README.md`、`DECISIONS.md`（20.7KB／43 行）、`FEATURES.md` | `PROGRESS.md`（36KB／93 行）、`PRACTICE-RECORD.md` |
-| `exp-impersonator` | `/usr-data/data2/aiplus/impersonator` | `PROGRESS.md`（12KB／104 行）、`README.md` | `docs/` |
+| `exp-mx-perf` | `/usr-data/data1/aiplus/mx-perf` | `PROGRESS.md`（31KB／130 行）、`DECISIONS.md`（16.7KB／47 行） | `FEATURES.md`、`README.md`、`docs/`、`_judge/` |
+| `exp-speech-asr` | `/usr-data/data1/aiplus/speech-asr` | `bench/W3-SELECTION-REPORT.md`（§0 选型结论）＋汇总 `~/ai/work4ai/讲透宇宙/05-侦/讲透Voice-Survey/README.md`（用绝对路径写锚） | `PRACTICE-RECORD.md`；`PROGRESS.md`（626KB，只 grep 定位） |
+| `exp-realtime-asr` | `/usr-data/data1/aiplus/realtime-asr-agent` | `README.md`、`DECISIONS.md`（20.7KB／43 行）、`FEATURES.md` | `PROGRESS.md`（36KB／93 行）、`PRACTICE-RECORD.md` |
+| `exp-impersonator` | `/usr-data/data1/aiplus/impersonator` | `PROGRESS.md`（12KB／104 行）、`README.md` | `docs/` |
 
 提示：§2「模型与引擎」写清这条线实际用了哪个模型／哪个引擎／哪版（型号与版本号都要有锚）——这是「模型相关」经验卡区别于普通项目总结的地方；§4 的数字只写台账里有一手出处的。
 

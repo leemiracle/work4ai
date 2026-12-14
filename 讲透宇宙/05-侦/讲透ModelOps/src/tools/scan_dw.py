@@ -10,7 +10,7 @@
 import os, re, subprocess, sys, time
 from collections import OrderedDict
 
-M = "/usr-data/data2/aiplus/model-ops"
+M = "/usr-data/data1/aiplus/model-ops"
 RAW = f"{M}/_raw"
 W4A = "~/ai/work4ai"
 UNI = f"{W4A}/讲透宇宙"

@@ -1,6 +1,6 @@
 ---
 line: offline-vllm-deploy-doc
-line_root: /usr-data/data2/aiplus/offline-vllm-deploy-doc
+line_root: /usr-data/data1/aiplus/offline-vllm-deploy-doc
 status: 已收官
 updated: 2026-12-09
 sources: [PROGRESS.md, 一键部署脚本/README.md, review/, draft/]

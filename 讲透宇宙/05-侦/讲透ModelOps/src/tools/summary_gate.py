@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""summary_gate.py — understand 图谱流水线·批产物摘要机械闸（只读）。版本 1.1.1。
+"""summary_gate.py — understand 图谱流水线·批产物摘要机械闸（只读）。版本 1.1.2。
 
 对照源码机械检查批产物 JSON（<repo>/.understand-anything/intermediate/
 batch-N[-part-K].json）里各节点 summary 的行锚与代码标识符。
@@ -57,6 +57,9 @@ Makefile / Dockerfile 等无扩展名文本文件）；也支持逗号分隔的�
 输出末行固定：GATE result=PASS|FAIL FAIL=<n> WARN=<n> nodes=<n> flagged=<n>
 （flagged 只计有 FAIL/WARN 的节点；纯 INFO 段落照打但不计数）。FAIL>0 时
 exit 1，否则 exit 0；参数/文件错误 exit 2。
+
+版本记录：
+  1.1.2（2026-12-14）：整仓词汇表补收 C/C++/CUDA、TS/JS、Go、Rust、C#、Java 等源码扩展名与 json/xml/xsd/css/scss/html——此前这些语言的仓会被大面积误判 IDENT_NOT_IN_REPO。
 """
 
 import argparse
@@ -103,8 +106,20 @@ FLAG_LEVEL = {
 PRUNE_DIRS = {".git", ".understand-anything", "node_modules", "__pycache__",
               "build", "dist", ".venv"}
 TEXT_EXTS = (".py", ".pyi", ".md", ".yaml", ".yml", ".toml", ".cfg", ".ini",
-             ".sh", ".txt", ".in", ".rst")
-TEXT_BASENAMES = {"Makefile", "makefile", "GNUmakefile", "Dockerfile"}
+             ".sh", ".txt", ".in", ".rst",
+             # C / C++ / CUDA
+             ".c", ".h", ".cc", ".cpp", ".cxx", ".hpp", ".hh", ".hxx",
+             ".cu", ".cuh",
+             # TypeScript / JavaScript / 前端组件与样式
+             ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte",
+             ".css", ".scss", ".sass", ".less", ".html", ".htm",
+             # Go / Rust / C# / JVM / 苹果系
+             ".go", ".rs", ".cs", ".java", ".kt", ".kts", ".swift", ".m", ".mm",
+             # 其他脚本与结构化描述
+             ".rb", ".php", ".scala", ".lua", ".sql", ".proto",
+             ".json", ".xml", ".xsd")
+TEXT_BASENAMES = {"Makefile", "makefile", "GNUmakefile", "Dockerfile",
+                  "CMakeLists.txt"}
 
 
 def die(msg):
@@ -615,7 +630,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(
         prog="summary_gate.py",
         description="understand 批产物摘要机械闸（只读）")
-    ap.add_argument("--version", action="version", version="summary_gate 1.1.1")
+    ap.add_argument("--version", action="version", version="summary_gate 1.1.2")
     ap.add_argument("--repo", required=True, help="仓根目录")
     ap.add_argument("--vocab", help="词汇表口径：'.'＝整仓（推荐默认），或逗号分隔"
                                     "子目录（只收 .py）")

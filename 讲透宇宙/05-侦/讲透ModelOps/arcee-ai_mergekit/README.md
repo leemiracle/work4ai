@@ -1,11 +1,11 @@
 # arcee-ai/mergekit 知识单元（2026-11-28，commit 0f1423ec，v0.1.5）
 
-模型合并工具库（原 cg123/mergekit，现归 Arcee AI）：YAML 配方 → 20 个合并方法（Linear / TIES / DARE / Task-Arithmetic 族 / SLERP / NuSLERP / Multi-SLERP / Karcher / Model Stock / Nearswap / Arcee Fusion / Passthrough / RAM / RAMPlus-TL …）→ 任务图执行 → HF 风格落盘＋模型卡；另有 tokensurgeon（token 外科）、MoE 上变换、evolutionary 合并、多阶段合并、LoRA 抽取等 CLI。本地克隆 `/usr-data/data2/aiplus/model-ops/repos/arcee-ai/mergekit`。
+模型合并工具库（原 cg123/mergekit，现归 Arcee AI）：YAML 配方 → 20 个合并方法（Linear / TIES / DARE / Task-Arithmetic 族 / SLERP / NuSLERP / Multi-SLERP / Karcher / Model Stock / Nearswap / Arcee Fusion / Passthrough / RAM / RAMPlus-TL …）→ 任务图执行 → HF 风格落盘＋模型卡；另有 tokensurgeon（token 外科）、MoE 上变换、evolutionary 合并、多阶段合并、LoRA 抽取等 CLI。本地克隆 `/usr-data/data1/aiplus/model-ops/repos/arcee-ai/mergekit`。
 
 | 层 | 状态 | 位置 |
 |---|---|---|
 | DeepWiki | ✅ 33 页（B 阶段抓取，上游快照） | `deepwiki/`（`INDEX.md` ＋ `_coverage-check.md` ＋ `wiki_full.md`） |
-| understand 图谱 | ✅ 517 节点 / 1052 边 / 15 层 / 16 步 tour，validator 0 issues 0 warnings，fingerprints 95 文件 | 本地克隆 `/usr-data/data2/aiplus/model-ops/repos/arcee-ai/mergekit/.understand-anything/knowledge-graph.json`（同目录 `validate-report.json` / `fingerprints.json` / `onboard-input.json` / `NOTES-DIGEST.md`（0 条——批产物无 notes 字段）；intermediate 已清，只留 `scan-result.json`） |
+| understand 图谱 | ✅ 517 节点 / 1052 边 / 15 层 / 16 步 tour，validator 0 issues 0 warnings，fingerprints 95 文件 | 本地克隆 `/usr-data/data1/aiplus/model-ops/repos/arcee-ai/mergekit/.understand-anything/knowledge-graph.json`（同目录 `validate-report.json` / `fingerprints.json` / `onboard-input.json` / `NOTES-DIGEST.md`（0 条——批产物无 notes 字段）；intermediate 已清，只留 `scan-result.json`） |
 | ONBOARDING | ✅ 8 节（不计空格 8626 字符） | `onboarding/ONBOARDING.md` |
 | explain | ✅ 8 篇（8181–14452 不计空格字符，各 6 节） | `explain/explain-0N-*.md`：01 项目门面与配方语言 · 02 主干链路（YAML→合并模型）· 03 方法框架与数值契约 · 04 方法内核全家福 · 05 架构定义与 tokenizer 对齐 · 06 token 外科 tokensurgeon · 07 MoE 上变换与进化式合并 · 08 CLI 脚本层与 model card |
 

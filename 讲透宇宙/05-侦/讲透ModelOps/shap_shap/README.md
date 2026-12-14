@@ -1,6 +1,6 @@
 # shap/shap 知识单元（2026-12-12，commit 146a331）
 
-SHAP（SHapley Additive exPlanations）：博弈论加性特征归因框架的事实标准实现——以统一 `Explainer(model, masker)` 协议把线性／加性／精确灰码／核回归／IME 采样／置换／层次聚类 Owen／树／深度／梯度归因收在同一返回容器 `Explanation` 之下。本提交（`146a3317`，提交日期 2026-11-24，版本由 `setuptools-scm` 动态生成，本地未构建回退 `"0.0.0-not-built"`）已完成核心构建链换代：以 `scikit-build-core`＋`nanobind>=2.0` 打造双 CPU 扩展 `_cext`（TreeSHAP）与 `_cutils`（取代旧 numba 内核），并将 GPU 加速后端 `backends/shap-cuda/` 纳为 uv 工作区独立包（经 `shap.tree_backends` 入口点注册 `cuda=shap_cuda:GPUTreeExplainer`），前端 `javascript/`（React 19＋D3 v7＋Webpack 5）构建 `bundle.js` 回拷进 Python 资源目录供 force 图内嵌渲染。本地克隆 `/usr-data/data2/aiplus/model-ops/repos/shap/shap`（model-ops D 阶段 L 档；就地钉、不 pull）。
+SHAP（SHapley Additive exPlanations）：博弈论加性特征归因框架的事实标准实现——以统一 `Explainer(model, masker)` 协议把线性／加性／精确灰码／核回归／IME 采样／置换／层次聚类 Owen／树／深度／梯度归因收在同一返回容器 `Explanation` 之下。本提交（`146a3317`，提交日期 2026-11-24，版本由 `setuptools-scm` 动态生成，本地未构建回退 `"0.0.0-not-built"`）已完成核心构建链换代：以 `scikit-build-core`＋`nanobind>=2.0` 打造双 CPU 扩展 `_cext`（TreeSHAP）与 `_cutils`（取代旧 numba 内核），并将 GPU 加速后端 `backends/shap-cuda/` 纳为 uv 工作区独立包（经 `shap.tree_backends` 入口点注册 `cuda=shap_cuda:GPUTreeExplainer`），前端 `javascript/`（React 19＋D3 v7＋Webpack 5）构建 `bundle.js` 回拷进 Python 资源目录供 force 图内嵌渲染。本地克隆 `/usr-data/data1/aiplus/model-ops/repos/shap/shap`（model-ops D 阶段 L 档；就地钉、不 pull）。
 
 | 层 | 状态 | 位置 |
 |---|---|---|
@@ -34,4 +34,4 @@ SHAP（SHapley Additive exPlanations）：博弈论加性特征归因框架的�
 - 扫描器对 `.cu`/`.cc`/`.cpp`/`.h`/`.jsx` 不产出 `importMap` 对，C++/CUDA `#include` 与 JS `import` 边均由工人按源码重扫补全。
 
 ## 任务书与事实素材
-- 批分析任务书 `TASKBOOK-D-L-shap.md`＋通用补充件 `TASKBOOK-D-L-WORKERS.md`＋审查件 `TASKBOOK-D-L-REVIEW.md`、分层导览 `TASKBOOK-D-shap-LT.md`、文档 `TASKBOOK-D-shap-DOCS.md`、全 14 批与 DOCS 核实事实汇总 `NOTES-D-shap-findings-20261212.md`（均在 `/usr-data/data2/aiplus/model-ops/`）；订正清单 `shap-b{1,2,3,7,14}-fixlist-*.md`、14 层骨架 `shap-layers-skeleton-20261212.json`、文档预修快照 `shap-docs-pre-fix-20261212/` 与 intermediate 归档件 `shap-understand-intermediate-20261212.tar.gz`（128 件逐件 md5 一致）均在 `model-ops/_raw/accept-scripts-20261130/`。
+- 批分析任务书 `TASKBOOK-D-L-shap.md`＋通用补充件 `TASKBOOK-D-L-WORKERS.md`＋审查件 `TASKBOOK-D-L-REVIEW.md`、分层导览 `TASKBOOK-D-shap-LT.md`、文档 `TASKBOOK-D-shap-DOCS.md`、全 14 批与 DOCS 核实事实汇总 `NOTES-D-shap-findings-20261212.md`（均在 `/usr-data/data1/aiplus/model-ops/`）；订正清单 `shap-b{1,2,3,7,14}-fixlist-*.md`、14 层骨架 `shap-layers-skeleton-20261212.json`、文档预修快照 `shap-docs-pre-fix-20261212/` 与 intermediate 归档件 `shap-understand-intermediate-20261212.tar.gz`（128 件逐件 md5 一致）均在 `model-ops/_raw/accept-scripts-20261130/`。

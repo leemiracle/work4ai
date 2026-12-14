@@ -31,7 +31,7 @@
 - 跨批 imports / inherits / depends_on / configures 的目标 id 按上面的路径规则拼；**边端点文件必须在 `batches.json` 文件集里**（磁盘上存在），不存在的别建。
 - **必建**：`--expect N` 打印清单里的全部符号；类的方法和嵌套函数都在表里。**赋值型不建**：模块级常量与注册表（字典字面量、`__all__`）不是函数，不建符号节点——在所属 `file:` 节点的 summary 里提。可选符号（<10 行）建不建由你判断，建了就要在回执里单列。
 
-### 3.6 两条已踩过的坑（批产／复核工人都适用；详见 `/usr-data/data2/aiplus/model-ops/TASKBOOK-D-GATE-ADDENDUM.md`）
+### 3.6 两条已踩过的坑（批产／复核工人都适用；详见 `/usr-data/data1/aiplus/model-ops/TASKBOOK-D-GATE-ADDENDUM.md`）
 - **同全路径的同名定义只建一个节点（附录 §7）**：同一文件里**全路径相同**且 ≥10 行的定义有 2 个及以上时（重复定义、注册型 `def _`、同名闭包、类内同名方法），只建一个节点（行段取首个 ≥10 行的；带 `@overload` 桩的取真实现），**摘要末尾用一句话写明「同名共 N 个」与其余各自行段**；回执单列一行「同名定义组」。
 - **file／class 节点摘要里的「未建」清单要对账（附录 §8）**：写「未建的小符号」清单前，按路径筛出该文件在本仓批产物里（**所有分片**）已建的全部 `class:`／`function:` 节点取名字集合，清单里的名字不得出现在这个集合里；摘要里的「未建」只写**真没建节点**的符号并写清为什么没建；拿不准就不写「未建」二字。
 
@@ -46,9 +46,9 @@
    - `/home/lwz/miniforge3/bin/python -W ignore ~/ai/pipeline-bin/understand/py_symbol_coverage.py {REPO} --batch N`——要 MISSING 0（打印的缺项逐个补）；
    - `cd {REPO} && python3 -B ~/ai/pipeline-bin/understand/imports_truth.py --repo {REPO} 2>&1 | grep -E 'FALSE=|MISSING|^===== |batch-'`（AST 核每条 imports 边的方向与存在性；本批文件不得出现在 FALSE / REV / MISSING 段——verify_batches 抓不到这类错；别的工人正在写盘导致 JSONDecodeError 时等 30 秒重跑）。**扁平包说明**：量具 2026-12-10 之前对「模块直接铺在仓根、无统一顶层包」的仓会整段误报 FALSE（路径多一个前导斜杠），已修；若仍见到整段 FALSE／DYN，先回源确认再处置，别盲删边，回执写明；
    - `cd {REPO} && /home/lwz/miniforge3/bin/python -W ignore -B ~/ai/pipeline-bin/understand/calls_check.py --repo {REPO} <批号>`——未证实的边逐条回源（附录 §5：装饰器／实例化／别名导入／子类名调父类方法／实例方法调用是真边；「未证实」≠「存疑」，拿不准的留着写进回执由主会话定）；
-   - `python3 /usr-data/data2/aiplus/model-ops/tools/summary_gate.py --repo {REPO} --vocab . --anchors {REPO}/.understand-anything/intermediate/_anchors --allow {REPO}/.understand-anything/intermediate/_GATE_ALLOW.json {REPO}/.understand-anything/intermediate/<part>.json`——**每片落盘前必跑**，要 `GATE result=PASS`（FAIL=0，WARN 逐条处置；锚点表按附录 §2 交）。
-   - `/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data2/aiplus/model-ops/tools/sig_check.py --repo {REPO} <part.json> [<part.json> …]`——**每片落盘前必跑**，`param_bad` 必须为 0（摘要以「(参数表)：」开头的，参数表逐字抄 `def` 行，附录 §9）；`const_warn` 逐条回源（摘要里的数字与引号串要在该节点行段里原样出现）。
-   - `/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data2/aiplus/model-ops/tools/param_prefix_check.py {REPO} <part.json> [<part.json> …]`——**每片落盘前必跑**，要 `PARAM-PREFIX result=PASS`（「参数表：`name(…)`。」这种前缀 `sig_check` 看不见；参数表同样逐字抄 `def` 行，不许缩写或简化注解，附录 §9）。
+   - `python3 /usr-data/data1/aiplus/model-ops/tools/summary_gate.py --repo {REPO} --vocab . --anchors {REPO}/.understand-anything/intermediate/_anchors --allow {REPO}/.understand-anything/intermediate/_GATE_ALLOW.json {REPO}/.understand-anything/intermediate/<part>.json`——**每片落盘前必跑**，要 `GATE result=PASS`（FAIL=0，WARN 逐条处置；锚点表按附录 §2 交）。
+   - `/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data1/aiplus/model-ops/tools/sig_check.py --repo {REPO} <part.json> [<part.json> …]`——**每片落盘前必跑**，`param_bad` 必须为 0（摘要以「(参数表)：」开头的，参数表逐字抄 `def` 行，附录 §9）；`const_warn` 逐条回源（摘要里的数字与引号串要在该节点行段里原样出现）。
+   - `/home/lwz/miniforge3/bin/python -W ignore -B /usr-data/data1/aiplus/model-ops/tools/param_prefix_check.py {REPO} <part.json> [<part.json> …]`——**每片落盘前必跑**，要 `PARAM-PREFIX result=PASS`（「参数表：`name(…)`。」这种前缀 `sig_check` 看不见；参数表同样逐字抄 `def` 行，不许缩写或简化注解，附录 §9）。
 
 ## 5. 纪律
 - 每做完一批在 `intermediate/_UG-<代号>_progress.txt` 追加一行（时间 `date` 取、批号、节点 / 边数、imports 对账数、下一步），**写完立即落盘**；30 分钟没完成一批也要报一次进度。

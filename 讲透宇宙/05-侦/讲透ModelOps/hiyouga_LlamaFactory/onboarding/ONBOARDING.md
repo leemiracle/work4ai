@@ -1,6 +1,6 @@
 # LlamaFactory ONBOARDING（hiyouga/LlamaFactory @ aef9c06）
 
-> 对象：`/usr-data/data2/aiplus/model-ops/repos/hiyouga/LlamaFactory`（HEAD `aef9c06ff4e24839a282e70e1c8cac211a609814`，版本号 `src/llamafactory/extras/env.py:22` `VERSION = "0.9.6.dev0"`）。
+> 对象：`/usr-data/data1/aiplus/model-ops/repos/hiyouga/LlamaFactory`（HEAD `aef9c06ff4e24839a282e70e1c8cac211a609814`，版本号 `src/llamafactory/extras/env.py:22` `VERSION = "0.9.6.dev0"`）。
 > 知识图谱：`$REPO/.understand-anything/knowledge-graph.json`（1,560 节点／2,978 边，16 层，validator 0 issues）。本册所有锚均为「仓相对路径:行号」，行号以当前 HEAD 现读为准。
 
 ## 1. 这是什么项目

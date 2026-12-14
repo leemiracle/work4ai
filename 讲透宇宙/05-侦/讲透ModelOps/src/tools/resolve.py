@@ -11,7 +11,7 @@
 import argparse, datetime, glob, hashlib, json, os, re, subprocess, sys, time
 from urllib.parse import quote
 
-M = '/usr-data/data2/aiplus/model-ops'
+M = '/usr-data/data1/aiplus/model-ops'
 RAW_API = os.path.join(M, '_raw', 'api')
 LOGDIR = os.path.join(M, 'logs')
 STATE = os.path.join(M, '_raw', 'resolve-state.tsv')
@@ -201,14 +201,14 @@ def inv_slugs():
     return _inv_slugs
 
 def local_origin_candidates(key):
-    """inventory slug 末段 == key（大小写不敏感）+ /usr-data/data2/aiplus/*/repos/<org>/<name> 目录名 == key → origin 归一 owner/name"""
+    """inventory slug 末段 == key（大小写不敏感）+ /usr-data/data1/aiplus/*/repos/<org>/<name> 目录名 == key → origin 归一 owner/name"""
     out, seen = [], set()
     kl = key.lower()
     for slug in inv_slugs():
         if slug.split('/')[-1].lower() == kl and slug.lower() not in seen:
             out.append(slug)
             seen.add(slug.lower())
-    for root in sorted(glob.glob('/usr-data/data2/aiplus/*/repos')):
+    for root in sorted(glob.glob('/usr-data/data1/aiplus/*/repos')):
         try:
             orgs = os.listdir(root)
         except OSError:

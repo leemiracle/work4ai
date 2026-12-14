@@ -1,6 +1,6 @@
 # OpenRLHF ONBOARDING（commit 2649449 / v0.11.3）
 
-> 知识源：本仓 understand 图谱（395 节点 / 673 边 / 15 层 / 16 步 tour，`/usr-data/data2/aiplus/rl/repos/OpenRLHF/OpenRLHF/.understand-anything/knowledge-graph.json`）＋ 源码逐行核实。所有行号锚已按 `nl -ba` 口径验证。仓内有 45 个文件（tests/ 16 个测试、examples/scripts/ 18 个启动脚本、docs/、dockerfile/ 等）被图谱有意裁掉、未入图，本文提到时会注明。
+> 知识源：本仓 understand 图谱（395 节点 / 673 边 / 15 层 / 16 步 tour，`/usr-data/data1/aiplus/rl/repos/OpenRLHF/OpenRLHF/.understand-anything/knowledge-graph.json`）＋ 源码逐行核实。所有行号锚已按 `nl -ba` 口径验证。仓内有 45 个文件（tests/ 16 个测试、examples/scripts/ 18 个启动脚本、docs/、dockerfile/ 等）被图谱有意裁掉、未入图，本文提到时会注明。
 
 ## 1. 这是什么项目
 
@@ -123,4 +123,4 @@ explain 八篇（`../explain/`，每篇六节、≥25 个行号锚）：
 | explain-07-ray-vllm-and-ppo-actors.md | Ray 基座与 vLLM 引擎＋Ray PPO 进程侧＋train_ppo_ray 深读 |
 | explain-08-agent-framework-and-examples.md | Agent RL 执行器框架＋examples/python 六示例 |
 
-图谱：`/usr-data/data2/aiplus/rl/repos/OpenRLHF/OpenRLHF/.understand-anything/knowledge-graph.json`；精简输入（layers/tour/hubs）：同目录 `onboard-input.json`；批产物：`intermediate/batch-*.json`。
+图谱：`/usr-data/data1/aiplus/rl/repos/OpenRLHF/OpenRLHF/.understand-anything/knowledge-graph.json`；精简输入（layers/tour/hubs）：同目录 `onboard-input.json`；批产物：`intermediate/batch-*.json`。

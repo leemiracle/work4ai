@@ -334,7 +334,7 @@ def write_readme(rows):
     lines.append('## 2. 重跑与关联文件')
     lines.append('')
     lines.append('```bash')
-    lines.append('M=/usr-data/data2/aiplus/model-ops')
+    lines.append('M=/usr-data/data1/aiplus/model-ops')
     lines.append('python3 $M/tools/finalize_catalog.py   # 重产 catalog.tsv + README.md(幂等)')
     lines.append('```')
     lines.append('')

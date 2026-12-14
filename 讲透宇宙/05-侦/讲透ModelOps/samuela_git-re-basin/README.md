@@ -6,7 +6,7 @@
 |---|---|---|
 | DeepWiki | —（B 阶段未收录，走 repo-docs 兜底；见上级 `../README.md`） | — |
 | repo-docs | ✅（上游 README 拷贝） | `repo-docs/` |
-| understand 图谱 | ✅ 291 节点 / 520 边 / 13 层 / 16 步 tour，validator 0 issues 0 warnings，fingerprints 60 文件 | 本地克隆 `/usr-data/data2/aiplus/model-ops/repos/samuela/git-re-basin/.understand-anything/knowledge-graph.json`（同目录 `NOTES-DIGEST.md` 收 4 条批阶段甄别笔记） |
+| understand 图谱 | ✅ 291 节点 / 520 边 / 13 层 / 16 步 tour，validator 0 issues 0 warnings，fingerprints 60 文件 | 本地克隆 `/usr-data/data1/aiplus/model-ops/repos/samuela/git-re-basin/.understand-anything/knowledge-graph.json`（同目录 `NOTES-DIGEST.md` 收 4 条批阶段甄别笔记） |
 | ONBOARDING | ✅ 8 节 | `onboarding/ONBOARDING.md` |
 | explain | ✅ 6 篇（核心库 / MNIST 训练与匹配 / MNIST 基线与 STE / CIFAR-10 线 / CIFAR-100 与 ImageNet / 绘图·机制·环境） | `explain/explain-0N-*.md` |
 

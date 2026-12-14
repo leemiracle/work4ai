@@ -13,7 +13,7 @@ import sys
 import tempfile
 import unittest
 
-TOOL = "/usr-data/data2/aiplus/model-ops/tools/kb_digest_dump.py"
+TOOL = "/usr-data/data1/aiplus/model-ops/tools/kb_digest_dump.py"
 
 SRC_LINES = [
     "# 源件标题",

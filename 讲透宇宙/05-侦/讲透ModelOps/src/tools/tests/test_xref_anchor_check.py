@@ -15,7 +15,7 @@ import sys
 import tempfile
 import unittest
 
-TOOL = "/usr-data/data2/aiplus/model-ops/tools/xref_anchor_check.py"
+TOOL = "/usr-data/data1/aiplus/model-ops/tools/xref_anchor_check.py"
 
 
 def write(path, text):

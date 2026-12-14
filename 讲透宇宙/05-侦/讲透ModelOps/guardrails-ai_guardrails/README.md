@@ -1,6 +1,6 @@
 # guardrails-ai/guardrails 知识单元（2026-11-29，commit 06d0ff2c，0.11.0）
 
-LLM 输出的结构化校验与护栏框架：`Guard` / `AsyncGuard` 门面 → Validator 协议（校验器类＋`@register_validator` 名称注册）→ `ValidatorService`（流式分片、合并、修复）→ `ReAsk` 迭代 → `ValidationOutcome`；结构化输出有四条路（RAIL/XML、JSON Schema、Pydantic、OpenAI 函数调用）；LLM 提供方与提示格式化器把各家 API 抹平；Hub 校验器按 pip 包安装（`guardrails-ai-<name>`）并写进站点的 `guardrails.hub` 命名空间；另有 typer CLI、server 客户端、遥测/追踪与 langchain / llama_index / dspy 等集成。本地克隆 `/usr-data/data2/aiplus/model-ops/repos/guardrails-ai/guardrails`（S 档「护栏」代表仓）。
+LLM 输出的结构化校验与护栏框架：`Guard` / `AsyncGuard` 门面 → Validator 协议（校验器类＋`@register_validator` 名称注册）→ `ValidatorService`（流式分片、合并、修复）→ `ReAsk` 迭代 → `ValidationOutcome`；结构化输出有四条路（RAIL/XML、JSON Schema、Pydantic、OpenAI 函数调用）；LLM 提供方与提示格式化器把各家 API 抹平；Hub 校验器按 pip 包安装（`guardrails-ai-<name>`）并写进站点的 `guardrails.hub` 命名空间；另有 typer CLI、server 客户端、遥测/追踪与 langchain / llama_index / dspy 等集成。本地克隆 `/usr-data/data1/aiplus/model-ops/repos/guardrails-ai/guardrails`（S 档「护栏」代表仓）。
 
 | 层 | 状态 | 位置 |
 |---|---|---|

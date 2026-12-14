@@ -1,6 +1,6 @@
 ---
 line: realtime-asr
-line_root: /usr-data/data2/aiplus/realtime-asr-agent
+line_root: /usr-data/data1/aiplus/realtime-asr-agent
 status: 进行中
 updated: 2026-12-09
 sources: [README.md, DECISIONS.md, FEATURES.md, PROGRESS.md, PRACTICE-RECORD.md, VS README]

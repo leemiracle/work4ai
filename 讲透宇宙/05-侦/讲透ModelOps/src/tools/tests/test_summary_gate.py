@@ -15,7 +15,7 @@ import sys
 import tempfile
 import unittest
 
-TOOL = "/usr-data/data2/aiplus/model-ops/tools/summary_gate.py"
+TOOL = "/usr-data/data1/aiplus/model-ops/tools/summary_gate.py"
 GATE_LINE_RE = re.compile(
     r"^GATE result=(PASS|FAIL) FAIL=(\d+) WARN=(\d+) nodes=(\d+) flagged=(\d+)$")
 
@@ -410,7 +410,7 @@ class TestGate(Base):
                            capture_output=True, encoding="utf-8", errors="replace",
                            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
         self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertEqual(p.stdout.strip(), "summary_gate 1.1.1")
+        self.assertEqual(p.stdout.strip(), "summary_gate 1.1.2")
 
     def test_t6_prefix_shorthand(self):
         """T6：`_prepare_` 前缀缩写（词汇表有 _prepare_route/_prepare_pool）
@@ -522,6 +522,22 @@ class TestGate(Base):
         rc, out, _ = self.gate("--vocab", "pkg", "--no-anchors", part)
         self.assertEqual(rc, 1)
         self.assertIn("LREF_MISS: L2", out)
+
+    def test_t10_source_exts_in_vocab(self):
+        """T10：`--vocab .` 整仓词汇表收 .cc/.ts 等源码扩展名（v1.1.2）——
+        C++/TS 仓里真实存在的标识符不再被误判 IDENT_NOT_IN_REPO。"""
+        self.w("a.cc", "int mflashkv_token_xyz = 1;\n")
+        self.w("b.ts", "export const tsTokenAbc = 1;\n")
+        part = self.part("batch-t10.json", [
+            self.file_node("mflashkv_token_xyz 计数与 tsTokenAbc 导出常量。",
+                           nid="file:a.cc")])
+        rc, out, err = self.gate("--vocab", ".", "--no-anchors", part)
+        self.assertEqual(rc, 0, out + err)
+        self.assertNotIn("IDENT_NOT_IN_REPO", out)
+        # tsTokenAbc 在仓词汇表（b.ts）但不在节点自身文件 a.cc -> WARN 而非 FAIL
+        self.assertIn("IDENT_NOT_IN_FILE: tsTokenAbc", out)
+        self.assertEqual(
+            last_line(out), "GATE result=PASS FAIL=0 WARN=1 nodes=1 flagged=1")
 
     def test_dump(self):
         """(j) --dump：真实行号前缀、长区间省略标记、id 子串过滤。"""

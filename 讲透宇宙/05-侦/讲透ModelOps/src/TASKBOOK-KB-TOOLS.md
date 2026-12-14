@@ -1,6 +1,6 @@
 # TASKBOOK-KB-TOOLS · 知识库工具六件（fixer＝glm-5.3；2026-12-09）
 
-> 目标：T1–T3、T6 四支 Python 小工具＋T5 一个 bash 同步脚本＋T4 升级既有生成器，**纯标准库**，Python 3.8（系统 `python3`）与 3.12（`/home/lwz/miniforge3/bin/python`）都能跑。语料根＝`/usr-data/data2/aiplus/model-ops/`（下称 `$R`）；work4ai 根＝`~/ai/work4ai`（下称 `$W`）；组目录＝`$W/讲透宇宙/05-侦/讲透ModelOps`（下称 `$G`）。
+> 目标：T1–T3、T6 四支 Python 小工具＋T5 一个 bash 同步脚本＋T4 升级既有生成器，**纯标准库**，Python 3.8（系统 `python3`）与 3.12（`/home/lwz/miniforge3/bin/python`）都能跑。语料根＝`/usr-data/data1/aiplus/model-ops/`（下称 `$R`）；work4ai 根＝`~/ai/work4ai`（下称 `$W`）；组目录＝`$W/讲透宇宙/05-侦/讲透ModelOps`（下称 `$G`）。
 > 冲刺合同：范围＝下面 T1–T6＋各自的 unittest；排除＝除 T4 点名的 `tools/w4_readme.py` 外不改 `tools/` 下既有脚本、不改 `_kb/` 下任何 tsv 与 digest、不改 `$W` 下任何文件（T5 只做 `--dry-run` 演示，正式执行由主会话决定）、不联网。完成判定以「§验收 在真实数据上跑通」为准，工人自报不算。
 
 ## 通用约束
@@ -8,7 +8,7 @@
 - 文件都落 `$R/tools/`：`kb_build_xref.py`、`kb_digest_dump.py`、`xref_anchor_check.py`、`w4_link_check.py`、`mirror_to_work4ai.sh`；测试落 `$R/tools/tests/test_kb_build_xref.py`、`test_kb_digest_dump.py`、`test_xref_anchor_check.py`（unittest＋`tempfile` 夹具，不依赖真实数据）。
 - 3.8 兼容：不用 `str.removeprefix/removesuffix`、`dict | dict`、运行期求值的 `list[str]` 注解、`match`。
 - 输出一律 UTF-8、制表符分隔、带表头、末尾有换行；字段里的 tab／换行替换成空格；**同输入必同输出**（幂等）。
-- 行数口径与 `aiplus/tools/kb_tool.py` 一致：按 `\n` 切分，末行无换行也算一行。可以 `import` 它的 `split_lines`／`count_lines`（`sys.path` 加 `/usr-data/data2/aiplus/tools`），也可以照抄这两个函数——二选一，别改它。
+- 行数口径与 `aiplus/tools/kb_tool.py` 一致：按 `\n` 切分，末行无换行也算一行。可以 `import` 它的 `split_lines`／`count_lines`（`sys.path` 加 `/usr-data/data1/aiplus/tools`），也可以照抄这两个函数——二选一，别改它。
 - 写文件用 Write 工具；代码里别出现 `'''`（Bash 工具会吞）。**每写完一支工具立即落盘并跑通它自己的测试，再写下一支。**
 
 ## T1 `kb_build_xref.py` —— 跨线指针索引（XREF.tsv＋REPO-INDEX.tsv）
@@ -88,7 +88,7 @@
 4. **路径前缀改写**（只动镜像副本）：`$G/_kb/units.tsv` 与 `$G/_kb/digest/*.md` 里把 `../../../..~/ai/work4ai/讲透宇宙/05-侦/讲透ModelOps/` 换成 `../`（图谱单元的源件在镜像里位于 `src/` 的上一级）。
 5. **脱敏**（只动镜像副本，第 4 步之后做）：按 `$R/tools/mirror-redact.tsv`（制表符分隔「原文<TAB>替换」，`#` 开头为注释，按文件顺序逐条应用）对 `$G/src/` 与 `$G/_kb/` 下所有 `.md`／`.tsv` 文本文件做原地替换；现表两条：`~`→`~`、`offline-vllm-deploy-doc`→`offline-vllm-deploy-doc`（`/usr-data/data2/...` 其余路径保留不动）。用 `grep -Il ''` 限定文本文件；替换用的正则元字符按字面处理。
 5b. **组内一方文档脱敏**（同一替换表、同一读法）：`$G/README.md`、`$G/UNDERSTAND.md`、`$G/*/README.md`、`$G/*/onboarding/*.md`、`$G/*/explain/*.md`——**绝不碰** `deepwiki/` 与 `repo-docs/` 子树；开关 `--no-group-docs` 跳过；`--dry-run` 只打印将处理的文件数。
-6. **镜像内复算与校验**：`python3 /usr-data/data2/aiplus/tools/kb_tool.py index --root "$G/src" --units "$G/_kb/units.tsv" --out "$G/_kb/INDEX.tsv"`，再跑 `check`（同参数）——末行必须是 `CHECK result=PASS FAIL=0`，否则退出码 1 并原样打印 check 输出。
+6. **镜像内复算与校验**：`python3 /usr-data/data1/aiplus/tools/kb_tool.py index --root "$G/src" --units "$G/_kb/units.tsv" --out "$G/_kb/INDEX.tsv"`，再跑 `check`（同参数）——末行必须是 `CHECK result=PASS FAIL=0`，否则退出码 1 并原样打印 check 输出。
 7. 末行汇总：`MIRROR src_files=<n> src_bytes=<b> digests=<d> check=PASS`。
 
 ## T6 `tools/w4_link_check.py` —— 组 README 相对链接检查
@@ -97,7 +97,7 @@
 
 ## T7 `tools/gen_taskbook_understand.py` —— understand 批分析任务书生成器（L 档 8 仓用；2026-12-09 22:05 追加）
 
-背景：D 阶段给每个仓写的批分析任务书（范本 `/usr-data/data2/aiplus/model-ops/TASKBOOK-D-EasyEdit.md`，72KB）里，批次表、分工表、应建符号数都是可机算的，只有「仓库事实」与「特例」是手写的。L 档还有 8 个仓（peft 32 批／trl 26／dspy 11／optuna 13／shap 14／lm-evaluation-harness 9／verl 待 prepare／EasyEdit 已有），需要一个生成器。
+背景：D 阶段给每个仓写的批分析任务书（范本 `/usr-data/data1/aiplus/model-ops/TASKBOOK-D-EasyEdit.md`，72KB）里，批次表、分工表、应建符号数都是可机算的，只有「仓库事实」与「特例」是手写的。L 档还有 8 个仓（peft 32 批／trl 26／dspy 11／optuna 13／shap 14／lm-evaluation-harness 9／verl 待 prepare／EasyEdit 已有），需要一个生成器。
 
 用法：`/home/lwz/miniforge3/bin/python -B tools/gen_taskbook_understand.py --repo <仓真身绝对路径> --slug <owner/name> --tier L --facts <可选：仓库事实 md> --out <输出路径>`
 （`--head` 不传就自己 `git -C <repo> rev-parse --short HEAD` 现取。）
@@ -105,7 +105,7 @@
 **输入**：`<repo>/.understand-anything/intermediate/batches.json`（`batches[].batchIndex` 从 1 起、`batches[].files[].path` 相对仓根）与 `import-map.json`（`importMap`：源文件 → 目标列表；`stats`）。应建符号数用现成量具：`/home/lwz/miniforge3/bin/python -W ignore ~/ai/pipeline-bin/understand/py_symbol_coverage.py <repo> --expect N`（输出形如 `batch N: 应建符号 <k>（class a + function/method b…）`，取 k；用 subprocess 调、解析那一行；量具脚本只读不改）。
 
 **输出结构**（与范本同节号，方便工人按老习惯读）：
-- 文首：标题 `TASKBOOK-D-<name>：<owner/name> understand 批分析任务书（model-ops D 阶段 L 档）` ＋ 质量闸追加提示（指向 `/usr-data/data2/aiplus/model-ops/TASKBOOK-D-GATE-ADDENDUM.md`，一句说明「每片落盘前必跑 summary_gate」）。
+- 文首：标题 `TASKBOOK-D-<name>：<owner/name> understand 批分析任务书（model-ops D 阶段 L 档）` ＋ 质量闸追加提示（指向 `/usr-data/data1/aiplus/model-ops/TASKBOOK-D-GATE-ADDENDUM.md`，一句说明「每片落盘前必跑 summary_gate」）。
 - §0 必读与输入：规范 `/home/lwz/.understand-anything-plugin/agents/file-analyzer.md`；派发模板 `~/ai/pipeline-bin/understand/DISPATCH-TEMPLATE.md` 与占位符（`{REPO}`＝仓真身路径；若仓是软链要写明「别用软链路径跑工具」，由 `--via-symlink <软链路径>` 可选参数给出）；`batches.json` 现算事实（批数、文件数）；`import-map.json` 现算事实（importMap 对数／源文件数，注明「为底稿非真值」）；产物命名规则（`batch-N.json` 或 `batch-N-part-K.json`，禁止 slug）；临时文件前缀 `_UG-<代号>_` 放 `intermediate/`，不用 /tmp。
 - §1 仓库事实：有 `--facts` 就原样嵌入（标题「主会话已核的仓库事实；与源码冲突以源码为准并写进回执」），没有就写一句「本仓未附事实节，写摘要前先读源码」。
 - §2 批次表（机算）：每批一行「批号｜文件数｜importMap 对数（源文件在本批的去重对）｜`--expect`｜代表文件（批内路径最短的 1–2 个，若含 `__init__.py` 标出）」。
@@ -123,7 +123,7 @@
 ## 验收（主会话在真实数据上跑；全部满足才算完成）
 
 ```
-cd /usr-data/data2/aiplus/model-ops
+cd /usr-data/data1/aiplus/model-ops
 python3 -B -m unittest discover -s tools/tests -p 'test_*.py'        # 系统 python3.8 全过
 /home/lwz/miniforge3/bin/python -B -m unittest discover -s tools/tests -p 'test_*.py'   # 3.12 全过
 python3 -B tools/kb_build_xref.py && python3 -B tools/kb_build_xref.py   # 两次输出一致、两份 tsv 的 md5 不变；XREF missing=0
@@ -154,7 +154,7 @@ T4–T6 的测试：`test_w4_readme.py`（用临时目录造最小 catalog 与�
 
 **测试**：`tools/tests/test_docs_anchor_check.py`（临时目录造 2 个源文件＋1 份 md）：全锚 OK；路径提及＋短锚 OK；跨行沿用 ⇒ CARRIED；无路径 ⇒ ORPHAN；越界 ⇒ OOB 且末行 FAIL、退出码 1；标识符不在被引行 ⇒ UNSUPPORTED；区间 >12 行的压缩打印。
 
-**验收（主会话在真实数据上跑）**：`python3 -B tools/docs_anchor_check.py --repo /usr-data/data2/aiplus/model-ops/repos/hiyouga/LlamaFactory "<explain 目录>"/*.md`，把各档计数与主会话已知数对（explain-08 现为 total=44 oob=0；explain-10 total=38）；再对一份故意写坏锚的副本确认能报 OOB／UNSUPPORTED。
+**验收（主会话在真实数据上跑）**：`python3 -B tools/docs_anchor_check.py --repo /usr-data/data1/aiplus/model-ops/repos/hiyouga/LlamaFactory "<explain 目录>"/*.md`，把各档计数与主会话已知数对（explain-08 现为 total=44 oob=0；explain-10 total=38）；再对一份故意写坏锚的副本确认能报 OOB／UNSUPPORTED。
 
 ## T9 派发记录
 
@@ -195,11 +195,11 @@ T4–T6 的测试：`test_w4_readme.py`（用临时目录造最小 catalog 与�
 - 根因（已定位）：第 96 行 `for q in (r + '/' + rel + '.py', r + '/' + rel + '/__init__.py')`——包根 `r` 为空串（模块相对仓根解析）时拼出 `/rel.py`（前导斜杠），永远匹配不上。
 - 修法（一行，照抄已在别处验证过的本地副本 `/usr-data/data2/repos/ai-labs/EasyEdit/.understand-anything/intermediate/_EE-B_imports_truth_fixed.py` 第 96–97 行）：先 `base = (r + '/') if r else ''`，再用 `base + rel + '.py'` 与 `base + rel + '/__init__.py'`。
 - 纪律：这是 pipeline-bin 里**唯一**允许改的文件，只动这一处；改前 `cp -p` 备份到 `~/ai/pipeline-bin/understand/imports_truth.py.bak-20261210`；改后 `diff` 给主会话看。
-- 回归（必须全过）：① EasyEdit 全仓重跑，`FALSE` 应从 275 降到个位数（主会话 02:3x 的口径：批 1–5 落盘态下真边 275 条全部应转 TRUE；若仍有残余 FALSE，逐条列出来不要自己删边）；② 已收官终图不能变差——对 LlamaFactory（`/usr-data/data2/aiplus/model-ops/repos/hiyouga/LlamaFactory`）、huggingface_hub（`/usr-data/data2/repos/agent-repos/huggingface/huggingface_hub`）、interpret（`/usr-data/data2/aiplus/model-ops/repos/interpretml/interpret`）三个仓各跑一次（`python3 -B imports_truth.py --repo <仓根>`），`FALSE/REV/MISSING` 各段计数与改前逐项一致（改前先各跑一遍留底）。
+- 回归（必须全过）：① EasyEdit 全仓重跑，`FALSE` 应从 275 降到个位数（主会话 02:3x 的口径：批 1–5 落盘态下真边 275 条全部应转 TRUE；若仍有残余 FALSE，逐条列出来不要自己删边）；② 已收官终图不能变差——对 LlamaFactory（`/usr-data/data1/aiplus/model-ops/repos/hiyouga/LlamaFactory`）、huggingface_hub（`/usr-data/data2/repos/agent-repos/huggingface/huggingface_hub`）、interpret（`/usr-data/data1/aiplus/model-ops/repos/interpretml/interpret`）三个仓各跑一次（`python3 -B imports_truth.py --repo <仓根>`），`FALSE/REV/MISSING` 各段计数与改前逐项一致（改前先各跑一遍留底）。
 
 ### T11c `tools/sig_check.py`——关键字误报（2026-12-10 06:34 追加，下次派 fixer 时一并做）
 - 现象：参数表逐字抄自 def 行时，`lambda` 关键字被当成标识符，报 `PARAM_NOT_IN_DEF lambda`（lm-evaluation-harness 批 2：`lm_eval/models/utils.py:Collator.__init__`，def 行默认值就是 `lambda x: x`）。
-- 修法：抽出的标识符先过 `keyword.iskeyword()`，是关键字就不算；同理豁免 `self`／`cls`（嵌套闭包的参数表里写外层 `self` 属正常）。补 2 条单测。验收＝对 lm-evaluation-harness **终图**跑：`/home/lwz/miniforge3/bin/python -W ignore -B tools/sig_check.py --repo /usr-data/data2/aiplus/harness/repos/EleutherAI/lm-evaluation-harness /usr-data/data2/aiplus/harness/repos/EleutherAI/lm-evaluation-harness/.understand-anything/knowledge-graph.json`——**修前末行 `param_bad=4`（2026-12-10 13:1x 实测：`Collator.__init__` 的 `lambda`＋三处 raw-string 前缀 `r`，批产物的片文件已归档清盘，所以用终图当夹具），修后必须 `param_bad=0`**；EasyEdit 批 1／2（`/usr-data/data2/repos/ai-labs/EasyEdit/.understand-anything/intermediate/batch-1-part-*.json`）与 LlamaFactory 终图的末行数字不变。
+- 修法：抽出的标识符先过 `keyword.iskeyword()`，是关键字就不算；同理豁免 `self`／`cls`（嵌套闭包的参数表里写外层 `self` 属正常）。补 2 条单测。验收＝对 lm-evaluation-harness **终图**跑：`/home/lwz/miniforge3/bin/python -W ignore -B tools/sig_check.py --repo /usr-data/data1/aiplus/harness/repos/EleutherAI/lm-evaluation-harness /usr-data/data1/aiplus/harness/repos/EleutherAI/lm-evaluation-harness/.understand-anything/knowledge-graph.json`——**修前末行 `param_bad=4`（2026-12-10 13:1x 实测：`Collator.__init__` 的 `lambda`＋三处 raw-string 前缀 `r`，批产物的片文件已归档清盘，所以用终图当夹具），修后必须 `param_bad=0`**；EasyEdit 批 1／2（`/usr-data/data2/repos/ai-labs/EasyEdit/.understand-anything/intermediate/batch-1-part-*.json`）与 LlamaFactory 终图的末行数字不变。
 - **T11c 补充（2026-12-10 07:1x）**：同类误报再加一条——参数表里照抄 def 行的 **raw-string 前缀**（`regex_pattern: str = r"…"` 的 `r`）也会被当成标识符（lm-evaluation-harness 批 6 三处）。修法并入 T11c：抽标识符前先把「引号前缀字母＋引号」即 `[rRbBuUfF]{0,2}["']` 整体抹掉（现有的引号串剥离要先认前缀）。（原「lm-eval 批 6 的 `batch-6.json`」一片已并入上面的终图验收。）
 
 ### T12 `tools/linecount_check.py`——文件级节点摘要的「N 行」对账（2026-12-10 12:2x 追加；下次派 fixer 时与 T11c 一并做）
@@ -208,7 +208,7 @@ T4–T6 的测试：`test_w4_readme.py`（用临时目录造最小 catalog 与�
 - 做法：对每个 file／config／document／service 节点，取摘要前 120 字符里第一个「（N 行」形态的数字，与该文件真实行数（`nl -ba` 末行＝`wc -l`，末行无换行符时 +1；空文件 0）比：相等 OK；`N == 真实+1` 判 **FAIL（+1 型，不可能的行数）**；其余判 WARN（多为类／函数长度或「约 N 行」，人工看）。`--write` 只改 +1 型（先备份 `<graph>.bak-linecount`）。
 - 用法：`python3 -B tools/linecount_check.py [--write] <repo> <graph.json> [<graph.json>…]`；末行 `LINECOUNT result=PASS|FAIL files=<f> ok=<a> plus1=<b> warn=<c>`，`plus1>0` ⇒ FAIL、退出码 1。
 - 测试：临时目录造三个文件（带尾换行／不带／空）＋图夹具：+1 型 FAIL、相等 PASS、类长度 WARN 不致 FAIL、`--write` 只改 +1 型且备份存在。
-- 主会话参考实现（可照抄）：`/usr-data/data2/aiplus/model-ops/_raw/accept-scripts-20261130/mo-linecount-fix.py-20261210`、`mo-linecount-survey.py-20261210`（`/tmp` 下的原件可能已清空，用这两个带日期后缀的备份；只读，别改）。**验收夹具**＝13 个已收官终图，仓根一律取 `/usr-data/data2/aiplus/model-ops/repos/` 下的软链目录（`--repo` 用它即可），图＝该目录下 `.understand-anything/knowledge-graph.json`：`rjha18/vec2vec`（181n）、`samuela/git-re-basin`（291n）、`ziplab/SN-Net`（348n）、`OpenRLHF/OpenRLHF`（395n）、`arcee-ai/mergekit`（517n）、`bitsandbytes-foundation/bitsandbytes`（487n）、`guardrails-ai/guardrails`（859n）、`locuslab/open-unlearning`（558n）、`interpretml/interpret`（1276n）、`huggingface/huggingface_hub`（2226n）、`Trusted-AI/adversarial-robustness-toolbox`（2500n）、`hiyouga/LlamaFactory`（1560n）、`EleutherAI/lm-evaluation-harness`（893n）——现跑应全部 `plus1=0`（12-10 已就地改正过；`warn` 里会有一批「N＝真实−1」的 `wc -l` 口径条目，属已知口径歧义，不算失败）；把其中任一终图复制到临时目录、把一个文件级节点的「N 行」改大 1，应报 FAIL `plus1=1`，`--write` 后恢复且备份 `<graph>.bak-linecount` 存在。**只读这些终图，验收时不要对真实终图跑 `--write`**。
+- 主会话参考实现（可照抄）：`/usr-data/data1/aiplus/model-ops/_raw/accept-scripts-20261130/mo-linecount-fix.py-20261210`、`mo-linecount-survey.py-20261210`（`/tmp` 下的原件可能已清空，用这两个带日期后缀的备份；只读，别改）。**验收夹具**＝13 个已收官终图，仓根一律取 `/usr-data/data1/aiplus/model-ops/repos/` 下的软链目录（`--repo` 用它即可），图＝该目录下 `.understand-anything/knowledge-graph.json`：`rjha18/vec2vec`（181n）、`samuela/git-re-basin`（291n）、`ziplab/SN-Net`（348n）、`OpenRLHF/OpenRLHF`（395n）、`arcee-ai/mergekit`（517n）、`bitsandbytes-foundation/bitsandbytes`（487n）、`guardrails-ai/guardrails`（859n）、`locuslab/open-unlearning`（558n）、`interpretml/interpret`（1276n）、`huggingface/huggingface_hub`（2226n）、`Trusted-AI/adversarial-robustness-toolbox`（2500n）、`hiyouga/LlamaFactory`（1560n）、`EleutherAI/lm-evaluation-harness`（893n）——现跑应全部 `plus1=0`（12-10 已就地改正过；`warn` 里会有一批「N＝真实−1」的 `wc -l` 口径条目，属已知口径歧义，不算失败）；把其中任一终图复制到临时目录、把一个文件级节点的「N 行」改大 1，应报 FAIL `plus1=1`，`--write` 后恢复且备份 `<graph>.bak-linecount` 存在。**只读这些终图，验收时不要对真实终图跑 `--write`**。
 - 入闸：批工人落盘前对本批 part 跑一遍（附录 §10）；merge 后对 assembled-graph.json 再跑一遍。
 
 ### T13 `~/ai/pipeline-bin/understand/imports_truth.py`——裸包名被解析到「嵌在包里的」包根（2026-12-10 18:0x 追加；与 T11c／T12 一并派 fixer）

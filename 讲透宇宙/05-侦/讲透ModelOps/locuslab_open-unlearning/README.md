@@ -1,6 +1,6 @@
 # locuslab/open-unlearning 知识单元（2026-11-29，commit a69a1d6，0.1.0）
 
-LLM 机器遗忘（machine unlearning）研究框架：`src/train.py` / `src/eval.py` 双 Hydra 入口 → 四张「名字字符串注册表」（TRAINER / MODEL / DATASET＋COLLATOR / EVALUATOR，指标另有 METRICS_REGISTRY）把 yaml 里的 `handler: <类名>` 映射到实现类 → `load_trainer` 把 `method_args` 注入构造函数 → `FinetuneTrainer` ← `UnlearnTrainer` ← 18 个遗忘方法（GradDiff / NPO / SimNPO / DPO / UNDIAL / RMU / SatImp / WGA / PDU / KFORGE / PALU / BalDRO / RepSelect / AdaPop / AltPO / T3 / DUET …）→ `Evaluator` 装配指标（TOFU / MUSE / DUET 三套 yaml 配置）。本地克隆 `/usr-data/data2/aiplus/model-ops/repos/locuslab/open-unlearning`（M 档「机器遗忘」代表仓）。
+LLM 机器遗忘（machine unlearning）研究框架：`src/train.py` / `src/eval.py` 双 Hydra 入口 → 四张「名字字符串注册表」（TRAINER / MODEL / DATASET＋COLLATOR / EVALUATOR，指标另有 METRICS_REGISTRY）把 yaml 里的 `handler: <类名>` 映射到实现类 → `load_trainer` 把 `method_args` 注入构造函数 → `FinetuneTrainer` ← `UnlearnTrainer` ← 18 个遗忘方法（GradDiff / NPO / SimNPO / DPO / UNDIAL / RMU / SatImp / WGA / PDU / KFORGE / PALU / BalDRO / RepSelect / AdaPop / AltPO / T3 / DUET …）→ `Evaluator` 装配指标（TOFU / MUSE / DUET 三套 yaml 配置）。本地克隆 `/usr-data/data1/aiplus/model-ops/repos/locuslab/open-unlearning`（M 档「机器遗忘」代表仓）。
 
 | 层 | 状态 | 位置 |
 |---|---|---|
@@ -37,4 +37,4 @@ LLM 机器遗忘（machine unlearning）研究框架：`src/train.py` / `src/eva
 - 图谱节点摘要里 **1 处文件级行数写错**：`config:configs/data/finetune.yaml` 原写「5 行」，文件实为 3 行（`defaults:` 加两条列表项，末行无换行符）；由 `model-ops/tools/linecount_check.py` 落盘后的回溯普查抓出，已就地改正。节点／边数不变（558／1232），validator 仍 0 issues 0 warnings。精讲文档不受影响（explain-03 只引 `:2-3` 的两条 defaults）。
 
 ## 任务书与事实素材
-- 批分析 `TASKBOOK-D-open-unlearning.md`、LT `TASKBOOK-D-open-unlearning-LT.md`、DOCS `TASKBOOK-D-open-unlearning-DOCS.md`（均在 `/usr-data/data2/aiplus/model-ops/`）；事实素材 `NOTES-D-open-unlearning.md`（NOTES B 五条已由 DOCS 工人逐条裁定，结论见上）。
+- 批分析 `TASKBOOK-D-open-unlearning.md`、LT `TASKBOOK-D-open-unlearning-LT.md`、DOCS `TASKBOOK-D-open-unlearning-DOCS.md`（均在 `/usr-data/data1/aiplus/model-ops/`）；事实素材 `NOTES-D-open-unlearning.md`（NOTES B 五条已由 DOCS 工人逐条裁定，结论见上）。

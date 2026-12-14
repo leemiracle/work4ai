@@ -1,11 +1,11 @@
 # OpenRLHF/OpenRLHF 知识单元（2026-11-28，commit 2649449）
 
-RLHF / RLAIF 训练与推理框架（Ray ＋ DeepSpeed ＋ vLLM ＋ HuggingFace）：SFT / RM / PPO / DPO / GRPO / KTO 全家桶，另有多轮 agent 训练线与 RM / 模型 serving。本地克隆（软链仓，就地钉 commit）`/usr-data/data2/aiplus/rl/repos/OpenRLHF/OpenRLHF`。
+RLHF / RLAIF 训练与推理框架（Ray ＋ DeepSpeed ＋ vLLM ＋ HuggingFace）：SFT / RM / PPO / DPO / GRPO / KTO 全家桶，另有多轮 agent 训练线与 RM / 模型 serving。本地克隆（软链仓，就地钉 commit）`/usr-data/data1/aiplus/rl/repos/OpenRLHF/OpenRLHF`。
 
 | 层 | 状态 | 位置 |
 |---|---|---|
 | DeepWiki | ✅（上游快照，B 阶段复用既有产物） | `../../讲透RL/OpenRLHF_OpenRLHF/deepwiki/`（46 个文件） |
-| understand 图谱 | ✅ 395 节点 / 673 边 / 15 层 / 16 步 tour，validator 0 issues 0 warnings，fingerprints 67 文件 | 本地克隆 `/usr-data/data2/aiplus/rl/repos/OpenRLHF/OpenRLHF/.understand-anything/knowledge-graph.json`（同目录 `NOTES-DIGEST.md` 收 8 条批阶段甄别笔记；intermediate 已清，只留 `scan-result.json`） |
+| understand 图谱 | ✅ 395 节点 / 673 边 / 15 层 / 16 步 tour，validator 0 issues 0 warnings，fingerprints 67 文件 | 本地克隆 `/usr-data/data1/aiplus/rl/repos/OpenRLHF/OpenRLHF/.understand-anything/knowledge-graph.json`（同目录 `NOTES-DIGEST.md` 收 8 条批阶段甄别笔记；intermediate 已清，只留 `scan-result.json`） |
 | ONBOARDING | ✅ 8 节（不计空格 12461 字符） | `onboarding/ONBOARDING.md` |
 | explain | ✅ 8 篇（7030–9633 不计空格字符） | `explain/explain-0N-*.md`：01 总览与打包 · 02 CLI 入口与数据集 · 03 模型 · 04 单线 trainer 与 serving · 05 DeepSpeed 与 utils · 06 PPO trainer 与 ppo_utils · 07 Ray / vLLM 引擎与 PPO actors · 08 agent 框架与示例 |
 

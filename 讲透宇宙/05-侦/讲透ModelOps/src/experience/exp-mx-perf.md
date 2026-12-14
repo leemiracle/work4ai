@@ -1,6 +1,6 @@
 ---
 line: mx-perf
-line_root: /usr-data/data2/aiplus/mx-perf
+line_root: /usr-data/data1/aiplus/mx-perf
 status: 进行中
 updated: 2026-12-09
 sources: [PROGRESS.md, DECISIONS.md, FEATURES.md, README.md]

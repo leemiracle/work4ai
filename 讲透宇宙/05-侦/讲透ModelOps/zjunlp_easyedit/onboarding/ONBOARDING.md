@@ -83,5 +83,5 @@ steer 线（2.0）是另一条「**生成向量 → 施用 → 生成 → 复位
 ## 8. 深入索引
 
 - **explain 12 篇**（`explain/explain-01` 至 `explain-12`）：01 仓根与草稿／02 门面与注册表／03 编辑器与评测／04 定位族 I／05 定位族 II／06 训练式／07 记忆型与终身／08 解码期与 API＋vendored PEFT／09 训练器／10 数据集／11 steer 子框架／12 examples 与 hparams。
-- **图谱**：`/usr-data/data2/repos/ai-labs/EasyEdit/.understand-anything/knowledge-graph.json`（2653 节点／4682 边／16 层／16 步）；精简版 `onboard-input.json`；批产物（107 片 batch JSON 等 442 件）已于 2026-12-11 归档到 `/usr-data/data2/aiplus/model-ops/_raw/accept-scripts-20261130/easyedit-understand-intermediate-20261211.tar.gz`，`intermediate/` 只留 `scan-result.json`。
+- **图谱**：`/usr-data/data2/repos/ai-labs/EasyEdit/.understand-anything/knowledge-graph.json`（2653 节点／4682 边／16 层／16 步）；精简版 `onboard-input.json`；批产物（107 片 batch JSON 等 442 件）已于 2026-12-11 归档到 `/usr-data/data1/aiplus/model-ops/_raw/accept-scripts-20261130/easyedit-understand-intermediate-20261211.tar.gz`，`intermediate/` 只留 `scan-result.json`。
 - **既有 DeepWiki 单元**：本目录 `deepwiki/`（18 页，快照口径，早于本图谱若干版本，冲突时以源码为准）。

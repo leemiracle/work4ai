@@ -1,6 +1,6 @@
 ---
 line: impersonator
-line_root: /usr-data/data2/aiplus/impersonator
+line_root: /usr-data/data1/aiplus/impersonator
 status: 五轮收官（v8 未收）
 updated: 2026-12-09
 sources: [PROGRESS.md, README.md, docs/DESIGN.md, docs/PRACTICE-RECORD.md, docs/GRPO-NEXT.md]

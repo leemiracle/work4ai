@@ -14,7 +14,7 @@ import sys
 import tempfile
 import unittest
 
-TOOL = "/usr-data/data2/aiplus/model-ops/tools/w4_readme.py"
+TOOL = "/usr-data/data1/aiplus/model-ops/tools/w4_readme.py"
 
 CATALOG_HEADER = ("slug\tfamily\tsubfamily\tname\tkind\tstars\tlicense\t"
                   "pushed_at\tarchived\tfork\tmethod\tconfidence\tlocal_status\t"

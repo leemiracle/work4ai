@@ -1,15 +1,15 @@
 #!/bin/bash
 # clone_driver.sh — model-ops 阶段 A · W2-D 克隆派发器（只派 worklist-clone.tsv 里的 MISSING 仓）
-# 依赖: /usr-data/data2/aiplus/tools/clone_worker.sh <slug> <base> <depth>
+# 依赖: /usr-data/data1/aiplus/tools/clone_worker.sh <slug> <base> <depth>
 #       depth 取 worklist 第 2 列（reconcile 一律写 depth1 = clone_worker 的 --depth 1 浅克隆令牌；
 #       注意 clone_worker 只认字面 "depth1"，其它值会退化为 full 深克隆）。
 # 铁律: 预检任一不过即退出（绝不碰已存在的仓——那是别的线的软链/真实仓）。
 # 用法: bash tools/clone_driver.sh [worklist路径]   （默认 $M/worklist-clone.tsv）
 set -u
 
-M="/usr-data/data2/aiplus/model-ops"
+M="/usr-data/data1/aiplus/model-ops"
 WORKLIST="${1:-$M/worklist-clone.tsv}"
-WORKER="/usr-data/data2/aiplus/tools/clone_worker.sh"
+WORKER="/usr-data/data1/aiplus/tools/clone_worker.sh"
 PIDFILE="$M/logs/clone-driver.pid"
 TS="$(date '+%Y%m%d-%H%M%S')"
 LOG="$M/logs/clone-driver-${TS}.log"

@@ -1,6 +1,6 @@
 # hiyouga/LlamaFactory 知识单元（2026-12-10，commit aef9c06，版本 0.9.6.dev0）
 
-LlamaFactory：大模型微调框架，仓内**两代架构并行**——v0（默认路径，`api, webui > chat, eval, train > data, model > hparams > extras` 六层）与 v1（实验代，`USE_V1=1` 切换，`trainers > core > accelerator, plugins, config > utils`），两代零共享（v1 不 import v0 的任何模块）。本地克隆 `/usr-data/data2/aiplus/model-ops/repos/hiyouga/LlamaFactory`（model-ops D 阶段 M 档「微调框架（怎么训）」代表仓，与「模型分发（怎么拿）」huggingface_hub、「知识编辑（怎么改）」EasyEdit 并列）。
+LlamaFactory：大模型微调框架，仓内**两代架构并行**——v0（默认路径，`api, webui > chat, eval, train > data, model > hparams > extras` 六层）与 v1（实验代，`USE_V1=1` 切换，`trainers > core > accelerator, plugins, config > utils`），两代零共享（v1 不 import v0 的任何模块）。本地克隆 `/usr-data/data1/aiplus/model-ops/repos/hiyouga/LlamaFactory`（model-ops D 阶段 M 档「微调框架（怎么训）」代表仓，与「模型分发（怎么拿）」huggingface_hub、「知识编辑（怎么改）」EasyEdit 并列）。
 
 | 层 | 状态 | 位置 |
 |---|---|---|
@@ -38,7 +38,7 @@ LlamaFactory：大模型微调框架，仓内**两代架构并行**——v0（�
 - **任务书勘误**（工人按源码纠正，已回写 DOCS 任务书口径）：`create_ui` 在 `src/llamafactory/webui/interface.py:38`（任务书写 `:106`）；launcher 十命令含 `eval`；`webui/manager.py` 70 行非 71；图谱层 15＝139 文件而 26 只是代码文件子集；数据层多个文件行数任务书写多（`loader.py` 352→336 等）。
 
 ## 任务书与事实素材
-- 批分析 `TASKBOOK-D-LlamaFactory.md`、LT `TASKBOOK-D-LlamaFactory-LT.md`、DOCS `TASKBOOK-D-LlamaFactory-DOCS.md`、合并笔记 `NOTES-D-lf-merge-20261207.md`（均在 `/usr-data/data2/aiplus/model-ops/`）；批产物无 notes 字段，本仓无 NOTES-DIGEST；intermediate 归档件在 `model-ops/_raw/accept-scripts-20261130/lf-understand-intermediate-20261210.tar.gz`（可由 `scan-result.json` 重跑再生）。
+- 批分析 `TASKBOOK-D-LlamaFactory.md`、LT `TASKBOOK-D-LlamaFactory-LT.md`、DOCS `TASKBOOK-D-LlamaFactory-DOCS.md`、合并笔记 `NOTES-D-lf-merge-20261207.md`（均在 `/usr-data/data1/aiplus/model-ops/`）；批产物无 notes 字段，本仓无 NOTES-DIGEST；intermediate 归档件在 `model-ops/_raw/accept-scripts-20261130/lf-understand-intermediate-20261210.tar.gz`（可由 `scan-result.json` 重跑再生）。
 
 ## 勘误（2026-12-10）
 

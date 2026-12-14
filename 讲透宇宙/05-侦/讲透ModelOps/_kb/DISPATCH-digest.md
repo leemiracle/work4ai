@@ -1,21 +1,21 @@
 # DISPATCH-digest · model-ops 知识库逐单元 digest 派发任务书（5 组；2026-12-09）
 
-> 规格全文见 `/usr-data/data2/aiplus/agentic-books/KB-PACKAGE-SPEC.md`（§4 模板＋8 条写作规矩是硬条款）。本文件＝公共部分＋分组表。派发提示只指明「读本文件＋你的组名」。
+> 规格全文见 `/usr-data/data1/aiplus/agentic-books/KB-PACKAGE-SPEC.md`（§4 模板＋8 条写作规矩是硬条款）。本文件＝公共部分＋分组表。派发提示只指明「读本文件＋你的组名」。
 > **适用范围（2026-12-09 收官后补注）**：下方分组表是 2026-12-09 首轮 25 单元这一轮的（KB-A…KB-E），**下次给新单元打包时分组表要重写**；公共部分可沿用。三条已踩过的坑：①新单元先写进 `units.tsv` 再派工（否则工人跑不了 `kb_tool.py check`）；②族卡等源件若会被主会话追加内容，只追加、不改旧行；③验收不能只看闸——用 `tools/kb_digest_dump.py --id <id>` 把每条结论所引的行整行打出来对读（闸查不出「锚指到别的行」与数字抄错）。经验卡的派发任务书另见 `../TASKBOOK-EXPERIENCE.md`。
-> 语料根＝`/usr-data/data2/aiplus/model-ops/`（下文相对路径都相对它；`units.tsv` 里的路径才是准的，本文表格只作速览）。
+> 语料根＝`/usr-data/data1/aiplus/model-ops/`（下文相对路径都相对它；`units.tsv` 里的路径才是准的，本文表格只作速览）。
 
 ## 公共部分（每组都适用）
 
 **目标**：给分到的每个单元各写一份 digest（`_kb/digest/<id>.md`），让别的 agent（以及人）不读原件就能判断「该不该读、读哪一段」。这批语料是「模型操作」研究线的档案：六族深研卡（改造／压缩／Mapping 族／理解／安全合规／自动化管理／部署获取）、许可审计、形式勘误账、11 个核心仓的 understand 图谱单元（ONBOARDING 八节）、以及 understand 流水线的流程件。
 
 **开工前必读**：
-1. `/usr-data/data2/aiplus/agentic-books/KB-PACKAGE-SPEC.md` §4（模板＋8 条写作规矩）。
+1. `/usr-data/data1/aiplus/agentic-books/KB-PACKAGE-SPEC.md` §4（模板＋8 条写作规矩）。
 2. 本目录 `units.tsv`（全部 25 个单元的 id／类型／路径／标题——`related` 只能写这里面存在的 id）。
 3. 范例（另一条线已验收，**只读**，照这个水准与版式写）：
-   - 族卡 → `/usr-data/data2/aiplus/agentic-books/_kb/digest/card-p1-claudecode-rea-harness.md`
-   - 图谱单元 → `/usr-data/data2/aiplus/agentic-books/_kb/digest/audit-codex.md`
-   - 文档 → `/usr-data/data2/aiplus/agentic-books/_kb/digest/doc-agent-design.md`
-   - 勘误账 → `/usr-data/data2/aiplus/agentic-books/_kb/digest/ledger-feedback.md`
+   - 族卡 → `/usr-data/data1/aiplus/agentic-books/_kb/digest/card-p1-claudecode-rea-harness.md`
+   - 图谱单元 → `/usr-data/data1/aiplus/agentic-books/_kb/digest/audit-codex.md`
+   - 文档 → `/usr-data/data1/aiplus/agentic-books/_kb/digest/doc-agent-design.md`
+   - 勘误账 → `/usr-data/data1/aiplus/agentic-books/_kb/digest/ledger-feedback.md`
 4. `ls -la _kb/digest/`：**盘上已有的你组 id 不要重写**（前任可能死前落了盘），只补缺的。
 
 **做法**：每个源件先 `grep -n '^#' <path>` 取章节地图（本目录 `_kb/SECTIONS.tsv` 已有机算行区间，`grep -P '^<id>\t' _kb/SECTIONS.tsv` 直接用）→ 用 Read 工具按 offset／limit 分段读 → 按模板写 → **立即用 Write 落盘到 `_kb/digest/<id>.md`** → 用 Bash 追加一行进度到 `_kb/_progress/<组名>.txt`（`日期时间｜id｜字节｜行锚数`，时间用 `date` 现取）→ 下一个。**组内按表格顺序做**。

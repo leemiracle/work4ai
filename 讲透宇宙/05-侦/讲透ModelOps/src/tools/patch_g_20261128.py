@@ -9,7 +9,7 @@
 """
 import sys
 
-M = '/usr-data/data2/aiplus/model-ops'
+M = '/usr-data/data1/aiplus/model-ops'
 MEM = '/home/lwz/.claude/projects/-usr-data-data2-aiplus/memory'
 
 # ---------------------------------------------------------------- ERRATA §11.5

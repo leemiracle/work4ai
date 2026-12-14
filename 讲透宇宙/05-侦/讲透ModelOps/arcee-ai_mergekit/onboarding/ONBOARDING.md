@@ -1,6 +1,6 @@
 # mergekit 新人上手指南（ONBOARDING）
 
-> 仓：`arcee-ai/mergekit` v0.1.5（pyproject.toml:10），LGPL-3.0-only，本地路径 `/usr-data/data2/aiplus/model-ops/repos/arcee-ai/mergekit`。本指南基于全量源码通读（15 层知识图谱 + 8 篇 explain 精读），行号锚均经 `nl -ba` 核实。
+> 仓：`arcee-ai/mergekit` v0.1.5（pyproject.toml:10），LGPL-3.0-only，本地路径 `/usr-data/data1/aiplus/model-ops/repos/arcee-ai/mergekit`。本指南基于全量源码通读（15 层知识图谱 + 8 篇 explain 精读），行号锚均经 `nl -ba` 核实。
 
 ## 1 这是什么项目
 

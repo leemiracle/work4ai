@@ -6,7 +6,7 @@
 |---|---|---|
 | DeepWiki | —（B 阶段未收录，走 repo-docs 兜底；见上级 `../README.md`） | — |
 | repo-docs | ✅ 9 文件（根 README ＋ 四条线各自 README） | `repo-docs/` |
-| understand 图谱 | ✅ 348 节点 / 415 边 / 14 层 / 16 步 tour，validator 0 issues 0 warnings，fingerprints 72 文件 | 本地克隆 `/usr-data/data2/aiplus/model-ops/repos/ziplab/SN-Net/.understand-anything/knowledge-graph.json`（同目录 `NOTES-DIGEST.md` 收 19 条批阶段甄别笔记） |
+| understand 图谱 | ✅ 348 节点 / 415 边 / 14 层 / 16 步 tour，validator 0 issues 0 warnings，fingerprints 72 文件 | 本地克隆 `/usr-data/data1/aiplus/model-ops/repos/ziplab/SN-Net/.understand-anything/knowledge-graph.json`（同目录 `NOTES-DIGEST.md` 收 19 条批阶段甄别笔记） |
 | ONBOARDING | ✅ 8 节（§7 列 21 条坑） | `onboarding/ONBOARDING.md` |
 | explain | ✅ 7 篇（DeiT 缝合核心 / DeiT 训练与评测 / ResNet-Swin fork 核心 / ResNet-Swin 训练 / Swin 线核心与训练 / Swin 数据·配置与 DeiT 外围 / LeViT 线） | `explain/explain-0N-*.md` |
 

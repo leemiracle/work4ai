@@ -1,6 +1,6 @@
 ---
 line: speech-asr
-line_root: /usr-data/data2/aiplus/speech-asr
+line_root: /usr-data/data1/aiplus/speech-asr
 status: 进行中
 updated: 2026-12-09
 sources: [bench/W3-SELECTION-REPORT.md, PROGRESS.md, PRACTICE-RECORD.md, VS README]

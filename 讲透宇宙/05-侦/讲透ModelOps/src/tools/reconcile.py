@@ -16,7 +16,7 @@
 import argparse, os, re, subprocess, sys
 from collections import OrderedDict
 
-M = "/usr-data/data2/aiplus/model-ops"
+M = "/usr-data/data1/aiplus/model-ops"
 
 # 同名异物陷阱（主会话 2026-11-27 钉版）：这些 origin 出现在候选路径上时
 # 只能 FALSE_HIT —— 名称命中永远不构成验真依据，note 加 name_trap 便于主会话盯防。

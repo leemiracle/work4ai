@@ -220,7 +220,7 @@ C 卡审收发现 A 阶段漏检 3 行改判 + 清单外 9 仓新增（`tools/su
 F 批两次验收（`REPORT-F-acceptance.md` §3）发现的 5 处修正落地；工具 `tools/fix_f2.py`（默认 dry-run，`--apply` 落盘，二次运行全 [idempotent]）。
 
 - **Magpie 两行并一行**：F 批误以"新增行"入表（PROGRESS 待办 (c) 既定处置是"catalog 改 slug"）。旧行（L297，key=magpie、slug 空、NONE/review、note"主仓 slug 待定"已过时）并入新增行内容（L317，key=magpie-gateway、yetone/magpie、CARD_SUPPLEMENT/high），两表同一行号同步改写并删新增行；旧行保持 E/gw。连带：catalog 308→307 行、空 slug 46→45、confidence review 3→2、no_license 75→74。
-- **PyRIT link 行补齐**（`link-report.tsv` L183）：F 批只改了 slug 与 note，status/path 未跟上；补 `status=VERIFIED`、`path=/usr-data/data2/aiplus/model-ops/repos/microsoft/PyRIT`、`note=card_supplement; clone`（resolved 行不动）。
+- **PyRIT link 行补齐**（`link-report.tsv` L183）：F 批只改了 slug 与 note，status/path 未跟上；补 `status=VERIFIED`、`path=/usr-data/data1/aiplus/model-ops/repos/microsoft/PyRIT`、`note=card_supplement; clone`（resolved 行不动）。
 - **MUSE note 补上游母仓**（`resolved-final.tsv` L80 末尾追加）：本仓是 jaechan-repo/muse_bench 的 fork（API parent/source；论文 2407.06460 第一作者 Jaechan Lee），open-unlearning links.md:87 指向的是本 fork。
 - **五处计数写死改动态**：`w4_readme.py` 三处（"核实 252 唯一 slug"→catalog 现算=262；"含 8 个 EXIT1 假阴性"与"EXIT1(已终判):8→0"→dw-batch/status 首行含 reconciled 的文件数现算=11）；`finalize_catalog.py` 两处（README"(315 行)"→`read_tsv` 现算=323；docstring 去数字）。重跑链 `supplement_f.py`（全 [idempotent]）→ `finalize_catalog.py`（0 [warn]）→ `w4_readme.py`。
 

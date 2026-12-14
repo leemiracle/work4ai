@@ -1,6 +1,6 @@
 ---
 line: hetero-inference
-line_root: /usr-data/data2/aiplus/research-direction/hetero-inference
+line_root: /usr-data/data1/aiplus/research-direction/hetero-inference
 status: 已收官
 updated: 2026-12-09
 sources: [REPORT.md, README.md, HARVEST-UCCL.md, HARVEST-KCCL-NCCL.md, FRONTIER-2026.md, FLAGCX-VS-UCCL.md, PRACTICE-RECORD.md]

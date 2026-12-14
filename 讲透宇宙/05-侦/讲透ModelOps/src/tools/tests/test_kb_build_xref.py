@@ -13,7 +13,7 @@ import sys
 import tempfile
 import unittest
 
-TOOL = "/usr-data/data2/aiplus/model-ops/tools/kb_build_xref.py"
+TOOL = "/usr-data/data1/aiplus/model-ops/tools/kb_build_xref.py"
 
 XREF_RULES_TSV = (
     "xid\tkind\tfamily\tname\tpath\tnote\n"

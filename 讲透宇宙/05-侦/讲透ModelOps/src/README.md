@@ -546,7 +546,7 @@
 ## 2. 重跑与关联文件
 
 ```bash
-M=/usr-data/data2/aiplus/model-ops
+M=/usr-data/data1/aiplus/model-ops
 python3 $M/tools/finalize_catalog.py   # 重产 catalog.tsv + README.md(幂等)
 ```
 
