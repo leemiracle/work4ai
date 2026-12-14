@@ -34,6 +34,8 @@
 | 重复篇 `rfc3264-offer-answer.md` | 弃 | 仅存 bundle | 与正篇 94% 同文，正篇更全（源仓工作区已删） |
 | `.claude/` `.pytest_cache/` `__pycache__` | 弃 | — | 运行时残渣 |
 
+> **2026-12-14 追记**：用户裁决**删除**上表「不进公开仓」一行中的本地语料库（原留 `network-private/corpus/`，约 7 GB，释放约 6 GB）；元数据（`corpus/` 入库快照）与重建步骤不变，见 `network-systems/corpus/README.md` 与 work4ai `DECISIONS.md` 2026-12-14 行。其余处置不变。
+
 **综合层（本次新写，即「合并提取 / 优化改善 / 分析综合」的交付）**：
 
 | 产物 | 位置 | 内容 |

@@ -1,6 +1,6 @@
-# corpus/ · 语料地图（元数据入库，语料本体留本地）
+# corpus/ · 语料地图（元数据入库；语料本体不保留本地副本）
 
-> 本目录只放**关于语料的知识**——精选决策、对账清单、下载台账快照。语料本体约 7 GB，因版权与体积红线**不入公开仓**，保存在本地 `C:\workspace\network-private\corpus\data\`（下称「语料库根」下的 `data/`）。数字为 2026-12-13 实测。
+> 本目录只放**关于语料的知识**——精选决策、对账清单、下载台账快照。语料本体约 7 GB，因版权与体积红线**不入公开仓**；收编时（2026-12-13）曾留在本地，**2026-12-14 按用户裁决删除**。下列规模与路径均为删除前的实测口径（2026-12-13），用于日后重建与对照。
 
 ## 两个语料库
 
@@ -13,7 +13,7 @@ venues：SIGCOMM · NSDI · MobiCom · INFOCOM · SIGMETRICS · JSAC · TMC · T
 
 ## 笔记里的路径怎么读
 
-知识库笔记（如 [knowledge/frontier/papers/](../knowledge/frontier/papers/README.md) 各篇的「本地 PDF」行）里出现的 `data/venues/pdf/...`、`data/rfc/txt/rfcN.txt`，都是**相对语料库根**的路径——它们不在本仓磁盘上，需要本地语料库在场才能打开。没有语料库时，笔记本身自足（每篇的数字均已对原文核过并写明出处链接）。
+知识库笔记（如 [knowledge/frontier/papers/](../knowledge/frontier/papers/README.md) 各篇的「本地 PDF」行）里出现的 `data/venues/pdf/...`、`data/rfc/txt/rfcN.txt`，都是**相对语料库根**（下称「语料库根」下的 `data/`）的路径——它们不在本仓磁盘上；**本地语料库已删除，这些路径目前无处解析**。笔记本身自足：每篇的数字均已对原文核过并写明 arXiv / DOI 链接，可在线取原文。
 
 ## 元数据文件（入库快照）
 
@@ -22,24 +22,24 @@ venues：SIGCOMM · NSDI · MobiCom · INFOCOM · SIGMETRICS · JSAC · TMC · T
 | [venues/selection_all.csv](venues/selection_all.csv) | 6720 行 | 全池打分表（rank / venue / year / title / citations / score / doi / arxiv_id / oa_pdf_url）——「哪些论文值得读」的决策依据 |
 | [venues/selection.csv](venues/selection.csv) | 1000 行 | 精选轮（配额与地板见 [tools/venues/venues.json](../tools/venues/venues.json)） |
 | [venues/missing.csv](venues/missing.csv) | 565 行 | 无开放源的精选篇目（state = manual），供机构访问手动补齐 |
-| [venues/ledger.jsonl](venues/ledger.jsonl) | 3207 条 | 下载台账快照（ok 1751 / failed 771 / deadlink 685；`path` 已改为相对语料库根） |
+| [venues/ledger.jsonl](venues/ledger.jsonl) | 3207 条 | 下载台账快照（ok 1751 / failed 771 / deadlink 685；`path` 已改为相对语料库根）——**重建语料库时的断点清单** |
 | [venues/INDEX.md](venues/INDEX.md) | — | 每 venue-year 按分数序前 20 篇 + 库内状态标记 |
 | [venues/MANIFEST.md](venues/MANIFEST.md) · [rfc/MANIFEST.md](rfc/MANIFEST.md) | — | 获取方法、对账表、已知缺口 |
 
-只在本地、不入库的原始转储：`data/venues/metadata/*.jsonl`（Crossref / S2 原始响应，约 13 MB）、`data/rfc/rfc-index.txt`、`data/captures/`。
+从未入库的原始转储（`data/venues/metadata/*.jsonl` 约 13 MB、`data/rfc/rfc-index.txt`、`data/captures/`）已随本地语料库一并删除，重新采集时再生。
 
 ## 工具与验收
 
-[`tools/venues/`](../tools/venues/) 与 [`tools/rfc/`](../tools/rfc/) 的语料根默认是 `<知识库根>/data`；本仓不含该目录，用环境变量 `NET_DATA_ROOT` 指向本地语料库：
+[`tools/venues/`](../tools/venues/) 与 [`tools/rfc/`](../tools/rfc/) 的语料根默认是 `<知识库根>/data`；本仓不含该目录，用环境变量 `NET_DATA_ROOT` 指向语料库目录。**语料库已删除，下面这条验收命令要等重新采集之后才能通过**：
 
 ```bash
-# 在 network-systems/ 目录下执行
-NET_DATA_ROOT=C:/workspace/network-private/corpus/data python tools/venues/verify.py
-# 期望输出：selected=1000 downloaded=435 manual=565 failed=0  →  ALL-CHECKS-PASSED
+# 在 network-systems/ 目录下执行；<语料库 data 目录> 为重新采集后的位置
+NET_DATA_ROOT=<语料库 data 目录> python tools/venues/verify.py
+# 采集完整时的期望输出（2026-12-13 删除前实测）：selected=1000 downloaded=435 manual=565 failed=0  →  ALL-CHECKS-PASSED
 ```
 
-- **再生**：RFC 按 [rfc/MANIFEST.md](rfc/MANIFEST.md)「增量再同步」三步；顶会走 `fetch_meta.py`（Crossref）/ `fetch_nsdi.py`（USENIX）→ `enrich_s2.py` → `select.py` → `fetch_pdf.py`（断点续传靠台账）→ `verify.py`。
-- `verify.py` 每次运行会重写语料库内的 `MANIFEST.md` / `INDEX.md` / `missing.csv`；入库快照与之不一致时以语料库内为准，再把变化同步回本目录。
+- **重建（从零开始）**：顶会走 `fetch_meta.py`（Crossref）/ `fetch_nsdi.py`（USENIX）→ `enrich_s2.py` → `select.py` → `fetch_pdf.py`（断点续传靠台账；无开放源的 565 篇需机构访问）→ `verify.py`；RFC 按 [rfc/MANIFEST.md](rfc/MANIFEST.md)「获取方式」整库拉取、此后用「增量再同步」三步。全程数小时。
+- `verify.py` 每次运行会重写语料库内的 `MANIFEST.md` / `INDEX.md` / `missing.csv`；重建后与入库快照不一致时以语料库内为准，再把变化同步回本目录。
 
 ## 已知缺口（如实记录，不硬凑）
 

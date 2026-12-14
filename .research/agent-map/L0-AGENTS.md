@@ -77,7 +77,7 @@
 | `社科/` | 社科·认知与自我实现 | 🌤 | 冻结 09-08 | `README.md` |
 | `自然科学/` | 自然科学·理解世界与科学认知 | 🌤 | 冻结 07-27 | `README.md` |
 | `k8s/` | CNCF Landscape 知识库（本地镜像，2.5 万文件） | 🌤 | 冻结(未提交) 09-29 | `README.md` → `PROGRESS.md` |
-| `network-private/` | network 仓 2026-12-13 清除后的本地留存（知识本体已入 `work4ai/network-systems/`）：语料库 7 GB（RFC 全量 + 顶会 PDF，版权不入库）· 未发表研究项目（`network-private/sys1-decision-plane/`，独立 git）· 源仓全史 bundle | ❄️ | 冻结 12-13 | `README.md` |
+| `network-private/` | network 仓 2026-12-13 清除后的本地留存（知识本体已入 `work4ai/network-systems/`）：未发表研究项目（`network-private/sys1-decision-plane/`，独立 git）· 源仓全史 bundle（7 GB 语料库已于 12-14 删除） | ❄️ | 冻结 12-14 | `README.md` |
 | `hpc/` | Hyperscan 原理详解 + 知识图谱 | 🌤 | 冻结 10-29 | `Hyperscan-原理详解.md` |
 
 ### C · 外部参考（14）

@@ -14,7 +14,7 @@
 | **④ RFC 解析层** | [knowledge/rfc/](knowledge/rfc/README.md) | L0 全量索引 10035 条 · L1 深度解析 **258/258**（每篇 ≥2000 汉字）· L2 综合 8 篇 · 文献层 16 个论文群档案 | 协议事实标准（正典） |
 | **⑤ 实验层** | [labs/](labs/README.md) · [labs/py/](labs/py/README.md) · [mini_tcp.py](mini_tcp.py) · [routing.py](routing.py) | bash 实验 8 篇 + 27 脚本 · Python 实验 **36 个**（9 个域）· mini-TCP / OSPF-BGP 演示 | 亲手让它发生 |
 | 审计层 | [audits/](audits/AUDIT-REPORT.md) | 总报告 1 + 书审计 15 + 复检 3 | 可信度凭证 |
-| 语料地图 | [corpus/](corpus/README.md) | 顶会顶刊精选 1000（元数据）· RFC 全量清单 | 原始语料的索引（语料本体不入库） |
+| 语料地图 | [corpus/](corpus/README.md) | 顶会顶刊精选 1000（元数据）· RFC 全量清单 | 原始语料的索引（语料本体不入库、本地亦不保留） |
 
 > 三层读法（decade 索引里的原话）：**books 给你语言，decade 给你地图，papers 给你剖面的标本**；RFC 层回答「规范到底怎么写」，labs 让你亲手验证。
 
@@ -116,7 +116,7 @@
 python labs/py/run_all.py                 # 36/36 passed，exit 0 = 验收通过
 python labs/py/t0_wire/e01_checksum.py --demo      # 单实验演示
 python tools/rfc/verify_analysis.py        # 258/258，exit 0 = L1 层完整
-NET_DATA_ROOT=<本地语料库的 data 目录> python tools/venues/verify.py   # ALL-CHECKS-PASSED
+NET_DATA_ROOT=<重新采集后的语料库 data 目录> python tools/venues/verify.py   # 采集完整时 ALL-CHECKS-PASSED（本地语料库已删除，需先重建，见 corpus/README.md）
 python mini_tcp.py && python routing.py
 ```
 
@@ -181,7 +181,7 @@ python mini_tcp.py && python routing.py
 | 内容 | 处置 |
 |---|---|
 | 知识本体（书 / 主题 / 前沿 / RFC / 实验 / 审计 / 报告 / 工具 / 设计文档） | **全量入本目录**，目录间相对链接保持原布局；源仓 898 个跟踪文件逐一对账（blob 级） |
-| 语料本体（RFC 全量 9847 篇 + 顶会 PDF 1751 篇，约 7 GB） | **不入库**（版权与体积红线），留本地 `network-private/corpus/`；笔记中的 `data/...` 指针按语料库根解析，见 [corpus/README.md](corpus/README.md) |
+| 语料本体（RFC 全量 9847 篇 + 顶会 PDF 1751 篇，约 7 GB） | **不入库**（版权与体积红线）；收编时留本地，**2026-12-14 按用户裁决删除**——需要时按 [corpus/README.md](corpus/README.md) 重新采集；笔记中的 `data/...` 指针按语料库根解析 |
 | 语料元数据（精选 1000 的打分与引用数、下载台账） | 入 [corpus/](corpus/README.md) |
 | 未发表的研究子项目（手稿与实验结果） | **不入公开仓**，留本地 `network-private/` |
 | 源仓全史 | `git bundle` 备份于本地 `network-private/` |
