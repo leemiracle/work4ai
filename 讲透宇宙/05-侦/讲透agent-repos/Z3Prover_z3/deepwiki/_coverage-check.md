@@ -1,0 +1,8 @@
+# Coverage Check
+
+- repo: Z3Prover/z3
+- fetched: 2026-11-19
+- 结构清单页数: 44
+- 落盘页数: 44
+
+- 覆盖: 44/44 (100%)

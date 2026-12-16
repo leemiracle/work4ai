@@ -1,0 +1,33 @@
+# DeepWiki 索引 — srsran/srsRAN_Project
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 783486 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+  - [1.2 Deployment Modes](1.2-deployment-modes.md)
+  - [1.3 Protocol Stack and Interfaces](1.3-protocol-stack-and-interfaces.md)
+- [2 Applications and Configuration](2-applications-and-configuration.md)
+  - [2.1 gNB Application Suite](2.1-gnb-application-suite.md)
+  - [2.2 Application Configuration System](2.2-application-configuration-system.md)
+  - [2.3 Worker Management and Executors](2.3-worker-management-and-executors.md)
+- [3 Control Plane Components](3-control-plane-components.md)
+  - [3.1 CU-CP Architecture](3.1-cu-cp-architecture.md)
+  - [3.2 NGAP and AMF Interface](3.2-ngap-and-amf-interface.md)
+  - [3.3 DU Processor and F1AP](3.3-du-processor-and-f1ap.md)
+  - [3.4 UE Context and Mobility Management](3.4-ue-context-and-mobility-management.md)
+- [4 User Plane Components](4-user-plane-components.md)
+  - [4.1 CU-UP Architecture](4.1-cu-up-architecture.md)
+  - [4.2 PDU Session and Bearer Management](4.2-pdu-session-and-bearer-management.md)
+  - [4.3 PDCP Layer](4.3-pdcp-layer.md)
+  - [4.4 RLC Layer](4.4-rlc-layer.md)
+  - [4.5 Data Plane Tunneling](4.5-data-plane-tunneling.md)
+- [5 MAC Scheduler](5-mac-scheduler.md)
+  - [5.1 Scheduler Architecture and Event Processing](5.1-scheduler-architecture-and-event-processing.md)
+  - [5.2 Cell Scheduler and Resource Grid](5.2-cell-scheduler-and-resource-grid.md)
+  - [5.3 UE Scheduling and RAN Slicing](5.3-ue-scheduling-and-ran-slicing.md)
+  - [5.4 PUCCH and UCI Scheduling](5.4-pucch-and-uci-scheduling.md)
+- [6 Build System, Testing, and CI/CD](6-build-system-testing-and-ci-cd.md)
+  - [6.1 Build System and Docker](6.1-build-system-and-docker.md)
+  - [6.2 CI/CD Pipeline](6.2-ci-cd-pipeline.md)
+  - [6.3 E2E Testing Framework](6.3-e2e-testing-framework.md)

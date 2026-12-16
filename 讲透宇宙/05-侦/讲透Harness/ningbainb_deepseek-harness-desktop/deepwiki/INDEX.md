@@ -1,0 +1,41 @@
+# DeepWiki 索引 — ningbainb/deepseek-harness-desktop
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 33 页 · 全文 563826 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started & Development Workflow](1.1-getting-started-development-workflow.md)
+  - [1.2 Repository Layout & Shared Code](1.2-repository-layout-shared-code.md)
+- [2 Desktop Application (Electron Shell)](2-desktop-application-electron-shell.md)
+  - [2.1 Runtime Lifecycle & Transport](2.1-runtime-lifecycle-transport.md)
+  - [2.2 Window Chrome, UI Surfaces & IPC](2.2-window-chrome-ui-surfaces-ipc.md)
+  - [2.3 Extension Dock & Plugin Management](2.3-extension-dock-plugin-management.md)
+  - [2.4 Conversation & Productivity Features](2.4-conversation-productivity-features.md)
+  - [2.5 Telemetry, Privacy & Analytics](2.5-telemetry-privacy-analytics.md)
+- [3 Packaging, Installers & Release](3-packaging-installers-release.md)
+  - [3.1 Build & Package Verification](3.1-build-package-verification.md)
+  - [3.2 Windows Installer & Upgrade Transactions](3.2-windows-installer-upgrade-transactions.md)
+  - [3.3 CI/CD Workflows & Release Artifacts](3.3-ci-cd-workflows-release-artifacts.md)
+  - [3.4 Platform Previews (macOS & Linux)](3.4-platform-previews-macos-linux.md)
+- [4 Web UI Plugin Ecosystem](4-web-ui-plugin-ecosystem.md)
+  - [4.1 Plugin Authoring & Aggregation](4.1-plugin-authoring-aggregation.md)
+  - [4.2 Settings & Community Plugin Surfaces](4.2-settings-community-plugin-surfaces.md)
+  - [4.3 AIONUI Panel (Explorer, Preview, SCM)](4.3-aionui-panel-explorer-preview-scm.md)
+  - [4.4 Git Graph Plugin](4.4-git-graph-plugin.md)
+  - [4.5 Task Board & SSH Panels](4.5-task-board-ssh-panels.md)
+  - [4.6 Remote Web UI & Mobile Client](4.6-remote-web-ui-mobile-client.md)
+  - [4.7 Other Feature Plugins](4.7-other-feature-plugins.md)
+- [5 Skins & Skin Center](5-skins-skin-center.md)
+  - [5.1 Skin Center Switching Mechanism](5.1-skin-center-switching-mechanism.md)
+  - [5.2 Skin Packages & Authoring](5.2-skin-packages-authoring.md)
+  - [5.3 Gallery & Preview Site](5.3-gallery-preview-site.md)
+- [6 Website & Documentation](6-website-documentation.md)
+  - [6.1 Marketing Website](6.1-marketing-website.md)
+  - [6.2 Docs, Plans & Archive](6.2-docs-plans-archive.md)
+- [7 Testing & Quality Gates](7-testing-quality-gates.md)
+  - [7.1 Desktop E2E & Regression Harness](7.1-desktop-e2e-regression-harness.md)
+  - [7.2 Repo-wide Verification Scripts](7.2-repo-wide-verification-scripts.md)
+- [8 Glossary](8-glossary.md)
+
+## 附：结构清单外的页
+- [Profiles, Runtime Baseline & Integrity](x1-profiles-runtime-baseline-integrity.md)

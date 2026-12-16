@@ -1,0 +1,31 @@
+# DeepWiki 索引 — dataelement/dsh-desktop
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 26 页 · 全文 172455 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Architecture Overview](1.2-architecture-overview.md)
+- [2 Electron Main Process](2-electron-main-process.md)
+  - [2.1 Harness Runtime](2.1-harness-runtime.md)
+  - [2.2 Security Policy and Window Navigation](2.2-security-policy-and-window-navigation.md)
+  - [2.3 Launch Root and State Management](2.3-launch-root-and-state-management.md)
+  - [2.4 Auto-Update System](2.4-auto-update-system.md)
+- [3 Preload Layer and Renderer Bridge](3-preload-layer-and-renderer-bridge.md)
+  - [3.1 Update Notification UI](3.1-update-notification-ui.md)
+  - [3.2 Mobile Connect Button](3.2-mobile-connect-button.md)
+- [4 LAN Mobile Integration](4-lan-mobile-integration.md)
+  - [4.1 LanMobileBridge Server](4.1-lanmobilebridge-server.md)
+  - [4.2 Mobile UI Pages](4.2-mobile-ui-pages.md)
+- [5 UI Customization and Patching](5-ui-customization-and-patching.md)
+  - [5.1 Branding and Sidebar Patches](5.1-branding-and-sidebar-patches.md)
+  - [5.2 Model Provider and Onboarding Patches](5.2-model-provider-and-onboarding-patches.md)
+  - [5.3 Preset Transfer, Local Path Links, and Directory Picker Patches](5.3-preset-transfer-local-path-links-and-directory-picker-patches.md)
+- [6 Build, Packaging, and Release](6-build-packaging-and-release.md)
+  - [6.1 CI/CD Release Pipeline](6.1-ci-cd-release-pipeline.md)
+  - [6.2 Packaging Configuration and Artifacts](6.2-packaging-configuration-and-artifacts.md)
+- [7 Testing](7-testing.md)
+  - [7.1 Runtime and Security Tests](7.1-runtime-and-security-tests.md)
+  - [7.2 Mobile and Patch Tests](7.2-mobile-and-patch-tests.md)
+  - [7.3 Update and Release Tests](7.3-update-and-release-tests.md)
+- [8 Glossary](8-glossary.md)

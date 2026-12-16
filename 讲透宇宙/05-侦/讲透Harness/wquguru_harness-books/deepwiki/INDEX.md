@@ -1,0 +1,30 @@
+# DeepWiki 索引 — wquguru/harness-books
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 25 页 · 全文 217046 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Repository Layout and Conventions](1.1-repository-layout-and-conventions.md)
+  - [1.2 Reading Paths for Both Books](1.2-reading-paths-for-both-books.md)
+- [2 Book 1 — Harness Engineering: A Design Guide to Claude Code](2-book-1-harness-engineering-a-design-guide-to-claude-code.md)
+  - [2.1 Control Plane and the Query Loop](2.1-control-plane-and-the-query-loop.md)
+  - [2.2 Tools, Permissions and Interrupts](2.2-tools-permissions-and-interrupts.md)
+  - [2.3 Context, Memory, Compaction and Recovery](2.3-context-memory-compaction-and-recovery.md)
+  - [2.4 Multi-Agent Delegation and Verification](2.4-multi-agent-delegation-and-verification.md)
+  - [2.5 Team Landing Practices and Ten Principles](2.5-team-landing-practices-and-ten-principles.md)
+  - [2.6 Book 1 Appendices: Checklists, Diagram Notes, Source Map](2.6-book-1-appendices-checklists-diagram-notes-source-map.md)
+- [3 Book 2 — Claude Code vs Codex Harness Philosophies](3-book-2-claude-code-vs-codex-harness-philosophies.md)
+  - [3.1 Two Control Planes](3.1-two-control-planes.md)
+  - [3.2 Continuity: Loop vs Thread and Rollout](3.2-continuity-loop-vs-thread-and-rollout.md)
+  - [3.3 Tools, Sandbox and Exec Policy](3.3-tools-sandbox-and-exec-policy.md)
+  - [3.4 Skills, Hooks and Local Governance](3.4-skills-hooks-and-local-governance.md)
+  - [3.5 Delegation, Verification and State](3.5-delegation-verification-and-state.md)
+  - [3.6 Convergence, Divergence and How to Choose or Build](3.6-convergence-divergence-and-how-to-choose-or-build.md)
+  - [3.7 Book 2 Appendices: Source Map and Checklists](3.7-book-2-appendices-source-map-and-checklists.md)
+- [4 Build and Publishing Toolchain](4-build-and-publishing-toolchain.md)
+  - [4.1 Book Metadata and Honkit Builds](4.1-book-metadata-and-honkit-builds.md)
+  - [4.2 PDF and Print Export Pipeline](4.2-pdf-and-print-export-pipeline.md)
+  - [4.3 Static Site Assembly for GitHub Pages](4.3-static-site-assembly-for-github-pages.md)
+  - [4.4 Diagrams, Assets and Styles](4.4-diagrams-assets-and-styles.md)
+  - [4.5 CI/CD and Localization Workflow](4.5-ci-cd-and-localization-workflow.md)
+- [5 Glossary](5-glossary.md)

@@ -1,0 +1,32 @@
+# DeepWiki 索引 — stanford-crfm/helm
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 27 页 · 全文 361353 字符
+
+- [1 Overview](1-overview.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Core Evaluation Pipeline](2.1-core-evaluation-pipeline.md)
+  - [2.2 Model Integration and Configuration](2.2-model-integration-and-configuration.md)
+  - [2.3 Scenario and Metrics System](2.3-scenario-and-metrics-system.md)
+  - [2.4 Results Processing and Summarization](2.4-results-processing-and-summarization.md)
+  - [2.5 Web Interface and Frontend](2.5-web-interface-and-frontend.md)
+  - [2.6 Window Services](2.6-window-services.md)
+- [3 User Guide](3-user-guide.md)
+  - [3.1 Installation and Setup](3.1-installation-and-setup.md)
+  - [3.2 Command Line Interface](3.2-command-line-interface.md)
+  - [3.3 Exploring Results](3.3-exploring-results.md)
+  - [3.4 Reproducing Leaderboards](3.4-reproducing-leaderboards.md)
+- [4 Benchmark Categories](4-benchmark-categories.md)
+  - [4.1 Core Language Model Benchmarks](4.1-core-language-model-benchmarks.md)
+  - [4.2 Vision-Language Model Benchmarks](4.2-vision-language-model-benchmarks.md)
+  - [4.3 Audio and Speech Benchmarks](4.3-audio-and-speech-benchmarks.md)
+  - [4.4 Medical Domain Benchmarks (MedHELM)](4.4-medical-domain-benchmarks-medhelm.md)
+  - [4.5 Arabic and Multilingual Benchmarks](4.5-arabic-and-multilingual-benchmarks.md)
+- [5 Developer Guide](5-developer-guide.md)
+  - [5.1 Adding New Models](5.1-adding-new-models.md)
+  - [5.2 Creating New Scenarios](5.2-creating-new-scenarios.md)
+  - [5.3 Frontend Development](5.3-frontend-development.md)
+  - [5.4 CI/CD and Testing](5.4-ci-cd-and-testing.md)
+- [6 Advanced Topics](6-advanced-topics.md)
+  - [6.1 Offline Evaluation](6.1-offline-evaluation.md)
+  - [6.2 Proxy Services and Remote Evaluation](6.2-proxy-services-and-remote-evaluation.md)

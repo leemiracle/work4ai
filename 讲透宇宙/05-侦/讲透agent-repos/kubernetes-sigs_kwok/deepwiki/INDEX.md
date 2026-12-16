@@ -1,0 +1,33 @@
+# DeepWiki 索引 — kubernetes-sigs/kwok
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 400029 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Key Concepts](1.2-key-concepts.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 kwok Controller](2.1-kwok-controller.md)
+  - [2.2 kwokctl CLI](2.2-kwokctl-cli.md)
+  - [2.3 Runtime Interface](2.3-runtime-interface.md)
+  - [2.4 Kubernetes Component Configuration](2.4-kubernetes-component-configuration.md)
+- [3 Configuration System](3-configuration-system.md)
+  - [3.1 Resource Simulation](3.1-resource-simulation.md)
+  - [3.2 Stages Configuration](3.2-stages-configuration.md)
+  - [3.3 Metrics and Resource Usage](3.3-metrics-and-resource-usage.md)
+- [4 Usage Guide](4-usage-guide.md)
+  - [4.1 Cluster Management](4.1-cluster-management.md)
+  - [4.2 Resource Lifecycle Simulation](4.2-resource-lifecycle-simulation.md)
+  - [4.3 Snapshots](4.3-snapshots.md)
+  - [4.4 Observability](4.4-observability.md)
+- [5 Deployment](5-deployment.md)
+  - [5.1 Container Images](5.1-container-images.md)
+  - [5.2 Helm Charts](5.2-helm-charts.md)
+  - [5.3 Kubernetes Deployment](5.3-kubernetes-deployment.md)
+  - [5.4 Supported Kubernetes Versions](5.4-supported-kubernetes-versions.md)
+- [6 Development](6-development.md)
+  - [6.1 Build System](6.1-build-system.md)
+  - [6.2 Testing](6.2-testing.md)
+  - [6.3 Code Quality and Maintenance](6.3-code-quality-and-maintenance.md)
+  - [6.4 Logging and Debugging](6.4-logging-and-debugging.md)
+  - [6.5 Contributing Guidelines](6.5-contributing-guidelines.md)

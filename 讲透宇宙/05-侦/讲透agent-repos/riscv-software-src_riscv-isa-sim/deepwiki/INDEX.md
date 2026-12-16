@@ -1,0 +1,42 @@
+# DeepWiki 索引 — riscv-software-src/riscv-isa-sim
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 34 页 · 全文 338492 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture and Components](1.1-architecture-and-components.md)
+  - [1.2 Getting Started and Command-Line Usage](1.2-getting-started-and-command-line-usage.md)
+- [2 Core Processor Implementation](2-core-processor-implementation.md)
+  - [2.1 Processor State and Lifecycle](2.1-processor-state-and-lifecycle.md)
+  - [2.2 Instruction Execution Pipeline](2.2-instruction-execution-pipeline.md)
+  - [2.3 Memory Management Unit (MMU)](2.3-memory-management-unit-mmu.md)
+  - [2.4 Control and Status Registers (CSRs)](2.4-control-and-status-registers-csrs.md)
+  - [2.5 Trap and Exception Handling](2.5-trap-and-exception-handling.md)
+  - [2.6 Debug Trigger System](2.6-debug-trigger-system.md)
+  - [2.7 Privilege Levels and Virtualization](2.7-privilege-levels-and-virtualization.md)
+  - [2.8 Interrupt Controllers and IMSIC](2.8-interrupt-controllers-and-imsic.md)
+- [3 Simulation Environment](3-simulation-environment.md)
+  - [3.1 Simulation Orchestration](3.1-simulation-orchestration.md)
+  - [3.2 Device Models and MMIO Bus](3.2-device-models-and-mmio-bus.md)
+  - [3.3 Host-Target Interface (HTIF)](3.3-host-target-interface-htif.md)
+  - [3.4 Interactive Debugging](3.4-interactive-debugging.md)
+  - [3.5 Cache Models and Memory Tracing](3.5-cache-models-and-memory-tracing.md)
+- [4 ISA and Instruction Support](4-isa-and-instruction-support.md)
+  - [4.1 ISA Parser and Extension Management](4.1-isa-parser-and-extension-management.md)
+  - [4.2 Instruction Encoding and Disassembly](4.2-instruction-encoding-and-disassembly.md)
+  - [4.3 Vector Extension Implementation](4.3-vector-extension-implementation.md)
+  - [4.4 Floating-Point Support](4.4-floating-point-support.md)
+  - [4.5 Scalar and Packed-SIMD Extensions](4.5-scalar-and-packed-simd-extensions.md)
+  - [4.6 Custom Extensions and RoCC](4.6-custom-extensions-and-rocc.md)
+- [5 Debug Infrastructure](5-debug-infrastructure.md)
+  - [5.1 Debug Module and Registers](5.1-debug-module-and-registers.md)
+  - [5.2 JTAG Debug Transport](5.2-jtag-debug-transport.md)
+  - [5.3 Abstract Commands and System Bus Access](5.3-abstract-commands-and-system-bus-access.md)
+- [6 Build System and Testing](6-build-system-and-testing.md)
+  - [6.1 Build Configuration and Compilation](6.1-build-configuration-and-compilation.md)
+  - [6.2 Continuous Integration and Testing](6.2-continuous-integration-and-testing.md)
+  - [6.3 RISC-V Architectural Test Target](6.3-risc-v-architectural-test-target.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [Vector Instruction Families](x1-vector-instruction-families.md)

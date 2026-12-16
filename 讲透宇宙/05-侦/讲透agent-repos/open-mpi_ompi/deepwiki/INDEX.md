@@ -1,0 +1,42 @@
+# DeepWiki 索引 — open-mpi/ompi
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 32 页 · 全文 529192 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Build System Overview](1.2-build-system-overview.md)
+- [2 Configuration and Build System](2-configuration-and-build-system.md)
+  - [2.1 Autotools Configuration](2.1-autotools-configuration.md)
+  - [2.2 Compiler Detection and Fortran Bindings](2.2-compiler-detection-and-fortran-bindings.md)
+  - [2.3 Wrapper Compilers](2.3-wrapper-compilers.md)
+- [3 Runtime Environment](3-runtime-environment.md)
+  - [3.1 OPAL Initialization](3.1-opal-initialization.md)
+  - [3.2 Process Management](3.2-process-management.md)
+  - [3.3 Hardware Locality (HWLOC)](3.3-hardware-locality-hwloc.md)
+  - [3.4 PMIx Integration](3.4-pmix-integration.md)
+- [4 MPI Implementation](4-mpi-implementation.md)
+  - [4.1 MPI Objects](4.1-mpi-objects.md)
+  - [4.2 API Definitions and Language Bindings](4.2-api-definitions-and-language-bindings.md)
+  - [4.3 Runtime Initialization](4.3-runtime-initialization.md)
+- [5 Communication Systems](5-communication-systems.md)
+  - [5.1 Point-to-Point Messaging](5.1-point-to-point-messaging.md)
+  - [5.2 One-Sided Communication (RMA)](5.2-one-sided-communication-rma.md)
+  - [5.3 I/O Subsystem](5.3-i-o-subsystem.md)
+- [6 OpenSHMEM Implementation](6-openshmem-implementation.md)
+  - [6.1 SPML Layer](6.1-spml-layer.md)
+  - [6.2 Memory Management](6.2-memory-management.md)
+- [7 Network Transport Layers](7-network-transport-layers.md)
+  - [7.1 BTL Framework](7.1-btl-framework.md)
+  - [7.2 TCP BTL](7.2-tcp-btl.md)
+  - [7.3 OFI/Libfabric Integration](7.3-ofi-libfabric-integration.md)
+  - [7.4 usNIC BTL](7.4-usnic-btl.md)
+- [8 Low-Level Systems](8-low-level-systems.md)
+  - [8.1 Modular Component Architecture](8.1-modular-component-architecture.md)
+  - [8.2 Atomics and Timers](8.2-atomics-and-timers.md)
+  - [8.3 Out-of-Band Communication](8.3-out-of-band-communication.md)
+
+## 附：结构清单外的页
+- [MTL Framework](x1-mtl-framework.md)
+- [OB1 Component](x2-ob1-component.md)
+- [UCX Component](x3-ucx-component.md)
