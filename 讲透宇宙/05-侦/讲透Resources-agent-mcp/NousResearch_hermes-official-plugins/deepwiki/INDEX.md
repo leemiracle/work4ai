@@ -1,0 +1,40 @@
+# DeepWiki 索引 — NousResearch/hermes-official-plugins
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 267731 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Plugin Anatomy and Conventions](1.1-plugin-anatomy-and-conventions.md)
+  - [1.2 Development, Testing and Release](1.2-development-testing-and-release.md)
+- [2 Model Provider Plugins](2-model-provider-plugins.md)
+  - [2.1 Claude Subscription DirectSDK: Transport](2.1-claude-subscription-directsdk-transport.md)
+  - [2.2 Advanced Delegation](2.2-advanced-delegation.md)
+- [3 Creative and 3D Plugins](3-creative-and-3d-plugins.md)
+  - [3.1 Meshy Plugin](3.1-meshy-plugin.md)
+  - [3.2 Blender Plugin](3.2-blender-plugin.md)
+  - [3.3 TouchDesigner Plugin](3.3-touchdesigner-plugin.md)
+- [4 Sandboxing and Execution Backends](4-sandboxing-and-execution-backends.md)
+  - [4.1 Bubblewrap Backend](4.1-bubblewrap-backend.md)
+  - [4.2 Singularity/Apptainer Backend](4.2-singularity-apptainer-backend.md)
+- [5 Tool and Automation Plugins](5-tool-and-automation-plugins.md)
+  - [5.1 Camofox Browser Automation](5.1-camofox-browser-automation.md)
+  - [5.2 Home Assistant](5.2-home-assistant.md)
+  - [5.3 Spotify](5.3-spotify.md)
+  - [5.4 REA and Snyk Security Skills](5.4-rea-and-snyk-security-skills.md)
+- [6 Gateway, Interop and Desktop Plugins](6-gateway-interop-and-desktop-plugins.md)
+  - [6.1 X Chat Gateway](6.1-x-chat-gateway.md)
+  - [6.2 MCP Serve](6.2-mcp-serve.md)
+  - [6.3 Agent Importers](6.3-agent-importers.md)
+  - [6.4 Desktop Plugins: Memory Wiki and Accent Picker](6.4-desktop-plugins-memory-wiki-and-accent-picker.md)
+- [7 Observability: Langfuse](7-observability-langfuse.md)
+  - [7.1 Tracing Hooks and Trace State](7.1-tracing-hooks-and-trace-state.md)
+  - [7.2 Capture Modes, Usage and Cost](7.2-capture-modes-usage-and-cost.md)
+- [8 Glossary](8-glossary.md)
+
+## 附：结构清单外的页
+- [Admission Loopback Relay](x1-admission-loopback-relay.md)
+- [Meshy Backend API](x2-meshy-backend-api.md)
+- [Meshy Desktop Frontend](x3-meshy-desktop-frontend.md)
+- [Meshy Skill and Local Asset Pipelines](x4-meshy-skill-and-local-asset-pipelines.md)
+- [Model Catalog and Reasoning Policy](x5-model-catalog-and-reasoning-policy.md)
+- [Setup, Discovery and Evals](x6-setup-discovery-and-evals.md)

@@ -1,0 +1,30 @@
+# DeepWiki 索引 — GlasgowEmbedded/glasgow
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 500163 字符
+
+- [1 Glasgow Interface Explorer Overview](1-glasgow-interface-explorer-overview.md)
+- [2 Hardware Architecture](2-hardware-architecture.md)
+- [3 Firmware Layer](3-firmware-layer.md)
+- [4 Software Framework](4-software-framework.md)
+  - [4.1 Command Line Interface](4.1-command-line-interface.md)
+  - [4.2 Plugin and Applet System](4.2-plugin-and-applet-system.md)
+  - [4.3 Hardware Assembly and Communication](4.3-hardware-assembly-and-communication.md)
+- [5 Gateware Architecture](5-gateware-architecture.md)
+  - [5.1 FX2 Crossbar and USB Interface](5.1-fx2-crossbar-and-usb-interface.md)
+  - [5.2 Event Analyzer and Trace Capture](5.2-event-analyzer-and-trace-capture.md)
+- [6 Interface Applets](6-interface-applets.md)
+  - [6.1 JTAG Interface System](6.1-jtag-interface-system.md)
+  - [6.2 Serial Communication Protocols](6.2-serial-communication-protocols.md)
+  - [6.3 Specialized Interface Protocols](6.3-specialized-interface-protocols.md)
+  - [6.4 Logic Analyzer Applet](6.4-logic-analyzer-applet.md)
+- [7 Memory Device Applets](7-memory-device-applets.md)
+  - [7.1 Serial Flash and EEPROM](7.1-serial-flash-and-eeprom.md)
+  - [7.2 Parallel Memory and Specialized Storage](7.2-parallel-memory-and-specialized-storage.md)
+- [8 Programming Applets](8-programming-applets.md)
+  - [8.1 FPGA and CPLD Programming](8.1-fpga-and-cpld-programming.md)
+  - [8.2 Microcontroller Programming](8.2-microcontroller-programming.md)
+- [9 Debug Applets](9-debug-applets.md)
+- [10 Sensor and Measurement Applets](10-sensor-and-measurement-applets.md)
+- [11 Display, Audio, and Video Applets](11-display-audio-and-video-applets.md)
+- [12 Development Environment](12-development-environment.md)

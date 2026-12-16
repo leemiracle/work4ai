@@ -1,0 +1,30 @@
+# DeepWiki 索引 — Konloch/bytecode-viewer
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 416788 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Main Components](1.2-main-components.md)
+  - [1.3 Command Line Interface](1.3-command-line-interface.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 BytecodeViewer Class](2.1-bytecodeviewer-class.md)
+  - [2.2 Resource Handling](2.2-resource-handling.md)
+  - [2.3 Security System](2.3-security-system.md)
+- [3 User Interface](3-user-interface.md)
+  - [3.1 Main Window Components](3.1-main-window-components.md)
+  - [3.2 Resource Navigation](3.2-resource-navigation.md)
+  - [3.3 Code Display and Analysis](3.3-code-display-and-analysis.md)
+  - [3.4 Search Functionality](3.4-search-functionality.md)
+- [4 Decompilation System](4-decompilation-system.md)
+  - [4.1 Supported Decompilers](4.1-supported-decompilers.md)
+  - [4.2 Decompiler Interface](4.2-decompiler-interface.md)
+  - [4.3 Custom Bytecode Display](4.3-custom-bytecode-display.md)
+- [5 Plugin System](5-plugin-system.md)
+  - [5.1 Plugin Architecture](5.1-plugin-architecture.md)
+  - [5.2 Creating Plugins](5.2-creating-plugins.md)
+  - [5.3 Example Plugins](5.3-example-plugins.md)
+- [6 Additional Features](6-additional-features.md)
+  - [6.1 Settings and Configuration](6.1-settings-and-configuration.md)
+  - [6.2 Internationalization](6.2-internationalization.md)
+  - [6.3 Export Functionality](6.3-export-functionality.md)

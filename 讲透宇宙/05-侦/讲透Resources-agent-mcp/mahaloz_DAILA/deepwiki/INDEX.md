@@ -1,0 +1,30 @@
+# DeepWiki 索引 — mahaloz/DAILA
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 252861 字符
+
+- [1 Overview](1-overview.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+- [3 System Architecture](3-system-architecture.md)
+- [4 Core Components](4-core-components.md)
+  - [4.1 LiteLLM API](4.1-litellm-api.md)
+  - [4.2 Prompt System](4.2-prompt-system.md)
+  - [4.3 VarBERT Integration](4.3-varbert-integration.md)
+  - [4.4 Configuration System](4.4-configuration-system.md)
+  - [4.5 LLM Chat UI](4.5-llm-chat-ui.md)
+- [5 Decompiler Integration](5-decompiler-integration.md)
+  - [5.1 IDA Pro Integration](5.1-ida-pro-integration.md)
+  - [5.2 Ghidra Integration](5.2-ghidra-integration.md)
+  - [5.3 Binary Ninja Integration](5.3-binary-ninja-integration.md)
+  - [5.4 angr-management Integration](5.4-angr-management-integration.md)
+- [6 AI Capabilities](6-ai-capabilities.md)
+  - [6.1 Function and Variable Renaming](6.1-function-and-variable-renaming.md)
+  - [6.2 Code Summarization](6.2-code-summarization.md)
+  - [6.3 Vulnerability Detection](6.3-vulnerability-detection.md)
+  - [6.4 Man Page Generation and Source Identification](6.4-man-page-generation-and-source-identification.md)
+- [7 Advanced Features](7-advanced-features.md)
+  - [7.1 BinSync Integration](7.1-binsync-integration.md)
+- [8 Developer Guide](8-developer-guide.md)
+  - [8.1 Adding New Features](8.1-adding-new-features.md)
+  - [8.2 Extending the Prompt System](8.2-extending-the-prompt-system.md)
+  - [8.3 Supporting Additional Decompilers](8.3-supporting-additional-decompilers.md)

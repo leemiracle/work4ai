@@ -1,0 +1,33 @@
+# DeepWiki 索引 — SamboyCoding/Cpp2IL
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 277357 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Project Structure](1.1-project-structure.md)
+  - [1.2 Build System](1.2-build-system.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Command Line Interface](2.1-command-line-interface.md)
+  - [2.2 Working with Game Files](2.2-working-with-game-files.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Cpp2IL API](3.1-cpp2il-api.md)
+  - [3.2 Analysis Context System](3.2-analysis-context-system.md)
+- [4 LibCpp2IL](4-libcpp2il.md)
+  - [4.1 Metadata System](4.1-metadata-system.md)
+  - [4.2 Binary Parsers](4.2-binary-parsers.md)
+- [5 Instruction Set Translation](5-instruction-set-translation.md)
+  - [5.1 Instruction Set Independent Language (ISIL)](5.1-instruction-set-independent-language-isil.md)
+  - [5.2 Architecture-Specific Instruction Sets](5.2-architecture-specific-instruction-sets.md)
+- [6 Processing Layers](6-processing-layers.md)
+  - [6.1 Call Analysis](6.1-call-analysis.md)
+  - [6.2 Attribute Injection](6.2-attribute-injection.md)
+- [7 Output Formats](7-output-formats.md)
+  - [7.1 Assembly Generation](7.1-assembly-generation.md)
+  - [7.2 Control Flow Graph Output](7.2-control-flow-graph-output.md)
+- [8 Plugin System](8-plugin-system.md)
+  - [8.1 Built-in Plugins](8.1-built-in-plugins.md)
+  - [8.2 Creating Custom Plugins](8.2-creating-custom-plugins.md)
+- [9 Testing](9-testing.md)
+  - [9.1 Unit and Integration Tests](9.1-unit-and-integration-tests.md)
+  - [9.2 Graphing and CFG Tests](9.2-graphing-and-cfg-tests.md)
+- [10 Glossary](10-glossary.md)

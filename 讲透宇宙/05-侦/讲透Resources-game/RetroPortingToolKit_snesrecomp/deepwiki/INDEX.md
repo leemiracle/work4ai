@@ -1,0 +1,43 @@
+# DeepWiki 索引 — RetroPortingToolKit/snesrecomp
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 32 页 · 全文 280709 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started: Creating a Game Project](1.1-getting-started-creating-a-game-project.md)
+  - [1.2 CLI and SDK Tooling](1.2-cli-and-sdk-tooling.md)
+- [2 The Recompiler](2-the-recompiler.md)
+  - [2.1 Decoding, CFG and IR Lowering](2.1-decoding-cfg-and-ir-lowering.md)
+  - [2.2 C Code Emission](2.2-c-code-emission.md)
+  - [2.3 Bank Configs, Analysis and Ingest Tools](2.3-bank-configs-analysis-and-ingest-tools.md)
+  - [2.4 Rust Analyzer (recompiler-rs)](2.4-rust-analyzer-recompiler-rs.md)
+- [3 Runtime (runner/)](3-runtime-runner.md)
+  - [3.1 RTL Core and Frame Loop](3.1-rtl-core-and-frame-loop.md)
+  - [3.2 CPU State and Execution Tiers](3.2-cpu-state-and-execution-tiers.md)
+  - [3.3 SNES Hardware Emulation](3.3-snes-hardware-emulation.md)
+  - [3.4 Save States, Rewind and Run-Ahead](3.4-save-states-rewind-and-run-ahead.md)
+  - [3.5 Mods, Localization and Guarded Patches](3.5-mods-localization-and-guarded-patches.md)
+- [4 Host / Desktop Frontend](4-host-desktop-frontend.md)
+  - [4.1 Host Main Loop and Build Integration](4.1-host-main-loop-and-build-integration.md)
+  - [4.2 Graphics Backends and Overlays](4.2-graphics-backends-and-overlays.md)
+  - [4.3 Launcher, ROM Verification and Input Binding](4.3-launcher-rom-verification-and-input-binding.md)
+- [5 Netplay and Lobby](5-netplay-and-lobby.md)
+  - [5.1 Lobby Client and Host Integration](5.1-lobby-client-and-host-integration.md)
+  - [5.2 Delay-Sync and Rollback Netcode](5.2-delay-sync-and-rollback-netcode.md)
+  - [5.3 recomp-net Submodule and Accounts](5.3-recomp-net-submodule-and-accounts.md)
+- [6 Debugging, Tracing and Co-simulation](6-debugging-tracing-and-co-simulation.md)
+  - [6.1 Debug Server and CPU Trace Rings](6.1-debug-server-and-cpu-trace-rings.md)
+  - [6.2 Co-simulation Against a Reference Emulator](6.2-co-simulation-against-a-reference-emulator.md)
+  - [6.3 Diagnostic Scripts and Lua Bridge](6.3-diagnostic-scripts-and-lua-bridge.md)
+- [7 Testing and CI](7-testing-and-ci.md)
+  - [7.1 Python and C Test Suites](7.1-python-and-c-test-suites.md)
+  - [7.2 L3 Divergence Probes and Golden Replays](7.2-l3-divergence-probes-and-golden-replays.md)
+  - [7.3 Accuracy Burndown, CPU Diff and Fuzzing](7.3-accuracy-burndown-cpu-diff-and-fuzzing.md)
+  - [7.4 CI Workflows and Release Packaging](7.4-ci-workflows-and-release-packaging.md)
+- [8 Glossary](8-glossary.md)
+
+## 附：结构清单外的页
+- [Audio: APU, DSP and MSU-1](x1-audio-apu-dsp-and-msu-1.md)
+- [Coprocessors (SuperFX, SA-1, CX4, DSP-1, S-DD1)](x2-coprocessors-superfx-sa-1-cx4-dsp-1-s-dd1.md)
+- [PPU and Widescreen Rendering](x3-ppu-and-widescreen-rendering.md)
+- [System Bus, DMA and Timing](x4-system-bus-dma-and-timing.md)

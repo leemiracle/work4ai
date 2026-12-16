@@ -1,0 +1,32 @@
+# DeepWiki 索引 — Qtty/jadx-mcp-server
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 213916 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started: Build and Run](1.1-getting-started-build-and-run.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+- [2 MCP Server (Python Layer)](2-mcp-server-python-layer.md)
+  - [2.1 FastMCP Tools and JadxClient](2.1-fastmcp-tools-and-jadxclient.md)
+  - [2.2 Daemon Supervision and Lifecycle](2.2-daemon-supervision-and-lifecycle.md)
+  - [2.3 Python Test Suite](2.3-python-test-suite.md)
+- [3 Java Daemon and REST API](3-java-daemon-and-rest-api.md)
+  - [3.1 REST Endpoint Reference](3.1-rest-endpoint-reference.md)
+  - [3.2 JadxApkAnalyzerAPI Facade and Analyzer Registry](3.2-jadxapkanalyzerapi-facade-and-analyzer-registry.md)
+  - [3.3 Bootstrap, Logging and Legacy Entrypoints](3.3-bootstrap-logging-and-legacy-entrypoints.md)
+- [4 Analysis Core (JadxAnalyzerCore)](4-analysis-core-jadxanalyzercore.md)
+  - [4.1 APK Loading, Manifest and Components](4.1-apk-loading-manifest-and-components.md)
+  - [4.2 Class, Method and Field Queries](4.2-class-method-and-field-queries.md)
+  - [4.3 Cross-References and the Dex Reverse Index](4.3-cross-references-and-the-dex-reverse-index.md)
+  - [4.4 Call Graph: Callees and Overrides](4.4-call-graph-callees-and-overrides.md)
+  - [4.5 Security Sink Sweep](4.5-security-sink-sweep.md)
+  - [4.6 Name Resolution: Aliases, Pinning and Collisions](4.6-name-resolution-aliases-pinning-and-collisions.md)
+  - [4.7 Response Budgeting and Markers](4.7-response-budgeting-and-markers.md)
+- [5 Testing and Verification Strategy](5-testing-and-verification-strategy.md)
+  - [5.1 Functional and Suite Tests](5.1-functional-and-suite-tests.md)
+  - [5.2 Stability and Reproducibility Probes](5.2-stability-and-reproducibility-probes.md)
+  - [5.3 Documentation Claim and Figure Verification](5.3-documentation-claim-and-figure-verification.md)
+- [6 Research and Design Docs](6-research-and-design-docs.md)
+  - [6.1 JADX 1.5.6 Capability Assessment](6.1-jadx-1.5.6-capability-assessment.md)
+  - [6.2 JEB-Parity Roadmap](6.2-jeb-parity-roadmap.md)
+- [7 Glossary](7-glossary.md)

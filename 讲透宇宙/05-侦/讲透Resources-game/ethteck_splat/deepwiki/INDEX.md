@@ -1,0 +1,31 @@
+# DeepWiki 索引 — ethteck/splat
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 285380 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation](1.1-installation.md)
+  - [1.2 Getting Started](1.2-getting-started.md)
+- [2 Core Concepts](2-core-concepts.md)
+  - [2.1 Binary Splitting Process](2.1-binary-splitting-process.md)
+  - [2.2 Segment Types](2.2-segment-types.md)
+  - [2.3 Symbol Management](2.3-symbol-management.md)
+- [3 Configuration](3-configuration.md)
+  - [3.1 YAML Configuration File](3.1-yaml-configuration-file.md)
+  - [3.2 Creating Configuration Files](3.2-creating-configuration-files.md)
+  - [3.3 Configuration Options Reference](3.3-configuration-options-reference.md)
+- [4 Command-Line Interface](4-command-line-interface.md)
+  - [4.1 split Command](4.1-split-command.md)
+  - [4.2 create_config Command](4.2-create-config-command.md)
+- [5 Workflow](5-workflow.md)
+  - [5.1 Scan and Split Phases](5.1-scan-and-split-phases.md)
+  - [5.2 Examples](5.2-examples.md)
+- [6 Platform Support](6-platform-support.md)
+  - [6.1 N64 Support](6.1-n64-support.md)
+  - [6.2 PlayStation Support](6.2-playstation-support.md)
+- [7 Advanced Features](7-advanced-features.md)
+  - [7.1 Disassembly Configuration](7.1-disassembly-configuration.md)
+  - [7.2 Linker Script Generation](7.2-linker-script-generation.md)
+- [8 Development](8-development.md)
+  - [8.1 Testing](8.1-testing.md)
+  - [8.2 Package Structure](8.2-package-structure.md)

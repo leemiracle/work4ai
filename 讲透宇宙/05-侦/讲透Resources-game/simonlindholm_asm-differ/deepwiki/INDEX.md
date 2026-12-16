@@ -1,0 +1,30 @@
+# DeepWiki 索引 — simonlindholm/asm-differ
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 406605 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Main Execution Pipeline](3.1-main-execution-pipeline.md)
+  - [3.2 Configuration System](3.2-configuration-system.md)
+  - [3.3 Architecture Support System](3.3-architecture-support-system.md)
+  - [3.4 Assembly Processing Pipeline](3.4-assembly-processing-pipeline.md)
+  - [3.5 Diffing Engine](3.5-diffing-engine.md)
+  - [3.6 Output and Formatting System](3.6-output-and-formatting-system.md)
+- [4 Command-Line Interface](4-command-line-interface.md)
+- [5 Configuration Guide](5-configuration-guide.md)
+  - [5.1 Project Settings (diff_settings.py)](5.1-project-settings-diff-settings.py.md)
+  - [5.2 Runtime Configuration Options](5.2-runtime-configuration-options.md)
+- [6 Advanced Features](6-advanced-features.md)
+  - [6.1 Watch Mode](6.1-watch-mode.md)
+  - [6.2 HTML Output Generation](6.2-html-output-generation.md)
+  - [6.3 Tab Completion Setup](6.3-tab-completion-setup.md)
+- [7 Architecture-Specific Details](7-architecture-specific-details.md)
+- [8 Development Guide](8-development-guide.md)
+  - [8.1 Development Environment Setup](8.1-development-environment-setup.md)
+  - [8.2 Code Quality and Type Checking](8.2-code-quality-and-type-checking.md)
+  - [8.3 Testing](8.3-testing.md)
+  - [8.4 CI/CD Pipeline](8.4-ci-cd-pipeline.md)
+- [9 Dependencies Reference](9-dependencies-reference.md)
+- [10 License](10-license.md)

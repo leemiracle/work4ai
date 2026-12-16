@@ -1,0 +1,33 @@
+# DeepWiki 索引 — 2akouwu/reverify
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 209108 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started and Installation](1.1-getting-started-and-installation.md)
+  - [1.2 Worked Examples and Roadmap](1.2-worked-examples-and-roadmap.md)
+- [2 Verification Core](2-verification-core.md)
+  - [2.1 Claims, Verdicts and Address Spaces](2.1-claims-verdicts-and-address-spaces.md)
+  - [2.2 Information-Weighted Scoring](2.2-information-weighted-scoring.md)
+  - [2.3 Binary Parsing and Structural Analysis](2.3-binary-parsing-and-structural-analysis.md)
+  - [2.4 Semantic Layer (angr)](2.4-semantic-layer-angr.md)
+  - [2.5 Disassembly, Emulation and Proofs](2.5-disassembly-emulation-and-proofs.md)
+  - [2.6 Execution-Based Verification and Sandboxing](2.6-execution-based-verification-and-sandboxing.md)
+- [3 Agent Integration](3-agent-integration.md)
+  - [3.1 Command-Line Interface](3.1-command-line-interface.md)
+  - [3.2 MCP Server and Tools](3.2-mcp-server-and-tools.md)
+  - [3.3 Ledger and Negative Memory](3.3-ledger-and-negative-memory.md)
+  - [3.4 Reconstruction Agent and Orchestrator](3.4-reconstruction-agent-and-orchestrator.md)
+- [4 Context Rollover Subsystem](4-context-rollover-subsystem.md)
+  - [4.1 Rollover Harness State Machine](4.1-rollover-harness-state-machine.md)
+  - [4.2 Harness Adapters and Plugins](4.2-harness-adapters-and-plugins.md)
+- [5 Benchmarks and Evaluation](5-benchmarks-and-evaluation.md)
+  - [5.1 Hallucination Probes and Prologue Prior](5.1-hallucination-probes-and-prologue-prior.md)
+  - [5.2 Corpus Construction and Reconstruction Datasets](5.2-corpus-construction-and-reconstruction-datasets.md)
+  - [5.3 Recorded Benchmark Results](5.3-recorded-benchmark-results.md)
+- [6 Security and Project Infrastructure](6-security-and-project-infrastructure.md)
+  - [6.1 Security Boundaries and Hardening](6.1-security-boundaries-and-hardening.md)
+  - [6.2 CI, Fuzzing and Release Workflows](6.2-ci-fuzzing-and-release-workflows.md)
+  - [6.3 Test Suite Organization](6.3-test-suite-organization.md)
+  - [6.4 Contributing and Project Policies](6.4-contributing-and-project-policies.md)
+- [7 Glossary](7-glossary.md)

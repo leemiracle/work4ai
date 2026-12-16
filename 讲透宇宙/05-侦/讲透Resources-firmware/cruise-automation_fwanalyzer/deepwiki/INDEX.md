@@ -1,0 +1,32 @@
+# DeepWiki 索引 — cruise-automation/fwanalyzer
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 298466 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation and Dependencies](2.1-installation-and-dependencies.md)
+  - [2.2 Building from Source](2.2-building-from-source.md)
+- [3 Configuration Reference](3-configuration-reference.md)
+  - [3.1 GlobalConfig and Filesystem Types](3.1-globalconfig-and-filesystem-types.md)
+  - [3.2 File Metadata Checks](3.2-file-metadata-checks.md)
+  - [3.3 File Content and Data Extraction](3.3-file-content-and-data-extraction.md)
+  - [3.4 File Tree Tracking and File Comparison](3.4-file-tree-tracking-and-file-comparison.md)
+  - [3.5 Example Configurations](3.5-example-configurations.md)
+- [4 Filesystem Parsers](4-filesystem-parsers.md)
+  - [4.1 ext2/3/4 Parser](4.1-ext2-3-4-parser.md)
+  - [4.2 SquashFS Parser](4.2-squashfs-parser.md)
+  - [4.3 CPIO Parser](4.3-cpio-parser.md)
+  - [4.4 Directory and Other Parsers](4.4-directory-and-other-parsers.md)
+- [5 Analyzer Plugins](5-analyzer-plugins.md)
+  - [5.1 Global File Checks Plugin](5.1-global-file-checks-plugin.md)
+  - [5.2 File Content Plugin](5.2-file-content-plugin.md)
+  - [5.3 Data Extraction Plugin](5.3-data-extraction-plugin.md)
+  - [5.4 File Stat, Tree, and Comparison Plugins](5.4-file-stat-tree-and-comparison-plugins.md)
+- [6 checksec Integration](6-checksec-integration.md)
+- [7 Device Workflows](7-device-workflows.md)
+  - [7.1 Writing Custom Unpackers](7.1-writing-custom-unpackers.md)
+- [8 Development Guide](8-development-guide.md)
+  - [8.1 Build System and CI/CD](8.1-build-system-and-ci-cd.md)
+  - [8.2 Testing](8.2-testing.md)

@@ -1,0 +1,41 @@
+# DeepWiki 索引 — YosysHQ/icestorm
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 30 页 · 全文 470559 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Supported Devices](1.1-supported-devices.md)
+  - [1.2 Design Flow](1.2-design-flow.md)
+- [2 IceStorm Tools](2-icestorm-tools.md)
+  - [2.1 icepack and iceunpack](2.1-icepack-and-iceunpack.md)
+  - [2.2 icebox Python Library](2.2-icebox-python-library.md)
+  - [2.3 icetime Timing Analyzer](2.3-icetime-timing-analyzer.md)
+  - [2.4 iceprog Flash Programmer](2.4-iceprog-flash-programmer.md)
+  - [2.5 icemulti Multi-boot Image Tool](2.5-icemulti-multi-boot-image-tool.md)
+  - [2.6 icepll PLL Calculator](2.6-icepll-pll-calculator.md)
+  - [2.7 icebram BRAM Content Tool](2.7-icebram-bram-content-tool.md)
+  - [2.8 icecompr Bitstream Compression](2.8-icecompr-bitstream-compression.md)
+- [3 Bitstream Format](3-bitstream-format.md)
+  - [3.1 Binary Bitstream Format](3.1-binary-bitstream-format.md)
+  - [3.2 ASCII (.asc) Bitstream Format](3.2-ascii-.asc-bitstream-format.md)
+  - [3.3 Logic Tile](3.3-logic-tile.md)
+  - [3.4 IO Tile and PLL](3.4-io-tile-and-pll.md)
+  - [3.5 RAM Tile](3.5-ram-tile.md)
+  - [3.6 UltraPlus Tiles (DSP, SPRAM, Hard IP)](3.6-ultraplus-tiles-dsp-spram-hard-ip.md)
+- [4 Fuzzing and Database Generation](4-fuzzing-and-database-generation.md)
+  - [4.1 iCEcube2 Integration](4.1-icecube2-integration.md)
+  - [4.2 Test Case Generation Scripts](4.2-test-case-generation-scripts.md)
+  - [4.3 Database Processing Pipeline](4.3-database-processing-pipeline.md)
+  - [4.4 Timing Data Extraction](4.4-timing-data-extraction.md)
+  - [4.5 Pin Location Database](4.5-pin-location-database.md)
+- [5 Examples](5-examples.md)
+  - [5.1 iCEstick and iCEZUM Examples](5.1-icestick-and-icezum-examples.md)
+  - [5.2 HX8K Board, iCEblink, and Multi-boot Examples](5.2-hx8k-board-iceblink-and-multi-boot-examples.md)
+  - [5.3 UltraPlus (up5k) RGB LED Example](5.3-ultraplus-up5k-rgb-led-example.md)
+- [6 Build System](6-build-system.md)
+
+## 附：结构清单外的页
+- [Analysis and Inspection Utilities](x1-analysis-and-inspection-utilities.md)
+- [Chip Database Generation](x2-chip-database-generation.md)
+- [HLC Format and ASC Conversion](x3-hlc-format-and-asc-conversion.md)
+- [iceconfig Class and Device Configuration](x4-iceconfig-class-and-device-configuration.md)

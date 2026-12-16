@@ -1,0 +1,32 @@
+# DeepWiki 索引 — replicraft/remade
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 259904 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started and Repo Layout](1.1-getting-started-and-repo-layout.md)
+  - [1.2 Contributing and Policy](1.2-contributing-and-policy.md)
+- [2 Catalog Data Model](2-catalog-data-model.md)
+  - [2.1 Originals and Project Records](2.1-originals-and-project-records.md)
+  - [2.2 Tools and Suites](2.2-tools-and-suites.md)
+  - [2.3 Project Requests](2.3-project-requests.md)
+  - [2.4 Schema Validation and Catalog Export](2.4-schema-validation-and-catalog-export.md)
+- [3 Frontend (Astro Wiki)](3-frontend-astro-wiki.md)
+  - [3.1 Pages, Routing and Layout](3.1-pages-routing-and-layout.md)
+  - [3.2 Catalog UI Components](3.2-catalog-ui-components.md)
+  - [3.3 Directory, Search and Filtering](3.3-directory-search-and-filtering.md)
+  - [3.4 Request Activity and Auth UI](3.4-request-activity-and-auth-ui.md)
+  - [3.5 Legal Pages and Disclaimers](3.5-legal-pages-and-disclaimers.md)
+- [4 Backend Auth Worker (remade-api)](4-backend-auth-worker-remade-api.md)
+  - [4.1 Authentication and Sessions](4.1-authentication-and-sessions.md)
+  - [4.2 Requests API and D1 Database](4.2-requests-api-and-d1-database.md)
+  - [4.3 Worker Configuration and Deployment](4.3-worker-configuration-and-deployment.md)
+- [5 Automation, Tooling and CI](5-automation-tooling-and-ci.md)
+  - [5.1 Python Scripts (scripts/)](5.1-python-scripts-scripts.md)
+  - [5.2 GitHub Metadata Refresh](5.2-github-metadata-refresh.md)
+  - [5.3 CI Workflows and Link Checking](5.3-ci-workflows-and-link-checking.md)
+  - [5.4 Testing Strategy](5.4-testing-strategy.md)
+- [6 Catalog Audits and Curation](6-catalog-audits-and-curation.md)
+  - [6.1 Audit Snapshots and Reports](6.1-audit-snapshots-and-reports.md)
+  - [6.2 Audit Skill and Per-Entry Audits](6.2-audit-skill-and-per-entry-audits.md)
+- [7 Glossary](7-glossary.md)

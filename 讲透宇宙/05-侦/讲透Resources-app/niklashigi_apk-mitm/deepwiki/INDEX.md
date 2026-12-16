@@ -1,0 +1,33 @@
+# DeepWiki 索引 — niklashigi/apk-mitm
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 250554 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Purpose and Features](1.1-purpose-and-features.md)
+  - [1.2 Installation and Requirements](1.2-installation-and-requirements.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 High-Level Design](2.1-high-level-design.md)
+  - [2.2 Component Interactions](2.2-component-interactions.md)
+  - [2.3 External Dependencies](2.3-external-dependencies.md)
+- [3 Core System](3-core-system.md)
+  - [3.1 Command-Line Interface](3.1-command-line-interface.md)
+  - [3.2 APK Patching Process](3.2-apk-patching-process.md)
+  - [3.3 App Bundle Handling](3.3-app-bundle-handling.md)
+- [4 Patching Tasks](4-patching-tasks.md)
+  - [4.1 Certificate Pinning Bypass](4.1-certificate-pinning-bypass.md)
+  - [4.2 Manifest Modification](4.2-manifest-modification.md)
+  - [4.3 Network Security Configuration](4.3-network-security-configuration.md)
+  - [4.4 Certificate File Integration](4.4-certificate-file-integration.md)
+- [5 External Tool Integration](5-external-tool-integration.md)
+  - [5.1 Apktool Integration](5.1-apktool-integration.md)
+  - [5.2 UberApkSigner Integration](5.2-uberapksigner-integration.md)
+  - [5.3 Tool Management](5.3-tool-management.md)
+- [6 Utilities](6-utilities.md)
+  - [6.1 Process and Task Observation](6.1-process-and-task-observation.md)
+  - [6.2 File System Operations](6.2-file-system-operations.md)
+  - [6.3 Tool Download and Caching](6.3-tool-download-and-caching.md)
+- [7 Development](7-development.md)
+  - [7.1 Building the Project](7.1-building-the-project.md)
+  - [7.2 Testing and CI/CD](7.2-testing-and-ci-cd.md)
+  - [7.3 Troubleshooting](7.3-troubleshooting.md)

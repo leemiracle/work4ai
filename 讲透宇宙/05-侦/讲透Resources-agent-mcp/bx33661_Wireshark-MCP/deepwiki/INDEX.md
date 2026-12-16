@@ -1,0 +1,33 @@
+# DeepWiki 索引 — bx33661/Wireshark-MCP
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 193536 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Architecture Overview](1.2-architecture-overview.md)
+- [2 TShark Client Layer](2-tshark-client-layer.md)
+  - [2.1 WiresharkSuiteClient and Command Execution](2.1-wiresharksuiteclient-and-command-execution.md)
+  - [2.2 Mixin Modules: Packets, Stats, Extraction, and Suite Ops](2.2-mixin-modules-packets-stats-extraction-and-suite-ops.md)
+  - [2.3 Result Cache](2.3-result-cache.md)
+- [3 MCP Server and Application Layer](3-mcp-server-and-application-layer.md)
+  - [3.1 Tool Profiles and Annotations](3.1-tool-profiles-and-annotations.md)
+  - [3.2 Resources and Prompts](3.2-resources-and-prompts.md)
+  - [3.3 Tool Registry and Protocol Recommendations](3.3-tool-registry-and-protocol-recommendations.md)
+- [4 Tool Catalog](4-tool-catalog.md)
+  - [4.1 Packet Extraction and Navigation Tools](4.1-packet-extraction-and-navigation-tools.md)
+  - [4.2 Statistics Tools](4.2-statistics-tools.md)
+  - [4.3 Protocol Analysis Tool](4.3-protocol-analysis-tool.md)
+  - [4.4 Security and Anomaly Detection Tools](4.4-security-and-anomaly-detection-tools.md)
+  - [4.5 Forensics, Enrichment, and Advanced Tools](4.5-forensics-enrichment-and-advanced-tools.md)
+  - [4.6 File Manipulation and Capture Tools](4.6-file-manipulation-and-capture-tools.md)
+- [5 Installer and Client Integration](5-installer-and-client-integration.md)
+  - [5.1 Client Registry and Configuration Writing](5.1-client-registry-and-configuration-writing.md)
+  - [5.2 Doctor Diagnostics](5.2-doctor-diagnostics.md)
+- [6 Skills System](6-skills-system.md)
+  - [6.1 Wireshark Traffic Analysis Skill](6.1-wireshark-traffic-analysis-skill.md)
+  - [6.2 Skill Distribution and Sync Pipeline](6.2-skill-distribution-and-sync-pipeline.md)
+- [7 Testing Infrastructure](7-testing-infrastructure.md)
+  - [7.1 Unit and Integration Tests](7.1-unit-and-integration-tests.md)
+  - [7.2 CI/CD and Release Pipeline](7.2-ci-cd-and-release-pipeline.md)
+- [8 Glossary](8-glossary.md)

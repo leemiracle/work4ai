@@ -1,0 +1,31 @@
+# DeepWiki 索引 — encounter/dtk-template
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 235113 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Project Structure](1.1-project-structure.md)
+  - [1.2 Getting Started](1.2-getting-started.md)
+- [2 Build System](2-build-system.md)
+  - [2.1 Project Generation](2.1-project-generation.md)
+  - [2.2 Configuration System](2.2-configuration-system.md)
+  - [2.3 Build Process](2.3-build-process.md)
+  - [2.4 Ninja Build System](2.4-ninja-build-system.md)
+- [3 Configuration](3-configuration.md)
+  - [3.1 Game Configuration](3.1-game-configuration.md)
+  - [3.2 Symbols and Splits](3.2-symbols-and-splits.md)
+- [4 Tools and Utilities](4-tools-and-utilities.md)
+  - [4.1 Tool Download](4.1-tool-download.md)
+  - [4.2 Context Generation](4.2-context-generation.md)
+  - [4.3 Object Diff Formatting](4.3-object-diff-formatting.md)
+  - [4.4 Dependency Transformation](4.4-dependency-transformation.md)
+- [5 CI/CD Integration](5-ci-cd-integration.md)
+  - [5.1 GitHub Actions Workflow](5.1-github-actions-workflow.md)
+  - [5.2 Package Configuration](5.2-package-configuration.md)
+- [6 Development Environment](6-development-environment.md)
+  - [6.1 VS Code Setup](6.1-vs-code-setup.md)
+- [7 Reference](7-reference.md)
+  - [7.1 Configuration File Format](7.1-configuration-file-format.md)
+  - [7.2 Common BSS](7.2-common-bss.md)
+  - [7.3 Comment Section](7.3-comment-section.md)
+  - [7.4 Dependencies](7.4-dependencies.md)

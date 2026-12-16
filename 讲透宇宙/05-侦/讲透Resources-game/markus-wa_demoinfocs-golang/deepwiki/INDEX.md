@@ -1,0 +1,33 @@
+# DeepWiki 索引 — markus-wa/demoinfocs-golang
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 469510 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Parser System](3.1-parser-system.md)
+  - [3.2 Event System](3.2-event-system.md)
+  - [3.3 Entity and Property System](3.3-entity-and-property-system.md)
+  - [3.4 Game State Management](3.4-game-state-management.md)
+- [4 API Reference](4-api-reference.md)
+  - [4.1 Parser Interface](4.1-parser-interface.md)
+  - [4.2 Game State API](4.2-game-state-api.md)
+  - [4.3 Players and Teams](4.3-players-and-teams.md)
+  - [4.4 Equipment and Weapons](4.4-equipment-and-weapons.md)
+  - [4.5 Game Objects](4.5-game-objects.md)
+- [5 Advanced Topics](5-advanced-topics.md)
+  - [5.1 Source 2 Demo Format](5.1-source-2-demo-format.md)
+  - [5.2 Protocol Buffer Messages](5.2-protocol-buffer-messages.md)
+  - [5.3 Network Messages](5.3-network-messages.md)
+  - [5.4 String Tables](5.4-string-tables.md)
+  - [5.5 Custom Message Handling](5.5-custom-message-handling.md)
+- [6 Examples and Use Cases](6-examples-and-use-cases.md)
+  - [6.1 Basic Examples](6.1-basic-examples.md)
+  - [6.2 Visualization Examples](6.2-visualization-examples.md)
+  - [6.3 Advanced Examples](6.3-advanced-examples.md)
+- [7 Development Guide](7-development-guide.md)
+  - [7.1 Dependencies and Build System](7.1-dependencies-and-build-system.md)
+  - [7.2 Testing and Mocking](7.2-testing-and-mocking.md)
+  - [7.3 CI/CD Pipeline](7.3-ci-cd-pipeline.md)
+  - [7.4 Debugging and Troubleshooting](7.4-debugging-and-troubleshooting.md)

@@ -1,0 +1,33 @@
+# DeepWiki 索引 — symgraph/GhidrAssistMCP
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 219519 字符
+
+- [1 GhidrAssistMCP Overview](1-ghidrassistmcp-overview.md)
+  - [1.1 Getting Started & Installation](1.1-getting-started-installation.md)
+  - [1.2 Connecting an MCP Client](1.2-connecting-an-mcp-client.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 GhidrAssistMCPPlugin — Ghidra Integration Layer](2.1-ghidrassistmcpplugin-ghidra-integration-layer.md)
+  - [2.2 GhidrAssistMCPManager — Singleton Coordinator](2.2-ghidrassistmcpmanager-singleton-coordinator.md)
+  - [2.3 GhidrAssistMCPBackend — Tool Orchestration](2.3-ghidrassistmcpbackend-tool-orchestration.md)
+  - [2.4 GhidrAssistMCPServer — HTTP Transport Layer](2.4-ghidrassistmcpserver-http-transport-layer.md)
+  - [2.5 Headless Mode](2.5-headless-mode.md)
+- [3 MCP Tools Reference](3-mcp-tools-reference.md)
+  - [3.1 Program & Binary Information Tools](3.1-program-binary-information-tools.md)
+  - [3.2 Function Analysis Tools](3.2-function-analysis-tools.md)
+  - [3.3 Symbol & Rename Tools](3.3-symbol-rename-tools.md)
+  - [3.4 Data Type & Structure Tools](3.4-data-type-structure-tools.md)
+  - [3.5 Cross-Reference & Search Tools](3.5-cross-reference-search-tools.md)
+  - [3.6 Annotation & Modification Tools](3.6-annotation-modification-tools.md)
+  - [3.7 Async Task Management Tools](3.7-async-task-management-tools.md)
+- [4 MCP Resources & Prompts](4-mcp-resources-prompts.md)
+  - [4.1 MCP Resources](4.1-mcp-resources.md)
+  - [4.2 MCP Prompts](4.2-mcp-prompts.md)
+- [5 Internal Subsystems](5-internal-subsystems.md)
+  - [5.1 Result Caching (McpCache)](5.1-result-caching-mcpcache.md)
+  - [5.2 Async Task Execution (McpTaskManager)](5.2-async-task-execution-mcptaskmanager.md)
+  - [5.3 UI Provider (GhidrAssistMCPProvider)](5.3-ui-provider-ghidrassistmcpprovider.md)
+- [6 Extending GhidrAssistMCP](6-extending-ghidrassistmcp.md)
+  - [6.1 Implementing a New McpTool](6.1-implementing-a-new-mcptool.md)
+  - [6.2 Adding Resources and Prompts](6.2-adding-resources-and-prompts.md)
+- [7 Glossary](7-glossary.md)

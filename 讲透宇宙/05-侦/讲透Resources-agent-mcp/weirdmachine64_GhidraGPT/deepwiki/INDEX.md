@@ -1,0 +1,33 @@
+# DeepWiki 索引 — weirdmachine64/GhidraGPT
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 176425 字符
+
+- [1 GhidraGPT Overview](1-ghidragpt-overview.md)
+  - [1.1 Getting Started & Installation](1.1-getting-started-installation.md)
+  - [1.2 Plugin Lifecycle & Ghidra Integration](1.2-plugin-lifecycle-ghidra-integration.md)
+- [2 User Interface](2-user-interface.md)
+  - [2.1 Provider (Docking Component & Action Registration)](2.1-provider-docking-component-action-registration.md)
+  - [2.2 GhidraGPT Console](2.2-ghidragpt-console.md)
+  - [2.3 Configuration Panel](2.3-configuration-panel.md)
+- [3 Analysis Service Layer](3-analysis-service-layer.md)
+  - [3.1 CodeAnalysis: Orchestration & Workflows](3.1-codeanalysis-orchestration-workflows.md)
+  - [3.2 FunctionRewrite: Automated Code Enhancement](3.2-functionrewrite-automated-code-enhancement.md)
+  - [3.3 FunctionAnalysis & VariableAnalysis: Domain Models](3.3-functionanalysis-variableanalysis-domain-models.md)
+- [4 LLM API Client](4-llm-api-client.md)
+  - [4.1 Provider Routing & Request Formatting](4.1-provider-routing-request-formatting.md)
+  - [4.2 Streaming Response Processing](4.2-streaming-response-processing.md)
+- [5 Configuration & Persistence](5-configuration-persistence.md)
+  - [5.1 ConfigurationManager: Settings Lifecycle](5.1-configurationmanager-settings-lifecycle.md)
+  - [5.2 API Key Obfuscation](5.2-api-key-obfuscation.md)
+- [6 Utility Layer](6-utility-layer.md)
+  - [6.1 PromptBuilder: Prompt Engineering](6.1-promptbuilder-prompt-engineering.md)
+  - [6.2 ResponseParser: LLM Output Extraction](6.2-responseparser-llm-output-extraction.md)
+  - [6.3 GhidraFunctionModifier & SuggestionApplier: Database Mutation](6.3-ghidrafunctionmodifier-suggestionapplier-database-mutation.md)
+- [7 Build System & CI/CD](7-build-system-ci-cd.md)
+  - [7.1 Maven Build Configuration](7.1-maven-build-configuration.md)
+  - [7.2 GitHub Actions CI Pipeline](7.2-github-actions-ci-pipeline.md)
+- [8 Testing](8-testing.md)
+  - [8.1 ConfigurationManager Tests](8.1-configurationmanager-tests.md)
+  - [8.2 PromptBuilder & ResponseParser Tests](8.2-promptbuilder-responseparser-tests.md)
+- [9 Glossary](9-glossary.md)

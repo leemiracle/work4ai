@@ -1,0 +1,31 @@
+# DeepWiki 索引 — foundryzero/binder-trace
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 411997 字符
+
+- [1 Overview](1-overview.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+- [3 Usage Guide](3-usage-guide.md)
+  - [3.1 Configuration and Filtering](3.1-configuration-and-filtering.md)
+  - [3.2 Android Version Compatibility](3.2-android-version-compatibility.md)
+- [4 Architecture Overview](4-architecture-overview.md)
+- [5 Core Components](5-core-components.md)
+  - [5.1 CLI Entry Point](5.1-cli-entry-point.md)
+  - [5.2 Frida Injection System](5.2-frida-injection-system.md)
+  - [5.3 Binder Interception Hook](5.3-binder-interception-hook.md)
+  - [5.4 Parsing Engine](5.4-parsing-engine.md)
+  - [5.5 Parcel Deserialization](5.5-parcel-deserialization.md)
+  - [5.6 Data Structures](5.6-data-structures.md)
+- [6 Structure Definition System](6-structure-definition-system.md)
+  - [6.1 Structure Files](6.1-structure-files.md)
+  - [6.2 Override System](6.2-override-system.md)
+  - [6.3 Interface Override Examples](6.3-interface-override-examples.md)
+  - [6.4 Adding Structure Support](6.4-adding-structure-support.md)
+- [7 Supporting Components](7-supporting-components.md)
+  - [7.1 Constants](7.1-constants.md)
+  - [7.2 Error Handling](7.2-error-handling.md)
+  - [7.3 Logging System](7.3-logging-system.md)
+- [8 Development Guide](8-development-guide.md)
+  - [8.1 Development Environment Setup](8.1-development-environment-setup.md)
+  - [8.2 Code Quality Tools](8.2-code-quality-tools.md)
+  - [8.3 Release Process](8.3-release-process.md)

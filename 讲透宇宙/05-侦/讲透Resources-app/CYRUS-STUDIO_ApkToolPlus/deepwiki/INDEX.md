@@ -1,0 +1,30 @@
+# DeepWiki 索引 — CYRUS-STUDIO/ApkToolPlus
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 262318 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Project Modules and Build Artifact](1.1-project-modules-and-build-artifact.md)
+  - [1.2 Bundled External Tools and Resources](1.2-bundled-external-tools-and-resources.md)
+- [2 Application Lifecycle and Configuration](2-application-lifecycle-and-configuration.md)
+  - [2.1 AppManager](2.1-appmanager.md)
+  - [2.2 Config](2.2-config.md)
+- [3 Core APK Operations](3-core-apk-operations.md)
+  - [3.1 Decompile and Recompile](3.1-decompile-and-recompile.md)
+  - [3.2 APK Signing](3.2-apk-signing.md)
+  - [3.3 Format Conversion](3.3-format-conversion.md)
+- [4 SDK Integration Pipeline (PackageTool)](4-sdk-integration-pipeline-packagetool.md)
+  - [4.1 BuildConfig Reference](4.1-buildconfig-reference.md)
+  - [4.2 Manifest Merging](4.2-manifest-merging.md)
+  - [4.3 Resource and Asset Merging](4.3-resource-and-asset-merging.md)
+  - [4.4 File Configuration and Smali Modification](4.4-file-configuration-and-smali-modification.md)
+- [5 User Interface](5-user-interface.md)
+  - [5.1 ApkTool Module](5.1-apktool-module.md)
+  - [5.2 APK Info Printer](5.2-apk-info-printer.md)
+  - [5.3 Settings](5.3-settings.md)
+- [6 APK Protection (JiaGu)](6-apk-protection-jiagu.md)
+  - [6.1 DEX Encryption and Dynamic Loading](6.1-dex-encryption-and-dynamic-loading.md)
+  - [6.2 JiaGu Build and Update Pipeline](6.2-jiagu-build-and-update-pipeline.md)
+- [7 Utilities](7-utilities.md)
+  - [7.1 File Utilities](7.1-file-utilities.md)
+  - [7.2 String, YAML, and Logging Utilities](7.2-string-yaml-and-logging-utilities.md)

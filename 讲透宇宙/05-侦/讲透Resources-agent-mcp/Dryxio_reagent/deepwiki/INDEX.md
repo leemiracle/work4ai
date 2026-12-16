@@ -1,0 +1,32 @@
+# DeepWiki 索引 — Dryxio/reagent
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 185147 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Packaging, CI and Releases](1.2-packaging-ci-and-releases.md)
+  - [1.3 Examples](1.3-examples.md)
+- [2 CLI Layer](2-cli-layer.md)
+  - [2.1 Planning and Evidence Commands](2.1-planning-and-evidence-commands.md)
+  - [2.2 Reverse, Parity and Status Commands](2.2-reverse-parity-and-status-commands.md)
+- [3 Core Domain and Configuration](3-core-domain-and-configuration.md)
+  - [3.1 Data Models](3.1-data-models.md)
+  - [3.2 Configuration System](3.2-configuration-system.md)
+  - [3.3 Target Planning and Knowledge Graph](3.3-target-planning-and-knowledge-graph.md)
+  - [3.4 Utilities](3.4-utilities.md)
+- [4 Agents, LLM Providers and Orchestration](4-agents-llm-providers-and-orchestration.md)
+  - [4.1 Reverser / Checker Loop](4.1-reverser-checker-loop.md)
+  - [4.2 LLM Provider Layer](4.2-llm-provider-layer.md)
+  - [4.3 Orchestrator Runners](4.3-orchestrator-runners.md)
+- [5 Verification and Parity](5-verification-and-parity.md)
+  - [5.1 Structural (Objective) Verifier](5.1-structural-objective-verifier.md)
+  - [5.2 Candidate Overlays and Validation Gates](5.2-candidate-overlays-and-validation-gates.md)
+  - [5.3 Parity Engine](5.3-parity-engine.md)
+- [6 Backends and Reporting](6-backends-and-reporting.md)
+  - [6.1 Backend Abstraction](6.1-backend-abstraction.md)
+  - [6.2 Reports, Coverage and Evidence Export](6.2-reports-coverage-and-evidence-export.md)
+- [7 Testing](7-testing.md)
+  - [7.1 Test Layout and Fixtures](7.1-test-layout-and-fixtures.md)
+  - [7.2 Regression and Safety Tests](7.2-regression-and-safety-tests.md)
+- [8 Glossary](8-glossary.md)

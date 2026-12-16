@@ -1,0 +1,30 @@
+# DeepWiki 索引 — vfsfitvnm/frida-il2cpp-bridge
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 241940 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Features & Capabilities](1.1-features-capabilities.md)
+  - [1.2 Supported Platforms & Unity Versions](1.2-supported-platforms-unity-versions.md)
+- [2 Installation & Setup](2-installation-setup.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Module Initialization](3.1-module-initialization.md)
+  - [3.2 Native Structure Abstractions](3.2-native-structure-abstractions.md)
+- [4 Command-Line Interface](4-command-line-interface.md)
+- [5 API Reference](5-api-reference.md)
+  - [5.1 IL2CPP Domain & Assembly](5.1-il2cpp-domain-assembly.md)
+  - [5.2 Classes & Types](5.2-classes-types.md)
+  - [5.3 Methods & Fields](5.3-methods-fields.md)
+  - [5.4 Objects & Instances](5.4-objects-instances.md)
+  - [5.5 Arrays & Strings](5.5-arrays-strings.md)
+  - [5.6 Thread Management](5.6-thread-management.md)
+- [6 Examples & Usage Patterns](6-examples-usage-patterns.md)
+  - [6.1 Dumping IL2CPP Applications](6.1-dumping-il2cpp-applications.md)
+  - [6.2 Runtime Introspection & Manipulation](6.2-runtime-introspection-manipulation.md)
+- [7 Building & Testing](7-building-testing.md)
+  - [7.1 Unity Version Test Matrix](7.1-unity-version-test-matrix.md)
+  - [7.2 Test Framework & Utilities](7.2-test-framework-utilities.md)
+- [8 IL2CPP Type System Deep Dive](8-il2cpp-type-system-deep-dive.md)
+- [9 Advanced Topics](9-advanced-topics.md)
+  - [9.1 Generic Type Handling](9.1-generic-type-handling.md)
+  - [9.2 Value Type Boxing & Unboxing](9.2-value-type-boxing-unboxing.md)

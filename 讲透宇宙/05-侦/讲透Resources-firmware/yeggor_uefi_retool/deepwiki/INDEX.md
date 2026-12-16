@@ -1,0 +1,30 @@
+# DeepWiki 索引 — yeggor/uefi_retool
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 232530 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 CLI Tool](3-cli-tool.md)
+  - [3.1 Commands Reference](3.1-commands-reference.md)
+  - [3.2 Firmware Extraction](3.2-firmware-extraction.md)
+- [4 IDA Pro Plugin](4-ida-pro-plugin.md)
+  - [4.1 Installation and Setup](4.1-installation-and-setup.md)
+  - [4.2 Core Analysis Engine](4.2-core-analysis-engine.md)
+  - [4.3 User Interface Components](4.3-user-interface-components.md)
+  - [4.4 Utility Functions](4.4-utility-functions.md)
+- [5 Analysis Features](5-analysis-features.md)
+  - [5.1 Protocol Analysis](5.1-protocol-analysis.md)
+  - [5.2 Dependency Analysis](5.2-dependency-analysis.md)
+  - [5.3 Boot Services Analysis](5.3-boot-services-analysis.md)
+- [6 GUID Databases](6-guid-databases.md)
+  - [6.1 EDK2 GUIDs](6.1-edk2-guids.md)
+  - [6.2 Vendor-Specific GUIDs](6.2-vendor-specific-guids.md)
+  - [6.3 GUID Database Management](6.3-guid-database-management.md)
+- [7 Technical Reference](7-technical-reference.md)
+  - [7.1 Service Offset Tables](7.1-service-offset-tables.md)
+  - [7.2 Architecture Support](7.2-architecture-support.md)
+  - [7.3 Configuration System](7.3-configuration-system.md)
+- [8 Logging and Output](8-logging-and-output.md)
+- [9 Development and Contribution](9-development-and-contribution.md)

@@ -1,0 +1,193 @@
+<!-- source: DeepWiki mcp.deepwiki.com · repo Storyyeller/Krakatau · page 1 Overview · fetched 2026-11-16 -->
+
+# Overview
+
+<details>
+<summary>Relevant source files</summary>
+
+The following files were used as context for generating this wiki page:
+
+- [Cargo.toml](Cargo.toml)
+- [README.md](README.md)
+
+</details>
+
+
+
+This document provides an introduction to Krakatau, a Java bytecode manipulation suite that enables disassembly, assembly, and decompilation of Java class files. This overview covers the system's core purpose, architecture, and main capabilities. For detailed usage instructions, see [Getting Started](#2). For in-depth technical documentation of individual components, see [Core Components](#3).
+
+## Purpose and Scope
+
+Krakatau is a comprehensive toolkit for working with Java bytecode at a low level. Unlike standard tools like `javap`, Krakatau is specifically designed to handle obfuscated code and provides full round-trip capability between binary class files and human-readable assembly format. The suite consists of three main operations:
+
+- **Disassembly**: Converting `.class` files to `.j` assembly files
+- **Assembly**: Converting `.j` assembly files back to `.class` files  
+- **Decompilation**: Converting Java binaries to readable source code (work in progress in v2)
+
+Krakatau v2 is implemented in Rust and distributed as the `krak2` binary, representing a complete rewrite of the original Python-based Krakatau v1.
+
+Sources: [README.md:1-5](), [Cargo.toml:1-4]()
+
+## System Architecture
+
+**High-Level Component Structure**
+
+```mermaid
+graph TB
+    subgraph "krak2_binary" ["krak2 Binary"]
+        CLI["Command Line Interface<br/>main.rs"]
+        
+        subgraph "core_ops" ["Core Operations"]
+            DIS["Disassembler<br/>dis_main.rs"]
+            ASM["Assembler<br/>ass_main.rs"] 
+            DECOMPILE["Decompiler<br/>decompile_main.rs<br/>(Work in Progress)"]
+        end
+        
+        subgraph "file_io" ["File I/O Layer"]
+            INPUT["File Input Utilities<br/>file_input_util.rs"]
+            OUTPUT["File Output Utilities<br/>file_output_util.rs"]
+        end
+        
+        subgraph "core_lib" ["Core Processing Libraries"]
+            DISASM_LIB["Disassemble Library<br/>lib/disassemble/"]
+            ASM_LIB["Assemble Library<br/>lib/assemble/"]
+            CLASSFILE["Class File Parsing<br/>lib/classfile/"]
+        end
+    end
+    
+    CLI --> DIS
+    CLI --> ASM
+    CLI --> DECOMPILE
+    
+    DIS --> INPUT
+    DIS --> OUTPUT
+    DIS --> DISASM_LIB
+    
+    ASM --> INPUT  
+    ASM --> OUTPUT
+    ASM_LIB --> ASM
+    
+    DISASM_LIB --> CLASSFILE
+    ASM_LIB --> CLASSFILE
+```
+
+Sources: [README.md:7-10](), [Cargo.toml:19-21]()
+
+## Data Flow and File Format Support
+
+**Input/Output Transformation Pipeline**
+
+```mermaid
+flowchart LR
+    subgraph "input_formats" ["Input Formats"]
+        CLASS_IN[".class files"]
+        JAR_IN[".jar archives"] 
+        ZIP_IN[".zip archives"]
+        J_IN[".j assembly files"]
+    end
+    
+    subgraph "processing" ["Krakatau Processing"]
+        FILE_INPUT["file_input_util.rs<br/>Extension Detection"]
+        
+        subgraph "disasm_path" ["Disassembly Path"]
+            CLASSFILE_PARSER["Class File Parser<br/>Bytecode Instructions<br/>Constant Pool"]
+            DISASSEMBLER["Disassembler<br/>Assembly Generation"]
+        end
+        
+        subgraph "asm_path" ["Assembly Path"]  
+            ASM_PARSER["Assembly Parser<br/>Syntax Analysis"]
+            POOL_BUILDER["Constant Pool Builder<br/>Binary Generation"]
+        end
+        
+        FILE_OUTPUT["file_output_util.rs<br/>Output Formatting"]
+    end
+    
+    subgraph "output_formats" ["Output Formats"]
+        J_OUT[".j assembly files"]
+        CLASS_OUT[".class files"]
+        JAR_OUT[".jar/.zip archives"]
+        DIR_OUT["Directory structure"]
+    end
+    
+    CLASS_IN --> FILE_INPUT
+    JAR_IN --> FILE_INPUT
+    ZIP_IN --> FILE_INPUT
+    J_IN --> FILE_INPUT
+    
+    FILE_INPUT --> CLASSFILE_PARSER
+    FILE_INPUT --> ASM_PARSER
+    
+    CLASSFILE_PARSER --> DISASSEMBLER
+    DISASSEMBLER --> FILE_OUTPUT
+    
+    ASM_PARSER --> POOL_BUILDER
+    POOL_BUILDER --> FILE_OUTPUT
+    
+    FILE_OUTPUT --> J_OUT
+    FILE_OUTPUT --> CLASS_OUT
+    FILE_OUTPUT --> JAR_OUT
+    FILE_OUTPUT --> DIR_OUT
+```
+
+Sources: [README.md:16-36]()
+
+## Key Features and Capabilities
+
+### Disassembly Modes
+
+Krakatau provides two disassembly modes optimized for different use cases:
+
+| Mode | Purpose | Output Characteristics |
+|------|---------|----------------------|
+| **Default** | Human readability and modification | Behavior-equivalent but not bit-identical reassembly |
+| **Roundtrip** | Exact binary reproduction | Bit-for-bit identical reassembly with preserved encoding |
+
+The roundtrip mode is essential when working with non-standard attributes found in CLDC code or Scala-generated bytecode.
+
+Sources: [README.md:14-26]()
+
+### Assembly Language Compatibility
+
+Krakatau uses an assembly syntax that is mostly a superset of Jasmin syntax with enhanced capabilities:
+
+- Full support for Java 19 bytecode specification
+- Support for undocumented JVM features from legacy versions
+- Improved handling of obfuscated code constructs
+- Enhanced constant pool management
+
+For complete syntax documentation, see [Assembly Language Specification](#5).
+
+Sources: [README.md:5]()
+
+### Supported File Operations
+
+The system supports various input and output combinations:
+
+**Input Processing:**
+- Individual `.class` files
+- `.jar` and `.zip` archives (processes all contained `.class` files)
+- Individual `.j` assembly files
+- Archives containing `.j` files
+
+**Output Options:**
+- Directory structure with individual files
+- Single archive (`.jar` or `.zip`)
+- Single merged `.j` file (multiple classes in one file)
+- Individual `.class` file output
+
+Sources: [README.md:22-36]()
+
+## Development Status
+
+Krakatau v2 represents a complete architectural rewrite in Rust, providing improved performance and maintainability. Current status:
+
+- ✅ **Disassembler**: Full feature parity with v1
+- ✅ **Assembler**: Complete implementation with enhanced constant pool handling  
+- 🔄 **Decompiler**: Work in progress (use [Krakatau v1](https://github.com/Storyyeller/Krakatau/tree/master) for decompilation)
+
+For build and development information, see [Development Guide](#7).
+
+Sources: [README.md:38-40](), [Cargo.toml:2-4]()
+
+---
+

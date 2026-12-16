@@ -1,0 +1,32 @@
+# DeepWiki 索引 — soot-oss/soot
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 594914 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture Overview](1.1-architecture-overview.md)
+  - [1.2 Intermediate Representations](1.2-intermediate-representations.md)
+- [2 Configuration System](2-configuration-system.md)
+  - [2.1 Options System Architecture](2.1-options-system-architecture.md)
+  - [2.2 Command-Line Options](2.2-command-line-options.md)
+  - [2.3 Phase Options](2.3-phase-options.md)
+  - [2.4 Build and Deployment](2.4-build-and-deployment.md)
+- [3 Core Systems](3-core-systems.md)
+  - [3.1 Scene and Class Loading](3.1-scene-and-class-loading.md)
+  - [3.2 Java 9 Module System Support](3.2-java-9-module-system-support.md)
+  - [3.3 Program Representation](3.3-program-representation.md)
+  - [3.4 Type Hierarchy and Method Resolution](3.4-type-hierarchy-and-method-resolution.md)
+  - [3.5 PackManager and Transformation Pipeline](3.5-packmanager-and-transformation-pipeline.md)
+- [4 Analysis Infrastructure](4-analysis-infrastructure.md)
+  - [4.1 Call Graph Construction](4.1-call-graph-construction.md)
+  - [4.2 Points-to Analysis](4.2-points-to-analysis.md)
+  - [4.3 Exception Analysis](4.3-exception-analysis.md)
+- [5 Bytecode Processing](5-bytecode-processing.md)
+  - [5.1 ASM Bytecode to Jimple](5.1-asm-bytecode-to-jimple.md)
+  - [5.2 Java Source to Jimple](5.2-java-source-to-jimple.md)
+  - [5.3 Lambda Expression Processing](5.3-lambda-expression-processing.md)
+  - [5.4 Dex to Jimple Conversion](5.4-dex-to-jimple-conversion.md)
+  - [5.5 Jimple to Dex Conversion](5.5-jimple-to-dex-conversion.md)
+- [6 Development Tools](6-development-tools.md)
+  - [6.1 Eclipse Plugin](6.1-eclipse-plugin.md)
+  - [6.2 Testing Framework](6.2-testing-framework.md)

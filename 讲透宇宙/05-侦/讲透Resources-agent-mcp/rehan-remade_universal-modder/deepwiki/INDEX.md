@@ -1,0 +1,42 @@
+# DeepWiki 索引 — rehan-remade/universal-modder
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 32 页 · 全文 343452 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Agent Setup](1.1-installation-and-agent-setup.md)
+  - [1.2 The Modding Loop and Safety Rules](1.2-the-modding-loop-and-safety-rules.md)
+- [2 Plugin Packaging and Agent Integration](2-plugin-packaging-and-agent-integration.md)
+  - [2.1 Plugin Manifests and Marketplaces](2.1-plugin-manifests-and-marketplaces.md)
+  - [2.2 MCP Configuration (fal server)](2.2-mcp-configuration-fal-server.md)
+  - [2.3 Session Hooks and Agent Instruction Files](2.3-session-hooks-and-agent-instruction-files.md)
+  - [2.4 OpenCode Plugin and Sub-agents](2.4-opencode-plugin-and-sub-agents.md)
+- [3 Agent Skills Library](3-agent-skills-library.md)
+  - [3.1 mod-any-game Skill and Engine Playbooks](3.1-mod-any-game-skill-and-engine-playbooks.md)
+  - [3.2 Recon and Reverse Engineering Skills](3.2-recon-and-reverse-engineering-skills.md)
+  - [3.3 Mashup, Porting and Asset Skills](3.3-mashup-porting-and-asset-skills.md)
+  - [3.4 Automation, Publish and Field-Note Skills](3.4-automation-publish-and-field-note-skills.md)
+- [4 The `um` CLI](4-the-um-cli.md)
+  - [4.1 Scan, Backup and Windows Control](4.1-scan-backup-and-windows-control.md)
+  - [4.2 fal Generation and Asset Pipeline Commands](4.2-fal-generation-and-asset-pipeline-commands.md)
+  - [4.3 Video, Publish and Knowledge-Base Commands](4.3-video-publish-and-knowledge-base-commands.md)
+- [5 Knowledge Base](5-knowledge-base.md)
+  - [5.1 Field Note Format and Index](5.1-field-note-format-and-index.md)
+  - [5.2 Contributing Notes and Pull Requests](5.2-contributing-notes-and-pull-requests.md)
+  - [5.3 Technique Notes](5.3-technique-notes.md)
+  - [5.4 Game Notes by Engine and Route](5.4-game-notes-by-engine-and-route.md)
+- [6 Worked Examples](6-worked-examples.md)
+  - [6.1 Terraria tModLoader — Fal Arsenal](6.1-terraria-tmodloader-fal-arsenal.md)
+  - [6.2 Age of Empires II DE — San Franciscans Civ](6.2-age-of-empires-ii-de-san-franciscans-civ.md)
+  - [6.3 Minecraft × GTA V Passthrough](6.3-minecraft-gta-v-passthrough.md)
+  - [6.4 Shadow of War — Offline Mode](6.4-shadow-of-war-offline-mode.md)
+  - [6.5 Smaller Examples: Mindustry, Outer Wilds, Cities: Skylines](6.5-smaller-examples-mindustry-outer-wilds-cities-skylines.md)
+- [7 Repository Infrastructure](7-repository-infrastructure.md)
+  - [7.1 CI and Tests](7.1-ci-and-tests.md)
+  - [7.2 Branding, Docs Media and Licensing](7.2-branding-docs-media-and-licensing.md)
+- [8 Glossary](8-glossary.md)
+
+## 附：结构清单外的页
+- [GTA V Native Plugin and Compositor](x1-gta-v-native-plugin-and-compositor.md)
+- [Minecraft Fabric Client Mod](x2-minecraft-fabric-client-mod.md)
+- [Python Host Bridge and Test Harness](x3-python-host-bridge-and-test-harness.md)

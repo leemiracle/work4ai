@@ -1,0 +1,43 @@
+# DeepWiki 索引 — iBotPeaches/Apktool
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 34 页 · 全文 341025 字符
+
+- [1 Apktool Overview](1-apktool-overview.md)
+  - [1.1 Installation](1.1-installation.md)
+  - [1.2 Project Layout and Contributing](1.2-project-layout-and-contributing.md)
+- [2 Command Line Interface](2-command-line-interface.md)
+  - [2.1 Command Options and Argument Parsing](2.1-command-options-and-argument-parsing.md)
+  - [2.2 Framework Management Commands](2.2-framework-management-commands.md)
+- [3 APK Processing](3-apk-processing.md)
+  - [3.1 APK Decoding](3.1-apk-decoding.md)
+  - [3.2 APK Building](3.2-apk-building.md)
+  - [3.3 Configuration System](3.3-configuration-system.md)
+- [4 Resource Processing](4-resource-processing.md)
+  - [4.1 Android Resource Table (ARSC)](4.1-android-resource-table-arsc.md)
+  - [4.2 XML Resource Handling](4.2-xml-resource-handling.md)
+  - [4.3 Resource File Decoding](4.3-resource-file-decoding.md)
+- [5 DEX Processing](5-dex-processing.md)
+  - [5.1 Smali Decoding and Building](5.1-smali-decoding-and-building.md)
+  - [5.2 Concurrency and BackgroundWorker](5.2-concurrency-and-backgroundworker.md)
+- [6 External Tools Integration](6-external-tools-integration.md)
+  - [6.1 AAPT Manager and Prebuilt Binaries](6.1-aapt-manager-and-prebuilt-binaries.md)
+  - [6.2 Smali/Baksmali and Third-Party Libraries](6.2-smali-baksmali-and-third-party-libraries.md)
+- [7 Utility Systems](7-utility-systems.md)
+  - [7.1 OS and Platform Utilities](7.1-os-and-platform-utilities.md)
+  - [7.2 ZIP and File Operations (brut.j.zip)](7.2-zip-and-file-operations-brut.j.zip.md)
+  - [7.3 YAML Subsystem (brut.j.yaml)](7.3-yaml-subsystem-brut.j.yaml.md)
+- [8 Build System](8-build-system.md)
+  - [8.1 Gradle Build Configuration](8.1-gradle-build-configuration.md)
+  - [8.2 Gradle Wrapper](8.2-gradle-wrapper.md)
+  - [8.3 Dependency Management](8.3-dependency-management.md)
+  - [8.4 Release Process](8.4-release-process.md)
+- [9 Development and CI/CD](9-development-and-ci-cd.md)
+  - [9.1 CI/CD Pipeline](9.1-ci-cd-pipeline.md)
+  - [9.2 Testing Framework](9.2-testing-framework.md)
+  - [9.3 Regression Test Catalog](9.3-regression-test-catalog.md)
+- [10 Glossary](10-glossary.md)
+
+## 附：结构清单外的页
+- [Resource Identity and Configuration Qualifiers](x1-resource-identity-and-configuration-qualifiers.md)
+- [Resource Value Types](x2-resource-value-types.md)

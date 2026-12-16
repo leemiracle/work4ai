@@ -1,0 +1,32 @@
+# DeepWiki 索引 — androguard/androguard
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 215540 字符
+
+- [1 Overview](1-overview.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 Package Structure and Resources](2.1-package-structure-and-resources.md)
+  - [2.2 CI/CD and GitHub Workflows](2.2-ci-cd-and-github-workflows.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Core Components](3.1-core-components.md)
+  - [3.2 Session Management](3.2-session-management.md)
+- [4 Command Line Interface](4-command-line-interface.md)
+  - [4.1 Static Analysis Commands](4.1-static-analysis-commands.md)
+  - [4.2 Dynamic Analysis Commands](4.2-dynamic-analysis-commands.md)
+- [5 Static Analysis](5-static-analysis.md)
+  - [5.1 APK Analysis](5.1-apk-analysis.md)
+  - [5.2 DEX Analysis](5.2-dex-analysis.md)
+  - [5.3 AXML Analysis](5.3-axml-analysis.md)
+  - [5.4 Cross-References and Call Graphs](5.4-cross-references-and-call-graphs.md)
+- [6 Decompilation](6-decompilation.md)
+  - [6.1 Control Flow Analysis](6.1-control-flow-analysis.md)
+  - [6.2 Java Code Generation](6.2-java-code-generation.md)
+- [7 Dynamic Analysis](7-dynamic-analysis.md)
+  - [7.1 Frida Integration](7.1-frida-integration.md)
+  - [7.2 Anti-Debugging Bypasses](7.2-anti-debugging-bypasses.md)
+  - [7.3 SSL Pinning Bypasses](7.3-ssl-pinning-bypasses.md)
+  - [7.4 Additional Instrumentation Modules](7.4-additional-instrumentation-modules.md)
+- [8 Testing Androguard](8-testing-androguard.md)
+  - [8.1 Test Infrastructure and Data](8.1-test-infrastructure-and-data.md)
+  - [8.2 Key Test Modules](8.2-key-test-modules.md)
+- [9 Glossary](9-glossary.md)

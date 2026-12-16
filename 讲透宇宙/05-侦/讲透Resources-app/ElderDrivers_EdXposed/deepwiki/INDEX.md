@@ -1,0 +1,33 @@
+# DeepWiki 索引 — ElderDrivers/EdXposed
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 329946 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Features](1.1-features.md)
+  - [1.2 Comparison with Original Xposed](1.2-comparison-with-original-xposed.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 Requirements](2.1-requirements.md)
+  - [2.2 Installation Steps](2.2-installation-steps.md)
+  - [2.3 Configuration Options](2.3-configuration-options.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Configuration System](3.1-configuration-system.md)
+  - [3.2 Module Loading](3.2-module-loading.md)
+  - [3.3 Preferences Management](3.3-preferences-management.md)
+- [4 Hooking Mechanisms](4-hooking-mechanisms.md)
+  - [4.1 YAHFA](4.1-yahfa.md)
+  - [4.2 SandHook](4.2-sandhook.md)
+  - [4.3 Native Hooks](4.3-native-hooks.md)
+  - [4.4 ART Runtime Hooking](4.4-art-runtime-hooking.md)
+  - [4.5 Pending Hooks System](4.5-pending-hooks-system.md)
+- [5 Module Development](5-module-development.md)
+  - [5.1 API Overview](5.1-api-overview.md)
+  - [5.2 Hooking Methods](5.2-hooking-methods.md)
+  - [5.3 Using Shared Preferences](5.3-using-shared-preferences.md)
+- [6 Building from Source](6-building-from-source.md)
+  - [6.1 Build System Structure](6.1-build-system-structure.md)
+  - [6.2 Building Different Variants](6.2-building-different-variants.md)
+  - [6.3 CI/CD Pipeline](6.3-ci-cd-pipeline.md)
+- [7 Troubleshooting](7-troubleshooting.md)
+  - [7.1 Common Issues](7.1-common-issues.md)
+  - [7.2 Logs and Debugging](7.2-logs-and-debugging.md)

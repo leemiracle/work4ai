@@ -1,0 +1,30 @@
+# DeepWiki 索引 — simonlindholm/decomp-permuter
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 158649 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Configuration and Settings](1.2-configuration-and-settings.md)
+- [2 Core Permutation Engine](2-core-permutation-engine.md)
+  - [2.1 Permuter and Candidate Lifecycle](2.1-permuter-and-candidate-lifecycle.md)
+  - [2.2 PERM Macro System](2.2-perm-macro-system.md)
+  - [2.3 AST Randomizer](2.3-ast-randomizer.md)
+  - [2.4 Compiler and Scorer](2.4-compiler-and-scorer.md)
+- [3 C AST Infrastructure](3-c-ast-infrastructure.md)
+  - [3.1 perm_pycparser: Vendored C Parser](3.1-perm-pycparser-vendored-c-parser.md)
+  - [3.2 ast_util: AST Manipulation Utilities](3.2-ast-util-ast-manipulation-utilities.md)
+  - [3.3 ast_types: C Type System](3.3-ast-types-c-type-system.md)
+- [4 Import Pipeline](4-import-pipeline.md)
+  - [4.1 Build System Integration](4.1-build-system-integration.md)
+  - [4.2 C Preprocessing and Pruning](4.2-c-preprocessing-and-pruning.md)
+- [5 permuter@home Distributed System](5-permuter-home-distributed-system.md)
+  - [5.1 Network Protocol and Core](5.1-network-protocol-and-core.md)
+  - [5.2 Client (permuter@home user side)](5.2-client-permuter-home-user-side.md)
+  - [5.3 Worker Server and Evaluator](5.3-worker-server-and-evaluator.md)
+  - [5.4 Controller Server (Rust)](5.4-controller-server-rust.md)
+  - [5.5 pah.py CLI and Systray](5.5-pah.py-cli-and-systray.md)
+- [6 Testing and Development](6-testing-and-development.md)
+  - [6.1 Test Suite](6.1-test-suite.md)
+  - [6.2 Development Tooling](6.2-development-tooling.md)
+- [7 Glossary](7-glossary.md)

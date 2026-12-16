@@ -1,0 +1,30 @@
+# DeepWiki 索引 — cyberkaida/reverse-engineering-assistant
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 277531 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Basic Usage](1.2-basic-usage.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Communication Flow](2.1-communication-flow.md)
+  - [2.2 Protocol Definitions](2.2-protocol-definitions.md)
+- [3 ReverseEngineeringAssistant Core](3-reverseengineeringassistant-core.md)
+  - [3.1 LLM Integration](3.1-llm-integration.md)
+  - [3.2 Tool System](3.2-tool-system.md)
+  - [3.3 Memory and State Management](3.3-memory-and-state-management.md)
+- [4 Ghidra Integration](4-ghidra-integration.md)
+  - [4.1 RevaPlugin Architecture](4.1-revaplugin-architecture.md)
+  - [4.2 Action Management](4.2-action-management.md)
+  - [4.3 Decompilation and Symbol Management](4.3-decompilation-and-symbol-management.md)
+- [5 reva-server](5-reva-server.md)
+  - [5.1 gRPC Services](5.1-grpc-services.md)
+  - [5.2 Reverse Engineering Tools](5.2-reverse-engineering-tools.md)
+- [6 reva-chat](6-reva-chat.md)
+  - [6.1 UI and Interaction](6.1-ui-and-interaction.md)
+  - [6.2 Extension Discovery](6.2-extension-discovery.md)
+- [7 Project System](7-project-system.md)
+  - [7.1 Document Types](7.1-document-types.md)
+- [8 Developer Guide](8-developer-guide.md)
+  - [8.1 Build System](8.1-build-system.md)
+  - [8.2 Error Handling](8.2-error-handling.md)

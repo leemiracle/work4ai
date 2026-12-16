@@ -1,0 +1,31 @@
+# DeepWiki 索引 — nadavshemesh/silver-reversing-sct
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 156135 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started: Building and Running sct.exe](1.1-getting-started-building-and-running-sct.exe.md)
+  - [1.2 Repository Map](1.2-repository-map.md)
+- [2 The .sct Binary Format](2-the-.sct-binary-format.md)
+  - [2.1 Header, Script Table and Code Section](2.1-header-script-table-and-code-section.md)
+  - [2.2 Data Section and Link Table](2.2-data-section-and-link-table.md)
+  - [2.3 The .tsct Language](2.3-the-.tsct-language.md)
+- [3 Toolchain Architecture](3-toolchain-architecture.md)
+  - [3.1 Decompiler Pipeline (sctbin.c)](3.1-decompiler-pipeline-sctbin.c.md)
+  - [3.2 Compiler Pipeline (sctasm.c)](3.2-compiler-pipeline-sctasm.c.md)
+  - [3.3 Pattern Matching Engine](3.3-pattern-matching-engine.md)
+  - [3.4 Object Model and Utilities](3.4-object-model-and-utilities.md)
+  - [3.5 Output / Printing Subsystem](3.5-output-printing-subsystem.md)
+- [4 Game Semantics Layer](4-game-semantics-layer.md)
+  - [4.1 Game Functions Registry](4.1-game-functions-registry.md)
+  - [4.2 Game Variables and Memory Offsets](4.2-game-variables-and-memory-offsets.md)
+  - [4.3 Enemy Generator Scripts](4.3-enemy-generator-scripts.md)
+  - [4.4 Asset Catalogs (items, enemies, characters, levels, sound, 3D FX)](4.4-asset-catalogs-items-enemies-characters-levels-sound-3d-fx.md)
+- [5 Decompiled Script Corpus (out/)](5-decompiled-script-corpus-out.md)
+  - [5.1 Level and Room Scripts](5.1-level-and-room-scripts.md)
+  - [5.2 Definition Scripts (weapons, chartemp, charstat, sfxdefs, fxscrdef)](5.2-definition-scripts-weapons-chartemp-charstat-sfxdefs-fxscrdef.md)
+  - [5.3 Mods: Easier Bell Password (towngate)](5.3-mods-easier-bell-password-towngate.md)
+- [6 Auxiliary Tooling and Docs Site](6-auxiliary-tooling-and-docs-site.md)
+  - [6.1 eng.exe Dialogue Tool](6.1-eng.exe-dialogue-tool.md)
+  - [6.2 Game Console and Debugging](6.2-game-console-and-debugging.md)
+- [7 Glossary](7-glossary.md)

@@ -1,0 +1,31 @@
+# DeepWiki 索引 — Washi1337/AsmResolver
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 328322 字符
+
+- [1 Introduction to AsmResolver](1-introduction-to-asmresolver.md)
+- [2 Architecture Overview](2-architecture-overview.md)
+  - [2.1 Core Abstractions and I/O](2.1-core-abstractions-and-i-o.md)
+  - [2.2 Project Structure and Build System](2.2-project-structure-and-build-system.md)
+- [3 Working with PE Files](3-working-with-pe-files.md)
+  - [3.1 PE File Structure](3.1-pe-file-structure.md)
+  - [3.2 PE Images](3.2-pe-images.md)
+  - [3.3 Metadata Tables](3.3-metadata-tables.md)
+- [4 Working with .NET Assemblies](4-working-with-.net-assemblies.md)
+  - [4.1 Modules and Assemblies](4.1-modules-and-assemblies.md)
+  - [4.2 Types and Members](4.2-types-and-members.md)
+  - [4.3 CIL Method Bodies](4.3-cil-method-bodies.md)
+  - [4.4 Custom Attributes](4.4-custom-attributes.md)
+  - [4.5 Type Names and References](4.5-type-names-and-references.md)
+- [5 Advanced Features](5-advanced-features.md)
+  - [5.1 Building PE Files](5.1-building-pe-files.md)
+  - [5.2 Member Cloning](5.2-member-cloning.md)
+  - [5.3 Reference Importing](5.3-reference-importing.md)
+  - [5.4 Signature Comparison and Resolution](5.4-signature-comparison-and-resolution.md)
+  - [5.5 Single-File Bundles](5.5-single-file-bundles.md)
+  - [5.6 Type Memory Layout](5.6-type-memory-layout.md)
+  - [5.7 PDB Symbol Support](5.7-pdb-symbol-support.md)
+- [6 Development and Testing](6-development-and-testing.md)
+  - [6.1 Test Infrastructure](6.1-test-infrastructure.md)
+  - [6.2 CI/CD and Benchmarking](6.2-ci-cd-and-benchmarking.md)
+- [7 Glossary](7-glossary.md)

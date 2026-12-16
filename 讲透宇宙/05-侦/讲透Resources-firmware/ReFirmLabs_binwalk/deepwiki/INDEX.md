@@ -1,0 +1,30 @@
+# DeepWiki 索引 — ReFirmLabs/binwalk
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 286716 字符
+
+- [1 Overview](1-overview.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Core Analysis Engine](2.1-core-analysis-engine.md)
+  - [2.2 Signature Detection System](2.2-signature-detection-system.md)
+  - [2.3 Extraction System](2.3-extraction-system.md)
+  - [2.4 Entropy Analysis](2.4-entropy-analysis.md)
+  - [2.5 Threading Model](2.5-threading-model.md)
+- [3 Installation and Deployment](3-installation-and-deployment.md)
+  - [3.1 Docker Deployment](3.1-docker-deployment.md)
+  - [3.2 Build and Release Process](3.2-build-and-release-process.md)
+  - [3.3 Dependencies](3.3-dependencies.md)
+- [4 Command Line Interface](4-command-line-interface.md)
+  - [4.1 Basic Usage](4.1-basic-usage.md)
+  - [4.2 CLI Arguments and Options](4.2-cli-arguments-and-options.md)
+  - [4.3 Output Formats and Logging](4.3-output-formats-and-logging.md)
+- [5 Developer Guide](5-developer-guide.md)
+  - [5.1 Library API Reference](5.1-library-api-reference.md)
+  - [5.2 Adding New Signatures](5.2-adding-new-signatures.md)
+  - [5.3 Adding New Extractors](5.3-adding-new-extractors.md)
+  - [5.4 Structure Parsing Framework](5.4-structure-parsing-framework.md)
+- [6 Supported File Formats](6-supported-file-formats.md)
+  - [6.1 Firmware and Boot Images](6.1-firmware-and-boot-images.md)
+  - [6.2 File Systems](6.2-file-systems.md)
+  - [6.3 Archives and Compression](6.3-archives-and-compression.md)
+  - [6.4 Media and Cryptographic Formats](6.4-media-and-cryptographic-formats.md)

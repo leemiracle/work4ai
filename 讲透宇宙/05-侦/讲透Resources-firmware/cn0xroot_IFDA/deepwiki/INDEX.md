@@ -1,0 +1,30 @@
+# DeepWiki 索引 — cn0xroot/IFDA
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 160763 字符
+
+- [1 IFDA Overview](1-ifda-overview.md)
+  - [1.1 Getting Started & Environment Setup](1.1-getting-started-environment-setup.md)
+  - [1.2 CLI Usage & Output Formats](1.2-cli-usage-output-formats.md)
+- [2 Analysis Pipeline](2-analysis-pipeline.md)
+  - [2.1 ELF Loading & Binary Reverse Engineering](2.1-elf-loading-binary-reverse-engineering.md)
+  - [2.2 Vulnerability Detection](2.2-vulnerability-detection.md)
+  - [2.3 Inventory & Firmware Metadata](2.3-inventory-firmware-metadata.md)
+  - [2.4 Script & Filesystem Analysis](2.4-script-filesystem-analysis.md)
+  - [2.5 Ghidra Decompile Enrichment](2.5-ghidra-decompile-enrichment.md)
+- [3 Data Model & Rules Engine](3-data-model-rules-engine.md)
+  - [3.1 Core Data Model (ifda/model.py)](3.1-core-data-model-ifda-model.py.md)
+  - [3.2 Signature Rules & Data Files](3.2-signature-rules-data-files.md)
+- [4 Go Service Layer](4-go-service-layer.md)
+  - [4.1 REST API Reference](4.1-rest-api-reference.md)
+  - [4.2 Job Lifecycle & Worker Pool](4.2-job-lifecycle-worker-pool.md)
+  - [4.3 Report Database (SQLite)](4.3-report-database-sqlite.md)
+  - [4.4 Authentication & Security](4.4-authentication-security.md)
+  - [4.5 Triage Persistence](4.5-triage-persistence.md)
+- [5 Web Frontend](5-web-frontend.md)
+  - [5.1 Dashboard & Reporting Views](5.1-dashboard-reporting-views.md)
+  - [5.2 Analysis Workflow & Frontend Architecture](5.2-analysis-workflow-frontend-architecture.md)
+- [6 Testing](6-testing.md)
+  - [6.1 Python Core Tests](6.1-python-core-tests.md)
+  - [6.2 Go Service Tests](6.2-go-service-tests.md)
+- [7 Glossary](7-glossary.md)

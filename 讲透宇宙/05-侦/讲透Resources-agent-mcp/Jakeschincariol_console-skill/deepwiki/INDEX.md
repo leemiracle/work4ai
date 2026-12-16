@@ -1,0 +1,30 @@
+# DeepWiki 索引 — Jakeschincariol/console-skill
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 187060 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Plugin Manifests](1.1-installation-and-plugin-manifests.md)
+  - [1.2 Porting Workflow and State Files](1.2-porting-workflow-and-state-files.md)
+  - [1.3 Legal Guardrails](1.3-legal-guardrails.md)
+- [2 Analysis Skills](2-analysis-skills.md)
+  - [2.1 console-reverse: ISO, ELF and State](2.1-console-reverse-iso-elf-and-state.md)
+  - [2.2 console-tester: Run, Triage and A/B Diff](2.2-console-tester-run-triage-and-a-b-diff.md)
+  - [2.3 console-backend: Stubs, Syscalls and Runtime Layers](2.3-console-backend-stubs-syscalls-and-runtime-layers.md)
+- [3 Asset and Content Skills](3-asset-and-content-skills.md)
+  - [3.1 console-graphics](3.1-console-graphics.md)
+  - [3.2 console-sound](3.2-console-sound.md)
+  - [3.3 console-levels](3.3-console-levels.md)
+- [4 Gameplay Modification Skills](4-gameplay-modification-skills.md)
+  - [4.1 console-mod: Overrides and pnach](4.1-console-mod-overrides-and-pnach.md)
+  - [4.2 console-physics: Constant Tuning](4.2-console-physics-constant-tuning.md)
+  - [4.3 console-controller: Input Mapping](4.3-console-controller-input-mapping.md)
+  - [4.4 console-saves: Memory Cards](4.4-console-saves-memory-cards.md)
+- [5 Build and Distribution (console-anywhere)](5-build-and-distribution-console-anywhere.md)
+  - [5.1 targets.py CLI: doctor, plan, package, recomp-json](5.1-targets.py-cli-doctor-plan-package-recomp-json.md)
+  - [5.2 Platform Targets and Toolchains](5.2-platform-targets-and-toolchains.md)
+  - [5.3 Game-Data Guard and Player Packages](5.3-game-data-guard-and-player-packages.md)
+- [6 Testing Infrastructure](6-testing-infrastructure.md)
+  - [6.1 Test Harness and Repo Invariants](6.1-test-harness-and-repo-invariants.md)
+  - [6.2 Per-Skill Test Suites](6.2-per-skill-test-suites.md)
+- [7 Glossary](7-glossary.md)

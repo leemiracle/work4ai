@@ -1,0 +1,165 @@
+<!-- source: DeepWiki mcp.deepwiki.com · repo JetBrains/fernflower · page 5 Advanced Language Features · fetched 2026-11-16 -->
+
+# Advanced Language Features
+
+<details>
+<summary>Relevant source files</summary>
+
+The following files were used as context for generating this wiki page:
+
+- [src/org/jetbrains/java/decompiler/modules/code/DeadCodeHelper.java](src/org/jetbrains/java/decompiler/modules/code/DeadCodeHelper.java)
+- [src/org/jetbrains/java/decompiler/modules/decompiler/FinallyProcessor.java](src/org/jetbrains/java/decompiler/modules/decompiler/FinallyProcessor.java)
+- [src/org/jetbrains/java/decompiler/modules/decompiler/PatternHelper.java](src/org/jetbrains/java/decompiler/modules/decompiler/PatternHelper.java)
+- [src/org/jetbrains/java/decompiler/modules/decompiler/SwitchHelper.java](src/org/jetbrains/java/decompiler/modules/decompiler/SwitchHelper.java)
+- [src/org/jetbrains/java/decompiler/modules/decompiler/exps/RecordVarExprent.java](src/org/jetbrains/java/decompiler/modules/decompiler/exps/RecordVarExprent.java)
+- [src/org/jetbrains/java/decompiler/modules/decompiler/sforms/FlattenStatementsHelper.java](src/org/jetbrains/java/decompiler/modules/decompiler/sforms/FlattenStatementsHelper.java)
+- [src/org/jetbrains/java/decompiler/modules/decompiler/typeann/TypeAnnotation.java](src/org/jetbrains/java/decompiler/modules/decompiler/typeann/TypeAnnotation.java)
+- [src/org/jetbrains/java/decompiler/modules/decompiler/typeann/TypeAnnotationWriteHelper.java](src/org/jetbrains/java/decompiler/modules/decompiler/typeann/TypeAnnotationWriteHelper.java)
+- [src/org/jetbrains/java/decompiler/modules/decompiler/vars/VarDefinitionHelper.java](src/org/jetbrains/java/decompiler/modules/decompiler/vars/VarDefinitionHelper.java)
+- [src/org/jetbrains/java/decompiler/modules/decompiler/vars/VarProcessor.java](src/org/jetbrains/java/decompiler/modules/decompiler/vars/VarProcessor.java)
+- [src/org/jetbrains/java/decompiler/modules/decompiler/vars/VarVersionsProcessor.java](src/org/jetbrains/java/decompiler/modules/decompiler/vars/VarVersionsProcessor.java)
+- [src/org/jetbrains/java/decompiler/struct/StructField.java](src/org/jetbrains/java/decompiler/struct/StructField.java)
+- [src/org/jetbrains/java/decompiler/struct/StructTypePathEntry.java](src/org/jetbrains/java/decompiler/struct/StructTypePathEntry.java)
+- [src/org/jetbrains/java/decompiler/struct/attr/StructAnnotationAttribute.java](src/org/jetbrains/java/decompiler/struct/attr/StructAnnotationAttribute.java)
+- [src/org/jetbrains/java/decompiler/struct/attr/StructGeneralAttribute.java](src/org/jetbrains/java/decompiler/struct/attr/StructGeneralAttribute.java)
+- [src/org/jetbrains/java/decompiler/struct/attr/StructLineNumberTableAttribute.java](src/org/jetbrains/java/decompiler/struct/attr/StructLineNumberTableAttribute.java)
+- [src/org/jetbrains/java/decompiler/struct/attr/StructLocalVariableTableAttribute.java](src/org/jetbrains/java/decompiler/struct/attr/StructLocalVariableTableAttribute.java)
+- [src/org/jetbrains/java/decompiler/struct/attr/StructTypeAnnotationAttribute.java](src/org/jetbrains/java/decompiler/struct/attr/StructTypeAnnotationAttribute.java)
+
+</details>
+
+
+
+This document provides a high-level overview of how Fernflower handles complex modern Java language constructs that require specialized processing beyond basic expressions and statements. This includes lambdas, records, advanced switch patterns, try-with-resources, and type annotations.
+
+## Overview
+
+Advanced language features in Fernflower are handled by specialized helpers and processors that integrate with the core decompilation pipeline. These components transform low-level bytecode patterns (like `invokedynamic` or synthetic bridge methods) into high-level Java source constructs.
+
+### Advanced Feature Processing Architecture
+
+```mermaid
+graph TB
+    subgraph "Core Pipeline"
+        MPR["MethodProcessorRunnable"]
+        CP["ClassesProcessor"]
+    end
+    
+    subgraph "Specialized Helpers"
+        SH["SwitchHelper"]
+        PH["PatternHelper"]
+        FP["FinallyProcessor"]
+        VP["VarProcessor"]
+    end
+    
+    subgraph "Modern Java Features"
+        LMB["Lambdas & Method Refs"]
+        REC["Records & Sealed Classes"]
+        SWP["Switch Pattern Matching"]
+        TWR["Try-with-Resources"]
+        TAN["Type Annotations"]
+    end
+    
+    CP --> LMB
+    MPR --> SH
+    SH --> SWP
+    PH --> REC
+    MPR --> FP
+    FP --> TWR
+    VP --> TAN
+```
+
+Sources: [src/org/jetbrains/java/decompiler/modules/decompiler/SwitchHelper.java:46-89](), [src/org/jetbrains/java/decompiler/modules/decompiler/FinallyProcessor.java:50-118](), [src/org/jetbrains/java/decompiler/modules/decompiler/vars/VarProcessor.java:34-76]()
+
+---
+
+## Nested Classes and Lambdas
+
+The reconstruction of nested classes and lambda expressions involves mapping captured variables from the enclosing scope and identifying synthetic methods generated by `invokedynamic`.
+
+*   **Lambdas**: Processed by identifying `invokedynamic` calls and mapping them back to functional interfaces.
+*   **Anonymous Classes**: Reconstructed by analyzing class attributes and constructor signatures that capture local variables.
+*   **Variable Capture**: Handled by the `VarProcessor` which tracks variables used across different method scopes.
+
+For details, see [Nested Classes and Lambdas](#5.1).
+
+Sources: [src/org/jetbrains/java/decompiler/modules/decompiler/vars/VarProcessor.java:46-56](), [src/org/jetbrains/java/decompiler/modules/decompiler/vars/VarDefinitionHelper.java:73-109]()
+
+---
+
+## Switch Patterns and Records
+
+Modern Java (Java 14+) introduced records and advanced switch expressions with pattern matching. Fernflower uses specialized recognizers to detect these patterns.
+
+*   **Records**: Identified via the `StructRecordAttribute` and `StructRecordComponent`. Deconstruction patterns are represented using `RecordVarExprent`.
+*   **Switch Patterns**: The `SwitchHelper` and `SwitchPatternHelper` simplify complex switch logic, including `instanceof` patterns and null checks within switches.
+*   **Pattern Matching**: `PatternHelper` replaces explicit casts and `instanceof` checks with pattern variables.
+
+| Component | Role |
+|-----------|------|
+| `SwitchHelper` | Simplifies switches on Enums, Strings, and References. |
+| `PatternHelper` | Replaces assignments with pattern variables. |
+| `RecordVarExprent` | Represents record deconstruction in patterns. |
+
+For details, see [Switch Patterns and Records](#5.2).
+
+Sources: [src/org/jetbrains/java/decompiler/modules/decompiler/SwitchHelper.java:46-89](), [src/org/jetbrains/java/decompiler/modules/decompiler/PatternHelper.java:42-114](), [src/org/jetbrains/java/decompiler/modules/decompiler/exps/RecordVarExprent.java:15-45]()
+
+---
+
+## Try-with-Resources and Exception Handling
+
+Exception handling reconstruction is one of the most complex parts of decompilation due to "finally" block inlining and synthetic code generated for try-with-resources.
+
+*   **Finally De-inlining**: The `FinallyProcessor` attempts to identify and merge duplicated code segments that represent a single `finally` block.
+*   **Try-with-Resources**: Reconstructed by identifying specific bytecode patterns involving `Throwable.addSuppressed()` and `AutoCloseable.close()`.
+*   **Catch-All**: Represented by `CatchAllStatement`, which serves as the foundation for both `finally` and `synchronized` blocks.
+
+For details, see [Try-with-Resources and Exception Handling](#5.3).
+
+Sources: [src/org/jetbrains/java/decompiler/modules/decompiler/FinallyProcessor.java:62-118](), [src/org/jetbrains/java/decompiler/modules/decompiler/stats/CatchAllStatement.java:1-20](), [src/org/jetbrains/java/decompiler/modules/code/DeadCodeHelper.java:126-142]()
+
+---
+
+## Type Annotations and Generics
+
+Fernflower preserves type information across the decompilation process to ensure generic signatures and JSR-308 type annotations are correctly placed in the output.
+
+*   **Generics**: Parsed from the `Signature` attribute and maintained through `VarType` and `GenericType` classes.
+*   **Type Annotations**: Handled by `TypeAnnotation` and `StructTypeAnnotationAttribute`. These can be attached to almost any use of a type (e.g., `List<@NonNull String>`).
+*   **Target Info**: The `TargetInfo` subclasses determine where an annotation belongs (field, method return, type parameter, etc.).
+
+### Type Annotation Placement Logic
+
+```mermaid
+graph LR
+    subgraph "Bytecode Entities"
+        SM["StructMember"]
+        STA["StructTypeAnnotationAttribute"]
+    end
+    
+    subgraph "Internal Model"
+        TA["TypeAnnotation"]
+        TI["TargetInfo"]
+        TP["StructTypePathEntry"]
+    end
+    
+    subgraph "Output Stage"
+        TAWH["TypeAnnotationWriteHelper"]
+        TB["TextBuffer"]
+    end
+    
+    SM --> STA
+    STA --> TA
+    TA --> TI
+    TA --> TP
+    TA --> TAWH
+    TAWH --> TB
+```
+
+For details, see [Type Annotations and Generics](#5.4).
+
+Sources: [src/org/jetbrains/java/decompiler/modules/decompiler/typeann/TypeAnnotation.java:20-59](), [src/org/jetbrains/java/decompiler/struct/attr/StructTypeAnnotationAttribute.java:1-30](), [src/org/jetbrains/java/decompiler/struct/attr/StructGeneralAttribute.java:31-34]()
+
+---
+
