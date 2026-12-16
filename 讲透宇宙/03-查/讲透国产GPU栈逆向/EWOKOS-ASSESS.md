@@ -1,6 +1,6 @@
 # ewokos（MisaZhu/ewokos）详解与可用性评估
 
-> 评估日期：2026-12-06 · 样本：`/usr-data/data1/reverse/ewokos`（commit `1907182`，2026-12-06 20:18 +0800，depth-1；子模块 `hardwares`/`projects` 已拉取）· 许可证：**Apache-2.0**
+> 评估日期：2026-12-06 · 样本：`~/reverse/ewokos`（commit `1907182`，2026-12-06 20:18 +0800，depth-1；子模块 `hardwares`/`projects` 已拉取）· 许可证：**Apache-2.0**
 > 方法：通读 README.zh.md、`docs/wiki/27-gpu.zh.md`、`28-kuda.zh.md`、`hardwares/nvidia/orin.nano/docs/{ga10b-3d-handover,gpu-accel-research}.md`、`projects/kuda/libs/kuda/src/{cubin,qmd,fatbin}.c` 源码 + 全仓规模统计（`find`/`wc`）。数字均来自源码树或其文档自述（文档自带"已测/源码/推断"标注，本评估照抄其标注）。
 > 配套实证：`work/EWOKOS-XCHECK/`（把其 cubin 解析器编译成 oracle 跑本工作区 Blackwell 样本的交叉验证，见 §5.1）。
 
@@ -116,6 +116,6 @@ BPMP 电源/时钟/复位 → chip_id 0x17b、priv_sec_en 熔丝=1 → 熔丝拓
 - L2-L3 报告 §1"GPU 厂商用户态驱动"表可增一行：ewokos `libga10b` = 公开可读的无 Linux 用户态 NVIDIA Ampere 驱动（9,798 行），作对照实现。
 
 ### 5.3 证据索引
-- 仓库：`/usr-data/data1/reverse/ewokos`（302MB + 子模块 hardwares 260MB / projects 272MB）
+- 仓库：`~/reverse/ewokos`（302MB + 子模块 hardwares 260MB / projects 272MB）
 - 关键文件行数：`projects/kuda/libs/kuda/src/{cubin.c 543, qmd.c 247, fatbin.c 93, backend_sim.c 396, api.c 341, module.c 303, launch.c 172}`；`hardwares/nvidia/orin.nano/system/libs/ga10b/*.c|*.h` 合计 9,798 行（`ga10b_gr.c` 1,816 最大）；`nvcompiler/*.c` 3,233 行
 - 文档：`docs/wiki/27-gpu.zh.md`、`28-kuda.zh.md`；`hardwares/nvidia/orin.nano/docs/{ga10b-3d-handover.md 466 行, gpu-accel-research.md 194 行, nvcompiler-handover.md 253 行, vic-2d-handover.md 254 行, display-4k-handover.md 329 行}`、`ga10bd-audit/{01-fifo-runlist-ce,02-gr-fecs-golden-ctx,03-acr-falcon-pmu,04-mm-fb-init-order}.md`；`hardwares/qcom/8gen3/docs/{q8b-kuda-test-flow, q8b-kuda-gemv-optimization, q8b-rebuild-llm-report-20261201}.md`

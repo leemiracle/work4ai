@@ -1,6 +1,6 @@
 # 讲透pipecat-ai（2026-11-25 建组）
 
-来源：用户令克隆批次（star 门槛：pydantic>70 / pipecat-ai>100；TEN 三仓+PaddleSpeech 点名）。本地克隆在 `/usr-data/data2/repos/pipecat-ai/`。
+来源：用户令克隆批次（star 门槛：pydantic>70 / pipecat-ai>100；TEN 三仓+PaddleSpeech 点名）。本地克隆在 `~/repos/pipecat-ai/`。
 
 ## 状态表
 

@@ -1,6 +1,6 @@
 # 讲透SWE-agent：DeepWiki 抓取状态（2026-12-02）
 
-抓取：`dw_fetch_mcp.py`（MCP 端点直连、不走代理，4 并发），台账 `/usr-data/data2/aiplus/clone-20261128/`（`dw_batch.tsv`、`deepwiki-status/`、`logs/deepwiki-batch.out`）。终判：`dw_reconcile_dir.py --write`（全层级对账，结论写在各仓 `deepwiki/_coverage-check.md` 末尾）。
+抓取：`dw_fetch_mcp.py`（MCP 端点直连、不走代理，4 并发），台账 `~/aiplus/clone-20261128/`（`dw_batch.tsv`、`deepwiki-status/`、`logs/deepwiki-batch.out`）。终判：`dw_reconcile_dir.py --write`（全层级对账，结论写在各仓 `deepwiki/_coverage-check.md` 末尾）。
 
 | 仓 | 首跑 | 终判 | 页数（结构全层级＝落盘） | 说明 |
 |---|---|---|---|---|

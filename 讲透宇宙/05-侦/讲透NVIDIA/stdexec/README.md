@@ -2,7 +2,7 @@
 
 stdexec——C++26 `std::execution`（P2300 senders/receivers）参考实现的知识库产物索引。三库一体：`stdexec`（协议核心）/`exec`（工程实用层）/`nvexec`（CUDA 流后端）+ asioexec/tbbexec/execpools 弃用垫片。
 
-- 仓库本地路径：`/usr-data/data2/repos/agent-repos/NVIDIA/stdexec`
+- 仓库本地路径：`~/repos/agent-repos/NVIDIA/stdexec`
 - 图谱：仓内 `.understand-anything/knowledge-graph.json`
 
 ## 产物状态表

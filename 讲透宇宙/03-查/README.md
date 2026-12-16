@@ -145,7 +145,7 @@
 
 ## 异常盘点（2026-11-20 实测）
 
-1. **空壳目录 5 个**：`讲透分析进阶`/`讲透实分析`/`讲透Artin抽代`（各含一个空的 exercises/ 子目录）、`讲透图`/`讲透优化`（完全空）。均为数学笔记预留位，无任何文件。**第 6 个（2026-12-07 对账补记）**：`讲透speech-projects`（2026-11-23 建，8 个语音清单子目录全空，0 文件；speech-asr 线的占位组，同名本地克隆集群在 `/usr-data/data2/repos/speech-projects/`，其主力仓 livekit/agents 已在 02-透 全链）。
+1. **空壳目录 5 个**：`讲透分析进阶`/`讲透实分析`/`讲透Artin抽代`（各含一个空的 exercises/ 子目录）、`讲透图`/`讲透优化`（完全空）。均为数学笔记预留位，无任何文件。**第 6 个（2026-12-07 对账补记）**：`讲透speech-projects`（2026-11-23 建，8 个语音清单子目录全空，0 文件；speech-asr 线的占位组，同名本地克隆集群在 `~/repos/speech-projects/`，其主力仓 livekit/agents 已在 02-透 全链）。
 2. **跨层同名仓 4 个（与 02-透 重复）**：`讲透awesome-deepseek-integration`（02-透 版含图谱+OB+EX，本目录版 DW 30 页）、`讲透fastai`（02-透 全链 vs 本目录 DW 20 页）、`讲透unsloth`（02-透 全链 vs 本目录 DW 80 页）、`讲透LocalDeepResearch-upstream`（上游 LearningCircuit 主仓镜像，02-透 的 讲透LocalDeepResearch 为下游版）。引用时按需选层：要 wiki 读本层，要图谱/精讲读 02-透。
 3. **无 README 的 DW 仓约 100 个**：本层绝大多数为纯 deepwiki 镜像（目录内仅 deepwiki/），定位信息以 `deepwiki/INDEX.md` 头部 slug+章节清单为准——本表定位列即从中提炼。
 4. **旧快照仓**：`讲透TVM` 的 DW 基于旧架构期快照（relay/TE schedule/AutoTVM 已在上游删除），INDEX.md 头部自带 2026-09-07 八条勘误，引用前必读。

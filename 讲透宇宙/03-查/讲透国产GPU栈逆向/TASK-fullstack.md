@@ -18,8 +18,8 @@
 
 ## 2. 工具链（五路协同）
 
-1. **`rea v7.0.0`**（`/usr-data/data1/reverse/rea`，commit `d0e94a19e`，`node_modules -> ~/.rea-nm`）：全新 `src/gpu/`（CUDA fatbinary/PTX/ClangOffloadBundle/AMDGPU Metadata）+ ELF/firmware/目录 diff/Ghidra bridge。
-2. **`craft-anything-cli`**（`/usr-data/data1/reverse/craft-anything`，commit `0d0d6c47`，二进制在 `/home/lwz/.cache/craft-anything-target/release/craft-anything-cli`）：纯 Rust 原生反汇编、伪 C、固件解析、字节检索、二进制对比。
+1. **`rea v7.0.0`**（`~/reverse/rea`，commit `d0e94a19e`，`node_modules -> ~/.rea-nm`）：全新 `src/gpu/`（CUDA fatbinary/PTX/ClangOffloadBundle/AMDGPU Metadata）+ ELF/firmware/目录 diff/Ghidra bridge。
+2. **`craft-anything-cli`**（`~/reverse/craft-anything`，commit `0d0d6c47`，二进制在 `~/.cache/craft-anything-target/release/craft-anything-cli`）：纯 Rust 原生反汇编、伪 C、固件解析、字节检索、二进制对比。
 3. **Ghidra 12.2**（节点 13 `/opt/ghidra_12.2_PUBLIC` + `/opt/jdk25`，headless 批量分析大二进制与内核模块）。
 4. **CUDA 官方工具链 + binutils/capstone**（`cuobjdump`/`nvdisasm`/`ptxas` 12.9 & 13.1 + `tools/xdis.py` + `readelf`/`nm`/`pahole`/`modinfo`）。
 5. **系统底层只读观测工具**（`lspci -nnvv`, `/sys/bus/pci/devices`, `dmesg`, `lsmod`, `/proc/iomem`, `/sys/kernel/debug` 只读快照）。

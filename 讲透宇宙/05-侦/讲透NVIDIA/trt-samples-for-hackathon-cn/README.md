@@ -2,7 +2,7 @@
 
 NVIDIA TensorRT 中文黑客松配套样例仓（cookbook 教学主线 + Hackathon2021/2022/2023 三届实战存档）的知识库产物索引。
 
-- 仓库本地路径：`/usr-data/data2/repos/agent-repos/NVIDIA/trt-samples-for-hackathon-cn`
+- 仓库本地路径：`~/repos/agent-repos/NVIDIA/trt-samples-for-hackathon-cn`
 - 图谱：仓内 `.understand-anything/knowledge-graph.json`
 
 ## 产物状态表

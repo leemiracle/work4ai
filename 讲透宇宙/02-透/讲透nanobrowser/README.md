@@ -1,7 +1,7 @@
 # 讲透 nanobrowser（Chrome AI 浏览器 agent 扩展 · understand 全链）
 
 > 收官日期：2026-11-18。基准 commit 322384f（v0.1.13，238 文件）。
-> 仓库本地路径：/usr-data/data2/repos/agent-repos/agent-projects/nanobrowser
+> 仓库本地路径：~/repos/agent-repos/agent-projects/nanobrowser
 
 ## 全链状态表
 

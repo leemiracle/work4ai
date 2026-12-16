@@ -32,7 +32,7 @@
 ## 复现
 
 ```bash
-cd /usr-data/data2/repos/agent-repos/microsoft/Bringing-Old-Photos-Back-to-Life
+cd ~/repos/agent-repos/microsoft/Bringing-Old-Photos-Back-to-Life
 node ~/ai/pipeline-bin/understand/ua-inline-validate.cjs \
   .understand-anything/knowledge-graph.json /tmp/kg-report.json
 ```

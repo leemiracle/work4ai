@@ -4,7 +4,7 @@
 
 ## 状态表
 
-| 单元 | 仓 | 本地克隆（/usr-data/data2/repos/agent-repos/jingyaogong/） | DeepWiki | repo-docs | understand/onboard/explain |
+| 单元 | 仓 | 本地克隆（~/repos/agent-repos/jingyaogong/） | DeepWiki | repo-docs | understand/onboard/explain |
 |---|---|---|---|---|---|
 | minimind | jingyaogong/minimind | ✅ @96de892（2026-11-26） | ✅ 53/53 TRUE_100 | — | ⏳ 未做 |
 | minimind-v | jingyaogong/minimind-v | ✅ @041d528 | ✅ 20/20 TRUE_100 | — | ⏳ 未做 |
@@ -17,9 +17,9 @@
 
 | 卡 | 内容 | 路径 |
 |---|---|---|
-| P8 | MiniMind 三仓深析（D1-D14、贴文核实账本、与同类教学仓对照） | `/usr-data/data2/aiplus/agentic-books/projects/p8-minimind-deepdive.md` |
-| P9 | 同类项目全景 38 单元（证据分级 A-E） | `/usr-data/data2/aiplus/agentic-books/projects/p9-minimind-panorama.md` |
-| 原料 | 第三方贴文原文（待核实原料存档） | `/usr-data/data2/aiplus/agentic-books/projects/source-minimind-article-20261126.md` |
+| P8 | MiniMind 三仓深析（D1-D14、贴文核实账本、与同类教学仓对照） | `~/aiplus/agentic-books/projects/p8-minimind-deepdive.md` |
+| P9 | 同类项目全景 38 单元（证据分级 A-E） | `~/aiplus/agentic-books/projects/p9-minimind-panorama.md` |
+| 原料 | 第三方贴文原文（待核实原料存档） | `~/aiplus/agentic-books/projects/source-minimind-article-20261126.md` |
 
 ## 相关组
 

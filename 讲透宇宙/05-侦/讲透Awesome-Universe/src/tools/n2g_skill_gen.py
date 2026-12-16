@@ -5,7 +5,7 @@ user = 测试小说一章（精简版武逆开局）→ 按 skill 方法论产�
 """
 import json, time, re, os
 
-SK = "/usr-data/data2/aiplus/writing/repos/zenstory-ai/novel-to-game/skills"
+SK = "~/aiplus/writing/repos/zenstory-ai/novel-to-game/skills"
 
 def core(path, n=3200):
     return open(path, encoding="utf-8", errors="ignore").read()[:n]
@@ -23,7 +23,7 @@ user_prompt = (
     "只输出一个代码块，代码块内是完整 HTML。"
 )
 
-tok = json.load(open("/home/lwz/.claude/settings.json"))["env"]["ANTHROPIC_AUTH_TOKEN"]
+tok = json.load(open("~/.claude/settings.json"))["env"]["ANTHROPIC_AUTH_TOKEN"]
 t0 = time.time()
 import urllib.request
 req = urllib.request.Request(
@@ -36,14 +36,14 @@ body = json.load(urllib.request.urlopen(req, timeout=1200))
 text = body["choices"][0]["message"]["content"]
 print(f"secs={time.time()-t0:.0f} chars={len(text)} usage={body['usage']['total_tokens']}")
 
-os.makedirs("/usr-data/data2/aiplus/awesome-universe/verify/7-assets", exist_ok=True)
-open("/usr-data/data2/aiplus/awesome-universe/verify/7-assets/raw.md", "w").write(text)
+os.makedirs("~/aiplus/awesome-universe/verify/7-assets", exist_ok=True)
+open("~/aiplus/awesome-universe/verify/7-assets/raw.md", "w").write(text)
 # 抽取代码块
 m = re.search(r"```(?:html)?\s*\n(.*?)```", text, re.S)
 ok = False
 if m:
     html = m.group(1)
-    open("/usr-data/data2/aiplus/awesome-universe/verify/7-assets/game.html", "w").write(html)
+    open("~/aiplus/awesome-universe/verify/7-assets/game.html", "w").write(html)
     has_html = "<html" in html.lower() or "<!doctype" in html.lower()
     has_js = "<script" in html.lower()
     has_choice = ("选择" in html) or ("button" in html.lower()) or ("分支" in html)

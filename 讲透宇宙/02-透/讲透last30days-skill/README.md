@@ -1,7 +1,7 @@
 # 讲透 last30days-skill
 
 > mvanhorn/last30days-skill v3.3.2 · 30 天趋势追踪 Claude Code skill（17 路数据源+RRF 融合+LLM 重排聚类）
-> 全链完成 2026-11-18 · 本目录=知识产物归档；图谱在仓内 `/usr-data/data2/repos/ai-trending/last30days-skill/.understand-anything/knowledge-graph.json`
+> 全链完成 2026-11-18 · 本目录=知识产物归档；图谱在仓内 `~/repos/ai-trending/last30days-skill/.understand-anything/knowledge-graph.json`
 
 ## 状态表
 
@@ -33,10 +33,10 @@
 
 ```bash
 # 全量验证批产物（可复跑）
-python3 /usr-data/data2/repos/ai-trending/last30days-skill/.understand-anything/validate_batches.py
+python3 ~/repos/ai-trending/last30days-skill/.understand-anything/validate_batches.py
 # 锚终验
-python3 /usr-data/data2/repos/ai-trending/last30days-skill/.understand-anything/anchor_verify.py
+python3 ~/repos/ai-trending/last30days-skill/.understand-anything/anchor_verify.py
 # 图谱独立校验
 node ~/ai/pipeline-bin/understand/ua-inline-validate.cjs \
-  /usr-data/data2/repos/ai-trending/last30days-skill/.understand-anything/knowledge-graph.json /tmp/l30d-val.json
+  ~/repos/ai-trending/last30days-skill/.understand-anything/knowledge-graph.json /tmp/l30d-val.json
 ```

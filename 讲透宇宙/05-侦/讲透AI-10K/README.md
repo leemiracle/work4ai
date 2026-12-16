@@ -35,4 +35,4 @@
   <org>__<name>/repo-docs/    # 11 仓：仓内 md 镜像 + _filelist.txt
 ```
 
-台账：`/usr-data/data2/aiplus/awesome-universe/ai-10k/deepwiki-batch/`（worklist/status/logs/reconcile-result.tsv）
+台账：`~/aiplus/awesome-universe/ai-10k/deepwiki-batch/`（worklist/status/logs/reconcile-result.tsv）

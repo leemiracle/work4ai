@@ -1,6 +1,6 @@
 # huggingface/skills 仓库导览（ONBOARDING）
 
-> 仓库：github.com/huggingface/skills（本地 `/usr-data/data2/repos/agent-repos/huggingface/skills`，HEAD 80f9fa5 "Sync HF CLI skill from huggingface_hub@v2.0.0 (#261)"）
+> 仓库：github.com/huggingface/skills（本地 `~/repos/agent-repos/huggingface/skills`，HEAD 80f9fa5 "Sync HF CLI skill from huggingface_hub@v2.0.0 (#261)"）
 > 图谱：376 节点 / 439 边 / 14 层 / 16 步 tour（validator 0 issues，fingerprints 200 文件基线）
 > 定位一句话：Hugging Face 官方的 Agent Skills 技能库——25 个技能把 Hub 操作、云上训练部署、Spaces 构建四大场景教给 coding agent，配套"生成物总装线 + 多客户端分发 + HF bucket 同步"的完整工程化流水线。
 

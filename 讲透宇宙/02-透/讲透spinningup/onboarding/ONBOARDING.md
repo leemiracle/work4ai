@@ -1,6 +1,6 @@
 # OpenAI Spinning Up 仓库入门指南（ONBOARDING）
 
-> 仓库：`/usr-data/data2/repos/agent-repos/openai/spinningup`（commit 038665d6，v0.2.0）
+> 仓库：`~/repos/agent-repos/openai/spinningup`（commit 038665d6，v0.2.0）
 > 图谱：278 节点 / 555 边 / 15 层 / 14 步 tour。所有行号锚均经源码核实。
 
 ## 一、项目定位与教育哲学

@@ -1,7 +1,7 @@
 # 讲透EdgeSpeech · 端侧语音项目知识组（2026-11-25）
 
 来源：用户提供 ~70 项目语音生态全景清单，筛"端侧/本地优先"23 项 + 补 openai/whisper、ggml-org/whisper.cpp 两个上游参照 = 25 slug。
-克隆根：`/usr-data/data2/repos/edge-speech/`（22/23 落盘，唯一缺 voxscribe=GitHub 已删仓）。
+克隆根：`~/repos/edge-speech/`（22/23 落盘，唯一缺 voxscribe=GitHub 已删仓）。
 
 ## 状态表（DW 批 18:05-18:08 三分钟全完；20 TRUE_100 + 3 repo-docs + 1 弃）
 
@@ -41,10 +41,10 @@
 
 ⏳ 未做。18 点前禁令（用户令 2026-11-25）已到期，但 understand 波次启动须先向用户报规模（11-25 长战役先报规模令）。候选排序建议：sherpa-onnx（端侧核心）> vosk-api > whisper.cpp > silero-vad/DeepFilterNet。
 
-- 2026-11-29 更新（speech-asr 线）：sherpa-onnx 已做完全链——图谱 6293 节点 / 12725 边 / 16 层 / 16 步（validator 0 issues）+ ONBOARDING 151 行 + explain 12 篇，行号锚两轮修点已应用并复检；修订清单与图谱已知局限见 [sherpa-onnx/README.md](sherpa-onnx/README.md)，核对材料在 `/usr-data/data2/aiplus/speech-asr/research/_raw/sherpa-doc-verify-20261129/`。其余 24 仓的 understand 未做。
+- 2026-11-29 更新（speech-asr 线）：sherpa-onnx 已做完全链——图谱 6293 节点 / 12725 边 / 16 层 / 16 步（validator 0 issues）+ ONBOARDING 151 行 + explain 12 篇，行号锚两轮修点已应用并复检；修订清单与图谱已知局限见 [sherpa-onnx/README.md](sherpa-onnx/README.md)，核对材料在 `~/aiplus/speech-asr/research/_raw/sherpa-doc-verify-20261129/`。其余 24 仓的 understand 未做。
 
 ## 台账
 
-- DW 批：`/usr-data/data2/repos/dw-batch-1125/`（status/logs 与 47 仓批共存）
-- 恢复清单（本批过程记录）：`/usr-data/data2/repos/edge-speech/_batch/RESUME.md`
+- DW 批：`~/repos/dw-batch-1125/`（status/logs 与 47 仓批共存）
+- 恢复清单（本批过程记录）：`~/repos/edge-speech/_batch/RESUME.md`
 - 弃：voxscribe（404）

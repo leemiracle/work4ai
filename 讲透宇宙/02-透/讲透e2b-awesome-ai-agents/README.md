@@ -1,7 +1,7 @@
 # 讲透 e2b-awesome-ai-agents
 
 > e2b-dev/awesome-ai-agents —— e2b 维护的 🔮 AI Agent 精选清单（awesome-list 内容仓）：一个 5591 行 README 即全部实质内容，开/闭源双分区 + 215 条目四段式编目 + e2b 沙箱集成专区。
-> 本地仓：/usr-data/data2/repos/agent-repos/agent-projects/awesome-ai-agents（HEAD 6af02e92）
+> 本地仓：~/repos/agent-repos/agent-projects/awesome-ai-agents（HEAD 6af02e92）
 
 ## 状态（2026-11-12 全链完成 ✅）
 

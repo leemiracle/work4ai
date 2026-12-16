@@ -1,6 +1,6 @@
 # TradingAgents 上手指南（ONBOARDING）
 
-> 仓库：TauricResearch/TradingAgents（本地 `/usr-data/data2/repos/agent-repos/agent-projects/TradingAgents` @f362a160）
+> 仓库：TauricResearch/TradingAgents（本地 `~/repos/agent-repos/agent-projects/TradingAgents` @f362a160）
 > 图谱：`.understand-anything/knowledge-graph.json`（189n/416e/14 层/15 步 tour，0 issues，fingerprints 65）
 > 论文 arXiv 2412.20138。行号锚均从源码核实。
 

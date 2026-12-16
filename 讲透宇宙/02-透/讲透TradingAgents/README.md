@@ -1,7 +1,7 @@
 # 讲透 TradingAgents
 
 > TauricResearch/TradingAgents —— LLM 多 Agent 股票交易框架（分析员/研究员辩手/交易员/风险分层 + trading_graph 编排，LangGraph 实现，论文 arXiv 2412.20138）
-> 本地仓：`/usr-data/data2/repos/agent-repos/agent-projects/TradingAgents` @f362a160
+> 本地仓：`~/repos/agent-repos/agent-projects/TradingAgents` @f362a160
 
 ## 全链状态
 
@@ -36,6 +36,6 @@
 ```bash
 # 图谱校验（独立复核）
 node ~/ai/pipeline-bin/understand/ua-inline-validate.cjs \
-  /usr-data/data2/repos/agent-repos/agent-projects/TradingAgents/.understand-anything/knowledge-graph.json /tmp/ta-validate.json
+  ~/repos/agent-repos/agent-projects/TradingAgents/.understand-anything/knowledge-graph.json /tmp/ta-validate.json
 # 锚终验：onboarding+explain 7 文档 216 行号锚全量界内（抽验 10 处行内容全命中）
 ```

@@ -16,7 +16,7 @@ RL 驱动 agent 训练框架：环境自由写、LLM 流量必经网关、算法
 
 ## 图谱位置
 
-- 仓库内图谱：`/usr-data/data2/repos/agent-repos/repo/agent-lightning/.understand-anything/knowledge-graph.json`（495n/773e/16 层/16 步 tour）
+- 仓库内图谱：`~/repos/agent-repos/repo/agent-lightning/.understand-anything/knowledge-graph.json`（495n/773e/16 层/16 步 tour）
 - 基线 commit：`218f1f7c`（fix(controller): fail fast for local runner on native Windows #583）
 
 ## 16 层速览

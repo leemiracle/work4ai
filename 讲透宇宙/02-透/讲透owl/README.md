@@ -1,6 +1,6 @@
 # 讲透 owl — camel-ai/owl 知识库
 
-> 源仓：/usr-data/data2/repos/agent-repos/agent-projects/owl（camel-ai/owl，commit 8492847，2026-11-18 收割）
+> 源仓：~/repos/agent-repos/agent-projects/owl（camel-ai/owl，commit 8492847，2026-11-18 收割）
 > 定位：OWL（Optimized Workforce Learning）——CAMEL-AI 生态多 agent 任务自动化框架，GAIA 基准开源第一（69.09）。camel 之上的薄应用层：引擎 610 行+文档工具+GAIA 评测+6 模型入口+15 社区场景。
 
 ## 全链状态

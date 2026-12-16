@@ -4,21 +4,21 @@
 > 分工：nccl-lit=L1-L10（调研/文献）；nccl-simexp=E1-E12（解析模型+仿真实验）。产出分别在 uccl/docs/ 与 gpu/sim-experiments/。
 
 ## L 调研线（nccl-lit）
-- [x] L1 论文雷达 PAPERS-2026-comm.md → [uccl/docs/PAPERS-2026-comm.md](../../../usr-data/data2/kylin/uccl/docs/PAPERS-2026-comm.md)（A-G 七组 36 篇+撞车警报两篇 HetCCL+待核实清单；2026-11-18 done）
-- [x] L2 MSCCL 机制深挖 → [uccl/docs/COMPETITORS-MECHANISMS.md](../../../usr-data/data2/kylin/uccl/docs/COMPETITORS-MECHANISMS.md) §1-2（msccl@ed4d30a 运行时四级结构+msccl-tools@030a750 Z3 SMT 合成+MSCCLang DSL；2026-11-18 done）
+- [x] L1 论文雷达 PAPERS-2026-comm.md → [uccl/docs/PAPERS-2026-comm.md](../../..~/kylin/uccl/docs/PAPERS-2026-comm.md)（A-G 七组 36 篇+撞车警报两篇 HetCCL+待核实清单；2026-11-18 done）
+- [x] L2 MSCCL 机制深挖 → [uccl/docs/COMPETITORS-MECHANISMS.md](../../..~/kylin/uccl/docs/COMPETITORS-MECHANISMS.md) §1-2（msccl@ed4d30a 运行时四级结构+msccl-tools@030a750 Z3 SMT 合成+MSCCLang DSL；2026-11-18 done）
 - [x] L3 TACCL 合成器机制 → 同文档 §3（taccl@426bd1e；**勘误钉版：Gurobi ILP 三段流水非 SMT**，sketch 指导路由 MILP→贪心排序→定序 ILP；2026-11-18 done）
-- [x] L4 拓扑感知算法族谱 → [uccl/docs/ALGORITHM-FAMILY.md](../../../usr-data/data2/kylin/uccl/docs/ALGORITHM-FAMILY.md)（三代谱系+族谱总图；**甄别钉版：CASSINI=NSDI24 调度器非算法、Ermine 双通道零命中判不存在**；新收 ForestColl NSDI26；2026-11-18 done）
-- [x] L5 仿真器能力矩阵 SIMULATOR-MATRIX.md → [uccl/docs/SIMULATOR-MATRIX.md](../../../usr-data/data2/kylin/uccl/docs/SIMULATOR-MATRIX.md)（Q1-Q7 需求定义+7 仿真器矩阵+能仿/不能仿分界线+SimUCCL/CLEM 路线；2026-11-18 done）
-- [x] L6 异构 GPU 通信专题 → [uccl/docs/HETERO-INTERCONNECT-2026.md](../../../usr-data/data2/kylin/uccl/docs/HETERO-INTERCONNECT-2026.md)（国际 NVLink Fusion/UALink/UE 竞局+国产超节点群雄逐鹿+对 uccl 四点意义；**HXN 未核实**；2026-11-18 done）
-- [x] L7 通信算法专题 → [uccl/docs/BUSBW-DERIVATIONS.md](../../../usr-data/data2/kylin/uccl/docs/BUSBW-DERIVATIONS.md)（5 算法通用式+协议有效带宽+上界汇总表；与 E2 数字版互引不重复；2026-11-18 done）
-- [x] L8 相关工作对比表 → [uccl/docs/RELATED-WORK-COMPARISON.md](../../../usr-data/data2/kylin/uccl/docs/RELATED-WORK-COMPARISON.md)（4 类对象×6 维矩阵+差异化声明 5 条+诚实劣势 4 条 Limitation 预答；2026-11-18 done）
-- [x] L9 Introduction 素材 → [uccl/docs/INTRO-EVIDENCE.md](../../../usr-data/data2/kylin/uccl/docs/INTRO-EVIDENCE.md)（7 素材卡{claim/证据/引用链/uccl 钩子}+gap 总陈述+uccl 量化弹药表；2026-11-18 done）
-- [x] L10 引用库 refs.bib → [uccl/docs/refs.bib](../../../usr-data/data2/kylin/uccl/docs/refs.bib)（8 节 44 条去重；venue 未核实者标 @misc+TODO 注释；2026-11-18 初版，作者列表 TODO 随后补）
+- [x] L4 拓扑感知算法族谱 → [uccl/docs/ALGORITHM-FAMILY.md](../../..~/kylin/uccl/docs/ALGORITHM-FAMILY.md)（三代谱系+族谱总图；**甄别钉版：CASSINI=NSDI24 调度器非算法、Ermine 双通道零命中判不存在**；新收 ForestColl NSDI26；2026-11-18 done）
+- [x] L5 仿真器能力矩阵 SIMULATOR-MATRIX.md → [uccl/docs/SIMULATOR-MATRIX.md](../../..~/kylin/uccl/docs/SIMULATOR-MATRIX.md)（Q1-Q7 需求定义+7 仿真器矩阵+能仿/不能仿分界线+SimUCCL/CLEM 路线；2026-11-18 done）
+- [x] L6 异构 GPU 通信专题 → [uccl/docs/HETERO-INTERCONNECT-2026.md](../../..~/kylin/uccl/docs/HETERO-INTERCONNECT-2026.md)（国际 NVLink Fusion/UALink/UE 竞局+国产超节点群雄逐鹿+对 uccl 四点意义；**HXN 未核实**；2026-11-18 done）
+- [x] L7 通信算法专题 → [uccl/docs/BUSBW-DERIVATIONS.md](../../..~/kylin/uccl/docs/BUSBW-DERIVATIONS.md)（5 算法通用式+协议有效带宽+上界汇总表；与 E2 数字版互引不重复；2026-11-18 done）
+- [x] L8 相关工作对比表 → [uccl/docs/RELATED-WORK-COMPARISON.md](../../..~/kylin/uccl/docs/RELATED-WORK-COMPARISON.md)（4 类对象×6 维矩阵+差异化声明 5 条+诚实劣势 4 条 Limitation 预答；2026-11-18 done）
+- [x] L9 Introduction 素材 → [uccl/docs/INTRO-EVIDENCE.md](../../..~/kylin/uccl/docs/INTRO-EVIDENCE.md)（7 素材卡{claim/证据/引用链/uccl 钩子}+gap 总陈述+uccl 量化弹药表；2026-11-18 done）
+- [x] L10 引用库 refs.bib → [uccl/docs/refs.bib](../../..~/kylin/uccl/docs/refs.bib)（8 节 44 条去重；venue 未核实者标 @misc+TODO 注释；2026-11-18 初版，作者列表 TODO 随后补）
 
 ## E 仿真实验线（nccl-simexp）
 > 2026-11-19 凌晨追加：E1-E12+下轮四项+工具链考古三件套全清（EXPERIMENTS.md §6b）。仿真侧可做项清零，剩余候选需真机窗口/用户裁决（见请求补充）。
-- [x] E1 实验矩阵 MATRIX.md → [gpu/sim-experiments/MATRIX.md](../../../usr-data/data2/repos/agent-repos/gpu/sim-experiments/MATRIX.md)（3拓扑×3+1算法×26尺寸×3协议+分层结构化仿真方法论+~1300run；2026-11-18 done）
-- [x] E2 解析基线 → [gpu/sim-experiments/ANALYTIC.md](../../../usr-data/data2/repos/agent-repos/gpu/sim-experiments/ANALYTIC.md)（ring 上界 436GB/s/tree 148.8/交叉点 6.9MB+协议交叉点慢链前移 2 个量级+分层 RS-AG 式 busbw 19.6GB/s vs 全域 ring 1.6-6.25+四主假设 H1-H4；2026-11-18 done）
+- [x] E1 实验矩阵 MATRIX.md → [gpu/sim-experiments/MATRIX.md](../../..~/repos/agent-repos/gpu/sim-experiments/MATRIX.md)（3拓扑×3+1算法×26尺寸×3协议+分层结构化仿真方法论+~1300run；2026-11-18 done）
+- [x] E2 解析基线 → [gpu/sim-experiments/ANALYTIC.md](../../..~/repos/agent-repos/gpu/sim-experiments/ANALYTIC.md)（ring 上界 436GB/s/tree 148.8/交叉点 6.9MB+协议交叉点慢链前移 2 个量级+分层 RS-AG 式 busbw 19.6GB/s vs 全域 ring 1.6-6.25+四主假设 H1-H4；2026-11-18 done）
 - [x] E3 单域基线 → EXPERIMENTS.md §2（156 点；256MB ring·simple 119.6GB/s；LL>64KB fork eager 伪影弃用；协议映射 v2=S 杠杆）
 - [x] E4 分层 RS-AG → EXPERIMENTS.md §3（gen_hier_goal.py 与 schedgen 精确等价；小消息 1.9× 大消息割集修正 ~5×；LGS 线性拼接反转=均匀模型失真已定位；E4b K 扫描补：最优 K=4 结构性存在（ETH 0.603×/PCIe 1.325× 反超理想），域数=一等设计变量）
 - [x] E5 比例扫 → data/e5_ratio.tsv+fig3（Bx 800→6.25GB/s 7 档；交叉点 Bx≈64GB/s PCIe 级；Bx>域内 14% 分层必赢）
@@ -26,25 +26,25 @@
 - [x] E7 真机对账 → EXPERIMENTS.md §5（三层互洽：LGS G=0.08≈双QP 12.85>单QP 8.11；P0-b 模型 2.97ms≈LGS inter 3.04ms 差 2%；分层收益割集 5× vs 真机 3.8× 吻合）
 - [x] E8 论文对账 → 并入 §4/§5（对照 PAPER-VERIFY-2507.04786.md 图锚：Alps inter 交叉 64-256MB/δ_flag 109vs3.9ns/LL128 仅慢 5% 均已对表）
 - [x] E9 图 → plots/fig1-4（3.5in 单栏 300dpi；fig2 割集修正曲线视觉验证合格）
-- [x] E10 主报告 → [gpu/sim-experiments/EXPERIMENTS.md](../../../usr-data/data2/repos/agent-repos/gpu/sim-experiments/EXPERIMENTS.md)（四假设裁决：H2 证伪修正/H3 割集口径成立/H1 部分/H4 留下轮；局限五条诚实清单）
+- [x] E10 主报告 → [gpu/sim-experiments/EXPERIMENTS.md](../../..~/repos/agent-repos/gpu/sim-experiments/EXPERIMENTS.md)（四假设裁决：H2 证伪修正/H3 割集口径成立/H1 部分/H4 留下轮；局限五条诚实清单）
 - [x] E11 敏感性 → EXPERIMENTS.md §6（E5=128× 扰动带；G 线性缩放下相对结论不变；**fork S 语义=二值开关新发现**（S 64KB/512KB/2MB 同值），非块粒度）
 - [x] E12 多 QP 建模 → EXPERIMENTS.md §5（裁决：纯 α-β/LGS **不可解释**——均匀模型预测单流即线速；必须加 per-packet δ_pkt=123ns/pkt（P0-b）才可解释=LogGP 模型外机制，论文 gap#2 的模型边界证据）
 
 请求补充：
-- [x] L11 HetCCL 精读 → [uccl/docs/PAPER-DEEPREAD-HetCCL.md](../../../usr-data/data2/kylin/uccl/docs/PAPER-DEEPREAD-HetCCL.md)（30KB 14 处诚实未读标注；**Moreh=NeurIPS26 已录用已开源**+数字口径勘误；**单位勘误：ICT 版实为 PKU+BAAI**（已回灌 refs.bib/雷达/RW 三文档）；border-communicator 机制拆解+AR 70.8% 短板可打；2026-11-18 done）
-- [x] L12 MSCCL++ 源码深挖 → [uccl/docs/MSCCLPP-DEEPDIVE.md](../../../usr-data/data2/kylin/uccl/docs/MSCCLPP-DEEPDIVE.md)（331 行@7da47a07；transport=编译期枚举+四步握手；LL packet 零 CUDA 依赖可整体搬；"无 proxy"实为双轨；可搬 8/不可搬 5 清单；2026-11-18 done）
-- [x] L13 论文 outline → [uccl/docs/PAPER-SECTION-MAP.md](../../../usr-data/data2/kylin/uccl/docs/PAPER-SECTION-MAP.md)（与 SCI-OUTLINE v0.1 互补：逐节段落地图+图表总清单+写作顺序；Abstract-§9 全节素材映射；2026-11-18 done）
+- [x] L11 HetCCL 精读 → [uccl/docs/PAPER-DEEPREAD-HetCCL.md](../../..~/kylin/uccl/docs/PAPER-DEEPREAD-HetCCL.md)（30KB 14 处诚实未读标注；**Moreh=NeurIPS26 已录用已开源**+数字口径勘误；**单位勘误：ICT 版实为 PKU+BAAI**（已回灌 refs.bib/雷达/RW 三文档）；border-communicator 机制拆解+AR 70.8% 短板可打；2026-11-18 done）
+- [x] L12 MSCCL++ 源码深挖 → [uccl/docs/MSCCLPP-DEEPDIVE.md](../../..~/kylin/uccl/docs/MSCCLPP-DEEPDIVE.md)（331 行@7da47a07；transport=编译期枚举+四步握手；LL packet 零 CUDA 依赖可整体搬；"无 proxy"实为双轨；可搬 8/不可搬 5 清单；2026-11-18 done）
+- [x] L13 论文 outline → [uccl/docs/PAPER-SECTION-MAP.md](../../..~/kylin/uccl/docs/PAPER-SECTION-MAP.md)（与 SCI-OUTLINE v0.1 互补：逐节段落地图+图表总清单+写作顺序；Abstract-§9 全节素材映射；2026-11-18 done）
 - [x] L14 refs.bib TODO 清理 → 同 refs.bib（三批 arXiv id_list 回填：28 条作者+4 venue 升级 HCCL-Meta=SC26/NIXT=IISWC26/T-CCL=SC26W/astra-sim journal_ref；**勘误：2003.03009=NUDT 非 PFN 已三文档同步**；残留占位 0，TODO 9 处=真待核实；2026-11-18 done）
 
 > L 线 L1-L10 于 2026-11-18 done；**L11-L14 补充请求同日全清（nccl-lit 会话）——L 线 14/14 完毕**。
 
 请求补充（写作阶段 · 第三批）：
-- [x] L15 §3 初稿 → [uccl/docs/paper-draft/sec3-data-planes.tex](../../../usr-data/data2/kylin/uccl/docs/paper-draft/sec3-data-planes.tex)（英文 1578 词 4 小节，编译 0 error 双栏 2 页；数字全对一手数据（δ 模型 ±7%/MTU2048 证伪 5.91/LGS 11.77∈[8.11,12.85]/imm 位域按 xchan.cpp 实况）；\todo 1 处已补 refs.bib（demystifyingnccl2025）；风险=WRITE-push 单链路局限须 Discussion 声明；2026-11-19 done）
-- [x] L16 Bine/ForestColl 补读 → [uccl/docs/PAPER-NOTES-bine-forestcoll.md](../../../usr-data/data2/kylin/uccl/docs/PAPER-NOTES-bine-forestcoll.md)（Bine=2508.17311 **勘误：-33%/+80% 系 vs-binomial 口径，vs NCCL 仅 +5%/+24%**，对 uccl D=2 退化定位域内对照；ForestColl=2402.06787 多项式图算法非 LP，**可替代 TACCL 系作跨域合成器**+bottleneck-cut 下界可算 12.85 离最优差距；回填 6 处全落位；2026-11-19 done）
-- [x] L17 中文渠道扫描 → [uccl/docs/CN-CHANNEL-SCAN.md](../../../usr-data/data2/kylin/uccl/docs/CN-CHANNEL-SCAN.md)（**重磅：InfiniCCL=国内跨厂商 CCL 开源先例**（InfiniTensor 2026-06，非沐曦自研——归属澄清）→差异化声明已修正；另收 oneCCL 论文/BCCL/TCCL/高翔综述/NeuScale MICRO26；2026-11-19 done）
+- [x] L15 §3 初稿 → [uccl/docs/paper-draft/sec3-data-planes.tex](../../..~/kylin/uccl/docs/paper-draft/sec3-data-planes.tex)（英文 1578 词 4 小节，编译 0 error 双栏 2 页；数字全对一手数据（δ 模型 ±7%/MTU2048 证伪 5.91/LGS 11.77∈[8.11,12.85]/imm 位域按 xchan.cpp 实况）；\todo 1 处已补 refs.bib（demystifyingnccl2025）；风险=WRITE-push 单链路局限须 Discussion 声明；2026-11-19 done）
+- [x] L16 Bine/ForestColl 补读 → [uccl/docs/PAPER-NOTES-bine-forestcoll.md](../../..~/kylin/uccl/docs/PAPER-NOTES-bine-forestcoll.md)（Bine=2508.17311 **勘误：-33%/+80% 系 vs-binomial 口径，vs NCCL 仅 +5%/+24%**，对 uccl D=2 退化定位域内对照；ForestColl=2402.06787 多项式图算法非 LP，**可替代 TACCL 系作跨域合成器**+bottleneck-cut 下界可算 12.85 离最优差距；回填 6 处全落位；2026-11-19 done）
+- [x] L17 中文渠道扫描 → [uccl/docs/CN-CHANNEL-SCAN.md](../../..~/kylin/uccl/docs/CN-CHANNEL-SCAN.md)（**重磅：InfiniCCL=国内跨厂商 CCL 开源先例**（InfiniTensor 2026-06，非沐曦自研——归属澄清）→差异化声明已修正；另收 oneCCL 论文/BCCL/TCCL/高翔综述/NeuScale MICRO26；2026-11-19 done）
 - [x] L18 HetCCL 仓跟踪 → 并入 CN-CHANNEL-SCAN.md §2（**mcrl/hetccl=Moreh 版官方实现钉版**（NeurIPS26 复现仓）；PKU 版仓仍未公开转跟踪；**撞名三连终局**：+HeteCCL=NSDI'26 合成器（引 7）已入雷达 H 组+refs.bib；2026-11-19 done）
 
-- [x] L19 论文全节初稿（L15 续）→ [uccl/docs/paper-draft/](../../../usr-data/data2/kylin/uccl/docs/paper-draft/)（**main.tex 总装 11 页 PDF 编译全绿**（bibtex 0 错 0 undefined）；§1/6/7/8/9 主会话+§2/§4/5 子代理×2；正文 ~6900 词；bib 坑钉版=注释内 @misc() 会被 bibtex 误解析；2026-11-19 done）
+- [x] L19 论文全节初稿（L15 续）→ [uccl/docs/paper-draft/](../../..~/kylin/uccl/docs/paper-draft/)（**main.tex 总装 11 页 PDF 编译全绿**（bibtex 0 错 0 undefined）；§1/6/7/8/9 主会话+§2/§4/5 子代理×2；正文 ~6900 词；bib 坑钉版=注释内 @misc() 会被 bibtex 误解析；2026-11-19 done）
 
 复盘：[PRACTICE-RECORD-lit-20261118.md](PRACTICE-RECORD-lit-20261118.md)（十六字段；二手降级链三层证伪+Purba Pal 编造事故实录）。
 
@@ -59,7 +59,7 @@
 - [ ] U19 multivendor-gpu-comms skill 增补建议：skill（蒸馏自 UCCL）目前零仿真线引用——本线三件套方法论（分层结构化仿真/割集修正/δ 注入）+预测-检验-修正闭环已论文级实证，可作为 skill 新节「异构拓扑的仿真预演方法」回灌（素材=gpu/sim-experiments/{EXPERIMENTS §2/§3/§6g,REPRODUCE.md}+记忆 uccl-simexp-line）；决策归 skill 维护方（主会话），本条仅登记建议
 - [x] E14b（值守产出）N 域外推对表 → EXPERIMENTS §6h+data/e5_ndomain_check.tsv（论文 e5_extrapolate 的 GD 臂 vs LGS K∈{8,16,32}——**双向裁决**：①论文 B_share 封顶模型被独立验证正确（朴素 LGS 大 K 快 5×=独立链路伪影，N>8 域 LGS 不可信）②论文小消息端偏乐观 1.6×（α 保守口径）；两模型互补定位确认；2026-11-20 done）
 请求补充（写作阶段 · 第四批 · 2026-11-19）：
-- [x] L20 图表实体化+接线 → [paper-draft/figures/](../../../usr-data/data2/kylin/uccl/docs/paper-draft/)（F2b fig_delta_model+F4 fig_pipe_pred 由 /tmp/paper_figs.py 从一手数据新绘（delta_result.json 多块 JSON 用 raw_decode 解）；F3=fig2_hier_speedup+新增 fig:bxsweep(fig3_bw_ratio) 复用 E9；F5 fig4_protocol_crossover 备用未接入（正文无对应段落，不硬塞）；(a) 路径/拓扑图留 TikZ 占位；**重编 12 页 0 error 0 undefined**；**bib 姊妹坑钉版：note 字段中文会被 unsrtnat 打印进 .bbl→inputenc 264 错**，21 条内部笔记挪 entry 外 % 注释行修复；2026-11-19 done）
+- [x] L20 图表实体化+接线 → [paper-draft/figures/](../../..~/kylin/uccl/docs/paper-draft/)（F2b fig_delta_model+F4 fig_pipe_pred 由 /tmp/paper_figs.py 从一手数据新绘（delta_result.json 多块 JSON 用 raw_decode 解）；F3=fig2_hier_speedup+新增 fig:bxsweep(fig3_bw_ratio) 复用 E9；F5 fig4_protocol_crossover 备用未接入（正文无对应段落，不硬塞）；(a) 路径/拓扑图留 TikZ 占位；**重编 12 页 0 error 0 undefined**；**bib 姊妹坑钉版：note 字段中文会被 unsrtnat 打印进 .bbl→inputenc 264 错**，21 条内部笔记挪 entry 外 % 注释行修复；2026-11-19 done）
 - [x] L21 refs.bib TODO 清零+题录核验 → refs.bib（**四连题录爆雷全纠**：SCCL 真题录="Synthesizing Optimal Collective Communication Algorithms"（Cai/Liu/Maleki/Musuvathi/Mytkowicz/Nelson/Saarikivi，arXiv 2008.08708）；TACCL=Communication **Sketches** 非 Templates+一作 Aashaka（2111.04867）；BlueConnect 作者=Cho/Finkler/Kung/Hunter（IBM）非 Kurokawa、无 arXiv；ASTRA-sim2.0 一作=William Won 非 Anand（2303.14006）+Woohyun Kwon 实为 1.0 作者=混淆源；SimAI 真题录="Unifying Architecture Design..."一作 Xizheng Wang（NSDI'25 官方 PDF 佐证）——ALGORITHM-FAMILY 同步勘误；**记忆 ID 五连错实证（2302.02409/2108.11436/1905.08903/2310.03541/2411.13790 全是无关论文）=id_list 验证先行纪律再立功**；note 全部规范化+21 条中文内部笔记 entry 外化；新收 ASTRA-sim 3.0（2606.10440，SIMULATOR-MATRIX 版本动态已补）；终态 12 页 0 error 0 undefined；2026-11-19 done）
 - [x] L22 TikZ 示意图+\todo 闭环 → paper-draft（**两张 (a) 图从占位框变 TikZ 实体**：fig:planes 三数据面路径图（GPU/host 双行+三条路径：TCP pinhole 虚点线/ibv staging 虚线/GD 设备内存直达粗箭头）+fig:hier leader-relay 2D 拓扑（双域框+leader 星标+leader-only cut 标注+三阶段说明）；域框语义修正（两个独立域框非总框）+superscript 语法坑（r'_0^{\star} 双上标）+图宽收窄回版心（右 margin 53→75px）；**\todo 8→4**：闭环 4 处（sec3 Demystifying 改 §5 交叉引用去重/sec1 数字核验注记=README L47-49+BASELINES L80/L117 零差异/sec45 3.3× 对账=两口径恰差 Prop-2 因子 2（naive 2α 基准 3.08× vs 单流基准 1.54×）正文已统一单流口径/sec2 p-face 警示转源注释防回归），保留 4 处真外部依赖（appendix+hardware table 投稿期/Hygon SSH+K>1 真机）；**12 页 0 error 0 undefined**；2026-11-19 done）
 - [x] L23 ASTRA-sim 3.0 精读+仿真边界复核 → SIMULATOR-MATRIX.md §1.2 版本动态（arXiv 2606.10440 全文精读：CU 级 GPU 执行模型+128B cache-line 粒度+MSCCL++ 算法表示+Simple/ns-3/HTSim 三后端；**vendor CCL 行为仍不仿+零真机验证**→Q6"厂商栈行为不可仿"边界裁决成立，3.0 保真度增量在 GPU 执行模型轴非 CCL 行为轴——uccl 真机锚点数据对这类基础设施恰是互补品；refs.bib astrasim2026 已入；2026-11-19 done）
@@ -91,4 +91,4 @@
 
 - [x] L40 缩写首现定义链 → sec1/sec3/sec45/sec6（**第四类盲区**：26 个缩写按文档序扫首现定义——6 处真未定义补齐（LOO=leave-one-out/QP=queue pair/HCA=host-channel-adapter/HDR=High-Data-Rate/MAPE=mean absolute percentage error/TP=tensor parallelism）；11 处放行裁决（MTU/NIC/ABI/SMT/ILP=领域普遍常识、KV/AR=注释区或表内紧凑语境自明）；注释区首现误报甄别（扫描须排除 % 注释行——审计工具第二轮自校准）；14 页 0 error 0 undefined；2026-11-20 done）
 
-- [x] L41 论文质量六层审计工具箱 → [uccl/docs/PAPER-QA-TOOLBOX.md](../../../usr-data/data2/kylin/uccl/docs/PAPER-QA-TOOLBOX.md)（**战役资产最后一块外化**：第〇层多会话协同验收（% 吞文/修复复检/冲突感知）+L1 数字（溯源铁律/口径三查/版本链）+L2 题录（零置信三通道/摘要混合陷阱/bib 三坑）+L3 引用完整性（label-ref 对账/幽灵图表/该引漏引）+L4 缩写术语（首现分类/内部泄露）+L5 语言（报告制子代理）+L6 版式（假绿灯/Overfull 策略/图兜底链）+五条元原则（盲区在非我建资产/工具自校准/真空=视角函数/边际收窄换任务/双会话纪律采纳）——全部带 L37-L40 实战案例锚；跨项目可复用（与 practice-methodology 互补：彼管过程纪律本管产物验收）；2026-11-20 done）
+- [x] L41 论文质量六层审计工具箱 → [uccl/docs/PAPER-QA-TOOLBOX.md](../../..~/kylin/uccl/docs/PAPER-QA-TOOLBOX.md)（**战役资产最后一块外化**：第〇层多会话协同验收（% 吞文/修复复检/冲突感知）+L1 数字（溯源铁律/口径三查/版本链）+L2 题录（零置信三通道/摘要混合陷阱/bib 三坑）+L3 引用完整性（label-ref 对账/幽灵图表/该引漏引）+L4 缩写术语（首现分类/内部泄露）+L5 语言（报告制子代理）+L6 版式（假绿灯/Overfull 策略/图兜底链）+五条元原则（盲区在非我建资产/工具自校准/真空=视角函数/边际收窄换任务/双会话纪律采纳）——全部带 L37-L40 实战案例锚；跨项目可复用（与 practice-methodology 互补：彼管过程纪律本管产物验收）；2026-11-20 done）

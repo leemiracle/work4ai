@@ -6,7 +6,7 @@ import json, time
 import akshare as ak
 import pandas as pd
 
-OUT = "/usr-data/data2/aiplus/awesome-universe/verify/6-assets"
+OUT = "~/aiplus/awesome-universe/verify/6-assets"
 import os; os.makedirs(OUT, exist_ok=True)
 
 t0 = time.time()

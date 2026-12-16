@@ -1,6 +1,6 @@
 # TileGym Onboarding：NVIDIA cuTile kernel 训练场
 
-> 仓 /usr-data/data2/repos/agent-repos/NVIDIA/TileGym（v1.5.1，__init__.py:74）。多后端算子库+agent 技能包+知识 wiki 三合一；锚均经源码核实，文件首现给全路径，后文短名。
+> 仓 ~/repos/agent-repos/NVIDIA/TileGym（v1.5.1，__init__.py:74）。多后端算子库+agent 技能包+知识 wiki 三合一；锚均经源码核实，文件首现给全路径，后文短名。
 
 ## 1. 定位：cuTile kernel 训练场
 

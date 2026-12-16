@@ -2,7 +2,7 @@
 
 NVIDIA 生成式推荐系统示例仓的知识库产物索引：五大 GPU 库（dynamicemb/hstu/gr_decode_atten/recsys_kvcache_manager/talos）+ 三条示例线（HSTU 训推/SID-GR 训练/sid-gr-inference 连续批引擎）。
 
-- 仓库本地路径：`/usr-data/data2/repos/agent-repos/NVIDIA/recsys-examples`
+- 仓库本地路径：`~/repos/agent-repos/NVIDIA/recsys-examples`
 - 图谱：仓内 `.understand-anything/knowledge-graph.json`
 
 ## 产物状态表

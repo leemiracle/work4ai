@@ -1,6 +1,6 @@
 # 讲透 NVIDIA Personal-AI-Router（PAIR）
 
-> 仓库：`/usr-data/data2/repos/agent-repos/NVIDIA/Personal-AI-Router`（NVIDIA/Personal-AI-Router，图谱基线 commit `937cf6c9`）。
+> 仓库：`~/repos/agent-repos/NVIDIA/Personal-AI-Router`（NVIDIA/Personal-AI-Router，图谱基线 commit `937cf6c9`）。
 > 产品定位：把局域网内多台机器的本地推理引擎（Ollama / LM Studio）组织成可路由的"个人 AI 网络"——Electron 桌面 + 12 个 Go 服务二进制 + 终端 TUI。
 
 ## 产物状态表

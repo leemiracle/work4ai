@@ -1,10 +1,10 @@
 """verify/14：《破铁》ch3-5 三章连写（webnovel-craft 工艺+伏笔账滚动上下文）"""
 import json, time, os
 
-TOK = json.load(open("/home/lwz/.claude/settings.json"))["env"]["ANTHROPIC_AUTH_TOKEN"]
+TOK = json.load(open("~/.claude/settings.json"))["env"]["ANTHROPIC_AUTH_TOKEN"]
 EP = "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions"
-BASE = "/usr-data/data2/aiplus/awesome-universe/verify/potie"
-CRAFT = open("/home/lwz/.claude/skills/webnovel-craft/SKILL.md", encoding="utf-8").read()
+BASE = "~/aiplus/awesome-universe/verify/potie"
+CRAFT = open("~/.claude/skills/webnovel-craft/SKILL.md", encoding="utf-8").read()
 
 def chat(sys_p, user_p, mt=30000):
     import urllib.request, time as _t

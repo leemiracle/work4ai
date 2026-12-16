@@ -1,6 +1,6 @@
 # 讲透 android-uamp——Universal Android Music Player 知识库
 
-> 源仓：/usr-data/data2/repos/android-repo/uamp（github.com/android/uamp，commit `9498d991`）。
+> 源仓：~/repos/android-repo/uamp（github.com/android/uamp，commit `9498d991`）。
 > Google 官方音频媒体应用样本：一份代码服务手机/平板/Auto/Wear/TV/Cast/Assistant 七形态，MediaBrowserServiceCompat + ExoPlayer 2.11.7 世代（已弃用，学习接线思想用）。
 > 字数口径：不计空格总字符（Gymnasium 轮钉版验收口径）。
 

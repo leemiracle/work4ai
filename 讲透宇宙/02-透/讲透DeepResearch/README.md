@@ -1,6 +1,6 @@
 # 讲透 DeepResearch（Alibaba-NLP/DeepResearch）
 
-阿里通义 Deep Research agent 聚合仓全链知识库。仓库根：`/usr-data/data2/repos/agent-repos/agent-projects/DeepResearch`（commit `f72f75d`）。
+阿里通义 Deep Research agent 聚合仓全链知识库。仓库根：`~/repos/agent-repos/agent-projects/DeepResearch`（commit `f72f75d`）。
 
 ## 全链状态表
 

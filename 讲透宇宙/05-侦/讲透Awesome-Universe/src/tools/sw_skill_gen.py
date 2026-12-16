@@ -5,7 +5,7 @@ user = 微短剧命题（战神归来，60-90s，3s 钩子/30s 反转/卡点结�
 """
 import json, re, time
 
-SK = "/usr-data/data2/aiplus/writing/repos/jtydhr88/screenwriting-skills/plugins/screenwriting/skills"
+SK = "~/aiplus/writing/repos/jtydhr88/screenwriting-skills/plugins/screenwriting/skills"
 
 def core(path, n=2600):
     t = open(path, encoding="utf-8", errors="ignore").read()
@@ -26,7 +26,7 @@ user_prompt = (
     "直接输出剧本正文。"
 )
 
-tok = json.load(open("/home/lwz/.claude/settings.json"))["env"]["ANTHROPIC_AUTH_TOKEN"]
+tok = json.load(open("~/.claude/settings.json"))["env"]["ANTHROPIC_AUTH_TOKEN"]
 t0 = time.time()
 import urllib.request
 req = urllib.request.Request(
@@ -37,7 +37,7 @@ req = urllib.request.Request(
     headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
 body = json.load(urllib.request.urlopen(req, timeout=600))
 text = body["choices"][0]["message"]["content"]
-out = "/usr-data/data2/aiplus/awesome-universe/verify/9-assets-script.md"
+out = "~/aiplus/awesome-universe/verify/9-assets-script.md"
 import os; os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, "w").write(text)
 

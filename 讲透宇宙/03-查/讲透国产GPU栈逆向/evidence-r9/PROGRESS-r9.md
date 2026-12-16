@@ -1,20 +1,20 @@
 # CUDA 软件栈逆向分析 · 进度台账
 
 任务：逆向分析 CUDA 软件栈（多工具线：cuobjdump/nvdisasm + Ghidra 12.2 + rea v7.0.0 + craft-anything-cli）。
-开工 2026-11-03 18:10。工作区 `/usr-data/data1/reverse/cuda-stack/`。
+开工 2026-11-03 18:10。工作区 `~/reverse/cuda-stack/`。
 
 ## ⚠️ 第九轮认领公告（2026-12-04 09:33，TASK-fullstack.md 新令：国产厂商 × NVIDIA 全软硬件栈全方位逆向）
 
 - **本会话认领**：将逆向范围扩展为 **8 厂商（NVIDIA / 海光 DCU / 沐曦 MetaX / 天数 CoreX / 昆仑芯 XPU / 摩尔线程 MUSA / 景嘉微 JM / 凌久微 LJM）× 5 层全栈（L0 硬件 PCIe·固件 → L1 内核驱动·IOCTL → L2 用户态驱动·HAL → L3 运行时·编译器·ISA → L4 数学库·SHMEM·通信·框架）**。
-- **新增工具接入**：`/usr-data/data1/reverse/craft-anything`（已更新至 `0d0d6c47`，纯 Rust `craft-anything-cli` 构建至 `/home/lwz/.cache/craft-anything-target`）+ `/usr-data/data1/reverse/rea`（已更新至 **v7.0.0** `d0e94a19e`，含全新 `src/gpu/` CUDA/ROCm/OffloadBundle 解析器，`node_modules -> /home/lwz/.rea-nm` 已构建完成）。
+- **新增工具接入**：`~/reverse/craft-anything`（已更新至 `0d0d6c47`，纯 Rust `craft-anything-cli` 构建至 `~/.cache/craft-anything-target`）+ `~/reverse/rea`（已更新至 **v7.0.0** `d0e94a19e`，含全新 `src/gpu/` CUDA/ROCm/OffloadBundle 解析器，`node_modules -> ~/.rea-nm` 已构建完成）。
 - **生产保护红线**：节点 14（MetaX N260 跑 vLLM 56GB）、节点 18（海光 K100_AI VRAM 74-79%）在产——严禁动内核模块/MMIO 写/重启容器，全程只读观测+样本拷贝本地分析。
 - **产出布局**：`reports/L0-HW-FIRMWARE-REPORT.md`、`reports/L1-KERNEL-DRIVER-REPORT.md`、`reports/L2-L3-RUNTIME-COMPILER-REPORT.md`、`reports/L4-MATH-COMMS-FRAMEWORK-REPORT.md`、`reports/MASTER-GPU-FULLSTACK-REPORT.md`，最终归档 `~/ai/work4ai/讲透宇宙/03-查/讲透国产GPU栈逆向/`。
 
 ### 第九轮 Phase 0-2 战果（2026-12-04 09:22-09:55）
 
 - **工具链更新全绿**：`craft-anything` `52f1daa→0d0d6c47`（12-03）+ `rea` `1bd5c5c87→d0e94a19e`（**v7.0.0**，12-04 09:18）；两者均已本机编译验活：
-  - **rea v7.0.0**：编译须 Node ≥24.22.1（`.nvmrc` 钉版；本机 22.23.2 被 `EBADENGINE` 拒）+ **`@tsrs` 原生包要 glibc ≥2.34（本机 20.04 glibc 2.31 → `run-typescript.mjs` 崩）→ 绕行=纯 JS `tsc -p tsconfig.build.json` 手动跑 `compile` 流水**；源码在 noexec 盘，构建必须走 exec 分区 worktree `/home/lwz/.cache/rea-work`（`node_modules -> ~/.rea-nm` 软链不够，esbuild 仍 EACCES）；入口=`node /home/lwz/.cache/rea-work/scripts/rea.mjs <cmd>`。**新 `inspect-gpu-code-objects` 命令实测**：vectorAdd.fatbin 7 对象（sm_75/80/90/100/110/120 cubin + PTX zstd `0x8011`）全中；librccl.so 五 gfx 成员全中；**对沐曦 `.mc_fatbin` 与天数 `.nv_fatbin`(自研 magic `0x20160329`) 返回 `unsupported`（rea 盲区=自研容器，自研 `tools/fatbin_parser.py`/`tilebc_parser.py` 仍是主力）**；`inspect` 命令需要 Ghidra/Hopper/IDA/Kuna provider（本机 arm64 无 Ghidra → 用 craft-anything 原生引擎补位）。
-  - **craft-anything-cli 0.7.0**：rustc 须 ≥1.97（本机 stable 1.95 → `rustup update` 后 1.100.1，**`rustup update` 默认自更新被 rsproxy 卡死，必须 `--no-self-update`**）；**`aws-lc-sys` 拒 GCC 9.3（memcmp bug 95189）→ `CC=clang CXX=clang++` 编译通过**；产物 `/home/lwz/.cache/craft-anything-target/release/craft-anything-cli`（38MB，`--deep` 模式开放全部 native 工具）。
+  - **rea v7.0.0**：编译须 Node ≥24.22.1（`.nvmrc` 钉版；本机 22.23.2 被 `EBADENGINE` 拒）+ **`@tsrs` 原生包要 glibc ≥2.34（本机 20.04 glibc 2.31 → `run-typescript.mjs` 崩）→ 绕行=纯 JS `tsc -p tsconfig.build.json` 手动跑 `compile` 流水**；源码在 noexec 盘，构建必须走 exec 分区 worktree `~/.cache/rea-work`（`node_modules -> ~/.rea-nm` 软链不够，esbuild 仍 EACCES）；入口=`node ~/.cache/rea-work/scripts/rea.mjs <cmd>`。**新 `inspect-gpu-code-objects` 命令实测**：vectorAdd.fatbin 7 对象（sm_75/80/90/100/110/120 cubin + PTX zstd `0x8011`）全中；librccl.so 五 gfx 成员全中；**对沐曦 `.mc_fatbin` 与天数 `.nv_fatbin`(自研 magic `0x20160329`) 返回 `unsupported`（rea 盲区=自研容器，自研 `tools/fatbin_parser.py`/`tilebc_parser.py` 仍是主力）**；`inspect` 命令需要 Ghidra/Hopper/IDA/Kuna provider（本机 arm64 无 Ghidra → 用 craft-anything 原生引擎补位）。
+  - **craft-anything-cli 0.7.0**：rustc 须 ≥1.97（本机 stable 1.95 → `rustup update` 后 1.100.1，**`rustup update` 默认自更新被 rsproxy 卡死，必须 `--no-self-update`**）；**`aws-lc-sys` 拒 GCC 9.3（memcmp bug 95189）→ `CC=clang CXX=clang++` 编译通过**；产物 `~/.cache/craft-anything-target/release/craft-anything-cli`（38MB，`--deep` 模式开放全部 native 工具）。
 - **Phase 1 (L0) ✅** `reports/L0-HW-FIRMWARE-REPORT.md`：8 厂商 PCIe BAR/能力位矩阵 + 四大 BAR 血统派（AMD 三 BAR：海光/沐曦；NV 控制优先；MTT 48-VF SR-IOV；天数极简双 BAR 双芯板）+ **三家国产卡共享同源 PCIe Vendor Cap `ID=0002 Rev=4 Len=100`**（沐曦/天数/摩尔线程）+ **沐曦 N260 与 C500 同硅片 MXC500 分档**（`mx-smi` Chip Name 实证）+ 沐曦片上 **RISC-V 系统控制核**（`GLB_RISCV_APBCLK`）+ **NVIDIA GSP 固件=明文 RV64 ELF `.fwimage`+10 签名节覆盖 gb20x/gb20y/gb10x/gb10y/gh100/ad10x/ga10x**（590.48.01 首见 `gb10y`/`gb20y`）+ **海光六代 VBIOS 路线图 `$PSP` 目录表解析（与 AMD PSP 目录同构）**+ MEC/RLC/SDMA/SMC 微码 + ASIC 分阶段镜像 + **HSW PCIe Switch 固件 `ps3_image_package`**；昆仑芯 KL1/KL2 MCU FOTA；证据 `work/L0-hw/`。
 - **Phase 2 (L1) ✅** `reports/L1-KERNEL-DRIVER-REPORT.md`：6 套内核驱动全景——NVIDIA（14 NV_ESC + **84 UVM IOCTL** + `nv-kernel.o_binary` 17,481,944 B 符号未 strip + SPDM）；**海光 `hycu.ko` 133MB 全 DWARF + 29 PCI DID 三代路线图（6210 K100→63xx K200→64xx BW3000）+ KFD 私有增量（CRIU/`/dev/mkfd`/hyuds/国密 SM2/SM4）+ `hsw.ko` vSwitch + `hy-extra.ko` AER**；**沐曦 `metax.ko` 85 PCI DID + C600/C600U 新代符号（`mxc600_*` 292 > `mxc500_*` 251）+ DNOC 邮箱通 RISC-V SMP/CCX + `/dev/mxcd` 双节点 + 内核 SHMEM/MetaLink/RDMA doorbell + 国密 SM2/SM4**；**天数=纯 misc 零 DRM + `itr_kernel.o_binary` 11.6MB 混合闭源 + 6 枚微码 + 50+ `AIP_*` IOCTL 全表（VMM/P2P/SVA/IOPF/KVM vGPU）+ Xilinx FPGA 原型 ID 化石**；**景嘉微 mwv207 双层混淆拆穿（Vivante Galcore `gck→jmk` 前缀改名 + 词典随机标识符）+ 13 DRM IOCTL + JM9100→9300 谱系 + HAPS 仿真 ID**；凌久微 VeriSilicon VPU/VCMD 融合；证据 `work/L1-kmd/`。
 - **生产保护零违规**：全程只读（`lspci/modinfo/nm/readelf/mx-smi/hy-smi`），未动任何模块/容器/MMIO；节点临时解包目录 `/tmp/ixdrv_ro*` 均即用即删。
@@ -111,7 +111,7 @@
 
 ### 第八轮反哺落地章（2026-11-12 0:2x——反哺建议 → UCCL 代码 patch ✅）
 
-- **UCCL 四处外科手术**（/usr-data/data2/kylin/uccl，+15/-3，未 commit 留开发线审）：
+- **UCCL 四处外科手术**（~/kylin/uccl，+15/-3，未 commit 留开发线审）：
   1. `include/uccl/uccl_types.h`：新能力位 **UCCL_CAP_DU_FASTPATH（bit 9）**（duNccl\* 12 符号族）+逆向证据注释；
   2. `src/providers/nccl_family.cpp`：du raw 名探测行（`dlsym("duNcclAllToAll")`——不随 prefix 拼名）+mx 注记（mccl 2.16.5 已含 mcclCommSplit 旧表过时/SYMM_WIN 不置位是正确语义非缺陷）；
   3. `src/device/device_cuda_family.cpp`：hg runtime 探测链追加 `libgalaxyhip.so.5` 回退（symlink 缺失环境）；
@@ -169,7 +169,7 @@
 |---|---|---|
 | cuobjdump/nvdisasm/ptxas 12.9+13.1 | ✅ 样本已拉回本机（x86_64 ELF，本机 ARM 跑不了，远程 ssh 节点 13 执行） | `bin/` |
 | Ghidra 12.2（2026-10-22 发布，570MB 单包） | ✅ gh-proxy 通道下载成功；**官方单包只含 linux_x86_64 natives，无 arm64** → 部署到节点 13 `/opt/ghidra_12.2_PUBLIC`；等 JDK21 | 节点 13 |
-| rea 6.5.0 | ⏳ npm ci 状态烂，npm install 重建中；**源码 grep 无 CUDA/fatbin 专属解析器，native/ 只有 windows**——其角色=通用 AI 逆向编排 | `/usr-data/data1/reverse/rea` |
+| rea 6.5.0 | ⏳ npm ci 状态烂，npm install 重建中；**源码 grep 无 CUDA/fatbin 专属解析器，native/ 只有 windows**——其角色=通用 AI 逆向编排 | `~/reverse/rea` |
 | Python fatbin 解析（自研） | ✅ `tools/fatbin_parser.py` | `tools/` |
 
 ## 样本清单（samples/）
@@ -179,7 +179,7 @@
 - `libcudart.so.12.9.79`（741KB）、`libnccl.so.2.27.3`（411MB kernel 金矿）
 - `bin/libcuda.so.1`（98MB，驱动 590.48.01 用户态库——ghidra 深挖对象）
 
-## 本地 NVIDIA org 开源仓（645 个，/usr-data/data2/repos/agent-repos/NVIDIA）
+## 本地 NVIDIA org 开源仓（645 个，~/repos/agent-repos/NVIDIA）
 
 逆向对照核心：**cuda-gdb**（GDB fork：`gdb/cuda/` 74 文件 + `libcudacore/elf.c` = 官方开源 CUDA ELF 解析器）、cuda-samples、CUDALibrarySamples、cutlass、cccl、AMGX、FasterTransformer、cuda-python、go-nvml、DCGM、gdrcopy、compute-sanitizer-samples。
 

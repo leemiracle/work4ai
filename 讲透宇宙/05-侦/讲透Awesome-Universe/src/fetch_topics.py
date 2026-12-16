@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # 探测 topic:awesome / awesome-list / resources / lists 的头部索引仓（search API, 匿名匀速）
 import json, subprocess, time, sys, os
-OUT = "/usr-data/data2/aiplus/awesome-universe"
+OUT = "~/aiplus/awesome-universe"
 QUERIES = [
     ("awesome",      "topic:awesome", 3),      # top 300
     ("awesome-list", "topic:awesome-list", 2), # top 200

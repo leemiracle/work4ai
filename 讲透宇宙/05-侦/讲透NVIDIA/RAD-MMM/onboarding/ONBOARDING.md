@@ -1,6 +1,6 @@
 # RAD-MMM Onboarding（NVIDIA 印地语 TTS 多说话人线）
 
-> 图谱基线：561 节点 / 847 边 / 7 层 / 12 步 tour @ commit adc9ad93a4036614b7899e38801a2ff84d464a4a。仓根 `/usr-data/data2/repos/agent-repos/NVIDIA/RAD-MMM`。
+> 图谱基线：561 节点 / 847 边 / 7 层 / 12 步 tour @ commit adc9ad93a4036614b7899e38801a2ff84d464a4a。仓根 `~/repos/agent-repos/NVIDIA/RAD-MMM`。
 
 ## 1. 定位：印地语 TTS 挑战赛打底的多语种多口音多说话人 TTS
 

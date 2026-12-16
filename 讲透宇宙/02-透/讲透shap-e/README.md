@@ -6,7 +6,7 @@ OpenAI Shap-E：文生 3D / 图生 3D 潜空间扩散系统（arXiv 2305.02463�
 
 | 步骤 | 状态 | 产物 |
 |---|---|---|
-| understand 图谱 | ✅ 完成 | 仓内 `/usr-data/data2/repos/agent-repos/openai/shap-e/.understand-anything/knowledge-graph.json` |
+| understand 图谱 | ✅ 完成 | 仓内 `~/repos/agent-repos/openai/shap-e/.understand-anything/knowledge-graph.json` |
 | merge | ✅ 294n/659e 零丢失 | assembled-graph（已清理） |
 | layers | ✅ 13 层 | 77 file 节点全覆盖断言通过 |
 | tour | ✅ 15 步 | 98 个节点引用 |
@@ -44,7 +44,7 @@ OpenAI Shap-E：文生 3D / 图生 3D 潜空间扩散系统（arXiv 2305.02463�
 ## 消费入口
 
 ```bash
-REPO=/usr-data/data2/repos/agent-repos/openai/shap-e
+REPO=~/repos/agent-repos/openai/shap-e
 python3 -c "
 import json
 kg = json.load(open('$REPO/.understand-anything/knowledge-graph.json'))

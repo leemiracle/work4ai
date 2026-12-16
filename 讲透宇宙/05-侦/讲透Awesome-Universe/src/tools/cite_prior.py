@@ -11,7 +11,7 @@
 """
 import argparse
 
-DEF = "/usr-data/data2/aiplus/awesome-universe/indexed-universe.tsv"
+DEF = "~/aiplus/awesome-universe/indexed-universe.tsv"
 
 def main():
     ap = argparse.ArgumentParser()

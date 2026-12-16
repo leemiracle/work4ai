@@ -56,5 +56,5 @@ MiniMind「从零训练 LLM」同类项目全景：38 个对照单元（karpathy
 
 | 卡 | 内容 | 路径 |
 |---|---|---|
-| P9 | 全景对照卡（证据分级 A-E；§0 目录短名→仓→本机证据形态对照表＝本组权威索引） | `/usr-data/data2/aiplus/agentic-books/projects/p9-minimind-panorama.md` |
-| P8 | minimind 本体三仓深析 | `/usr-data/data2/aiplus/agentic-books/projects/p8-minimind-deepdive.md` |
+| P9 | 全景对照卡（证据分级 A-E；§0 目录短名→仓→本机证据形态对照表＝本组权威索引） | `~/aiplus/agentic-books/projects/p9-minimind-panorama.md` |
+| P8 | minimind 本体三仓深析 | `~/aiplus/agentic-books/projects/p8-minimind-deepdive.md` |

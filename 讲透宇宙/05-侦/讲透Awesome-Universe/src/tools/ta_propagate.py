@@ -1,5 +1,5 @@
 import os, json
-tok = json.load(open('/home/lwz/.claude/settings.json'))['env']['ANTHROPIC_AUTH_TOKEN']
+tok = json.load(open('~/.claude/settings.json'))['env']['ANTHROPIC_AUTH_TOKEN']
 os.environ.update(OPENAI_API_KEY=tok,
   TRADINGAGENTS_LLM_PROVIDER='openai',
   TRADINGAGENTS_LLM_BACKEND_URL='https://open.bigmodel.cn/api/coding/paas/v4',

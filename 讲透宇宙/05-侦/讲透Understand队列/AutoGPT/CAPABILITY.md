@@ -4,7 +4,7 @@
 > 每条=模式名+一句话本质+本仓行号锚证+可迁移场景+建议去向（skill 候选/武器库/纯认知）。
 > 素材源：knowledge-graph.json（**6285n/14331e/16 层@ef477ae4**，meta.json 1464 文件，2026-11-21 现场复核）+ ONBOARDING 68 锚 + explain 12 篇 566 锚。
 > 本卡所有行号锚于 2026-11-21 用 grep -n / sed -n+cat -n / git show 重验（工作树=HEAD+161 WIP；涉 WIP 的锚注明口径）。
-> 仓库源码根：`/usr-data/data2/repos/agent-repos/repo/AutoGPT/`（下文相对路径皆以此为根）。
+> 仓库源码根：`~/repos/agent-repos/repo/AutoGPT/`（下文相对路径皆以此为根）。
 
 ## a) 工程模式
 

@@ -1,7 +1,7 @@
 # 讲透 CloakBrowser
 
 > CloakHQ/CloakBrowser —— 反检测浏览器自动化：**打补丁隐身 Chromium（C++ 源码级指纹）+ Python/JS 双语言 wrapper**。哲学一句话：凡能进二进制/启动参数的绝不走 CDP 运行时仿真（README.md:282 "sets binary flags — no detectable CDP emulation"）。
-> 本地仓：/usr-data/data2/repos/ai-trending/CloakBrowser（HEAD b06499b，wrapper v0.3.31 / Chromium 146.0.7680.177.5）
+> 本地仓：~/repos/ai-trending/CloakBrowser（HEAD b06499b，wrapper v0.3.31 / Chromium 146.0.7680.177.5）
 
 ## 状态（2026-11-13 understand 全链完成 ✅）
 

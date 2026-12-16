@@ -1,7 +1,7 @@
 #!/bin/bash
 # 经 gh-proxy 抓 top 索引仓 README（分支/文件名多探测，命中即停）
 unset http_proxy https_proxy all_proxy
-AU=/usr-data/data2/aiplus/awesome-universe
+AU=~/aiplus/awesome-universe
 mkdir -p $AU/readmes
 tail -n +2 $AU/topics-universe.tsv | tail -n +31 | while IFS=$'\t' read -r slug tset stars lang arch push desc; do
   out="$AU/readmes/${slug//\//__}.md"

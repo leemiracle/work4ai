@@ -4,7 +4,7 @@
 
 ## 状态表
 
-| 单元 | 仓 | 本地克隆（/usr-data/data2/repos/agent-repos/Liquid4All/） | DeepWiki | repo-docs | understand/onboard/explain |
+| 单元 | 仓 | 本地克隆（~/repos/agent-repos/Liquid4All/） | DeepWiki | repo-docs | understand/onboard/explain |
 |---|---|---|---|---|---|
 | cookbook | Liquid4All/cookbook | ✅ @458b34a | ✅ 62 页 TRUE_100（结构 33+三级页 29） | ✅ 120 md | ⏳ 未做 |
 | liquid-audio | Liquid4All/liquid-audio | ✅ @19e6584 | ✅ 30/30 TRUE_100 | ✅ 3 md | ⏳ 未做 |
@@ -20,5 +20,5 @@
 
 | 卡 | 内容 | 路径 |
 |---|---|---|
-| P10a | liquid-finetune + antidoom 双仓卡（源码级锚） | `/usr-data/data2/aiplus/agentic-books/projects/p10a-liquid-finetune-antidoom.md` |
-| P10b | cookbook + LeapSDK-Examples + liquid-audio 三仓卡 | `/usr-data/data2/aiplus/agentic-books/projects/p10b-liquid-cookbook-leapsdk.md` |
+| P10a | liquid-finetune + antidoom 双仓卡（源码级锚） | `~/aiplus/agentic-books/projects/p10a-liquid-finetune-antidoom.md` |
+| P10b | cookbook + LeapSDK-Examples + liquid-audio 三仓卡 | `~/aiplus/agentic-books/projects/p10b-liquid-cookbook-leapsdk.md` |

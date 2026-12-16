@@ -1,6 +1,6 @@
 # 讲透Awesome-Universe · 开源宇宙弹药库（人类手册＋智能体导航）
 
-> 建组 2026-12-07。本单元是 `/usr-data/data2/aiplus/awesome-universe/`（开源宇宙弹药库战役，2026-11-12 建库、11-18 收官、11-19 深度分析／周扫／AI×10k 统计）的**知识镜像**，数据截止 2026-12-07。
+> 建组 2026-12-07。本单元是 `~/aiplus/awesome-universe/`（开源宇宙弹药库战役，2026-11-12 建库、11-18 收官、11-19 深度分析／周扫／AI×10k 统计）的**知识镜像**，数据截止 2026-12-07。
 > **一句话**：先把 74,093 个被索引的开源项目测绘成一张「社区共识度」地图，再为 finance／gameai／shortdrama／writing 四条产线做「需求 → 项目 → 三真评级 → 最小验证 → 接入」——60 项 ★ 评级、22 项验证全绿、四线管线全部实证闭环；之后把踩过的坑和可迁移的方法整理成人读的手册和智能体可查的导航。
 
 ## 怎么用（两种读者，两条路）
@@ -51,7 +51,7 @@
 ## 同步（幂等；源目录更新后重跑这三条）
 
 ```bash
-S=/usr-data/data2/aiplus/awesome-universe; U=~/ai/work4ai/讲透宇宙/05-侦/讲透Awesome-Universe
+S=~/aiplus/awesome-universe; U=~/ai/work4ai/讲透宇宙/05-侦/讲透Awesome-Universe
 rsync -a --delete --prune-empty-dirs \
   --exclude='/readmes/' --exclude='/raw/' --exclude='/logs/' --exclude='/face_detection/' --exclude='/.claude/' --exclude='/_kb/' --exclude='/verify/potie/chapters/' \
   --exclude='/ai-10k/deepwiki-batch/logs/' --exclude='/ai-10k/deepwiki-batch/status/' --exclude='.fpdb.json' \
@@ -62,7 +62,7 @@ rsync -a --delete --exclude='_progress/' "$S/_kb/" "$U/_kb/"
 sed -i 's/10\.44\.[0-9]*\.[0-9]*/<内网地址已脱敏>/g' "$U/src/INVENTORY.md"   # 公开仓红线：内网地址不入镜像
 ```
 
-同步后在本单元复跑验收：`/home/lwz/miniforge3/bin/python /usr-data/data2/aiplus/tools/kb_tool.py check --root "$U/src" --units "$U/_kb/units.tsv"`，末行应为 `CHECK result=PASS FAIL=0`。
+同步后在本单元复跑验收：`~/miniforge3/bin/python ~/aiplus/tools/kb_tool.py check --root "$U/src" --units "$U/_kb/units.tsv"`，末行应为 `CHECK result=PASS FAIL=0`。
 
 ## 不入镜像与脱敏
 
@@ -73,7 +73,7 @@ sed -i 's/10\.44\.[0-9]*\.[0-9]*/<内网地址已脱敏>/g' "$U/src/INVENTORY.md
 
 - 候选池与知识层：[讲透AI-10K](../讲透AI-10K/README.md)（AI×star≥10k 的 1,008 仓 DeepWiki）· [讲透GameAI](../讲透GameAI)／[讲透ShortDrama](../讲透ShortDrama)／[讲透Writing](../讲透Writing)／[讲透Finance](../讲透Finance)（四线候选池全量 DeepWiki）· [讲透ai-trending](../讲透ai-trending/README.md)（周扫新晋仓的知识层）
 - 已全链的已验证弹药：`02-透/讲透TradingAgents`（图谱）· `05-侦/讲透HKUDS`（ViMax）· `02-透/讲透last30days-skill`
-- 四条产线自己的台账：`/usr-data/data2/aiplus/{finance,gameai,shortdrama,writing}/PROGRESS.md`
+- 四条产线自己的台账：`~/aiplus/{finance,gameai,shortdrama,writing}/PROGRESS.md`
 
 ## 已知口径（引用前先看）
 

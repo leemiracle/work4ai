@@ -1,8 +1,8 @@
 # 讲透RL — 强化学习全集群知识组（565 仓）
 
-> 来源：aiplus 第五线 `rl`（用户令 2026-11-13：按十层重点 147 仓清单整理 data2 已有 RL 项目 → wave2 扩量 star>100 全池）。台账：`/usr-data/data2/aiplus/rl/PROGRESS.md`；本文件=组级状态表，盘上实测生成（2026-12-07）。
+> 来源：aiplus 第五线 `rl`（用户令 2026-11-13：按十层重点 147 仓清单整理 data2 已有 RL 项目 → wave2 扩量 star>100 全池）。台账：`~/aiplus/rl/PROGRESS.md`；本文件=组级状态表，盘上实测生成（2026-12-07）。
 
-> 本地仓：`/usr-data/data2/aiplus/rl/repos/<org>/<name>/`（519 真克隆 + 46 软链到既有）；知识产物：本目录 `<org>_<name>/{deepwiki|repo-docs}/`。star 为 2026-11-13 GitHub API 快照。
+> 本地仓：`~/aiplus/rl/repos/<org>/<name>/`（519 真克隆 + 46 软链到既有）；知识产物：本目录 `<org>_<name>/{deepwiki|repo-docs}/`。star 为 2026-11-13 GitHub API 快照。
 
 ## 状态速览（2026-12-07 盘上实测）
 

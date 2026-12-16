@@ -1,7 +1,7 @@
 # 讲透 page-agent（alibaba/page-agent）
 
 > A 层仓（29.6k★）· npm workspaces 七包 monorepo ·「活在网页里的 GUI Agent」：文本 DOM（browser-use 0.5.9 移植血统）+ 自带 LLM + 内置 Panel，可选 Chrome 扩展跨标签页多页任务
-> 本地仓：/usr-data/data2/repos/agent-repos/agent-projects/page-agent（commit e27d1fb5）
+> 本地仓：~/repos/agent-repos/agent-projects/page-agent（commit e27d1fb5）
 
 ## 全链状态
 
@@ -38,7 +38,7 @@ L01 仓库根工程骨架(8) · L02 CI/CD 与社区治理(15) · L03 llms 供应
 ## 复跑
 
 ```bash
-python3 /home/lwz/.agents/skills/understand/merge-batch-graphs.py <repo_root>
+python3 ~/.agents/skills/understand/merge-batch-graphs.py <repo_root>
 python3 ~/ai/pipeline-bin/understand/phase4_prep.py <repo_root>
 # 手写 layers.json / tour.json（.understand-anything/intermediate/）
 python3 ~/ai/pipeline-bin/understand/finalize_graph.py <repo_root>

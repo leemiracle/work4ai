@@ -41,6 +41,6 @@ evaluation/ 独立双轨：三基准主编排 + patch_selection 选择器(argv+p
 
 ## 上下游
 
-- 原仓：/usr-data/data2/repos/agent-repos/agent-projects/trae-agent（只读，零污染）
+- 原仓：~/repos/agent-repos/agent-projects/trae-agent（只读，零污染）
 - 深入阅读：`onboarding/ONBOARDING.md` → `explain/01-06`
 - 图谱导航：原仓 `.understand-anything/knowledge-graph.json`（14 层 layers + 16 步 tour）

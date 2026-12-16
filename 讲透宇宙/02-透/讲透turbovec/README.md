@@ -1,7 +1,7 @@
 # 讲透turbovec——RyanCodrai/turbovec 全链知识库
 
 > RyanCodrai/turbovec：Google TurboQuant 的开源 Rust/Python 实现（数据无关向量量化检索：随机正交旋转+Lloyd-Max 标量量化+SIMD 位平面检索；Rust crate 0.8.1 / Python 包 0.7.1 双轨发版）。
-> 本地仓：/usr-data/data2/repos/ai-trending/turbovec @ fcc1eb8e
+> 本地仓：~/repos/ai-trending/turbovec @ fcc1eb8e
 
 ## 全链状态
 

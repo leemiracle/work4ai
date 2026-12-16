@@ -1,7 +1,7 @@
 # 讲透 learn-claude-code（shareAI-lab/learn-claude-code）
 
 > Claude Code 逆向学习仓：12 个渐进式 Python 会话（每课独立可跑）+ 三语讲义 + Next.js 16 可视化教学站。
-> 仓：`/usr-data/data2/repos/agent-repos/agent-projects/learn-claude-code` @ e57ced7d · star 79,527（A 层）
+> 仓：`~/repos/agent-repos/agent-projects/learn-claude-code` @ e57ced7d · star 79,527（A 层）
 
 ## 全链状态
 

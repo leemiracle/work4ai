@@ -1,6 +1,6 @@
 # tinygrad 源码导览（ONBOARDING）
 
-> commit `8e4d972b`（2026-11-17）；图谱 802 节点/1902 边/13 层/15 步 tour；行号锚均核实。本地仓：`/usr-data/data2/repos/compiler-projects/tinygrad_tinygrad`。
+> commit `8e4d972b`（2026-11-17）；图谱 802 节点/1902 边/13 层/15 步 tour；行号锚均核实。本地仓：`~/repos/compiler-projects/tinygrad_tinygrad`。
 
 ## 一、这个项目是什么，为什么值得读
 

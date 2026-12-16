@@ -1,7 +1,7 @@
 # 讲透 localGPT
 
 > PromtEngineer/localGPT —— 本地文档问答系统（Agentic RAG 双后端 + Next.js 前端，Ollama 本地推理 + LanceDB 向量库 + SQLite 会话）。
-> 仓：`/usr-data/data2/repos/agent-repos/repo/agent/awesome-agents/repos/localgpt`（@4d41c7d1）
+> 仓：`~/repos/agent-repos/repo/agent/awesome-agents/repos/localgpt`（@4d41c7d1）
 
 ## 全链状态
 

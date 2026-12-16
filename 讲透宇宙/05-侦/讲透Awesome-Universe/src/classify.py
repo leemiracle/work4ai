@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json
 from collections import Counter, defaultdict
-AU = "/usr-data/data2/aiplus/awesome-universe"
+AU = "~/aiplus/awesome-universe"
 BUCKETS = [  # (桶名, 来源索引匹配子串列表)
     ("语言生态-Go",        ["avelino/awesome-go"]),
     ("语言生态-Rust",      ["rust-unofficial/awesome-rust"]),

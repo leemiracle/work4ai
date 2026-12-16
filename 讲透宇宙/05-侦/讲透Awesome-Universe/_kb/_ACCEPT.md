@@ -1,7 +1,7 @@
 # _ACCEPT · awesome-universe `_kb` 与 skill 验收账（2026-12-07；主会话独立验收，生成者不自评）
 
 口径：
-- **机器闸**：`/home/lwz/miniforge3/bin/python /usr-data/data2/aiplus/tools/kb_tool.py check --root <语料根> --units <语料根>/_kb/units.tsv`，末行须 `CHECK result=PASS FAIL=0`（WARN 也要求清零）。
+- **机器闸**：`~/miniforge3/bin/python ~/aiplus/tools/kb_tool.py check --root <语料根> --units <语料根>/_kb/units.tsv`，末行须 `CHECK result=PASS FAIL=0`（WARN 也要求清零）。
 - **人工闸**：主会话对每份 digest 的「关键结论」节**逐锚整行回源**——脚本把结论原文与所引源件整行一并打印（不截断），逐条对读；任一条结论在所引行里找不到支撑即退回工人。
 - **skill 盲测**（先红后绿，题在 `BLINDTEST.md` 与下文需求式 4 题）：基线＝不带 skill；GREEN＝只给 skill 路径。
 
@@ -24,7 +24,7 @@
 | 基线 0 | cwd＝aiplus，无 skill，关键词式 12 题 | 起步即被 1302 杀 | 条件中断，重派 |
 | 基线 1 | 同上（重派） | 12/12 找到本机依据，约 35 次调用、10–15 分钟 | **不构成失败**：问题自带可 grep 的关键词（akshare、GPT-SoVITS…），语料在 aiplus 下可被 grep 到 |
 | 基线 2 | cwd＝/tmp（空目录），无 skill，同 12 题，限 20 次 | 12/12，8 次调用 | 同上 |
-| 基线 3（RED） | cwd＝/usr-data/data2/kylin，无 skill，**需求式 4 题**，限 15 次 | 15 次调用约 20 分钟；Q1 取了另一条线（finance/RESEARCH.md）的接口、没找到已验证的新浪源记录；**Q2 答 8192**（实测须 ≥16000）；**Q3 称本机没有 Wav2Lip 代码与模型**（verify/8 已跑通）；Q4 只找到 question-methodology 的三真定义与 agentic-books 的审计 | **失败成立**：需求式提问没有可 grep 的关键词，agent 不会想到去查弹药库，于是回落到先验，且先验与实测相反 |
+| 基线 3（RED） | cwd＝~/kylin，无 skill，**需求式 4 题**，限 15 次 | 15 次调用约 20 分钟；Q1 取了另一条线（finance/RESEARCH.md）的接口、没找到已验证的新浪源记录；**Q2 答 8192**（实测须 ≥16000）；**Q3 称本机没有 Wav2Lip 代码与模型**（verify/8 已跑通）；Q4 只找到 question-methodology 的三真定义与 agentic-books 的审计 | **失败成立**：需求式提问没有可 grep 的关键词，agent 不会想到去查弹药库，于是回落到先验，且先验与实测相反 |
 | 基线 4（首派） | 无任何查找提示 | 两次派出都被账户限流拦下 | 未做成；出窗后补做（下一行） |
 | 基线 4（RED，18:0x 补做） | 无任何查找提示、只凭现有知识；**此时 skill 已注册、描述出现在工人技能清单里但未加载**——所以不是纯「无 skill」对照 | 两次派出：Q2 都答错档位（「8192，可到 16384」「8000 起步」；实测须 ≥16000），对「推理计入 max_tokens」只自评「较不确定」；Q1 把新浪源与东财源并列、不知东财限流坑；Q3 只有通识（Wav2Lip 可上 CPU、「未在本机测过」）；Q3、Q4 两次都主动指向技能清单里的 `ammo-library`（「本机有已验证记录，应以它为准」「本轮按要求没打开」） | **数字层面失败成立**；同时显示发现机制成立——光看描述工人就知道「本机有已验证答案」并让位，而基线 3（skill 尚不存在时）没有这个指针、15 次调用后给出错误断言 |
 | GREEN | 同基线 3 的 cwd 与 4 题，只给 `~/.claude/skills/ammo-library/SKILL.md` 路径 | **4/4 答对且全部带本机行锚**（Q1 新浪源＋三件套坑；Q2 ≥16000／30000 档；Q3 Wav2Lip 本机 CPU 已验证＋三补丁；Q4 三真＋选型十问＋RATING 案例），15 次调用、约 4 分钟、无限流 | 通过 |

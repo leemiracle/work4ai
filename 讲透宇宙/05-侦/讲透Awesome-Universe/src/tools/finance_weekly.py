@@ -5,7 +5,7 @@ import sys, os, json, datetime
 import pandas as pd
 import akshare as ak
 
-BASE = "/usr-data/data2/aiplus/awesome-universe/verify/weekly"
+BASE = "~/aiplus/awesome-universe/verify/weekly"
 today = datetime.date.today().isoformat()
 OUT = f"{BASE}/{today}"
 os.makedirs(OUT, exist_ok=True)

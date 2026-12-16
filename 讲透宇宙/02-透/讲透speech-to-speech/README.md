@@ -2,8 +2,8 @@
 
 > Python 语音到语音级联管线：`s2s_pipeline.py` 把 VAD → STT → LLM → TTS 四段 handler 各放一线程、用带类型的队列与哨兵串起来；`backend_registry.py` 静态登记 26 个后端；`api/openai_realtime/` 另提供 OpenAI Realtime 兼容的 WebSocket / WebRTC 服务（单元池 + 每单元一个发送环 + 抢跑回合 / 取消代际 / 时延账）。
 > 本单元锚定 commit `9e2ed1099190a4e4bc8a972b4a3488949ff1b9f6`（提交日 2026-09-30；版本 1.0.0，`pyproject.toml:7`），许可 Apache License 2.0。
-> 本地仓 `/usr-data/data2/repos/agent-repos/huggingface/speech-to-speech`。本文档行号锚均指该 commit。
-> 维护：speech-asr 线（台账 `/usr-data/data2/aiplus/speech-asr/PROGRESS.md`）；文档层修订完成于 2026-11-30。
+> 本地仓 `~/repos/agent-repos/huggingface/speech-to-speech`。本文档行号锚均指该 commit。
+> 维护：speech-asr 线（台账 `~/aiplus/speech-asr/PROGRESS.md`）；文档层修订完成于 2026-11-30。
 
 ## 状态表（2026-11-30）
 
@@ -13,7 +13,7 @@
 | understand 图谱 | ✅（2026-11-30 finalize；最省档） | 995 节点 / 1903 边 / 12 层 / 14 步；validator 0 issues；fingerprints 159 文件 | 仓内 `.understand-anything/`（见下） |
 | ONBOARDING | ✅ | 127 行 / 8,085 字符（不计空白）/ 137 个行号锚（anchor_verify 全界内） | `onboarding/ONBOARDING.md` |
 | explain | ✅ 12 篇 | 合计 46,061 字符（不计空白，单篇 3,734–4,163）；行号锚 384 个，383 个界内、1 个裸锚指向仓外文档属误报（逐锚回源） | `explain/01–12` |
-| 文档层锚终验 | ✅ 主会话逐锚回源、修点内联应用 | ONBOARDING 9 处 + explain 06/07/08/12 各 1 处（09/11 为工人自修锚区间） | 核对脚本与输出在 `/usr-data/data2/aiplus/speech-asr/research/_raw/accept-scripts-20261130/` |
+| 文档层锚终验 | ✅ 主会话逐锚回源、修点内联应用 | ONBOARDING 9 处 + explain 06/07/08/12 各 1 处（09/11 为工人自修锚区间） | 核对脚本与输出在 `~/aiplus/speech-asr/research/_raw/accept-scripts-20261130/` |
 
 - 「最省档」：只做批分析 → merge → finalize → ONBOARDING 1 篇 + explain 12 篇；精简 / 全量档（补边、回炉短摘要、更多 explain）未做，待用户裁决。
 - `_coverage-check.md` 里的「结构外页 19 / 覆盖 52/33 (INCOMPLETE)」是假阴性：DeepWiki 目录多轮重组，导航清单只数到二级页；`dw_reconcile_dir.py` 全层级对账终判「结构全层级 52 页 vs 落盘 52 页 / TRUE_100」（该文件内已附终判行）。
@@ -48,7 +48,7 @@
 - 12 层（layered 159，坏引用 0）：工程配置与容器 6 · 项目文档 7 · 入口与后端注册 5 · 管线数据类型与调度 12 · LLM 语言模型 17 · STT 语音识别 16 · TTS 语音合成 10 · VAD 语音端点检测 6 · Realtime API 服务 20 · CLI 参数类 29 · Web 演示 demo 23 · 工具、基准与示例 8。
 - tour 14 步（坏引用 0）：01 命令行入口与后端注册表 → … → 14 基准与压测脚本、示例工具。
 - 文件：`knowledge-graph.json`（1,058,200 B）· `meta.json`（160 B）· `validate-report.json`（144 B）· `fingerprints.json`（159 文件，370,758 B，可增量）· `NOTES-DIGEST.md`（58 B，几乎为空）· `onboard-input.json`（204,818 B）· `intermediate/`（45 文件，2.95 MB，批中间产物保留未清）· `.understandignore`（561 B）。
-- 流程：批分析（`Agent` general-purpose + glm-5.3）→ 补边 / 补建 → NORM 归一化 → merge → LT 闸 → finalize；日志与量具输出在 `/usr-data/data2/aiplus/speech-asr/understand/speech-to-speech/`。
+- 流程：批分析（`Agent` general-purpose + glm-5.3）→ 补边 / 补建 → NORM 归一化 → merge → LT 闸 → finalize；日志与量具输出在 `~/aiplus/speech-asr/understand/speech-to-speech/`。
 - 仓内 `git status` 另有 `?? deepwiki/`（2026-11-17 轮抓取遗留，非本线产物）。
 
 ### 图谱已知局限（最省档未补）
@@ -103,5 +103,5 @@
 
 - DeepWiki：`mcp.deepwiki.com` MCP 通道，2026-11-17 抓取，52 页 TRUE_100（全层级对账终判）。
 - 图谱：understand-anything 管线（最省档），2026-11-30 finalize。
-- ONBOARDING / explain：2026-11-30 由 glm-5.4 无头工人生成（卡 `_workers/cards/S2S-DOCS-*.md`），主会话逐锚回源修订；暂存副本在 `/usr-data/data2/aiplus/speech-asr/understand/speech-to-speech/`。
-- 整仓深读报告：`/usr-data/data2/aiplus/speech-asr/research/12-hf-speech-to-speech-DEEP.md`（1,040 行，带行号锚，同一 HEAD）。
+- ONBOARDING / explain：2026-11-30 由 glm-5.4 无头工人生成（卡 `_workers/cards/S2S-DOCS-*.md`），主会话逐锚回源修订；暂存副本在 `~/aiplus/speech-asr/understand/speech-to-speech/`。
+- 整仓深读报告：`~/aiplus/speech-asr/research/12-hf-speech-to-speech-DEEP.md`（1,040 行，带行号锚，同一 HEAD）。

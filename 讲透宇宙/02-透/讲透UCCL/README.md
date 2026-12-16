@@ -1,6 +1,6 @@
 # 讲透 UCCL（多厂商 GPU 统一集合通信库）
 
-> 仓：/usr-data/data2/kylin/uccl @**30cd98a** · NVIDIA CUDA/沐曦 MACA/天数 CoreX/海光 DTK 四栈统一集合通信库，C ABI 三前缀 nccl*/mccl*/uccl*，域内原厂直转+跨域自建 xplane。
+> 仓：~/kylin/uccl @**30cd98a** · NVIDIA CUDA/沐曦 MACA/天数 CoreX/海光 DTK 四栈统一集合通信库，C ABI 三前缀 nccl*/mccl*/uccl*，域内原厂直转+跨域自建 xplane。
 > 一轮 2026-11-19 @2749cb7（243n/496e）→ **二轮同日 @30cd98a（L874 bug 修复触发增量重跑）→ 266n/626e/15 层/16 步**，全产物按新基线刷新。
 
 ## 全链状态表

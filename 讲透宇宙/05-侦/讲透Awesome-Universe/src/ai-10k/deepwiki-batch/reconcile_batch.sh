@@ -1,6 +1,6 @@
 #!/bin/bash
 # EXIT1_INCOMPLETE 批量终判（8 并行；TRUE_100 回写 status）
-B=/usr-data/data2/aiplus/awesome-universe/ai-10k/deepwiki-batch
+B=~/aiplus/awesome-universe/ai-10k/deepwiki-batch
 OUT=~/ai/work4ai/讲透宇宙/05-侦/讲透AI-10K
 : > "$B/reconcile-result.tsv"
 grep -l "^EXIT1_INCOMPLETE" "$B"/status/*.status | sed 's|.*/||;s|\.status||' | \

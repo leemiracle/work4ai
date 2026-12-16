@@ -1,7 +1,7 @@
 # 讲透 frontend-slides
 
 > zarazhangrui/frontend-slides @24e420e（v2.1.0）· Claude Code skill 仓：把讲稿变成零依赖 HTML 幻灯片
-> 源仓：/usr-data/data2/repos/agent-repos/repo/agent/awesome-agent-skills/skills-repos/zarazhangrui_frontend-slides
+> 源仓：~/repos/agent-repos/repo/agent/awesome-agent-skills/skills-repos/zarazhangrui_frontend-slides
 
 ## 全链状态
 

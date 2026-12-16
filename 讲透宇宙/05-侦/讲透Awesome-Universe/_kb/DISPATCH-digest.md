@@ -1,15 +1,15 @@
 # DISPATCH-digest · awesome-universe 逐单元 digest 派发任务书（3 组；2026-12-07）
 
-> 规格全文见 `/usr-data/data2/aiplus/agentic-books/KB-PACKAGE-SPEC.md`（§4 模板＋8 条写作规矩是硬条款）。本文件＝公共部分＋分组表。派发提示只需指明「读本文件＋你的组名」。
+> 规格全文见 `~/aiplus/agentic-books/KB-PACKAGE-SPEC.md`（§4 模板＋8 条写作规矩是硬条款）。本文件＝公共部分＋分组表。派发提示只需指明「读本文件＋你的组名」。
 
 ## 公共部分（每组都适用）
 
 **目标**：给分到的每个单元各写一份 digest，让别的 agent（以及人）不读原件就能判断「该不该读、读哪一段」。这批语料是「开源宇宙弹药库」战役的档案：测绘报告、四线（finance／gameai／shortdrama／writing）弹药目录与评级、19 份验证记录、深度分析、台账。
 
 **开工前必读**：
-1. `/usr-data/data2/aiplus/agentic-books/KB-PACKAGE-SPEC.md` §4（模板＋8 条写作规矩）。
+1. `~/aiplus/agentic-books/KB-PACKAGE-SPEC.md` §4（模板＋8 条写作规矩）。
 2. 本目录 `units.tsv`（全部 34 个单元的 id／类型／路径／标题——`related` 只能写这里面存在的 id）。
-3. 范例（另一条线已验收，**只读**，照这个水准写）：`/usr-data/data2/aiplus/agentic-books/_kb/digest/book-agentic-ai-for-dummies.md`。
+3. 范例（另一条线已验收，**只读**，照这个水准写）：`~/aiplus/agentic-books/_kb/digest/book-agentic-ai-for-dummies.md`。
 4. `ls -la _kb/digest/`：**盘上已有的你组 id 不要重写**（前任可能死前落了盘），只补缺的。
 
 **做法**：每个源件先 `grep -n '^#' <path>` 取章节地图（本目录 `_kb/SECTIONS.tsv` 已有机算行区间，可直接用）→ 用 Read 工具按 offset／limit 分段读 → 按模板写 → **立即用 Write 落盘到 `_kb/digest/<id>.md`** → 用 Bash 追加一行进度到 `_kb/_progress/<组名>.txt`（`日期时间｜id｜字节｜行锚数`，时间用 `date` 现取）→ 下一个。**组内从字节最小的单元开始**（先出一个成品）。
@@ -26,7 +26,7 @@
 - digest 字节 800–6000 B（小源件写 800–1500 B 即可，不必凑长）；`去哪查` 一节按章节地图列全（源件有 H3 的，如 `verify/1-TradingAgents.md`，H3 也列），每行 `L起-止 节名：一句话`，起点必须是标题行。
 - 「何时来查」写具体的问句，例如「问『我想做 X，有没有已验证的开源件』→ 先读本 digest，再读 L…–…」。
 - 「局限与勘误」：写源件自带的边界说明／失败记录／勘误（验证记录里的「边界诚实记录」「坑钉版」、台账里的「勘误」行）；没有就写「源件未见验收 caveat」。
-- 需要脚本用 `/home/lwz/miniforge3/bin/python`（系统 python3 是 3.8）；写文件用 Write 工具，别用 heredoc。
+- 需要脚本用 `~/miniforge3/bin/python`（系统 python3 是 3.8）；写文件用 Write 工具，别用 heredoc。
 - 遇到 429／1302 限流：等 45–60 秒后原样重试当前这一步，不停工、不跳过单元；连续三次仍被限流再停下回报。
 - 超过 30 分钟还没落第一份 → SendMessage 向主会话报一句进度。
 
@@ -36,7 +36,7 @@
 3. 源件里自身标注的未核实项／边界说明（「局限与勘误」一节的来源），各一句话。
 4. 你认为规格或任务书里说不通的地方（没有写「无」）。
 
-## 分组表（源件根＝`/usr-data/data2/aiplus/awesome-universe/`；字节为 12-07 盘上实测）
+## 分组表（源件根＝`~/aiplus/awesome-universe/`；字节为 12-07 盘上实测）
 
 ### AU-A——总览、方法、评级（11）
 

@@ -1,6 +1,6 @@
 # 讲透 huggingface-skills（HF Agent Skills 技能库）
 
-> 源仓：github.com/huggingface/skills · 本地 `/usr-data/data2/repos/agent-repos/huggingface/skills` @80f9fa5（"Sync HF CLI skill from huggingface_hub@v2.0.0 (#261)"）
+> 源仓：github.com/huggingface/skills · 本地 `~/repos/agent-repos/huggingface/skills` @80f9fa5（"Sync HF CLI skill from huggingface_hub@v2.0.0 (#261)"）
 > 主题：Agent Skills 标准的官方技能库——25 技能 × 四客户端分发 × HF Jobs 训练/SageMaker 部署/Spaces 构建三线 + 生成物总装流水线
 
 ## 全链状态表

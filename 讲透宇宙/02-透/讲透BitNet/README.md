@@ -35,10 +35,10 @@
 ## 复现
 
 ```
-python3 /home/lwz/.agents/skills/understand/merge-batch-graphs.py <repo>
+python3 ~/.agents/skills/understand/merge-batch-graphs.py <repo>
 python3 ~/ai/pipeline-bin/understand/phase4_prep.py <repo>
 # 手写 layers.json/tour.json → intermediate/
 python3 ~/ai/pipeline-bin/understand/finalize_graph.py <repo>
 ```
 
-仓：/usr-data/data2/repos/agent-repos/microsoft/BitNet @0b341e58 · 完成于 2026-11-12
+仓：~/repos/agent-repos/microsoft/BitNet @0b341e58 · 完成于 2026-11-12

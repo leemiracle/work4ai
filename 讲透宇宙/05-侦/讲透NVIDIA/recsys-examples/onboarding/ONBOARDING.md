@@ -1,7 +1,7 @@
 # recsys-examples ONBOARDING——NVIDIA 生成式推荐系统全栈示例仓导览
 
 > 图谱坐标：4759 节点 / 9369 边 / 14 层 / 15 步 tour，fingerprints 802 文件 @ `37c404d8`（2026-10-27，"fix(dynamicemb): load tables named `<scope>/<name>` without listing per lookup (#509)"）。
-> 仓库本地路径：`/usr-data/data2/repos/agent-repos/NVIDIA/recsys-examples`；图谱在仓内 `.understand-anything/knowledge-graph.json`。
+> 仓库本地路径：`~/repos/agent-repos/NVIDIA/recsys-examples`；图谱在仓内 `.understand-anything/knowledge-graph.json`。
 > 本文全部行号锚已对源码逐条核实（2026-11-12）。
 
 ## 1. 这是什么仓库

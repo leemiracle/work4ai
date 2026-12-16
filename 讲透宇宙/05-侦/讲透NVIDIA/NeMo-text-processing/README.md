@@ -1,7 +1,7 @@
 # NVIDIA/NeMo-text-processing 讲透总索引
 
 > NeMo-text-processing：NVIDIA 开源 WFST 文本正则化库（pynini 实现，Google Kestrel 血统）——TN（书面→口语，TTS 前端）与 ITN（口语→书面，ASR 后处理）双向、20+ 语言，可导出 OpenFst FAR 走 C++ Sparrowhawk 生产后端。**非 LLM 训练框架**，唯一硬基石 pynini==2.1.6.post1。
-> 本地仓：/usr-data/data2/repos/agent-repos/NVIDIA/NeMo-text-processing @ ddadfb2a（2026-11 快照，v1.1.x）。
+> 本地仓：~/repos/agent-repos/NVIDIA/NeMo-text-processing @ ddadfb2a（2026-11 快照，v1.1.x）。
 
 ## 全链状态
 

@@ -2,7 +2,7 @@
 # 聚合 30 根索引: 每仓 GitHub 链接 slug 抽取 + 去重宇宙 + 结构统计
 import re, os, json
 from collections import Counter, defaultdict
-AU = "/usr-data/data2/aiplus/awesome-universe"
+AU = "~/aiplus/awesome-universe"
 GH = re.compile(r"github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)")
 SKIP_ORG = {"topics","site","sponsors","features","about","orgs","collections"}
 per_repo = {}

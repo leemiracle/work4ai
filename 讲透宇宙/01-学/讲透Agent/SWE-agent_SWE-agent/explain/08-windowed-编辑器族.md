@@ -1,6 +1,6 @@
 # 08 · windowed 编辑器族：行号窗口、linter 闸门与三个 edit 变体
 
-> 源码锚全部来自 `/usr-data/data2/repos/agent-repos/agent-projects/SWE-agent/tools/`，行号经 Read 逐一核实（2026-11-22）。
+> 源码锚全部来自 `~/repos/agent-repos/agent-projects/SWE-agent/tools/`，行号经 Read 逐一核实（2026-11-22）。
 
 ## 一、角色定位：SWE-agent 的"ACI 编辑器内核"
 

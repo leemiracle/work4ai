@@ -4,7 +4,7 @@ H2：huobao script-rewriter + storyboard-breaker 双 SKILL 注入，一章小说
 """
 import json, time, re, os
 
-TOK = json.load(open("/home/lwz/.claude/settings.json"))["env"]["ANTHROPIC_AUTH_TOKEN"]
+TOK = json.load(open("~/.claude/settings.json"))["env"]["ANTHROPIC_AUTH_TOKEN"]
 EP = "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions"
 
 def chat(sys_p, user_p, mt=30000):
@@ -17,13 +17,13 @@ def chat(sys_p, user_p, mt=30000):
     body = json.load(urllib.request.urlopen(req, timeout=1500))
     return body["choices"][0]["message"]["content"], body["usage"]["total_tokens"]
 
-OSD = "/usr-data/data2/aiplus/awesome-universe/verify"
+OSD = "~/aiplus/awesome-universe/verify"
 os.makedirs(OSD, exist_ok=True)
 
 # ============ H4：writing 长文 Agent × 智谱 ============
 t0 = time.time()
 try:
-    wc = open("/home/lwz/.claude/skills/webnovel-craft/SKILL.md", encoding="utf-8", errors="ignore").read()[:3000]
+    wc = open("~/.claude/skills/webnovel-craft/SKILL.md", encoding="utf-8", errors="ignore").read()[:3000]
 except FileNotFoundError:
     wc = "你是资深网文作者，遵循黄金开篇（3 行内冲突）与爽点节拍（每 300 字一个反馈）。"
 h4_text, h4_tok = chat(wc, "续写《破铁》第二章，1200 字左右：江辰拦住白大褂医生，抢救室生死一线，岳母林秀琴在门外听见玄医使称他「统帅」。留付费钩结尾。")
@@ -33,7 +33,7 @@ h4_pass = h4_chars >= 1000
 print(f"H4: chars={h4_chars} tokens={h4_tok} secs={time.time()-t0:.0f} → {'PASS' if h4_pass else 'FAIL'}")
 
 # ============ H2：huobao 文字环节（剧本改写→分镜） ============
-SK = "/usr-data/data2/aiplus/shortdrama/repos/chatfire-AI/huobao-drama/backend/workspace/skills"
+SK = "~/aiplus/shortdrama/repos/chatfire-AI/huobao-drama/backend/workspace/skills"
 sr = open(f"{SK}/script-rewriter/SKILL.md", encoding="utf-8", errors="ignore").read()
 sb = open(f"{SK}/storyboard-breaker/SKILL.md", encoding="utf-8", errors="ignore").read()
 NOVEL = "《破铁》第一章梗概：入赘女婿江辰被岳母逼签离婚协议换肾源，军牌被扔。深夜北境来使向江辰敬礼「恭迎统帅归位」。江辰下令查妻子五年药单，发现最后一味药专门让心脏停跳，签字医生就在楼里。病房心跳骤停，江辰冲向走廊尽头的白大褂背影。"

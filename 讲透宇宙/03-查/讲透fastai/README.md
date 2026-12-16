@@ -1,7 +1,7 @@
 # 讲透 fastai（fastai/fastai）
 
 > PyTorch 快速训练框架：Learner 训练循环核心 + DataBlock 声明式数据管线 + Callback 事件协议 + vision/text/tabular/collab 四应用层 + nbdev 笔记本双源结构。
-> 源仓：/usr-data/data2/repos/pytorch-landscape/repos/fastai @ 46231bdc
+> 源仓：~/repos/pytorch-landscape/repos/fastai @ 46231bdc
 
 ## 全链状态
 

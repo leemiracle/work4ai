@@ -1,6 +1,6 @@
 # 讲透 NVIDIA/skills（Agent Skills 生态库）
 
-> 源仓：/usr-data/data2/repos/agent-repos/NVIDIA/skills（GitHub NVIDIA/skills，镜像目录+能力治理框架）
+> 源仓：~/repos/agent-repos/NVIDIA/skills（GitHub NVIDIA/skills，镜像目录+能力治理框架）
 > 采样 commit：392ab8ab2587345a9d86240967f666bd59ac82ca（2026-10-02 内容态）
 
 ## 全链状态表

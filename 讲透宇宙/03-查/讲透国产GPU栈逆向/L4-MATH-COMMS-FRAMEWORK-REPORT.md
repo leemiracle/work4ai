@@ -56,7 +56,7 @@
 | **海光 DTK** | `kylin_vllm_dtk:v0.26.1-{1020,1127}` + `vllm-0.26.0-moss` + `meeting_assistant_{moss,haiguang}_hg`；本地 `pytorch-v2.4.1+dcu.zip`（122MB） | vLLM 0.26 双构建；PyTorch DCU 版独立 zip 分发 |
 | **昆仑芯** | `paddle-xpu-kylinos-dev:2.5` + `paddle-xpu:ubuntu20-x86_64-gcc84-py310`（百度 CCR）；Paddle 源内 `paddle/phi/backends/xpu/{xpu_context,xpu_header,enforce_xpu}.h` + `compute/datamover/functor_primitives_xpu2.h`（**XPU2 代算子原语**） | 走飞桨而非 PyTorch 主线 |
 | **NVIDIA** | NGC `sglang-runtime:0.7.0`（CUDA 12.9 compat `libcuda.so.575.57.08` + pip `nvidia/{cublas 12,cudnn 9,cusolver 11,cusparse 12,nccl 2}`）、`aidp-vllm-nv`、`kylindla-*-nv` | **容器内 compat 驱动 575.57.08 < 宿主 590.48.01**（CUDA forward-compat 路径） |
-| **跨厂商** | **FlagCX**（本地 `/usr-data/data2/flagcx-tmp`）：`adaptor_plugin/{ccl,device,net}` 三类插件 + `plugin/{nccl,interservice,nixl,torch}` + `core/{p2p_engine_*,c2c_algo,cost_model,gdr_visibility_topology,flagcx_hetero}` + `runner/{uni_runner,homo,hybrid,host}_runner` + `LICENSE-NCCL.txt`（**NCCL 派生许可**） | 插件符号统计 `nccl`×519、`musa_*`×12、`hccl`×2、`cncl`×1 → **NCCL 内核 + 摩尔线程 MUSA/昇腾 HCCL/寒武纪 CNCL 适配层**的异构集合通信框架（与 UCCL/KCCL 同一生态位） |
+| **跨厂商** | **FlagCX**（本地 `~/flagcx-tmp`）：`adaptor_plugin/{ccl,device,net}` 三类插件 + `plugin/{nccl,interservice,nixl,torch}` + `core/{p2p_engine_*,c2c_algo,cost_model,gdr_visibility_topology,flagcx_hetero}` + `runner/{uni_runner,homo,hybrid,host}_runner` + `LICENSE-NCCL.txt`（**NCCL 派生许可**） | 插件符号统计 `nccl`×519、`musa_*`×12、`hccl`×2、`cncl`×1 → **NCCL 内核 + 摩尔线程 MUSA/昇腾 HCCL/寒武纪 CNCL 适配层**的异构集合通信框架（与 UCCL/KCCL 同一生态位） |
 
 ---
 

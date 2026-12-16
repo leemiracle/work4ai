@@ -1,6 +1,6 @@
 # Agent-Reach ONBOARDING（新人上手指南）
 
-> 仓库：/usr-data/data2/repos/ai-trending/Agent-Reach（Panniantong/Agent-Reach v1.4.0，pyproject.toml:3）
+> 仓库：~/repos/ai-trending/Agent-Reach（Panniantong/Agent-Reach v1.4.0，pyproject.toml:3）
 > 图谱：仓内 `.understand-anything/knowledge-graph.json`（192 节点/419 边/13 层/16 步 tour）
 > 本文全部行号锚点已在 2026-11-12 对源码逐一核实。
 

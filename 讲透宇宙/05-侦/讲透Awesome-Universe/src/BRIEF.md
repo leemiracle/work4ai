@@ -15,7 +15,7 @@
 - **实验=提问的物化**：评级不停留在 README 印象——关键项目跑最小验证（clone/build/hello world）。
 
 ## 本地已有资产（先盘点再外求）
-- **仓库群**：`/usr-data/data2/repos/`（3063 个 .git，含 agent-repos 2549 仓全量清单 `deepwiki-batch/inventory-master.tsv`——A 层 star>10k 已有 264+ 仓）+ `/usr-data/data1/`、`~/ai/`（13 仓推理栈等）
+- **仓库群**：`~/repos/`（3063 个 .git，含 agent-repos 2549 仓全量清单 `deepwiki-batch/inventory-master.tsv`——A 层 star>10k 已有 264+ 仓）+ `~/`、`~/ai/`（13 仓推理栈等）
 - **知识库**：`~/ai/work4ai/讲透*/`（NCCL/vLLM/SGLang/DeepSeek 全家桶/Android 148 仓等数十仓 DeepWiki+图谱+explain 深度知识库）
 - **工具库**：`~/ai/pipeline-bin/`（deepwiki 抓取/git 镜像/understand 流水线脚本）
 - **trending**：`~/ai/trend/github-trending-monthly/` 19 个月度 trending 仓

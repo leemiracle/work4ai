@@ -1,7 +1,7 @@
 # 讲透 Agent-Reach
 
 > Panniantong/Agent-Reach v1.4.0（pyproject.toml:3）· "给 AI Agent 装上互联网之眼"的 17 平台信息渠道工具集+路由器
-> 本地仓：/usr-data/data2/repos/ai-trending/Agent-Reach（commit 17624268）· 全链完成 2026-11-12
+> 本地仓：~/repos/ai-trending/Agent-Reach（commit 17624268）· 全链完成 2026-11-12
 
 ## 全链状态表
 
@@ -40,8 +40,8 @@
 
 ```bash
 # 增量分析（fingerprints 基线@17624268 支持断点续跑）
-python3 ~/ai/pipeline-bin/understand/prepare_understand.sh /usr-data/data2/repos/ai-trending/Agent-Reach
+python3 ~/ai/pipeline-bin/understand/prepare_understand.sh ~/repos/ai-trending/Agent-Reach
 # 合图→finalize
-python3 /home/lwz/.agents/skills/understand/merge-batch-graphs.py /usr-data/data2/repos/ai-trending/Agent-Reach
-python3 ~/ai/pipeline-bin/understand/finalize_graph.py /usr-data/data2/repos/ai-trending/Agent-Reach
+python3 ~/.agents/skills/understand/merge-batch-graphs.py ~/repos/ai-trending/Agent-Reach
+python3 ~/ai/pipeline-bin/understand/finalize_graph.py ~/repos/ai-trending/Agent-Reach
 ```

@@ -6,7 +6,7 @@ LLM 高效微调库 understand 知识库。上游：Triton kernel + MoE grouped 
 
 | 阶段 | 状态 | 产物 |
 |---|---|---|
-| 源码基线 | ✅ @4cb7229a（Grpo compile settings update #3927） | /usr-data/data2/repos/pytorch-landscape/repos/unsloth |
+| 源码基线 | ✅ @4cb7229a（Grpo compile settings update #3927） | ~/repos/pytorch-landscape/repos/unsloth |
 | 批分析 | ✅ 11/11 批（26 分片） | 700 节点 / 1505 边（12 处延迟 import 盲区全补） |
 | merge | ✅ 零悬空 drop | assembled 700n/1505e 全量 |
 | layers | ✅ 16 层全覆盖（700 节点零重复断言过） | 入口/registry/loader/基座/Llama/Qwen/其他架构/vision/trainer-RL/Triton 算子/MoE 引擎/reference 拷贝/tokenizer/save/tests |
@@ -18,7 +18,7 @@ LLM 高效微调库 understand 知识库。上游：Triton kernel + MoE grouped 
 
 ## 图谱位置
 
-仓内 `/usr-data/data2/repos/pytorch-landscape/repos/unsloth/.understand-anything/knowledge-graph.json`
+仓内 `~/repos/pytorch-landscape/repos/unsloth/.understand-anything/knowledge-graph.json`
 （700 节点/1505 边/16 层/14 步 tour；节点构成：477 function + 122 file + 84 class + 12 document + 4 config + 1 pipeline；边构成：contains/exports 各 561、imports 274、tested_by 61、inherits 28；fingerprints 139 文件基线支持增量更新）
 
 ## explain 索引

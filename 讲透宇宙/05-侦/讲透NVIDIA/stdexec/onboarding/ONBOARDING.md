@@ -1,7 +1,7 @@
 # stdexec ONBOARDING——P2300 senders/receivers 参考实现导览
 
 > 图谱坐标：836 节点 / 2449 边 / 12 层 / 14 步 tour，fingerprints 512 文件 @ `7b0141db`（2026-09-30，"Merge pull request #2296"）。
-> 仓库本地路径：`/usr-data/data2/repos/agent-repos/NVIDIA/stdexec`；图谱在仓内 `.understand-anything/knowledge-graph.json`。
+> 仓库本地路径：`~/repos/agent-repos/NVIDIA/stdexec`；图谱在仓内 `.understand-anything/knowledge-graph.json`。
 > 本文全部行号锚已对源码逐条核实（2026-11-12）。
 
 ## 1. 这是什么仓库

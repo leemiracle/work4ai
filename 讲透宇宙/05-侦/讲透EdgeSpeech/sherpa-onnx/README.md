@@ -2,8 +2,8 @@
 
 > 端侧语音推理库：C++ 核心（ONNX Runtime 多后端 + RKNN/Ascend/QNN 等 NPU 后端）+ C API + Python/JVM/Rust/Swift 等绑定，覆盖流式与离线 ASR、VAD、TTS、说话人、语音增强。
 > 本单元锚定 commit `17d5f144035fb35e13b787445fd3a0100998aa5a`（提交日 2026-11-24；版本 2.0.3，`CMakeLists.txt:38`），许可 Apache License 2.0。
-> 本地仓 `/usr-data/data2/repos/edge-speech/sherpa-onnx`。本文档行号锚均指该 commit。
-> 维护：speech-asr 线（台账 `/usr-data/data2/aiplus/speech-asr/PROGRESS.md`）；文档层两轮修订完成于 2026-11-29。
+> 本地仓 `~/repos/edge-speech/sherpa-onnx`。本文档行号锚均指该 commit。
+> 维护：speech-asr 线（台账 `~/aiplus/speech-asr/PROGRESS.md`）；文档层两轮修订完成于 2026-11-29。
 
 ## 状态表（2026-11-29）
 
@@ -13,7 +13,7 @@
 | understand 图谱 | ✅（2026-11-29 finalize） | 6293 节点 / 12725 边 / 16 层 / 16 步；validator 0 issues 0 warnings；fingerprints 1270 文件 | 仓内 `.understand-anything/`（见下） |
 | ONBOARDING | ✅ | 151 行 / 25,749 字符（不计空格）/ 349 个行号锚（全路径 270 + 短锚 79） | `onboarding/ONBOARDING.md` |
 | explain | ✅ 12 篇 | 47–62 行/篇；与 ONBOARDING 合计 72,699 字符（不计空格） | `explain/01–12` |
-| 文档层锚终验 | ✅ 两轮修点已应用并复检 | round-1 47 处 + round-2 15 处 | 核对脚本、输出、三代快照归档在 `/usr-data/data2/aiplus/speech-asr/research/_raw/sherpa-doc-verify-20261129/` |
+| 文档层锚终验 | ✅ 两轮修点已应用并复检 | round-1 47 处 + round-2 15 处 | 核对脚本、输出、三代快照归档在 `~/aiplus/speech-asr/research/_raw/sherpa-doc-verify-20261129/` |
 
 - 组 README 旧表写「33」页：内容页实测 31（`_coverage-check.md` 31/31）；现目录 35 件里 `.md` 34 个（31 页 + `INDEX.md` + `_coverage-check.md` + `wiki_full.md`），「33」的出处未证实（可能是抓取当刻、`wiki_full.md` 生成之前的计数）。
 - 字数口径：不计空白的字符数（含代码与锚）。对照任务卡：ONBOARDING 卡面 5500–7500，实际 25,749（349 个行号锚〔全路径 270 + 短锚 79〕共 11,705 字符、占 45%，汉字 3,099），超上限 3.4 倍；explain 卡面每篇 1800–3800，原版 12 篇 3400–3801（工人按上限写），round-1 修点补口径文字后 3462–4323，01 / 02 / 04 / 06 / 07 / 09 / 10 / 11 八篇超上限（+1.8% ~ +13.8%），03 / 05 / 08 / 12 四篇在卡面内。是否接受待用户裁决。
@@ -127,4 +127,4 @@ explain 的修点多为在数字后补口径（全仓 / 图谱 / 源码三口径
 
 - DeepWiki：`mcp.deepwiki.com` MCP 通道，2026-11-25 抓取，31/31。
 - 图谱：understand-anything 管线，2026-11-28 ~ 11-29，61 批分析 + 机械归一化 + merge + finalize。
-- ONBOARDING / explain：2026-11-29 生成并做两轮锚终验。锚核对脚本、输出与三代快照归档在 `/usr-data/data2/aiplus/speech-asr/research/_raw/sherpa-doc-verify-20261129/`（用法登记在 `/usr-data/data2/aiplus/speech-asr/tools/ua/README.md`）；暂存副本在 `/usr-data/data2/aiplus/speech-asr/understand/sherpa-onnx/`。
+- ONBOARDING / explain：2026-11-29 生成并做两轮锚终验。锚核对脚本、输出与三代快照归档在 `~/aiplus/speech-asr/research/_raw/sherpa-doc-verify-20261129/`（用法登记在 `~/aiplus/speech-asr/tools/ua/README.md`）；暂存副本在 `~/aiplus/speech-asr/understand/sherpa-onnx/`。

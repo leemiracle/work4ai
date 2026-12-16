@@ -1,6 +1,6 @@
 # 讲透 claw-code（队列 #13 · 采纳线：图谱/onboard/explain 由 f22 线完成，本线补能力卡）
 
-> ultraworkers/claw-code · Claude Code 开源复刻：Rust 内核（11 crate workspace）+ Python 移植层（大半为 TS 归档占位桩）· 194,966★ · 仓 `/usr-data/data2/repos/agent-repos/repo/agent/awesome-agents/repos/claw-code` @08106b0c（2026-08-16）。
+> ultraworkers/claw-code · Claude Code 开源复刻：Rust 内核（11 crate workspace）+ Python 移植层（大半为 TS 归档占位桩）· 194,966★ · 仓 `~/repos/agent-repos/repo/agent/awesome-agents/repos/claw-code` @08106b0c（2026-08-16）。
 > **Tai-e 协议第 7 例**：understand-queue 线 2026-11-23 开工前查盘，发现 f22 线已于 2026-11-22 22:21 finalize 图谱并落齐 onboard/explain → 本线**采纳免重做**，只做独立抽验+补能力卡两件（补漏令必过关卡）。
 
 ## 全链状态

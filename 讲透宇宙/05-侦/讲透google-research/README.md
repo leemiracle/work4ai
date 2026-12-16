@@ -1,6 +1,6 @@
 # 讲透google-research · Top 100 克隆 + DeepWiki 批量抓取（2026-11-24）
 
-范围：github.com/google-research 按 star 降序 Top 100（≥371★，用户 2026-11-24 裁决档位）· 本地克隆 `/usr-data/data2/repos/agent-repos/google-research/`（100/100）
+范围：github.com/google-research 按 star 降序 Top 100（≥371★，用户 2026-11-24 裁决档位）· 本地克隆 `~/repos/agent-repos/google-research/`（100/100）
 DeepWiki 收录 79 仓 · 真一百分 79 · 有缺口 0 · 未收录 21（repo-docs 兜底 21） · 页数合计 1814 · 全文字符合计 20,685,147 · repo-docs 文件 152
 
 | 仓 | ★ | 语言 | 状态 | 页数 | 全文字符 | 明细 |
@@ -111,5 +111,5 @@ DeepWiki 收录 79 仓 · 真一百分 79 · 有缺口 0 · 未收录 21（repo-
 - 通道：`mcp.deepwiki.com/mcp` 官方端点（`pipeline-bin/deepwiki/dw_fetch_mcp.py`，10 并发，2026-11-24 15:09–15:11）；`--refresh` 重抓即覆盖本目录
 - 终判：`dw_reconcile_dir.py --write` 全层级对账——`dw_fetch_mcp.py` 的 exit 1 / INCOMPLETE 多为**三级页假阴性**（结构清单只数到二级页），12 仓 EXIT1_INCOMPLETE 终判全部 TRUE_100
 - 状态列：✅100%=DeepWiki 真一百分；📄 repo-docs=DeepWiki 未收录，已收割仓内自带文档（README/docs，`_filelist.txt` 为产物真值）；「归档」=上游已 readonly
-- 台账：`/usr-data/data2/repos/agent-repos/google-research/deepwiki-batch/`（`PROGRESS.md`、`gr-status/`、`gr-worklist.tsv`）
+- 台账：`~/repos/agent-repos/google-research/deepwiki-batch/`（`PROGRESS.md`、`gr-status/`、`gr-worklist.tsv`）
 - 未做：understand 图谱 / ONBOARDING / explain（按用户 10-30 钉版「>10k★ 才 understand」，候选见台账）

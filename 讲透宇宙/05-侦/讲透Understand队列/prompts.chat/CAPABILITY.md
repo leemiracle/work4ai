@@ -4,7 +4,7 @@
 > 每条=模式名+一句话本质+本仓行号锚证+可迁移场景+建议去向（skill 候选/武器库/纯认知）。
 > 素材源：knowledge-graph.json（**2176n/5025e/16 层@ba34d090**）+ ONBOARDING 45 锚 + explain 12 篇 879 锚。
 > 本卡所有行号锚于 2026-11-21 用 cat -n / grep -n / sed -n 现场重验（工作树=HEAD 干净，commit ba34d090）；计数数字（7/3、33/32/29、2960/2925、75、17/11）全部本会话现场重跑。
-> 仓库源码根：`/usr-data/data2/repos/agent-repos/prompt/prompts.chat/`（下文相对路径皆以此为根）。
+> 仓库源码根：`~/repos/agent-repos/prompt/prompts.chat/`（下文相对路径皆以此为根）。
 
 ## a) 工程模式
 

@@ -14,7 +14,7 @@
 ## 快速导航
 
 - 图谱：仓内 `.understand-anything/knowledge-graph.json`
-- 台账：`/usr-data/data2/repos/agent-repos/deepwiki-batch/understand-lmcache.md`
+- 台账：`~/repos/agent-repos/deepwiki-batch/understand-lmcache.md`
 - 派发模板：仓内 `.understand-anything/DISPATCH-TEMPLATE.md`
 
 ## 仓结构速览

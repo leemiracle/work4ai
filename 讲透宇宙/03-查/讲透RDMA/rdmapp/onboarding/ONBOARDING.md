@@ -1,6 +1,6 @@
 # rdmapp（RDMA++）新人上手指南
 
-> liuhaohua/rdmapp @ def70e7（本地 `/usr-data/data2/kylin/network/rdma/rdmapp`）；图谱 176 节点/387 边/14 层/16 步；行号锚已核实源码（2026-11-12）。
+> liuhaohua/rdmapp @ def70e7（本地 `~/kylin/network/rdma/rdmapp`）；图谱 176 节点/387 边/14 层/16 步；行号锚已核实源码（2026-11-12）。
 
 ## 一、项目定位：把 verbs 回调式 API 变成 co_await 直线代码
 

@@ -1,7 +1,7 @@
 # 讲透 chatgpt-retrieval-plugin
 
 > openai/chatgpt-retrieval-plugin —— ChatGPT 插件时代的官方检索后端参照系（FastAPI + 20 向量库 provider 生态 + tiktoken 切块 + OpenAI 嵌入）。
-> 本地仓：/usr-data/data2/repos/agent-repos/openai/chatgpt-retrieval-plugin（commit b28ddce5，2026-11-13）
+> 本地仓：~/repos/agent-repos/openai/chatgpt-retrieval-plugin（commit b28ddce5，2026-11-13）
 
 ## 状态（2026-11-13 ✅ understand 全链完成）
 

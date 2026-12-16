@@ -1,6 +1,6 @@
 # android/architecture-samples understand 全链台账
 
-仓库：/usr-data/data2/repos/android-repo/architecture-samples（git ee66e15，Android 官方架构示例 todoapp：Compose UI+MVVM+Hilt+Room+Navigation Compose）
+仓库：~/repos/android-repo/architecture-samples（git ee66e15，Android 官方架构示例 todoapp：Compose UI+MVVM+Hilt+Room+Navigation Compose）
 
 ## 阶段进度
 

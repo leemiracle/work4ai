@@ -2,8 +2,8 @@
 
 > Python 实时语音 / 多模态 agent 框架：`AgentServer` 经 LiveKit 房间收发音视频，`AgentSession` / `AgentActivity` 驱动「VAD / STT → LLM → TTS」回合管线，带作业生命周期（JobContext / JobProcess）、IPC 进程池、Inference 网关与 `livekit-plugins/` 插件生态。
 > 本单元锚定 commit `18ae234ac583f7876272645cd9f845db2779c415`（提交日 2026-11-24；版本 1.8.13，`livekit-agents/livekit/agents/version.py:15` 的 `__version__`，由 hatchling 动态注入——`livekit-agents/pyproject.toml:7` 是 `dynamic = ["version"]`、`:164-165` 指向该文件），许可 Apache License 2.0。
-> 本地仓 `/usr-data/data2/repos/speech-projects/livekit/agents`。本文档行号锚均指该 commit。
-> 维护：speech-asr 线（台账 `/usr-data/data2/aiplus/speech-asr/PROGRESS.md`）；文档层修订完成于 2026-11-30；图谱 2026-12-01 由最省档升全量档（本 README 图谱节同日更新；ONBOARDING §3 层表 12-01 20:35 补做升 20 层，其余章节与 explain 正文仍按最省档图写）。
+> 本地仓 `~/repos/speech-projects/livekit/agents`。本文档行号锚均指该 commit。
+> 维护：speech-asr 线（台账 `~/aiplus/speech-asr/PROGRESS.md`）；文档层修订完成于 2026-11-30；图谱 2026-12-01 由最省档升全量档（本 README 图谱节同日更新；ONBOARDING §3 层表 12-01 20:35 补做升 20 层，其余章节与 explain 正文仍按最省档图写）。
 
 ## 状态表（2026-12-01）
 
@@ -13,7 +13,7 @@
 | understand 图谱 | ✅（2026-12-01 finalize；**全量档**＝11-30 最省档 + 12-01 增量升档） | 3237 节点 / 7202 边 / 20 层 / 18 步；validator 0 issues / 0 warnings；fingerprints 403 文件 | 仓内 `.understand-anything/`（见下）；升档台账 `research/_raw/ua-two-repos-20261129/rework-20261130/edge-plan/lk-full-merge-20261201/RUNBOOK.md` |
 | ONBOARDING | ✅（§3 已按 20 层更新，2026-12-01） | 148 行 / 12,353 字符（不计空白）/ 122 个行号锚（anchor_verify 全界内） | `onboarding/ONBOARDING.md` |
 | explain | ✅ 12 篇 | 合计 45,904 字符（不计空白，单篇 3,669–4,218）；行号锚 479 个，全部界内（逐锚回源） | `explain/01–12` |
-| 文档层锚终验 | ✅ 主会话逐锚回源、修点内联应用 | ONBOARDING 6 处 + explain 04（3 处）/ 08 / 11 / 12（3 处）四篇（07 为工人自修行号） | 核对脚本与输出在 `/usr-data/data2/aiplus/speech-asr/research/_raw/accept-scripts-20261130/` |
+| 文档层锚终验 | ✅ 主会话逐锚回源、修点内联应用 | ONBOARDING 6 处 + explain 04（3 处）/ 08 / 11 / 12（3 处）四篇（07 为工人自修行号） | 核对脚本与输出在 `~/aiplus/speech-asr/research/_raw/accept-scripts-20261130/` |
 
 - 「全量档」（2026-12-01，用户裁决升档）：在 11-30 最省档（批分析 → merge → finalize → ONBOARDING 1 篇 + explain 12 篇）之上做增量——11 个批分析 run（LF01–LF11：10 个供应商插件 99 文件 + 核心新增 11 文件，+715 节点 / +1398 边）→ 严格文件级 imports 解析器补 256 条 imports 边（51 个批件）→ merge（importMap 回补 7 条假边再剪）→ layers +4 / tour +2 → finalize。→ layers +4 / tour +2 → finalize → **回炉**（21:3x：五单元只读语义复核把 715 个新节点全部读过，条目 169 → glm-5.3 三卡改 174 节点、只动 summary → 重 merge / prune / edge_truth → 21:39 重 finalize）。**仍未做**：更多 explain（10 个新入图供应商插件；21:40 两工人在产）；ONBOARDING 只更新了 §3 层表（12-01 20:35 落盘，见更正记录），其余章节未随升档改写。
 - 字数口径：不计空白的字符数（含代码与锚）。ONBOARDING 卡面 5500–7500，实际 12,353（文末「验收更正」第 6 条写的 8204 是写该条时的数，之后 §7 插件复算与 12-01 §3 升 20 层又加了字）；explain 卡面 1800–3800，04（4,014）/ 08（3,859）/ 12（4,218）超出部分是验收更正附注。
@@ -47,7 +47,7 @@
 - 20 层（layered 403 = 全部 file / document / config 节点，坏引用 0）：工程配置与协作文档 12 · 包入口与公共类型 10 · Worker 与作业运行时 6 · 命令行与控制台 9 · IPC 进程通信 18 · Inference 网关接入 19 · 语音会话引擎 19 · 语音 I/O 与子能力 33 · LLM 核心与上下文 13 · LLM 供应商格式与响应引擎 8 · LLM 实时模型与回退 11 · STT/TTS/VAD 适配 15 · 文本分词 10 · 指标与遥测 18 · 通用工具库 32 · 实验功能、插件与评测 45 · 供应商插件：LLM / Responses / 实时模型 44 · 供应商插件：STT / TTS 48 · 音频前处理插件：Krisp VIVA 与 silero 资源 7 · 插件包元数据（README / pyproject）26。
 - tour 18 步（坏引用 0）：01 入口：python -m 与 lk CLI 分派 → … → 16 转录同步、IPC 与遥测 → 17 插件生态总览：供应商插件如何挂到核心抽象 → 18 一个插件的纵切：Deepgram STT 从注册到 RecognizeStream。
 - 文件：`knowledge-graph.json`（3,876,139 B）· `meta.json`（160 B）· `validate-report.json`（145 B）· `fingerprints.json`（403 文件，1,152,128 B，可增量）· `NOTES-DIGEST.md`（323 B，1 条）· `onboard-input.json`（348,646 B，12-01 按 20 层重生成）· `intermediate/`（106 文件，10.3 MB，批中间产物保留未清）· `.understandignore`（3873 B）。
-- 流程：最省档（11-30）批分析（`Agent` general-purpose + glm-5.3）→ 补边 / 补建 → NORM 归一化 → merge → LT 闸 → finalize；升档（12-01）增量批分析 LF01–LF11（glm-5.3，条目 `speech-asr/understand/livekit-agents/plan-full/`）→ 严格文件级 imports 解析器补边（`tools/edge/imports_file_plan.py` + `edge_apply.py`，台账 `changes-edge-lk.tsv`）→ merge → `postmerge_prune.py` 剪 importMap 回补假边 → LT（glm-5.4）→ finalize；日志与量具输出在 `/usr-data/data2/aiplus/speech-asr/understand/livekit-agents/` 与 `research/_raw/ua-two-repos-20261129/rework-20261130/`。
+- 流程：最省档（11-30）批分析（`Agent` general-purpose + glm-5.3）→ 补边 / 补建 → NORM 归一化 → merge → LT 闸 → finalize；升档（12-01）增量批分析 LF01–LF11（glm-5.3，条目 `speech-asr/understand/livekit-agents/plan-full/`）→ 严格文件级 imports 解析器补边（`tools/edge/imports_file_plan.py` + `edge_apply.py`，台账 `changes-edge-lk.tsv`）→ merge → `postmerge_prune.py` 剪 importMap 回补假边 → LT（glm-5.4）→ finalize；日志与量具输出在 `~/aiplus/speech-asr/understand/livekit-agents/` 与 `research/_raw/ua-two-repos-20261129/rework-20261130/`。
 
 ### 图谱已知局限（2026-12-01 全量档后）
 
@@ -110,4 +110,4 @@
 
 - DeepWiki：`mcp.deepwiki.com` MCP 通道，2026-11-24 抓取，44/44。
 - 图谱：understand-anything 管线，2026-11-30 最省档 finalize + 2026-12-01 全量档增量 finalize（同一 commit `18ae234a`）。
-- ONBOARDING / explain：2026-11-30 由 glm-5.4 无头工人生成（卡 `_workers/cards/LK-DOCS-*.md`），主会话逐锚回源修订；暂存副本在 `/usr-data/data2/aiplus/speech-asr/understand/livekit-agents/`。
+- ONBOARDING / explain：2026-11-30 由 glm-5.4 无头工人生成（卡 `_workers/cards/LK-DOCS-*.md`），主会话逐锚回源修订；暂存副本在 `~/aiplus/speech-asr/understand/livekit-agents/`。

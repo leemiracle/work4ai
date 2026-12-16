@@ -1,7 +1,7 @@
 # CloakBrowser 新人上手指南（ONBOARDING）
 
 > CloakHQ/CloakBrowser —— 反检测浏览器自动化：**打补丁隐身 Chromium（C++ 源码级指纹）+ Python/JS 双语言 wrapper**。
-> 本地仓：/usr-data/data2/repos/ai-trending/CloakBrowser（HEAD b06499b，wrapper v0.3.31 / Chromium 146.0.7680.177.5）
+> 本地仓：~/repos/ai-trending/CloakBrowser（HEAD b06499b，wrapper v0.3.31 / Chromium 146.0.7680.177.5）
 > 图谱：仓内 `.understand-anything/knowledge-graph.json`（350 节点/701 边/14 层/14 步 tour，validator 0 issues，fingerprints 116 文件）
 
 ## 1. 项目一句话与定位

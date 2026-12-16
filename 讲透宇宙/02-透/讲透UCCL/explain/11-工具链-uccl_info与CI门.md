@@ -29,7 +29,7 @@
 
 ### scripts/ci-local.sh（18 行，本地全绿门）
 
-`set -euo pipefail` + cd 仓根（L4-5）；两 preset 循环 host-debug/host-san（L7）；每 preset 构建完跑 `/tmp/uccl-build/$p/tests/t_l1_*` 与 `t_l2_*` 全部二进制，`UCCL_FAKE_DIR` 指向构建树、`timeout 180` 防挂死（L11-14）；末段串联 lint-gates.sh（L17）。L2 钉死裁决语义："exit code 即裁决（FEATURES 授权依据）"。L3 是环境坑钉版："脚本一律 `bash scripts/...` 调用（/usr-data/data2 noexec，D9）"——挂载点 noexec，直接 `./scripts/x.sh` 权限拒绝。
+`set -euo pipefail` + cd 仓根（L4-5）；两 preset 循环 host-debug/host-san（L7）；每 preset 构建完跑 `/tmp/uccl-build/$p/tests/t_l1_*` 与 `t_l2_*` 全部二进制，`UCCL_FAKE_DIR` 指向构建树、`timeout 180` 防挂死（L11-14）；末段串联 lint-gates.sh（L17）。L2 钉死裁决语义："exit code 即裁决（FEATURES 授权依据）"。L3 是环境坑钉版："脚本一律 `bash scripts/...` 调用（~ noexec，D9）"——挂载点 noexec，直接 `./scripts/x.sh` 权限拒绝。
 
 ### scripts/lint-gates.sh（13 行，架构红线闸)
 
@@ -66,7 +66,7 @@
 
 - **上手顺序**：先跑一遍 uccl_info 对照五列含义 → 读 ci-local.sh 18 行 → lint-gates.sh 13 行；threshold_scan 需要远端节点权限，读完脚本再上真机。
 - **坑 1：`UCCL_FAKE_DIR` 是测试的 fixture 根**——ci-local 里指向构建树 tests/ 目录，手工单跑某测试二进制时漏设它会走到 fake provider 缺失的错误路径。
-- **坑 2：直接 `./scripts/ci-local.sh` 会权限拒绝**——/usr-data/data2 noexec，必须 `bash scripts/...`（头注释 L3 钉版）。
+- **坑 2：直接 `./scripts/ci-local.sh` 会权限拒绝**——~ noexec，必须 `bash scripts/...`（头注释 L3 钉版）。
 - **坑 3：uccl_info 的 provider 探测有副作用**——会真 dlopen 原厂库并 probe 设备；在 GPU 被占满的节点上 available 仍可能 YES（probe 只查计数不查占用），"能用"与"现在该用"是两回事，占用判定要另跑 deploy.sh 的 smi 预检段。
 - **勘误（任务书点名的核实项）**：AGENTS.md L39 悬空引用**仍在**——`docs/SOURCES.md` 不存在，真身在 `docs/specs/2026-11-05-uccl-design.md:253` 附录 A。引用该表行时应直接指向 spec 附录 A。
 - **lint 规则的边界**：只查 src/api/ 与 include/——src/core/、src/xplane/ 出现 dlopen 不违规（kernel 加载在 coll_mixed.cpp 是合法设计）；别把"grep dlopen 全仓零命中"当验收标准。

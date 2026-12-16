@@ -18,7 +18,7 @@
 | explain | ✅ | `explain/` **12 篇**（7352-8533 字节/篇，锚 32-90/篇，全界内验证） |
 | DeepWiki | ✅ | `deepwiki/` 55 页 TRUE_100 |
 
-图谱本体：仓内 `/usr-data/data2/repos/compiler-projects/tinygrad_tinygrad/.understand-anything/knowledge-graph.json`
+图谱本体：仓内 `~/repos/compiler-projects/tinygrad_tinygrad/.understand-anything/knowledge-graph.json`
 （`--keep-intermediate` 保留了 8 批批产物供追溯；scan-result.json 在 intermediate/）。
 
 ## 13 层地图（自底向上读）

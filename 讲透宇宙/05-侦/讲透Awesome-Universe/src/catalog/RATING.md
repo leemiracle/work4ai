@@ -5,7 +5,7 @@
 
 ## 首位未知（2026-11-13 09:02 用户令插入）→ **T2I 已实证（20:0x shortdrama）**
 
-**国产 GPU 实测可行性**——集群新增两节点（情报 `/usr-data/data2/aiplus/tools/gpu-nodes.md`）：**节点 13 沐曦 C500×4（64G×4 全闲，MACA 3.9.1.6+CoreX 4.3.0，主力）** + 节点 18 海光 K100_AI（64G 轻用，DTK 26.04.1，让路已有业务）。原「本机无 CUDA→本地生成不可行」结论**作废**。
+**国产 GPU 实测可行性**——集群新增两节点（情报 `~/aiplus/tools/gpu-nodes.md`）：**节点 13 沐曦 C500×4（64G×4 全闲，MACA 3.9.1.6+CoreX 4.3.0，主力）** + 节点 18 海光 K100_AI（64G 轻用，DTK 26.04.1，让路已有业务）。原「本机无 CUDA→本地生成不可行」结论**作废**。
 
 **shortdrama 先行实测结论（2026-11-13 20:0x，节点 13）**：
 1. **容器捷径**：节点 docker 内已有官方镜像 `cr.metax-tech.com/public-ai-release/maca/vllm-omni-metax:0.22.0-...torch2.10-py312`（torch 2.10.0+metax3.8.0.9 + diffusers 0.38 + accelerate），`--device=/dev/dri --device=/dev/mxcd --group-add video` 直起——**无需开发者社区登录/pip 折腾**

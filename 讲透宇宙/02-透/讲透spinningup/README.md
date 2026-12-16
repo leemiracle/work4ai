@@ -1,7 +1,7 @@
 # 讲透 spinningup
 
 > openai/spinningup —— OpenAI 深度 RL 教育库：六算法（VPG/TRPO/PPO/SAC/TD3/DDPG）×双后端（PyTorch/TF1）+ rl_intro 教程 + 练习体系。
-> 本地仓：/usr-data/data2/repos/agent-repos/openai/spinningup（commit 038665d6）
+> 本地仓：~/repos/agent-repos/openai/spinningup（commit 038665d6）
 
 ## 状态（2026-11-13 ✅ understand 全链完成）
 

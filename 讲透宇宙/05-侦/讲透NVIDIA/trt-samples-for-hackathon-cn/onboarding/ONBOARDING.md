@@ -1,7 +1,7 @@
 # ONBOARDING — NVIDIA/trt-samples-for-hackathon-cn 讲透导览
 
 > 图谱基线：4605 节点 / 7090 边 / 16 层 / 16 步 tour / validator 0 issues / fingerprints 1912 文件 @ a7d5daee（2026-11-11）
-> 本文全部锚点（`路径:行号`）已逐一对源码核实。仓根：`/usr-data/data2/repos/agent-repos/NVIDIA/trt-samples-for-hackathon-cn`（下文相对路径均以此为根）。
+> 本文全部锚点（`路径:行号`）已逐一对源码核实。仓根：`~/repos/agent-repos/NVIDIA/trt-samples-for-hackathon-cn`（下文相对路径均以此为根）。
 
 ## 1. 仓库定位：cookbook 教学主线 + 三届黑客松实战的双轮仓
 

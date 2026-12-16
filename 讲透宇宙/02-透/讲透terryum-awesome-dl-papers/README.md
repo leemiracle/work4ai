@@ -1,7 +1,7 @@
 # 讲透 terryum-awesome-dl-papers
 
 > terryum/awesome-deep-learning-papers —— 2012-2016 最常被引深度学习论文 top-100 清单（2017 年停更的冻结经典）：十大主题节 + 六附录节 + 双配套脚本（批量下载/作者统计）+ BibTeX 库。
-> 本地仓：/usr-data/data2/repos/learn/awesome-deep-learning-papers（HEAD 1a0a9dfb）
+> 本地仓：~/repos/learn/awesome-deep-learning-papers（HEAD 1a0a9dfb）
 > 前身产物：[03-查/讲透learn/awesome-deep-learning-papers](../../03-查/讲透learn/awesome-deep-learning-papers/)（2026-11-01 微仓快速通道：3 层/6 步版图谱+讲透.md）；本轮为全链升级（8n/11e/6 层/13 步+onboard+explain 6 篇）。
 
 ## 状态（2026-11-12 全链完成 ✅）

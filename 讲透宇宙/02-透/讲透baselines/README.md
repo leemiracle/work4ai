@@ -19,7 +19,7 @@ openai/baselines 全链知识库：OpenAI 官方 RL 基线算法库（TF1 实现
 
 - 561 节点 / 1424 边 / 16 层 / 16 步 tour
 - 分层：工程根(L01)→入口日志(L02)→common 四大件(L03-L07)→算法谱系四组(L08-L15)→测试矩阵(L16)
-- 仓库：/usr-data/data2/repos/agent-repos/openai/baselines @ea25b9e8，169 文件
+- 仓库：~/repos/agent-repos/openai/baselines @ea25b9e8，169 文件
 
 ## 源码级实证勘误
 

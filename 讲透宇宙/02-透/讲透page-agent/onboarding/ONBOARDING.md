@@ -1,6 +1,6 @@
 # page-agent 上手指南（ONBOARDING）
 
-> 仓库：alibaba/page-agent（本地 /usr-data/data2/repos/agent-repos/agent-projects/page-agent，commit e27d1fb5）
+> 仓库：alibaba/page-agent（本地 ~/repos/agent-repos/agent-projects/page-agent，commit e27d1fb5）
 > 形态：npm workspaces 七包 monorepo（TypeScript+Vite），一个「活在网页里的 GUI Agent」框架
 > 图谱：431 节点 / 695 边 / 14 层 / 16 步 tour，fingerprints 212 文件基线
 

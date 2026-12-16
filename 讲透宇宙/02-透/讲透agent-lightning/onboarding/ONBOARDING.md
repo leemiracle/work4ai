@@ -1,7 +1,7 @@
 # Agent Lightning ONBOARDING（microsoft/agent-lightning）
 
 > 图谱基线：495 节点 / 773 边 / 16 层 / 16 步 tour，commit `218f1f7c`，fingerprints 140 文件。
-> 本文档全部行号锚以该 commit 源码核实。仓库本地路径 `/usr-data/data2/repos/agent-repos/repo/agent-lightning`。
+> 本文档全部行号锚以该 commit 源码核实。仓库本地路径 `~/repos/agent-repos/repo/agent-lightning`。
 
 ## 1. 项目定位：一句话与坐标
 

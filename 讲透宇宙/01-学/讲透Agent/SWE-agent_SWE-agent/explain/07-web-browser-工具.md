@@ -1,6 +1,6 @@
 # 07 · web_browser 工具束：给 SWE-agent 装一双看得见的眼睛
 
-> 源码锚全部来自 `/usr-data/data2/repos/agent-repos/agent-projects/SWE-agent/tools/web_browser/`，行号经 Read 逐一核实（2026-11-22）。
+> 源码锚全部来自 `~/repos/agent-repos/agent-projects/SWE-agent/tools/web_browser/`，行号经 Read 逐一核实（2026-11-22）。
 
 ## 一、角色定位：工具束里的"异类"
 

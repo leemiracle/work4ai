@@ -1,6 +1,6 @@
 # nanobrowser Onboarding（Chrome AI 浏览器 agent 扩展 · 图谱导览）
 
-> 基准：nanobrowser v0.1.13（commit 322384f，238 文件；图谱 436 节点/673 边/14 层/15 步 tour，validator 0 issues）。图谱在仓内 `/usr-data/data2/repos/agent-repos/agent-projects/nanobrowser/.understand-anything/knowledge-graph.json`。全部行号锚均源码核实。
+> 基准：nanobrowser v0.1.13（commit 322384f，238 文件；图谱 436 节点/673 边/14 层/15 步 tour，validator 0 issues）。图谱在仓内 `~/repos/agent-repos/agent-projects/nanobrowser/.understand-anything/knowledge-graph.json`。全部行号锚均源码核实。
 
 ## 1. 项目定位：一句话与边界
 

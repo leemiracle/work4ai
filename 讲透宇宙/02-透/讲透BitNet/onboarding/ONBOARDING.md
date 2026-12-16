@@ -1,6 +1,6 @@
 # BitNet（microsoft/BitNet）上手指南
 
-> 仓库：/usr-data/data2/repos/agent-repos/microsoft/BitNet @0b341e58 · 图谱：265 节点/457 边/14 层/14 步 tour（validator 0 issues，fingerprints 62 文件基线）
+> 仓库：~/repos/agent-repos/microsoft/BitNet @0b341e58 · 图谱：265 节点/457 边/14 层/14 步 tour（validator 0 issues，fingerprints 62 文件基线）
 > 本文档所有行号锚均自主会话源码核实（2026-11-12）。
 
 ## 一、项目定位：寄生在 llama.cpp fork 上的 1-bit 内核层

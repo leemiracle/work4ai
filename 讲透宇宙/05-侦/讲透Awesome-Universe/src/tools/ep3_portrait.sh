@@ -1,9 +1,9 @@
 #!/bin/bash
 # ep3 立绘版：13 句×4 角色立绘 Wav2Lip→拼接→复用 ep1 字幕链+BGM
 set -e
-A1=/usr-data/data2/aiplus/awesome-universe/verify/16-assets
-A3=/usr-data/data2/aiplus/awesome-universe/verify/18-assets
-W=/usr-data/data2/aiplus/shortdrama/repos/Rudrabha/Wav2Lip
+A1=~/aiplus/awesome-universe/verify/16-assets
+A3=~/aiplus/awesome-universe/verify/18-assets
+W=~/aiplus/shortdrama/repos/Rudrabha/Wav2Lip
 cd $A3
 declare -A FACE=( [01]=yuemu [02]=jiangchen [03]=yuemu [04]=yuemu [05]=xuanlao [06]=jiangchen [07]=xuanlao [08]=xuanlao [09]=xuanlao [10]=jiangchen [11]=xuanlao [12]=wanwan [13]=jiangchen )
 for i in $(seq -w 1 13); do

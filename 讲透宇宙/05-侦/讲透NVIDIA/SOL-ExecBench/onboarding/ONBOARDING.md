@@ -1,6 +1,6 @@
 # SOL-ExecBench Onboarding（内核级执行基准框架）
 
-> 仓：NVIDIA/SOL-ExecBench @ /usr-data/data2/repos/agent-repos/NVIDIA/SOL-ExecBench（Apache-2.0；图谱 312 节点/7 层/12 步 tour）。行号锚均从源码核实。
+> 仓：NVIDIA/SOL-ExecBench @ ~/repos/agent-repos/NVIDIA/SOL-ExecBench（Apache-2.0；图谱 312 节点/7 层/12 步 tour）。行号锚均从源码核实。
 > 路径约定：core/data、bench、cli、driver、templates 均在 src/sol_execbench/ 下；§5/§7 再省略 examples/ 与 tests/sol_execbench/ 前缀。
 
 ## 1. 定位：这是什么

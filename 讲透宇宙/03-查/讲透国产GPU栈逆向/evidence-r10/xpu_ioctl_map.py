@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """xpu_ioctl_map.py — 昆仑芯 XPU 用户态运行时 libxpurt.so ioctl 命令表提取器（只读分析）。
 
-用法: /home/lwz/miniforge3/bin/python3 xpu_ioctl_map.py <elf> <outdir>
+用法: ~/miniforge3/bin/python3 xpu_ioctl_map.py <elf> <outdir>
 
 产出:
   <outdir>/xpu-ioctl-table.tsv   每个解出 %esi 立即数的 ioctl 调用点一行

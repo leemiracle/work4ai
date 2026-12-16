@@ -1,7 +1,7 @@
 # chatgpt-retrieval-plugin ONBOARDING（图谱导览）
 
 > 图谱基线：246 节点 / 476 边 / 14 层 / 16 步 tour @commit b28ddce5，fingerprints 113 文件，validator 0 issues。
-> 本地仓：`/usr-data/data2/repos/agent-repos/openai/chatgpt-retrieval-plugin`，图谱在 `.understand-anything/knowledge-graph.json`。
+> 本地仓：`~/repos/agent-repos/openai/chatgpt-retrieval-plugin`，图谱在 `.understand-anything/knowledge-graph.json`。
 
 ## 1. 项目定位：ChatGPT 插件时代的官方检索后端参照系
 

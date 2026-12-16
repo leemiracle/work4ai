@@ -1,7 +1,7 @@
 # NVIDIA/gpu-operator 讲透总索引
 
 > NVIDIA GPU Operator：Kubernetes 上自动化 NVIDIA GPU 全工具链部署的 operator（Go+kubebuilder）。驱动/容器工具链/DCGM/DCGM exporter/设备插件/GPU 特性发现/MIG 管理/DRA 驱动，全部以 state-* 清单组由 ClusterPolicy controller 驱动DaemonSet 化部署。
-> 本地仓：/usr-data/data2/repos/agent-repos/NVIDIA/gpu-operator @ 3e1873a（2026-11 快照）。
+> 本地仓：~/repos/agent-repos/NVIDIA/gpu-operator @ 3e1873a（2026-11 快照）。
 
 ## 全链状态
 

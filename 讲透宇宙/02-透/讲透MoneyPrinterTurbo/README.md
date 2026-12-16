@@ -14,7 +14,7 @@
 | ONBOARDING | ✅ | onboarding/ONBOARDING.md（5077 字符不计空格，29 锚全源码核实） |
 | explain | ✅ | explain/ 6 篇 3201-4504 字符/篇（不计空格），175+ 锚全量界内验证 0 坏 + 5 内容级抽验全命中 |
 
-图谱本体：仓内 `/usr-data/data2/repos/ai-trending/MoneyPrinterTurbo/.understand-anything/knowledge-graph.json`。
+图谱本体：仓内 `~/repos/ai-trending/MoneyPrinterTurbo/.understand-anything/knowledge-graph.json`。
 
 ## explain 索引（六节结构，每篇锚均源码核实）
 

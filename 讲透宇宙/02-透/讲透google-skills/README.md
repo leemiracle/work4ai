@@ -1,6 +1,6 @@
 # 讲透 google/skills（Google 官方 Agent Skills 集）
 
-> 上游：github.com/google/skills · 本地：/usr-data/data2/repos/agent-repos/repo/agent/awesome-agent-skills/skills-repos/google_skills @e8bad80c
+> 上游：github.com/google/skills · 本地：~/repos/agent-repos/repo/agent/awesome-agent-skills/skills-repos/google_skills @e8bad80c
 > 形态：知识工程库——121 文件（108 md + 8 脚本 + 5 YAML 模板），24 个技能目录全部在 skills/cloud/ 下
 
 ## 全链状态表

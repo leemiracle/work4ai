@@ -76,4 +76,4 @@ H2（搜索不足）是上一轮"无样本"的主因——证据：一次探测�
 - **适用边界**：匿名渠道取决于厂商政策（可随时变）；内核驱动层不适用。
 - **新问题登记**：`.nv.capmerc.*` 语义；e_flags 低字节 4→2；MUSA `libmudnn_xmma` 27,977 导出的内核分发形态；昇腾设备节点名；寒武纪 BANG C ISA 面与驱动边界。
 - **下一步（四格）**：(a) 待用户授权：编译运行 ewokos `cubin.c/qmd.c` oracle 对拍 libnccl 104 cubin；(b) 待用户裁决：节点 16 装摩尔线程驱动（非只读）；(c) 可立即做：节点 13 `nvdisasm`/Ghidra 解 `.nv.capmerc.text.*`；(d) 需外部条件：昇腾/寒武纪/壁仞驱动包（企业账号或合作渠道）。
-- **外化产物**：`reports/EWOKOS-ASSESS.md`、L2-L3 §5、L4 §6、MASTER §4/§8、`tools/oci_pull_extract.py`、`tools/vendor_inventory.py`、`work/L2-l3/{registry-survey,musa-kylin-pkg,musa-sdk-libs,ascend-cann-inventory,cambricon-musa-oss-inventory}.txt`、`work/EWOKOS-XCHECK/`、`samples/{musa,ascend,kunlunxin}`、`/usr-data/data1/reverse/{ewokos,cambricon-oss}`、PROGRESS 第十轮、记忆文件。
+- **外化产物**：`reports/EWOKOS-ASSESS.md`、L2-L3 §5、L4 §6、MASTER §4/§8、`tools/oci_pull_extract.py`、`tools/vendor_inventory.py`、`work/L2-l3/{registry-survey,musa-kylin-pkg,musa-sdk-libs,ascend-cann-inventory,cambricon-musa-oss-inventory}.txt`、`work/EWOKOS-XCHECK/`、`samples/{musa,ascend,kunlunxin}`、`~/reverse/{ewokos,cambricon-oss}`、PROGRESS 第十轮、记忆文件。

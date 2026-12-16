@@ -19,7 +19,7 @@ related: [doc-questions, doc-brief, doc-readme, doc-report-universe, ledger-prog
 - 集群 GPU 主力＝节点 13 沐曦 MetaX C500×4（64G×4 全闲）＋1TB 内存（L11）；节点 18 海光 K100_AI（已有业务，二级）（L11）；节点 13 的内网地址见源件 L11。
 - 成文时硬件就位、torch 前端缺位（torch-maca 需沐曦官方渠道；DTK 无 wheel）（L11）；短期 CPU 先行（1TB 内存跑 TTS 足够）（L11）；原「本地生成不可行」结论作废（L11）。
 - 智谱媒体 API：cogview-4/cogvideox-3/cogvideox-flash 在 coding 端点可用但钱包另扣（2026-11-13 实证 ~¥23 耗尽；flash 免费档 1305 拥堵零窗口）（L12）；生成类 API＝按量付费陷阱，非订阅内含（L12）。
-- 其他硬约束：数据盘 /usr-data/data1、data2 为 noexec 挂载，xargs 派发一律 `bash worker.sh` 解释器执行（L14）；LLM＝智谱 coding plan（glm-5.3），唯一大模型文本通道（L15）。
+- 其他硬约束：数据盘 ~、data2 为 noexec 挂载，xargs 派发一律 `bash worker.sh` 解释器执行（L14）；LLM＝智谱 coding plan（glm-5.3），唯一大模型文本通道（L15）。
 - 资产群 1：aiplus 四线项目仓 113+96+81+141＝431 仓（全克隆✓）（L21）；权威索引＝各线 `manifest-*.tsv`（slug/cat/star/license/depth/note 全字段）＋总台账 `../PROGRESS.md`（L21）。
 - 资产群 2：四线知识库（DeepWiki 全量）112+87+78+140＝417 目录（L22）；资产群 3：agent-repos 全量集群 2,549 唯一 GitHub slug（3,063 .git 含嵌套）（L23），权威索引＝`inventory-master.tsv`（3,025 行）＋`SYNTHESIS/REPORT.md`（主题版图 18 类）（L23）。
 - 资产群 4：开源宇宙索引层（本目录）482 索引仓＋74,093 被索引项目（L24）；索引件＝`topics-universe.tsv`／`indexed-universe.tsv`／`REPORT.md`（L24）。

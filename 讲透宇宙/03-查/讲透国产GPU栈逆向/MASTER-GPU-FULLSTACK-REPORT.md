@@ -1,6 +1,6 @@
 # 国产厂商 × NVIDIA 全软硬件栈逆向总报告（MASTER）
 
-> 战役：第九轮（2026-12-04）· 工作区 `/usr-data/data1/reverse/cuda-stack/` · 任务书 `TASK-fullstack.md`
+> 战役：第九轮（2026-12-04）· 工作区 `~/reverse/cuda-stack/` · 任务书 `TASK-fullstack.md`
 > 分层子报告：`L0-HW-FIRMWARE-REPORT.md`（硬件/PCIe/固件）· `L1-KERNEL-DRIVER-REPORT.md`（内核驱动/IOCTL）· `L2-L3-RUNTIME-COMPILER-REPORT.md`（用户态驱动/运行时/编译器）· `L4-MATH-COMMS-FRAMEWORK-REPORT.md`（数学库/SHMEM/通信/框架）
 > 前序：第一~七轮 NVIDIA 栈（fatbin/libcuda/PTX-JIT/devcode/TileIR/SASS 六代）+ 国产 fatbin 容器三模式；第八轮四家通信库血统链 + UCCL 反哺。
 > 方法：全程只读采集（`lspci/modinfo/nm/readelf/strings/objdump/*smi`）+ 节点样本拷贝本地分析 + 工具链 `rea v7.0.0` / `craft-anything-cli 0.7.0` / Ghidra 12.2 / 自研解析器；所有结论带证据锚，未验证项显式标注。
@@ -83,7 +83,7 @@
 ## 5. 证据与工具索引
 
 - 原始采集：`work/L0-hw/*.txt`、`work/L1-kmd/*.txt`、`work/tools-verify/*`
-- 工具：`/home/lwz/.cache/rea-work/scripts/rea.mjs`（rea 7.0.0，需 Node 24.22.1）、`/home/lwz/.cache/craft-anything-target/release/craft-anything-cli`（0.7.0，`--deep`）、`tools/xdis.py`、`tools/fatbin_parser.py`
+- 工具：`~/.cache/rea-work/scripts/rea.mjs`（rea 7.0.0，需 Node 24.22.1）、`~/.cache/craft-anything-target/release/craft-anything-cli`（0.7.0，`--deep`）、`tools/xdis.py`、`tools/fatbin_parser.py`
 - 构建坑钉版：见 `PROGRESS.md` 第九轮 Phase 0 节
 
 ---
@@ -141,5 +141,5 @@
 
 1. **遗留清单第 9 项（Blackwell 新节组）从「语义 UNVERIFIED」推进到「结构实测定性」**：`.nv.capmerc.text.<kernel>`＝变长编码流（非 SASS 槽）、架构中立（sm_100/110/120 逐字节相同）；`.nv.merc.*`＝平行的 per-kernel ELF 命名空间（symtab／nv.info／rela／debug_frame），`.nv.reservedSmem` 重定位由主表迁入；外部定性＝Capsule Mercury、驱动加载期 finalization（两处来源 12-07 回源）。
 2. **跨厂商对照（新洞察）**：Blackwell 官方容器与沐曦 `.mc_fatbin` 是「一份源、多架构」的两种工程解——NVIDIA＝**架构中立 Mercury 流＋加载期 finalization**（容器小、驱动重）；沐曦＝**AOT 三架构 ELF（69%）＋bitcode 兜底（31%）**（容器大、运行时轻）。海光 `.hip_fatbin` v6 五架构 AOT、天数 `.nv_fatbin` 自研 magic 属后一派。
-3. **工具情报**：F2Asm（arXiv 2608.20532v3）＝开源 NVIDIA SASS 汇编器，用「配对反汇编＋𝔽₂ 高斯消元」学出精确编码器；同日参考仓 `alesha-pro/llm.asm` 另有一套**手写** SM86/SM89 汇编器＋记分板/冒险静态审计器（`00-engine/tools/sass-toolchain/`，纯 Python stdlib；其 README「Rig results」记 base `97b9944` 时与 CUDA 12.8.90 `nvdisasm` 对拍 29,958 槽编码全中，同时记 08 引擎 61 处 error 级站点——与顶层 README 的「0 hazards」不是同一口径，引用须带版本）。两条路线（学习式／手写式）都可迁移到 **xcore**（沐曦 ISA＝AMDGPU 后端 fork）——是「沐曦手写内核＋静态审计」的可行性前提，列入 mx-perf 线后续方向（`/usr-data/data2/aiplus/mx-perf/PROGRESS.md`）。
+3. **工具情报**：F2Asm（arXiv 2608.20532v3）＝开源 NVIDIA SASS 汇编器，用「配对反汇编＋𝔽₂ 高斯消元」学出精确编码器；同日参考仓 `alesha-pro/llm.asm` 另有一套**手写** SM86/SM89 汇编器＋记分板/冒险静态审计器（`00-engine/tools/sass-toolchain/`，纯 Python stdlib；其 README「Rig results」记 base `97b9944` 时与 CUDA 12.8.90 `nvdisasm` 对拍 29,958 槽编码全中，同时记 08 引擎 61 处 error 级站点——与顶层 README 的「0 hazards」不是同一口径，引用须带版本）。两条路线（学习式／手写式）都可迁移到 **xcore**（沐曦 ISA＝AMDGPU 后端 fork）——是「沐曦手写内核＋静态审计」的可行性前提，列入 mx-perf 线后续方向（`~/aiplus/mx-perf/PROGRESS.md`）。
 4. **遗留清单其余项状态不变**：摩尔线程／昇腾内核驱动无渠道、昆仑芯无真卡、壁仞无样本、寒武纪仅开源面；景嘉微 JMIR 仅定位未反编译（本地静态可做，未派）；ewokos `cubin.c`/`qmd.c` 主机 oracle **仍待用户授权**（运行外部仓代码）。

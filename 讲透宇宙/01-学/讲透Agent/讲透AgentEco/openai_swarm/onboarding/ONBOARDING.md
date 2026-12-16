@@ -1,6 +1,6 @@
 # OpenAI Swarm ONBOARDING——handoff 机制的教学经典
 
-> 仓库：`/usr-data/data2/repos/agent-repos/openai/swarm`（git 6af0b4c，2024-10 归档态）
+> 仓库：`~/repos/agent-repos/openai/swarm`（git 6af0b4c，2024-10 归档态）
 > 图谱：194 节点 / 357 边 / 8 层 / 9 步 tour（`.understand-anything/knowledge-graph.json`，commit 6af0b4caf37d）
 > 本文所有行号锚均经源码 Read 逐一核实（2026-11-20）。
 

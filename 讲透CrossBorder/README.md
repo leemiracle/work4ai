@@ -1,7 +1,7 @@
 # 讲透CrossBorder — 外贸/出海/跨境电商开源工具知识库（2026-11-17）
 
 用户提供的 110 仓精选清单（含 AccioWork 官方 3 仓；十类：agent-skill 16 / shop-platform 20 / erp 11 / sourcing 13 / payment 5 / logistics 4 / marketing 11 / content-monetize 19 / remote-work 6 / resource 5）。
-产物三件套：本地仓（/usr-data/data2/repos/crossborder-projects/，命中三根目录盘点→软链，缺失→三通道降级克隆）+ DeepWiki 全量 + 状态表；重点仓另走 understand 图谱全链（见文末「understand 全链进度」）。
+产物三件套：本地仓（~/repos/crossborder-projects/，命中三根目录盘点→软链，缺失→三通道降级克隆）+ DeepWiki 全量 + 状态表；重点仓另走 understand 图谱全链（见文末「understand 全链进度」）。
 
 **终态**：DeepWiki TRUE_100 = **89** ｜ 已有产物(他组指针) = **2** ｜ NOT_INDEXED = **19** ｜ 其他 = 0
 本地：软链 3 ｜ 本地已有 0 ｜ 新克隆 107（direct 71 + gh-proxy 36）｜ 待/失败 0
@@ -12,11 +12,11 @@
 
 | slug | 类别 | Star | 本地 | DeepWiki | 产物路径 |
 |---|---|---|---|---|---|
-| [openclaw/openclaw](https://github.com/openclaw/openclaw) | agent-skill | 394618 | 软链→/usr-data/data2/repos/agent-repos/repo/agent/awesome-agents/repos/openclaw | TRUE_100 | 讲透CrossBorder/openclaw_openclaw/deepwiki |
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | agent-skill | 394618 | 软链→~/repos/agent-repos/repo/agent/awesome-agents/repos/openclaw | TRUE_100 | 讲透CrossBorder/openclaw_openclaw/deepwiki |
 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | sourcing | 202446 | 克隆(gh-proxy) | TRUE_100 | 讲透CrossBorder/firecrawl_firecrawl/deepwiki |
-| [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | content-monetize | 144104 | 软链→/usr-data/data2/repos/ai-trending/MoneyPrinterTurbo | 已有产物(他组) | 讲透宇宙/05-侦/讲透ai-trending/MoneyPrinterTurbo/deepwiki |
+| [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | content-monetize | 144104 | 软链→~/repos/ai-trending/MoneyPrinterTurbo | 已有产物(他组) | 讲透宇宙/05-侦/讲透ai-trending/MoneyPrinterTurbo/deepwiki |
 | [stablyai/orca](https://github.com/stablyai/orca) | remote-work | 127155 | 克隆(direct) | TRUE_100 | 讲透CrossBorder/stablyai_orca/deepwiki |
-| [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | content-monetize | 112222 | 软链→/usr-data/data2/repos/ai-trending/VoiceStudio | TRUE_100 | 讲透CrossBorder/debpalash_VoiceStudio/deepwiki |
+| [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | content-monetize | 112222 | 软链→~/repos/ai-trending/VoiceStudio | TRUE_100 | 讲透CrossBorder/debpalash_VoiceStudio/deepwiki |
 | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | sourcing | 103766 | 克隆(direct) | TRUE_100 | 讲透CrossBorder/D4Vinci_Scrapling/deepwiki |
 | [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) | sourcing | 87464 | 克隆(gh-proxy) | TRUE_100 | 讲透CrossBorder/unclecode_crawl4ai/deepwiki |
 | [scrapy/scrapy](https://github.com/scrapy/scrapy) | sourcing | 65440 | 克隆(direct) | TRUE_100 | 讲透CrossBorder/scrapy_scrapy/deepwiki |
@@ -135,4 +135,4 @@
 | [medusajs/medusa](https://github.com/medusajs/medusa) | ⏳ 待 prepare | — | — |
 | [YunaiV/ruoyi-vue-pro](https://github.com/YunaiV/ruoyi-vue-pro) | ⏳ 待 prepare | — | — |
 
-延后：odoo/erpnext/magento（裁剪地狱）。原名单 7 仓中 crawl4ai/firecrawl/MoneyPrinterTurbo 三仓经盘上查证已有全链，不重做。台账：`/usr-data/data2/repos/crossborder-projects/PROGRESS.md`。
+延后：odoo/erpnext/magento（裁剪地狱）。原名单 7 仓中 crawl4ai/firecrawl/MoneyPrinterTurbo 三仓经盘上查证已有全链，不重做。台账：`~/repos/crossborder-projects/PROGRESS.md`。

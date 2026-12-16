@@ -1,7 +1,7 @@
 # 讲透 blader-humanizer
 
 > blader/humanizer —— Claude Code/OpenCode 双端"去 AI 味"写作 skill 包：纯 Markdown 实现（提示词即产品），基于 Wikipedia "Signs of AI writing"（WikiProject AI Cleanup）蒸馏的 30 个编号模式 + 声纹校准 + 人格注入 + 误报豁免。
-> 本地仓：/usr-data/data2/repos/agent-repos/repo/agent/awesome-agent-skills/skills-repos/blader_humanizer（HEAD a2ace14a）
+> 本地仓：~/repos/agent-repos/repo/agent/awesome-agent-skills/skills-repos/blader_humanizer（HEAD a2ace14a）
 
 ## 状态（2026-11-12 全链完成 ✅）
 

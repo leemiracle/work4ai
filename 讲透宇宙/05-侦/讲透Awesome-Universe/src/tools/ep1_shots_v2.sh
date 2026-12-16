@@ -1,7 +1,7 @@
 #!/bin/bash
 # ep1 v2：景别层——13 clip 按分镜 shot_type 施加 crop 模拟特写/中景/全景+跟镜
 set -e
-A=/usr-data/data2/aiplus/awesome-universe/verify/16-assets
+A=~/aiplus/awesome-universe/verify/16-assets
 cd $A
 mkdir -p shots
 

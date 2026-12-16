@@ -1,6 +1,6 @@
 # 11 · config/benchmarks 五配置：三代提交口径的演化档案
 
-> 锚路径根：`/usr-data/data2/repos/agent-repos/agent-projects/SWE-agent/`；250212=250212_sweagent_heavy_sbl.yaml、250225=250225_anthropic_filemap_simple_review.yaml、250522=250522_anthropic_filemap_simple_review.yaml、250526=250526_anthropic_filemap_simple_review_sbl.yaml（均为 config/benchmarks/ 下文件）。行号经 Read/diff 逐一核实（2026-11-22）。
+> 锚路径根：`~/repos/agent-repos/agent-projects/SWE-agent/`；250212=250212_sweagent_heavy_sbl.yaml、250225=250225_anthropic_filemap_simple_review.yaml、250522=250522_anthropic_filemap_simple_review.yaml、250526=250526_anthropic_filemap_simple_review_sbl.yaml（均为 config/benchmarks/ 下文件）。行号经 Read/diff 逐一核实（2026-11-22）。
 
 ## 一、角色定位：可复现论文提交的"配置即论文"
 

@@ -46,6 +46,6 @@ NVIDIA C++17 科学可视化场景运行时：**VSR 库族**（scene 域模型�
 
 ## 工程坑钉版（本仓新三条）
 
-- **网络盘读缓存竞态**（/usr-data/data2 ext4 noexec）：同脚本同数据两次异果（幽灵 dup/悬空）——写后旧缓存回显，二次读收敛后处置；以 merge 工具输出为权威
+- **网络盘读缓存竞态**（~ ext4 noexec）：同脚本同数据两次异果（幽灵 dup/悬空）——写后旧缓存回显，二次读收敛后处置；以 merge 工具输出为权威
 - **双实例 explain 撞车处置**：同题异名两组并存→对方归档 `_crosscheck-explain/` 作交叉验证素材（Tai-e/AMGX 先例第 6 例）；ONBOARDING 则并集增强（只增不重复）
 - **补录节点缺 tags**=validator issue（OSMO 同款）；正件+part 混排 merge 忽略正件（OSMO 同款——补录并入正件）

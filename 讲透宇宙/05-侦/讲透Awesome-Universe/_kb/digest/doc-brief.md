@@ -20,7 +20,7 @@ related: [doc-readme, doc-questions, card-rating, doc-inventory, ledger-progress
 - 判据：三条全满足=核心弹药，零条满足=谨慎投入（L13）；用此框架建 `RATING.md` 评级表（L13）。
 - 问题先行：每次盘点挂靠一个消费方问题，Index 按「需求→项目」双向组织（L14）。
 - 实验=提问的物化：评级不停留在 README 印象，关键项目跑最小验证（clone/build/hello world）（L15）。
-- 本地仓库群：`/usr-data/data2/repos/` 有 3063 个 .git，含 agent-repos 2549 仓全量清单 `deepwiki-batch/inventory-master.tsv`，A 层 star>10k 已有 264+ 仓（L18）；另有 `/usr-data/data1/`、`~/ai/`（13 仓推理栈等）（L18）。
+- 本地仓库群：`~/repos/` 有 3063 个 .git，含 agent-repos 2549 仓全量清单 `deepwiki-batch/inventory-master.tsv`，A 层 star>10k 已有 264+ 仓（L18）；另有 `~/`、`~/ai/`（13 仓推理栈等）（L18）。
 - 其他本地资产：work4ai `讲透*/` 数十仓 DeepWiki+图谱+explain 深度知识库（L19）；`pipeline-bin/` 工具库（deepwiki 抓取/git 镜像/understand 流水线脚本）（L20）；trending 19 个月度 trending 仓（L21）。
 - 四阶段：Phase 0＝`PROGRESS.md` 台账+`INVENTORY.md` 本地资产清单（L24）；Phase 1＝按四个消费项目的需求建 `catalog/`，优先用 DeepWiki 抓候选仓情报（L25）；Phase 2＝关键弹药最小验证（跑通hello world 的记录+坑）并产出《弹药简报》（L26）；Phase 3＝每周扫描新增 trending 与四个项目的新需求进目录（L27）。
 - 纪律：1302 自动重试、1308 watchdog 恢复后读 `PROGRESS.md` 续跑、子代理并发 ≤4、只用智谱 coding plan（L31）；GitHub clone 走镜像脚本三级容错（直连→gh-proxy→clash），大仓先浅克隆 depth1（L32）；不重复盘点已有索引，先读 inventory-master.tsv 再动手（L33）。

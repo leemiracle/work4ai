@@ -47,4 +47,4 @@
 
 - 归档时间：2026-11-17
 - 流水线：merge → phase4 → 手写 layers(16)/tour(16) → finalize(0 issues) → ONBOARDING → explain×6
-- 上游：/usr-data/data2/repos/ai-trending/Open-LLM-VTuber（ai-trending A 层仓群）
+- 上游：~/repos/ai-trending/Open-LLM-VTuber（ai-trending A 层仓群）

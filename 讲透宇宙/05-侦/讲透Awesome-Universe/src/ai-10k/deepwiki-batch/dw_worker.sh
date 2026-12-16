@@ -1,7 +1,7 @@
 #!/bin/bash
 # 单仓 DeepWiki 抓取 worker（钉版分类: DONE/NOT_INDEXED/EXIT1_INCOMPLETE/ERROR）
 slug="$1"
-B=/usr-data/data2/aiplus/awesome-universe/ai-10k/deepwiki-batch
+B=~/aiplus/awesome-universe/ai-10k/deepwiki-batch
 OUT=~/ai/work4ai/讲透宇宙/05-侦/讲透AI-10K
 dir="${OUT}/${slug//\//__}/deepwiki"
 st="$B/status/${slug//\//__}.status"
