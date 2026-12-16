@@ -1,0 +1,32 @@
+# DeepWiki 索引 — dreammis/social-auto-upload
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 259895 字符
+
+- [1 Social Auto Upload System Overview](1-social-auto-upload-system-overview.md)
+  - [1.1 Getting Started and Installation](1.1-getting-started-and-installation.md)
+  - [1.2 AI Agent Integration and Skills System](1.2-ai-agent-integration-and-skills-system.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Core Utilities and Shared Infrastructure](2.1-core-utilities-and-shared-infrastructure.md)
+  - [2.2 QR Code and Login Utilities](2.2-qr-code-and-login-utilities.md)
+- [3 Backend API (sau_backend.py)](3-backend-api-sau-backend.py.md)
+- [4 Frontend Application](4-frontend-application.md)
+  - [4.1 PublishCenter View](4.1-publishcenter-view.md)
+  - [4.2 AccountManagement View](4.2-accountmanagement-view.md)
+  - [4.3 MaterialManagement View](4.3-materialmanagement-view.md)
+  - [4.4 Frontend Build Configuration](4.4-frontend-build-configuration.md)
+- [5 Platform Uploaders](5-platform-uploaders.md)
+  - [5.1 Douyin Uploader](5.1-douyin-uploader.md)
+  - [5.2 Tencent (WeChat Channels) Uploader](5.2-tencent-wechat-channels-uploader.md)
+  - [5.3 TikTok Uploader](5.3-tiktok-uploader.md)
+  - [5.4 Xiaohongshu (XHS) Uploader](5.4-xiaohongshu-xhs-uploader.md)
+  - [5.5 Kuaishou Uploader](5.5-kuaishou-uploader.md)
+  - [5.6 Baijiahao Uploader](5.6-baijiahao-uploader.md)
+  - [5.7 Bilibili Uploader](5.7-bilibili-uploader.md)
+  - [5.8 YouTube, Weibo, Alipay, and Hupu Uploaders](5.8-youtube-weibo-alipay-and-hupu-uploaders.md)
+- [6 Authentication and Cookie Management](6-authentication-and-cookie-management.md)
+- [7 Command Line Interface](7-command-line-interface.md)
+  - [7.1 Platform Request Objects and Dispatch](7.1-platform-request-objects-and-dispatch.md)
+  - [7.2 Bilibili CLI and biliup Integration](7.2-bilibili-cli-and-biliup-integration.md)
+- [8 Example Scripts and Usage Patterns](8-example-scripts-and-usage-patterns.md)
+- [9 Glossary](9-glossary.md)

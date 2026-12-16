@@ -1,0 +1,30 @@
+# DeepWiki 索引 — kaixindelele/ChatPaper
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 281728 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Core Concepts and Terminology](1.1-core-concepts-and-terminology.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 Requirements](2.1-requirements.md)
+  - [2.2 Deployment Options](2.2-deployment-options.md)
+  - [2.3 Configuration](2.3-configuration.md)
+- [3 Main Components](3-main-components.md)
+  - [3.1 chat_paper.py](3.1-chat-paper.py.md)
+  - [3.2 chat_arxiv.py](3.2-chat-arxiv.py.md)
+  - [3.3 chat_translate.py](3.3-chat-translate.py.md)
+  - [3.4 ChatReviewer and ChatResponse](3.4-chatreviewer-and-chatresponse.md)
+- [4 Usage Guides](4-usage-guides.md)
+  - [4.1 Summarizing Papers](4.1-summarizing-papers.md)
+  - [4.2 Translating Papers](4.2-translating-papers.md)
+  - [4.3 Reviewing and Responding](4.3-reviewing-and-responding.md)
+- [5 SciPDF Parser Integration](5-scipdf-parser-integration.md)
+  - [5.1 PDF Processing Pipeline](5.1-pdf-processing-pipeline.md)
+  - [5.2 ChatPaper2Xmind Integration](5.2-chatpaper2xmind-integration.md)
+- [6 Technical Implementation](6-technical-implementation.md)
+  - [6.1 OpenAI API Integration](6.1-openai-api-integration.md)
+  - [6.2 Error Handling and Resilience](6.2-error-handling-and-resilience.md)
+- [7 Troubleshooting](7-troubleshooting.md)
+  - [7.1 API and Network Issues](7.1-api-and-network-issues.md)
+  - [7.2 Installation and Configuration Issues](7.2-installation-and-configuration-issues.md)

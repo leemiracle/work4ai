@@ -1,0 +1,42 @@
+# DeepWiki 索引 — dask/dask
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 18 页 · 全文 359589 字符
+
+- [1 Dask Overview](1-dask-overview.md)
+  - [1.1 Configuration and Build System](1.1-configuration-and-build-system.md)
+- [2 Core Execution Engine](2-core-execution-engine.md)
+  - [2.1 Task Graph Representation](2.1-task-graph-representation.md)
+  - [2.2 Compute and Persist Operations](2.2-compute-and-persist-operations.md)
+  - [2.3 Optimization Framework](2.3-optimization-framework.md)
+- [3 Data Collections](3-data-collections.md)
+  - [3.1 DataFrame](3.1-dataframe.md)
+  - [3.2 Array](3.2-array.md)
+  - [3.3 Bag](3.3-bag.md)
+- [4 Cross-Cutting Concerns](4-cross-cutting-concerns.md)
+  - [4.1 Utilities and Compatibility](4.1-utilities-and-compatibility.md)
+  - [4.2 Storage and Filesystem Abstraction](4.2-storage-and-filesystem-abstraction.md)
+  - [4.3 Diagnostics and Visualization](4.3-diagnostics-and-visualization.md)
+- [5 Development and Testing](5-development-and-testing.md)
+  - [5.1 Testing Infrastructure](5.1-testing-infrastructure.md)
+  - [5.2 Versioning and Release Management](5.2-versioning-and-release-management.md)
+- [6 Glossary](6-glossary.md)
+
+## 附：结构清单外的页
+- [Array Core Concepts](x1-array-core-concepts.md)
+- [Array Creation and Initialization](x2-array-creation-and-initialization.md)
+- [Array Operations and Routines](x3-array-operations-and-routines.md)
+- [Bag Core Concepts](x4-bag-core-concepts.md)
+- [CSV and Text I/O](x5-csv-and-text-i-o.md)
+- [DataFrame Core Operations](x6-dataframe-core-operations.md)
+- [DataFrame I/O Operations](x7-dataframe-i-o-operations.md)
+- [GroupBy and Aggregation](x8-groupby-and-aggregation.md)
+- [HDF5 and SQL I/O](x9-hdf5-and-sql-i-o.md)
+- [Multi-DataFrame Operations](x10-multi-dataframe-operations.md)
+- [Parquet I/O](x11-parquet-i-o.md)
+- [Query Planning with dask-expr](x12-query-planning-with-dask-expr.md)
+- [Rechunking and Optimization](x13-rechunking-and-optimization.md)
+- [Reductions and Statistical Operations](x14-reductions-and-statistical-operations.md)
+- [Shuffling and Repartitioning](x15-shuffling-and-repartitioning.md)
+- [Slicing and Indexing](x16-slicing-and-indexing.md)
+- [Sparse Arrays and Extensions](x17-sparse-arrays-and-extensions.md)

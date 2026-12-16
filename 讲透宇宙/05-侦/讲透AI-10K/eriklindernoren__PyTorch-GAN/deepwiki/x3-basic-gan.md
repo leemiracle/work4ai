@@ -1,0 +1,190 @@
+<!-- source: DeepWiki mcp.deepwiki.com · repo eriklindernoren/PyTorch-GAN · extra page Basic GAN · fetched 2026-11-19 -->
+
+# Basic GAN
+
+<details>
+<summary>Relevant source files</summary>
+
+The following files were used as context for generating this wiki page:
+
+- [implementations/gan/gan.py](implementations/gan/gan.py)
+
+</details>
+
+
+
+## Purpose and Scope
+
+This page documents the implementation of the original Generative Adversarial Network (GAN) architecture in the PyTorch-GAN repository. This implementation provides a straightforward example of vanilla GAN for unconditional image generation, specifically targeting the MNIST dataset. For information about more advanced GAN architectures, see the respective pages for [WGAN](#4.1.2), [WGAN-GP](#4.1.3), or [Conditional GANs](#4.2).
+
+## Implementation Overview
+
+The Basic GAN implementation follows the original architecture proposed by Goodfellow et al. in 2014. It consists of two neural networks—a Generator and a Discriminator—trained adversarially. The Generator creates fake images from random noise, while the Discriminator attempts to distinguish between real and generated images.
+
+```mermaid
+graph LR
+    Z["Random Noise z"] --> G["Generator"]
+    G --> FI["Fake Image x'"]
+    FI --> D["Discriminator"]
+    RI["Real Image x"] --> D
+    D --> P["Probability\n(Real or Fake)"]
+```
+
+Sources: [implementations/gan/gan.py:38-81]()
+
+## Network Architecture
+
+### Generator
+
+The Generator transforms random noise vectors into synthetic images. It uses a series of fully connected layers with batch normalization and LeakyReLU activations, concluding with a Tanh activation to produce pixel values in the range [-1, 1].
+
+```mermaid
+graph LR
+    Z["Latent Vector\n(100d)"] --> L1["Linear (100→128)"]
+    L1 --> LR1["LeakyReLU"]
+    LR1 --> L2["Linear (128→256)"]
+    L2 --> BN1["BatchNorm"]
+    BN1 --> LR2["LeakyReLU"]
+    LR2 --> L3["Linear (256→512)"]
+    L3 --> BN2["BatchNorm"]
+    BN2 --> LR3["LeakyReLU"]
+    LR3 --> L4["Linear (512→1024)"]
+    L4 --> BN3["BatchNorm"]
+    BN3 --> LR4["LeakyReLU"]
+    LR4 --> L5["Linear (1024→784)"]
+    L5 --> T["Tanh"]
+    T --> Out["Image (28×28×1)"]
+```
+
+The Generator architecture:
+- Accepts a random noise vector of size `latent_dim` (default: 100)
+- Applies a series of linear transformations with increasing width (128, 256, 512, 1024)
+- Each layer except the first is followed by batch normalization and LeakyReLU activation
+- The final layer projects to the image dimensions and applies Tanh activation
+
+Sources: [implementations/gan/gan.py:38-61]()
+
+### Discriminator
+
+The Discriminator takes an image as input and outputs a probability indicating whether the image is real or fake. It consists of fully connected layers with LeakyReLU activations, ending with a Sigmoid activation to produce a probability output.
+
+```mermaid
+graph LR
+    Img["Input Image\n(28×28×1)"] --> Flat["Flatten\n(784d)"]
+    Flat --> L1["Linear (784→512)"]
+    L1 --> LR1["LeakyReLU"]
+    LR1 --> L2["Linear (512→256)"]
+    L2 --> LR2["LeakyReLU"]
+    LR2 --> L3["Linear (256→1)"]
+    L3 --> S["Sigmoid"]
+    S --> Out["Probability\n(0-1)"]
+```
+
+The Discriminator architecture:
+- Flattens the input image to a 1D vector
+- Applies a series of linear transformations with decreasing width (512, 256, 1)
+- Each layer except the last is followed by LeakyReLU activation
+- The final layer outputs a single value with Sigmoid activation
+
+Sources: [implementations/gan/gan.py:64-81]()
+
+## Loss Function and Optimization
+
+The implementation uses Binary Cross-Entropy (BCE) loss for adversarial training:
+
+```python
+adversarial_loss = torch.nn.BCELoss()
+```
+
+Both networks are optimized using the Adam optimizer with the following default parameters:
+- Learning rate: 0.0002
+- Beta1: 0.5 (decay of first order momentum)
+- Beta2: 0.999 (decay of second order momentum)
+
+Sources: [implementations/gan/gan.py:85](), [implementations/gan/gan.py:111-113]()
+
+## Training Process
+
+The training process alternates between training the Discriminator and the Generator:
+
+```mermaid
+flowchart TD
+    Start["Start Training"] --> LoadData["Load MNIST Dataset"]
+    LoadData --> TrainingLoop["For each epoch"]
+    TrainingLoop --> BatchLoop["For each batch"]
+    
+    subgraph "Discriminator Training"
+        BatchLoop --> D1["Get real images batch"]
+        D1 --> D2["Generate fake images with G"]
+        D2 --> D3["Compute D loss on real & fake"]
+        D3 --> D4["Update Discriminator"]
+    end
+    
+    subgraph "Generator Training"
+        D4 --> G1["Generate new fake images"]
+        G1 --> G2["Compute G loss"]
+        G2 --> G3["Update Generator"]
+    end
+    
+    G3 --> NextBatch{"More batches?"}
+    NextBatch --> |"Yes"| BatchLoop
+    NextBatch --> |"No"| NextEpoch{"More epochs?"}
+    NextEpoch --> |"Yes"| TrainingLoop
+    NextEpoch --> |"No"| End["End Training"]
+```
+
+### Discriminator Training
+1. Real images from the MNIST dataset are assigned labels of 1.0 (real)
+2. Images generated by the Generator are assigned labels of 0.0 (fake)
+3. The Discriminator is trained to correctly classify both real and fake images
+4. Loss is calculated as the average of real loss and fake loss
+
+### Generator Training
+1. The Generator creates images from random noise vectors
+2. The Generator is trained to make the Discriminator classify its outputs as real (1.0)
+3. Loss is calculated based on the Discriminator's classification of generated images
+
+Sources: [implementations/gan/gan.py:121-166]()
+
+## Data Loading and Preprocessing
+
+The implementation uses the MNIST dataset of handwritten digits:
+- Images are resized to 28×28 pixels
+- Pixel values are normalized to the range [-1, 1]
+- The data loader shuffles the dataset and uses the specified batch size
+
+Sources: [implementations/gan/gan.py:96-109]()
+
+## Configuration and Hyperparameters
+
+The implementation provides several configurable parameters through command-line arguments:
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| n_epochs | 200 | Number of training epochs |
+| batch_size | 64 | Batch size for training |
+| lr | 0.0002 | Learning rate for Adam optimizer |
+| b1 | 0.5 | Beta1 for Adam optimizer |
+| b2 | 0.999 | Beta2 for Adam optimizer |
+| latent_dim | 100 | Dimensionality of the latent space |
+| img_size | 28 | Size of each image dimension |
+| channels | 1 | Number of image channels |
+| sample_interval | 400 | Interval between image sampling |
+
+Sources: [implementations/gan/gan.py:19-29]()
+
+## Sample Generation and Visualization
+
+During training, the implementation periodically saves generated images:
+- Generates images using the current state of the Generator
+- Saves a grid of 5×5 generated images
+- Sampling frequency is controlled by the `sample_interval` parameter
+
+Sources: [implementations/gan/gan.py:168-170]()
+
+## Expected Results
+
+After training, the Generator should be able to produce synthetic handwritten digits that resemble those in the MNIST dataset. The quality of generated images typically improves over training epochs, starting from noise and gradually forming recognizable digit shapes.
+
+---
+

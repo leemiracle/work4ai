@@ -1,0 +1,30 @@
+# DeepWiki 索引 — jacobgil/pytorch-grad-cam
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 261589 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Quick Start Guide](1.2-quick-start-guide.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 BaseCAM Class](2.1-basecam-class.md)
+  - [2.2 Activations and Gradients](2.2-activations-and-gradients.md)
+- [3 CAM Methods](3-cam-methods.md)
+  - [3.1 Gradient-Based Methods](3.1-gradient-based-methods.md)
+  - [3.2 Perturbation-Based Methods](3.2-perturbation-based-methods.md)
+  - [3.3 Factorization-Based Methods](3.3-factorization-based-methods.md)
+  - [3.4 Specialized Methods](3.4-specialized-methods.md)
+- [4 Utilities](4-utilities.md)
+  - [4.1 Image Utilities](4.1-image-utilities.md)
+  - [4.2 Model Targets](4.2-model-targets.md)
+- [5 Extensions](5-extensions.md)
+  - [5.1 Guided Backpropagation](5.1-guided-backpropagation.md)
+  - [5.2 Deep Feature Factorization](5.2-deep-feature-factorization.md)
+- [6 Applications](6-applications.md)
+  - [6.1 CNN Applications](6.1-cnn-applications.md)
+  - [6.2 Vision Transformer Applications](6.2-vision-transformer-applications.md)
+  - [6.3 Object Detection and Segmentation](6.3-object-detection-and-segmentation.md)
+  - [6.4 Hugging Face Models](6.4-hugging-face-models.md)
+- [7 Metrics and Evaluation](7-metrics-and-evaluation.md)
+  - [7.1 Confidence-Based Metrics](7.1-confidence-based-metrics.md)
+  - [7.2 Testing and Benchmarking](7.2-testing-and-benchmarking.md)

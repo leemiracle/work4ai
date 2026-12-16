@@ -1,0 +1,33 @@
+# DeepWiki 索引 — facebookresearch/detectron2
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 415371 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation Guide](1.1-installation-guide.md)
+  - [1.2 Getting Started](1.2-getting-started.md)
+- [2 Data Pipeline](2-data-pipeline.md)
+  - [2.1 Dataset Catalog & Registration](2.1-dataset-catalog-registration.md)
+  - [2.2 Data Loading and Samplers](2.2-data-loading-and-samplers.md)
+  - [2.3 Data Preprocessing & Augmentation](2.3-data-preprocessing-augmentation.md)
+- [3 Model Architecture](3-model-architecture.md)
+  - [3.1 Meta Architectures](3.1-meta-architectures.md)
+  - [3.2 Backbones](3.2-backbones.md)
+  - [3.3 ROI Heads](3.3-roi-heads.md)
+  - [3.4 Proposal Generation](3.4-proposal-generation.md)
+  - [3.5 Core Data Structures](3.5-core-data-structures.md)
+- [4 Training System](4-training-system.md)
+  - [4.1 Trainer and Hooks](4.1-trainer-and-hooks.md)
+  - [4.2 Configuration System](4.2-configuration-system.md)
+  - [4.3 Event Storage and Logging](4.3-event-storage-and-logging.md)
+- [5 Evaluation](5-evaluation.md)
+- [6 Visualization](6-visualization.md)
+- [7 Model Zoo](7-model-zoo.md)
+- [8 Deployment](8-deployment.md)
+  - [8.1 TorchScript Export](8.1-torchscript-export.md)
+  - [8.2 Caffe2 Export](8.2-caffe2-export.md)
+  - [8.3 ONNX Export](8.3-onnx-export.md)
+- [9 Projects](9-projects.md)
+  - [9.1 DensePose](9.1-densepose.md)
+- [10 Development](10-development.md)
+  - [10.1 CI/CD and Docker](10.1-ci-cd-and-docker.md)

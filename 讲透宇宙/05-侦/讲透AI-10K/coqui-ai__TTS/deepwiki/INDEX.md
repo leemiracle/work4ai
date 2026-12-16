@@ -1,0 +1,30 @@
+# DeepWiki 索引 — coqui-ai/TTS
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 326579 字符
+
+- [1 Introduction](1-introduction.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 API Overview](3.1-api-overview.md)
+  - [3.2 Model Management](3.2-model-management.md)
+- [4 Model Architectures](4-model-architectures.md)
+  - [4.1 VITS Model](4.1-vits-model.md)
+  - [4.2 XTTS Model](4.2-xtts-model.md)
+  - [4.3 Tacotron Models](4.3-tacotron-models.md)
+  - [4.4 GlowTTS and AlignTTS](4.4-glowtts-and-aligntts.md)
+  - [4.5 Vocoder Models](4.5-vocoder-models.md)
+- [5 Training System](5-training-system.md)
+  - [5.1 Training TTS Models](5.1-training-tts-models.md)
+  - [5.2 Training Vocoders](5.2-training-vocoders.md)
+  - [5.3 Speaker Encoder Training](5.3-speaker-encoder-training.md)
+- [6 Inference](6-inference.md)
+  - [6.1 TTS Server](6.1-tts-server.md)
+  - [6.2 Command Line Interface](6.2-command-line-interface.md)
+- [7 Data Processing](7-data-processing.md)
+  - [7.1 Text Processing](7.1-text-processing.md)
+- [8 Configuration System](8-configuration-system.md)
+- [9 Datasets](9-datasets.md)
+- [10 Development Guide](10-development-guide.md)
+  - [10.1 Build System](10.1-build-system.md)
+  - [10.2 Testing Framework](10.2-testing-framework.md)

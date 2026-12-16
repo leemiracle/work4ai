@@ -1,0 +1,43 @@
+# DeepWiki 索引 — diet103/claude-code-infrastructure-showcase
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 689457 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Concepts](2-core-concepts.md)
+  - [2.1 Auto-Activation Pipeline](2.1-auto-activation-pipeline.md)
+  - [2.2 Progressive Disclosure Pattern](2.2-progressive-disclosure-pattern.md)
+  - [2.3 Component Types Overview](2.3-component-types-overview.md)
+  - [2.4 Dev Docs Pattern](2.4-dev-docs-pattern.md)
+- [3 Hooks System](3-hooks-system.md)
+  - [3.1 Essential Hooks](3.1-essential-hooks.md)
+  - [3.2 Optional Hooks](3.2-optional-hooks.md)
+- [4 Skills System](4-skills-system.md)
+  - [4.1 backend-dev-guidelines](4.1-backend-dev-guidelines.md)
+  - [4.2 Other Skills](4.2-other-skills.md)
+- [5 Agents System](5-agents-system.md)
+  - [5.1 auto-error-resolver](5.1-auto-error-resolver.md)
+  - [5.2 Other Agents](5.2-other-agents.md)
+- [6 Commands System](6-commands-system.md)
+- [7 Integration Guide](7-integration-guide.md)
+  - [7.1 Phase 1: Essential Hooks](7.1-phase-1-essential-hooks.md)
+  - [7.2 Phase 2: First Skill](7.2-phase-2-first-skill.md)
+  - [7.3 Phase 3: Verification](7.3-phase-3-verification.md)
+  - [7.4 Phase 4: Optional Components](7.4-phase-4-optional-components.md)
+  - [7.5 Tech Stack Adaptation](7.5-tech-stack-adaptation.md)
+  - [7.6 Project Structure Customization](7.6-project-structure-customization.md)
+- [8 Configuration Files](8-configuration-files.md)
+- [9 Error Detection and Resolution Workflow](9-error-detection-and-resolution-workflow.md)
+
+## 附：结构清单外的页
+- [Async and Error Handling](x1-async-and-error-handling.md)
+- [Complete Examples](x2-complete-examples.md)
+- [Configuration Management](x3-configuration-management.md)
+- [Database Patterns](x4-database-patterns.md)
+- [Layered Architecture](x5-layered-architecture.md)
+- [Middleware Patterns](x6-middleware-patterns.md)
+- [Sentry and Monitoring](x7-sentry-and-monitoring.md)
+- [post-tool-use-tracker](x8-post-tool-use-tracker.md)
+- [skill-activation-prompt](x9-skill-activation-prompt.md)
+- [trigger-build-resolver](x10-trigger-build-resolver.md)
+- [tsc-check](x11-tsc-check.md)

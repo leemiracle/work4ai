@@ -1,0 +1,30 @@
+# DeepWiki 索引 — blader/humanizer
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 167836 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Repository Layout](1.1-repository-layout.md)
+  - [1.2 Design Principles](1.2-design-principles.md)
+- [2 Installation and Usage](2-installation-and-usage.md)
+  - [2.1 Installation](2.1-installation.md)
+  - [2.2 Using the Humanizer Skill](2.2-using-the-humanizer-skill.md)
+- [3 AI Writing Patterns](3-ai-writing-patterns.md)
+  - [3.1 Pattern Catalog Overview](3.1-pattern-catalog-overview.md)
+  - [3.2 Section A — Staging Instead of Stating (§1–§5)](3.2-section-a-staging-instead-of-stating-1-5.md)
+  - [3.3 Section B — Rhythm by Rule (§6–§11)](3.3-section-b-rhythm-by-rule-6-11.md)
+  - [3.4 Section C — Inflation and Borrowed Authority (§12–§18)](3.4-section-c-inflation-and-borrowed-authority-12-18.md)
+  - [3.5 Section D — Formatting by Rule (§19–§21)](3.5-section-d-formatting-by-rule-19-21.md)
+  - [3.6 Section E — Chat and Draft Leftovers (§22–§25)](3.6-section-e-chat-and-draft-leftovers-22-25.md)
+  - [3.7 Section F — Writing for the Wrong Reader (§26)](3.7-section-f-writing-for-the-wrong-reader-26.md)
+- [4 Architecture and Implementation](4-architecture-and-implementation.md)
+  - [4.1 SKILL.md Structure](4.1-skill.md-structure.md)
+  - [4.2 Editing Workflow](4.2-editing-workflow.md)
+  - [4.3 Plugin Manifests and Agent Integration](4.3-plugin-manifests-and-agent-integration.md)
+  - [4.4 Voice Matching and Safety Boundaries](4.4-voice-matching-and-safety-boundaries.md)
+- [5 Developer Guide](5-developer-guide.md)
+  - [5.1 Maintenance Guidelines](5.1-maintenance-guidelines.md)
+  - [5.2 Package Validation](5.2-package-validation.md)
+  - [5.3 CI and Contribution Workflow](5.3-ci-and-contribution-workflow.md)
+  - [5.4 Version History and Releases](5.4-version-history-and-releases.md)
+- [6 Glossary](6-glossary.md)

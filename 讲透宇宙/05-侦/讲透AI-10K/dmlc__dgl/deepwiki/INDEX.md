@@ -1,0 +1,33 @@
+# DeepWiki 索引 — dmlc/dgl
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 441410 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation](1.1-installation.md)
+  - [1.2 Architecture Overview](1.2-architecture-overview.md)
+- [2 Core DGL Systems](2-core-dgl-systems.md)
+  - [2.1 DGLGraph](2.1-dglgraph.md)
+  - [2.2 Heterogeneous Graphs](2.2-heterogeneous-graphs.md)
+  - [2.3 Graph Transformations](2.3-graph-transformations.md)
+  - [2.4 Backend System](2.4-backend-system.md)
+  - [2.5 DataLoader](2.5-dataloader.md)
+  - [2.6 Built-in Datasets](2.6-built-in-datasets.md)
+- [3 GraphBolt](3-graphbolt.md)
+  - [3.1 Efficient Graph Sampling](3.1-efficient-graph-sampling.md)
+  - [3.2 Data Loading Pipeline](3.2-data-loading-pipeline.md)
+  - [3.3 MiniBatch and Dataset Management](3.3-minibatch-and-dataset-management.md)
+  - [3.4 Feature Management and Caching](3.4-feature-management-and-caching.md)
+  - [3.5 GPU Acceleration](3.5-gpu-acceleration.md)
+- [4 Distributed Processing](4-distributed-processing.md)
+  - [4.1 Graph Partitioning](4.1-graph-partitioning.md)
+  - [4.2 Distributed Training](4.2-distributed-training.md)
+  - [4.3 RPC and KVStore](4.3-rpc-and-kvstore.md)
+- [5 Neural Network Modules](5-neural-network-modules.md)
+  - [5.1 Graph Convolutional Layers](5.1-graph-convolutional-layers.md)
+  - [5.2 Graph Transformers](5.2-graph-transformers.md)
+  - [5.3 Model Explanation Tools](5.3-model-explanation-tools.md)
+- [6 Example Applications](6-example-applications.md)
+- [7 Build System & Development](7-build-system-development.md)
+  - [7.1 Building DGL from Source](7.1-building-dgl-from-source.md)
+  - [7.2 Continuous Integration](7.2-continuous-integration.md)

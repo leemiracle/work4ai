@@ -1,0 +1,33 @@
+# DeepWiki 索引 — jina-ai/serve
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 409583 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Key Concepts](1.2-key-concepts.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 Document & DocArray](2.1-document-docarray.md)
+  - [2.2 Executor](2.2-executor.md)
+  - [2.3 Flow](2.3-flow.md)
+  - [2.4 Deployment](2.4-deployment.md)
+  - [2.5 Gateway](2.5-gateway.md)
+- [3 Client Interface](3-client-interface.md)
+  - [3.1 Client Types](3.1-client-types.md)
+  - [3.2 Request Handling](3.2-request-handling.md)
+  - [3.3 Streaming](3.3-streaming.md)
+- [4 Advanced Features](4-advanced-features.md)
+  - [4.1 Dynamic Batching](4.1-dynamic-batching.md)
+  - [4.2 Monitoring & Instrumentation](4.2-monitoring-instrumentation.md)
+  - [4.3 Indexers](4.3-indexers.md)
+  - [4.4 Sharding & Replication](4.4-sharding-replication.md)
+- [5 Deployment & Orchestration](5-deployment-orchestration.md)
+  - [5.1 Local Deployment](5.1-local-deployment.md)
+  - [5.2 Kubernetes Integration](5.2-kubernetes-integration.md)
+  - [5.3 Docker Compose Support](5.3-docker-compose-support.md)
+  - [5.4 Jina Hub](5.4-jina-hub.md)
+- [6 Development Infrastructure](6-development-infrastructure.md)
+  - [6.1 CI/CD Pipelines](6.1-ci-cd-pipelines.md)
+  - [6.2 Documentation System](6.2-documentation-system.md)
+  - [6.3 Helper Utilities](6.3-helper-utilities.md)
+  - [6.4 Configuration Management](6.4-configuration-management.md)

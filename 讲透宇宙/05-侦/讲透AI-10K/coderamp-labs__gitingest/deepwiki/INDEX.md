@@ -1,0 +1,30 @@
+# DeepWiki 索引 — coderamp-labs/gitingest
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 282920 字符
+
+- [1 Overview](1-overview.md)
+- [2 User Interfaces](2-user-interfaces.md)
+  - [2.1 Command Line Interface](2.1-command-line-interface.md)
+  - [2.2 Web Interface](2.2-web-interface.md)
+  - [2.3 Browser Extensions](2.3-browser-extensions.md)
+  - [2.4 Python Package API](2.4-python-package-api.md)
+- [3 Core Processing Pipeline](3-core-processing-pipeline.md)
+  - [3.1 Query Parsing and Validation](3.1-query-parsing-and-validation.md)
+  - [3.2 Repository Cloning](3.2-repository-cloning.md)
+  - [3.3 Content Ingestion](3.3-content-ingestion.md)
+  - [3.4 Output Formatting](3.4-output-formatting.md)
+- [4 Web Application Architecture](4-web-application-architecture.md)
+  - [4.1 Backend Server](4.1-backend-server.md)
+  - [4.2 Frontend Components](4.2-frontend-components.md)
+  - [4.3 API Processing](4.3-api-processing.md)
+  - [4.4 S3 Storage and Caching](4.4-s3-storage-and-caching.md)
+- [5 Development and Deployment](5-development-and-deployment.md)
+  - [5.1 Project Configuration](5.1-project-configuration.md)
+  - [5.2 Code Quality and Testing](5.2-code-quality-and-testing.md)
+  - [5.3 CI/CD Pipeline](5.3-ci-cd-pipeline.md)
+  - [5.4 Docker Deployment](5.4-docker-deployment.md)
+- [6 Supporting Systems](6-supporting-systems.md)
+  - [6.1 Git Operations](6.1-git-operations.md)
+  - [6.2 File System Processing](6.2-file-system-processing.md)
+  - [6.3 Pattern Matching and Filtering](6.3-pattern-matching-and-filtering.md)

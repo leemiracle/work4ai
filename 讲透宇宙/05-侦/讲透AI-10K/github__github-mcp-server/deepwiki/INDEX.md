@@ -1,0 +1,31 @@
+# DeepWiki 索引 — github/github-mcp-server
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 336424 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Deployment Models](1.2-deployment-models.md)
+  - [1.3 Configuration](1.3-configuration.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 Server Initialization and MCP Protocol](2.1-server-initialization-and-mcp-protocol.md)
+  - [2.2 Toolsets and Tool Organization](2.2-toolsets-and-tool-organization.md)
+  - [2.3 GitHub Client Management](2.3-github-client-management.md)
+  - [2.4 Parameter Validation and Error Handling](2.4-parameter-validation-and-error-handling.md)
+  - [2.5 Security and Access Control](2.5-security-and-access-control.md)
+  - [2.6 Dependencies and Module Structure](2.6-dependencies-and-module-structure.md)
+- [3 GitHub Toolsets](3-github-toolsets.md)
+  - [3.1 Repository Toolset](3.1-repository-toolset.md)
+  - [3.2 Issues Toolset](3.2-issues-toolset.md)
+  - [3.3 Pull Requests Toolset](3.3-pull-requests-toolset.md)
+  - [3.4 Search and Code Security Toolsets](3.4-search-and-code-security-toolsets.md)
+  - [3.5 Actions Toolset](3.5-actions-toolset.md)
+  - [3.6 Projects Toolset](3.6-projects-toolset.md)
+  - [3.7 Context and Dynamic Toolsets](3.7-context-and-dynamic-toolsets.md)
+  - [3.8 Additional Toolsets](3.8-additional-toolsets.md)
+- [4 Development and Deployment](4-development-and-deployment.md)
+  - [4.1 CI/CD Pipeline and Docker Build](4.1-ci-cd-pipeline-and-docker-build.md)
+  - [4.2 Local Development Setup](4.2-local-development-setup.md)
+  - [4.3 Testing Infrastructure](4.3-testing-infrastructure.md)
+  - [4.4 Tool Deprecation and Renaming](4.4-tool-deprecation-and-renaming.md)
+- [5 Glossary](5-glossary.md)

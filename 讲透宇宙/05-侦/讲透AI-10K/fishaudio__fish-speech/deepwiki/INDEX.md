@@ -1,0 +1,30 @@
+# DeepWiki 索引 — fishaudio/fish-speech
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 176260 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+  - [1.2 Project Structure](1.2-project-structure.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 Environment Setup](2.1-environment-setup.md)
+  - [2.2 Docker Deployment](2.2-docker-deployment.md)
+- [3 Core Components](3-core-components.md)
+  - [3.1 Text-to-Semantic Models (DualAR)](3.1-text-to-semantic-models-dualar.md)
+  - [3.2 Drama 3 FishOmni Backbone](3.2-drama-3-fishomni-backbone.md)
+  - [3.3 Audio Codec (DAC)](3.3-audio-codec-dac.md)
+  - [3.4 Text Processing and Tokenization](3.4-text-processing-and-tokenization.md)
+- [4 Inference Pipeline](4-inference-pipeline.md)
+  - [4.1 Running Inference](4.1-running-inference.md)
+  - [4.2 Sampling, Chunking and Generation Internals](4.2-sampling-chunking-and-generation-internals.md)
+  - [4.3 Inference Engine and Reference Audio](4.3-inference-engine-and-reference-audio.md)
+- [5 User Interfaces](5-user-interfaces.md)
+  - [5.1 API Server](5.1-api-server.md)
+  - [5.2 Command Line Tools](5.2-command-line-tools.md)
+  - [5.3 Awesome WebUI](5.3-awesome-webui.md)
+- [6 Development Guide](6-development-guide.md)
+  - [6.1 Testing](6.1-testing.md)
+  - [6.2 CI/CD and GitHub Workflows](6.2-ci-cd-and-github-workflows.md)
+  - [6.3 Documentation Site and Translations](6.3-documentation-site-and-translations.md)
+  - [6.4 Development Tools and Utilities](6.4-development-tools-and-utilities.md)
+- [7 Glossary](7-glossary.md)

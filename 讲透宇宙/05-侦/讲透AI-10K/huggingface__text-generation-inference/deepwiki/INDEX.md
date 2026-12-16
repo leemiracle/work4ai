@@ -1,0 +1,32 @@
+# DeepWiki 索引 — huggingface/text-generation-inference
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 620346 字符
+
+- [1 Overview](1-overview.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Three-Tier Architecture](2.1-three-tier-architecture.md)
+  - [2.2 Router Component](2.2-router-component.md)
+  - [2.3 Model Server Component](2.3-model-server-component.md)
+  - [2.4 Request Flow and Batching](2.4-request-flow-and-batching.md)
+  - [2.5 Memory Management and Optimization](2.5-memory-management-and-optimization.md)
+- [3 Model Implementation](3-model-implementation.md)
+  - [3.1 Model Loading and Initialization](3.1-model-loading-and-initialization.md)
+  - [3.2 Causal Language Models](3.2-causal-language-models.md)
+  - [3.3 Vision-Language Models](3.3-vision-language-models.md)
+  - [3.4 Custom Model Implementations](3.4-custom-model-implementations.md)
+  - [3.5 Token Generation Logic](3.5-token-generation-logic.md)
+- [4 Advanced Features](4-advanced-features.md)
+  - [4.1 Quantization Support](4.1-quantization-support.md)
+  - [4.2 Attention Mechanisms](4.2-attention-mechanisms.md)
+  - [4.3 Chat Templates and Structured Generation](4.3-chat-templates-and-structured-generation.md)
+- [5 Multi-Backend Support](5-multi-backend-support.md)
+  - [5.1 Backend Architecture](5.1-backend-architecture.md)
+  - [5.2 Hardware-Specific Backends](5.2-hardware-specific-backends.md)
+- [6 Deployment](6-deployment.md)
+  - [6.1 Docker Deployment](6.1-docker-deployment.md)
+  - [6.2 Configuration and CLI](6.2-configuration-and-cli.md)
+- [7 Development and Testing](7-development-and-testing.md)
+  - [7.1 Build Systems](7.1-build-systems.md)
+  - [7.2 CI/CD Pipeline](7.2-ci-cd-pipeline.md)
+  - [7.3 Testing Infrastructure](7.3-testing-infrastructure.md)

@@ -1,0 +1,30 @@
+# DeepWiki 索引 — github/copilot.vim
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 335798 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Basic Usage](1.2-basic-usage.md)
+  - [1.3 Commands and Keybindings](1.3-commands-and-keybindings.md)
+- [2 Architecture Overview](2-architecture-overview.md)
+  - [2.1 Core Components](2.1-core-components.md)
+  - [2.2 Editor Integration](2.2-editor-integration.md)
+  - [2.3 LSP Communication](2.3-lsp-communication.md)
+  - [2.4 User Interface Components](2.4-user-interface-components.md)
+- [3 Core Functionality](3-core-functionality.md)
+  - [3.1 Suggestion System](3.1-suggestion-system.md)
+  - [3.2 Client Management](3.2-client-management.md)
+  - [3.3 Panel Interface](3.3-panel-interface.md)
+  - [3.4 Event Handling](3.4-event-handling.md)
+  - [3.5 Logging](3.5-logging.md)
+- [4 Language Server](4-language-server.md)
+  - [4.1 Server Initialization](4.1-server-initialization.md)
+  - [4.2 Request Processing](4.2-request-processing.md)
+  - [4.3 Response Handling](4.3-response-handling.md)
+  - [4.4 External Dependencies](4.4-external-dependencies.md)
+- [5 Configuration and Customization](5-configuration-and-customization.md)
+  - [5.1 Configuration Options](5.1-configuration-options.md)
+  - [5.2 Advanced Customization](5.2-advanced-customization.md)
+  - [5.3 Troubleshooting](5.3-troubleshooting.md)
+  - [5.4 Platform-Specific Notes](5.4-platform-specific-notes.md)

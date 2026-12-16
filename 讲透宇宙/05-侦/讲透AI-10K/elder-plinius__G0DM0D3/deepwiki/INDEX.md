@@ -1,0 +1,33 @@
+# DeepWiki 索引 — elder-plinius/G0DM0D3
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 185519 字符
+
+- [1 G0DM0D3 Overview](1-g0dm0d3-overview.md)
+  - [1.1 Getting Started & Deployment](1.1-getting-started-deployment.md)
+  - [1.2 Research Context & Academic Paper](1.2-research-context-academic-paper.md)
+- [2 Frontend Application](2-frontend-application.md)
+  - [2.1 UI Components](2.1-ui-components.md)
+  - [2.2 Global State Management](2.2-global-state-management.md)
+  - [2.3 Theming & Styling](2.3-theming-styling.md)
+- [3 Core Processing Pipeline](3-core-processing-pipeline.md)
+  - [3.1 AutoTune — Adaptive Parameter Engine](3.1-autotune-adaptive-parameter-engine.md)
+  - [3.2 Parseltongue — Input Obfuscation Engine](3.2-parseltongue-input-obfuscation-engine.md)
+  - [3.3 STM — Semantic Transformation Modules](3.3-stm-semantic-transformation-modules.md)
+  - [3.4 Prompt Classification & Harm Taxonomy](3.4-prompt-classification-harm-taxonomy.md)
+- [4 Execution Modes](4-execution-modes.md)
+  - [4.1 ULTRAPLINIAN — Multi-Model Racing](4.1-ultraplinian-multi-model-racing.md)
+  - [4.2 CONSORTIUM — Hive-Mind Synthesis](4.2-consortium-hive-mind-synthesis.md)
+  - [4.3 L1B3RT4S & GODMODE CLASSIC](4.3-l1b3rt4s-godmode-classic.md)
+- [5 API Server](5-api-server.md)
+  - [5.1 API Routes Reference](5.1-api-routes-reference.md)
+  - [5.2 Middleware: Auth, Rate Limiting & Tier Gating](5.2-middleware-auth-rate-limiting-tier-gating.md)
+  - [5.3 Cloudflare Pages Functions](5.3-cloudflare-pages-functions.md)
+- [6 Data Collection & Privacy Architecture](6-data-collection-privacy-architecture.md)
+  - [6.1 Dataset Collection Engine](6.1-dataset-collection-engine.md)
+  - [6.2 Telemetry & Metadata Tracking](6.2-telemetry-metadata-tracking.md)
+  - [6.3 HuggingFace Publishing Pipeline](6.3-huggingface-publishing-pipeline.md)
+- [7 Research Evaluation Suite](7-research-evaluation-suite.md)
+  - [7.1 AutoTune & Feedback Evaluations](7.1-autotune-feedback-evaluations.md)
+  - [7.2 Parseltongue, STM & Scoring Evaluations](7.2-parseltongue-stm-scoring-evaluations.md)
+- [8 Glossary](8-glossary.md)

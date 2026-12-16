@@ -1,0 +1,32 @@
+# DeepWiki 索引 — getredash/redash
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 377717 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture Overview](1.1-architecture-overview.md)
+  - [1.2 Development Setup](1.2-development-setup.md)
+- [2 Data Model](2-data-model.md)
+  - [2.1 Query and Query Results](2.1-query-and-query-results.md)
+  - [2.2 Dashboards and Widgets](2.2-dashboards-and-widgets.md)
+  - [2.3 Alerts and Notifications](2.3-alerts-and-notifications.md)
+  - [2.4 Users, Groups, and Permissions](2.4-users-groups-and-permissions.md)
+- [3 Query Runner System](3-query-runner-system.md)
+  - [3.1 SQL Database Query Runners](3.1-sql-database-query-runners.md)
+  - [3.2 NoSQL and API Query Runners](3.2-nosql-and-api-query-runners.md)
+  - [3.3 Creating Custom Query Runners](3.3-creating-custom-query-runners.md)
+- [4 Backend Services](4-backend-services.md)
+  - [4.1 Query Execution API](4.1-query-execution-api.md)
+  - [4.2 Authentication and User API](4.2-authentication-and-user-api.md)
+  - [4.3 Background Workers and Scheduling](4.3-background-workers-and-scheduling.md)
+- [5 Frontend Architecture](5-frontend-architecture.md)
+  - [5.1 Query Editor and Execution Interface](5.1-query-editor-and-execution-interface.md)
+  - [5.2 Dashboard System](5.2-dashboard-system.md)
+  - [5.3 Visualization System](5.3-visualization-system.md)
+  - [5.4 Embedding and Sharing](5.4-embedding-and-sharing.md)
+- [6 Deployment and Operations](6-deployment-and-operations.md)
+  - [6.1 Docker Deployment](6.1-docker-deployment.md)
+  - [6.2 Configuration Options](6.2-configuration-options.md)
+  - [6.3 Administration CLI](6.3-administration-cli.md)
+- [7 Extension and Customization](7-extension-and-customization.md)
+  - [7.1 Contributing Guidelines](7.1-contributing-guidelines.md)

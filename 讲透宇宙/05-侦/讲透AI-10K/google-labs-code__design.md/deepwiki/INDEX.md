@@ -1,0 +1,41 @@
+# DeepWiki 索引 — google-labs-code/design.md
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 33 页 · 全文 237446 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Repository Structure](1.2-repository-structure.md)
+- [2 The DESIGN.md Format](2-the-design.md-format.md)
+  - [2.1 YAML Frontmatter Schema](2.1-yaml-frontmatter-schema.md)
+  - [2.2 Markdown Section Structure](2.2-markdown-section-structure.md)
+  - [2.3 Design Token Types](2.3-design-token-types.md)
+- [3 CLI Reference](3-cli-reference.md)
+  - [3.1 lint command](3.1-lint-command.md)
+  - [3.2 diff command](3.2-diff-command.md)
+  - [3.3 export command](3.3-export-command.md)
+  - [3.4 spec command](3.4-spec-command.md)
+- [4 Linter Architecture](4-linter-architecture.md)
+  - [4.1 Parser](4.1-parser.md)
+  - [4.2 Model (Token Resolution)](4.2-model-token-resolution.md)
+  - [4.3 Lint Rules](4.3-lint-rules.md)
+  - [4.4 Emitters (Tailwind, DTCG & CSS Vars)](4.4-emitters-tailwind-dtcg-css-vars.md)
+  - [4.5 Fixer](4.5-fixer.md)
+- [5 Spec Configuration & Generation](5-spec-configuration-generation.md)
+  - [5.1 spec-config.yaml Schema](5.1-spec-config.yaml-schema.md)
+  - [5.2 Spec Generation Pipeline](5.2-spec-generation-pipeline.md)
+- [6 Programmatic API](6-programmatic-api.md)
+- [7 Examples](7-examples.md)
+  - [7.1 Atmospheric Glass](7.1-atmospheric-glass.md)
+  - [7.2 Paws and Paths](7.2-paws-and-paths.md)
+  - [7.3 Totality Festival](7.3-totality-festival.md)
+- [8 Testing & CI](8-testing-ci.md)
+  - [8.1 Test Fixtures](8.1-test-fixtures.md)
+  - [8.2 CI Pipeline](8.2-ci-pipeline.md)
+- [9 Agent Skills](9-agent-skills.md)
+  - [9.1 Agent DX CLI Scale](9.1-agent-dx-cli-scale.md)
+  - [9.2 Development Skills (TDD & Typed Contracts)](9.2-development-skills-tdd-typed-contracts.md)
+- [10 Glossary](10-glossary.md)
+
+## 附：结构清单外的页
+- [Built-in Rules Reference](x1-built-in-rules-reference.md)

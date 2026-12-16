@@ -1,0 +1,32 @@
+# DeepWiki 索引 — jina-ai/reader
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 212578 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 API Reference](1.2-api-reference.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Stand-Alone Server Entrypoints](2.1-stand-alone-server-entrypoints.md)
+  - [2.2 Dependency Injection and Service Lifecycle](2.2-dependency-injection-and-service-lifecycle.md)
+  - [2.3 Data Models and Storage Layer](2.3-data-models-and-storage-layer.md)
+- [3 Crawling Pipeline](3-crawling-pipeline.md)
+  - [3.1 CrawlerHost Orchestrator](3.1-crawlerhost-orchestrator.md)
+  - [3.2 Browser Automation (Puppeteer)](3.2-browser-automation-puppeteer.md)
+  - [3.3 HTTP Fetching (CurlControl)](3.3-http-fetching-curlcontrol.md)
+  - [3.4 Content Formatting and Snapshot Processing](3.4-content-formatting-and-snapshot-processing.md)
+  - [3.5 Binary and Document Extraction](3.5-binary-and-document-extraction.md)
+- [4 Search Pipeline](4-search-pipeline.md)
+  - [4.1 SearcherHost Orchestrator](4.1-searcherhost-orchestrator.md)
+  - [4.2 SERP Provider Abstraction (SerpHost)](4.2-serp-provider-abstraction-serphost.md)
+  - [4.3 SERP Scrapers and Serper Integration](4.3-serp-scrapers-and-serper-integration.md)
+- [5 AI and LLM Integration](5-ai-and-llm-integration.md)
+  - [5.1 LLM Manager and Model Registry](5.1-llm-manager-and-model-registry.md)
+  - [5.2 Alt-Text and Vision Language Model Service](5.2-alt-text-and-vision-language-model-service.md)
+- [6 Infrastructure and Supporting Services](6-infrastructure-and-supporting-services.md)
+  - [6.1 Proxy Management and GeoIP](6.1-proxy-management-and-geoip.md)
+  - [6.2 Error Taxonomy and Resilience](6.2-error-taxonomy-and-resilience.md)
+  - [6.3 Utility Services](6.3-utility-services.md)
+- [7 Testing](7-testing.md)
+  - [7.1 End-to-End Test Suite](7.1-end-to-end-test-suite.md)
+- [8 Glossary](8-glossary.md)

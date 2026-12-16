@@ -1,0 +1,32 @@
+# DeepWiki 索引 — gitpod-io/gitpod
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 535737 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture Overview](1.1-architecture-overview.md)
+  - [1.2 Component Structure](1.2-component-structure.md)
+  - [1.3 Development Environment](1.3-development-environment.md)
+- [2 Server-side Components](2-server-side-components.md)
+  - [2.1 GitpodServerImpl and Core Services](2.1-gitpodserverimpl-and-core-services.md)
+  - [2.2 Dependency Injection and Container Module](2.2-dependency-injection-and-container-module.md)
+  - [2.3 Organizations and Projects Management](2.3-organizations-and-projects-management.md)
+  - [2.4 Configuration and Deployment Components](2.4-configuration-and-deployment-components.md)
+- [3 Workspace Management](3-workspace-management.md)
+  - [3.1 Workspace Manager Service](3.1-workspace-manager-service.md)
+  - [3.2 Workspace Controller (ws-manager-mk2)](3.2-workspace-controller-ws-manager-mk2.md)
+  - [3.3 Workspace Supervisor](3.3-workspace-supervisor.md)
+  - [3.4 Image Building and Registry](3.4-image-building-and-registry.md)
+- [4 Frontend Components](4-frontend-components.md)
+  - [4.1 Dashboard Application](4.1-dashboard-application.md)
+  - [4.2 Workspace Creation Flow](4.2-workspace-creation-flow.md)
+  - [4.3 Package Management and Dependencies](4.3-package-management-and-dependencies.md)
+- [5 DevOps and Infrastructure](5-devops-and-infrastructure.md)
+  - [5.1 CI/CD Pipeline](5.1-ci-cd-pipeline.md)
+  - [5.2 Preview Environments and Deployment](5.2-preview-environments-and-deployment.md)
+  - [5.3 Installer System](5.3-installer-system.md)
+  - [5.4 Development Tooling and Automation](5.4-development-tooling-and-automation.md)
+- [6 IDE Integration](6-ide-integration.md)
+  - [6.1 IDE Configuration System](6.1-ide-configuration-system.md)
+  - [6.2 JetBrains Integration](6.2-jetbrains-integration.md)
+  - [6.3 VS Code Integration](6.3-vs-code-integration.md)

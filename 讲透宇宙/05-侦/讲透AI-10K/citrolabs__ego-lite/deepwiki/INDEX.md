@@ -1,0 +1,31 @@
+# DeepWiki 索引 — citrolabs/ego-lite
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 202614 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Project Vision and Key Concepts](1.1-project-vision-and-key-concepts.md)
+  - [1.2 Repository Layout and Tech Stack](1.2-repository-layout-and-tech-stack.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Execution Entry Point and Helper Injection](2.1-execution-entry-point-and-helper-injection.md)
+  - [2.2 Browser Runtime and CDP Transport](2.2-browser-runtime-and-cdp-transport.md)
+  - [2.3 Task Space Management](2.3-task-space-management.md)
+- [3 Driver Layer](3-driver-layer.md)
+  - [3.1 Page Observation: Snapshots and Screenshots](3.1-page-observation-snapshots-and-screenshots.md)
+  - [3.2 Element Resolution and the RefMap](3.2-element-resolution-and-the-refmap.md)
+  - [3.3 Pointer and Keyboard Input](3.3-pointer-and-keyboard-input.md)
+  - [3.4 Navigation, Waits, and File Uploads](3.4-navigation-waits-and-file-uploads.md)
+  - [3.5 Screencast and Video Recording](3.5-screencast-and-video-recording.md)
+- [4 Site Learnings System](4-site-learnings-system.md)
+  - [4.1 Learning Pack Runtime: Discovery, Loading, and Validation](4.1-learning-pack-runtime-discovery-loading-and-validation.md)
+  - [4.2 Bundled Site Learning Packs](4.2-bundled-site-learning-packs.md)
+- [5 ego-browser Skill Package](5-ego-browser-skill-package.md)
+  - [5.1 SKILL.md: Agent Usage Guide](5.1-skill.md-agent-usage-guide.md)
+  - [5.2 Installation and Onboarding](5.2-installation-and-onboarding.md)
+- [6 Build, Testing, and CI/CD](6-build-testing-and-ci-cd.md)
+  - [6.1 Build System and Testing](6.1-build-system-and-testing.md)
+  - [6.2 GitHub Actions Workflows](6.2-github-actions-workflows.md)
+- [7 HTTP Utilities and Miscellaneous Helpers](7-http-utilities-and-miscellaneous-helpers.md)
+  - [7.1 HTTP and Fetch Helpers](7.1-http-and-fetch-helpers.md)
+  - [7.2 Environment Configuration and Plugin Integration](7.2-environment-configuration-and-plugin-integration.md)
+- [8 Glossary](8-glossary.md)

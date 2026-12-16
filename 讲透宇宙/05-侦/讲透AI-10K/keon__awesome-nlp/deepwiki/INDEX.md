@@ -1,0 +1,32 @@
+# DeepWiki 索引 — keon/awesome-nlp
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 277229 字符
+
+- [1 awesome-nlp Overview](1-awesome-nlp-overview.md)
+  - [1.1 Getting Started with NLP Resources](1.1-getting-started-with-nlp-resources.md)
+- [2 Research and Educational Resources](2-research-and-educational-resources.md)
+  - [2.1 Research Labs and Current Trends](2.1-research-labs-and-current-trends.md)
+  - [2.2 Learning Materials and Tutorials](2.2-learning-materials-and-tutorials.md)
+- [3 Programming Libraries and Frameworks](3-programming-libraries-and-frameworks.md)
+  - [3.1 Python NLP Ecosystem](3.1-python-nlp-ecosystem.md)
+  - [3.2 Java and JVM Language Libraries](3.2-java-and-jvm-language-libraries.md)
+  - [3.3 C++ and Systems Programming Libraries](3.3-c-and-systems-programming-libraries.md)
+  - [3.4 Web and Other Language Libraries](3.4-web-and-other-language-libraries.md)
+- [4 NLP Techniques and Methods](4-nlp-techniques-and-methods.md)
+  - [4.1 Text Embeddings and Vector Representations](4.1-text-embeddings-and-vector-representations.md)
+  - [4.2 Question Answering and Knowledge Extraction](4.2-question-answering-and-knowledge-extraction.md)
+- [5 Tools, Services, and Datasets](5-tools-services-and-datasets.md)
+  - [5.1 Cloud Services and APIs](5.1-cloud-services-and-apis.md)
+  - [5.2 Annotation Tools and Platforms](5.2-annotation-tools-and-platforms.md)
+  - [5.3 Datasets and Corpora](5.3-datasets-and-corpora.md)
+- [6 Multilingual and Language-Specific NLP](6-multilingual-and-language-specific-nlp.md)
+  - [6.1 Universal Multilingual Frameworks](6.1-universal-multilingual-frameworks.md)
+  - [6.2 Asian Language NLP Resources](6.2-asian-language-nlp-resources.md)
+  - [6.3 European and Other Language Resources](6.3-european-and-other-language-resources.md)
+- [7 Contributing to awesome-nlp](7-contributing-to-awesome-nlp.md)
+  - [7.1 Contribution Guidelines and Process](7.1-contribution-guidelines-and-process.md)
+- [8 Project Information and Governance](8-project-information-and-governance.md)
+  - [8.1 Licensing and Legal Framework](8.1-licensing-and-legal-framework.md)
+  - [8.2 Credits and Source Attribution](8.2-credits-and-source-attribution.md)
+  - [8.3 Internationalization and Localization](8.3-internationalization-and-localization.md)

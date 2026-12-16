@@ -1,0 +1,42 @@
+# DeepWiki 索引 — antirez/ds4
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 31 页 · 全文 391105 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Project Layout and Design Principles](1.2-project-layout-and-design-principles.md)
+  - [1.3 Supported Models and Architectures](1.3-supported-models-and-architectures.md)
+- [2 Core Engine](2-core-engine.md)
+  - [2.1 Public API (ds4.h)](2.1-public-api-ds4.h.md)
+  - [2.2 Model Loading and Tokenizer (ds4.c)](2.2-model-loading-and-tokenizer-ds4.c.md)
+  - [2.3 Sessions, KV Cache and Persistence](2.3-sessions-kv-cache-and-persistence.md)
+  - [2.4 Distributed Inference and Tensor Parallelism](2.4-distributed-inference-and-tensor-parallelism.md)
+  - [2.5 SSD Streaming and Engram](2.5-ssd-streaming-and-engram.md)
+  - [2.6 Speculative Decoding: MTP and DSpark](2.6-speculative-decoding-mtp-and-dspark.md)
+  - [2.7 Vision and Multimodal Support](2.7-vision-and-multimodal-support.md)
+- [3 GPU Backends](3-gpu-backends.md)
+  - [3.1 Metal Runtime and Tensor API](3.1-metal-runtime-and-tensor-api.md)
+  - [3.2 CUDA Backend](3.2-cuda-backend.md)
+  - [3.3 ROCm / HIP Backend](3.3-rocm-hip-backend.md)
+- [4 Interfaces: CLI, HTTP Server, and Agent](4-interfaces-cli-http-server-and-agent.md)
+  - [4.1 Command-Line Interface (ds4_cli.c)](4.1-command-line-interface-ds4-cli.c.md)
+  - [4.2 HTTP API Server (ds4_server.c)](4.2-http-api-server-ds4-server.c.md)
+  - [4.3 Native Coding Agent (ds4_agent.c)](4.3-native-coding-agent-ds4-agent.c.md)
+- [5 Testing and Validation](5-testing-and-validation.md)
+  - [5.1 Test Suite and Harnesses](5.1-test-suite-and-harnesses.md)
+  - [5.2 Test Vectors and Reference Comparison](5.2-test-vectors-and-reference-comparison.md)
+  - [5.3 Release QA Gate](5.3-release-qa-gate.md)
+- [6 Offline Tooling](6-offline-tooling.md)
+  - [6.1 GGUF Quantization Tools (gguf-tools/)](6.1-gguf-quantization-tools-gguf-tools.md)
+  - [6.2 Quality Testing and Scoring](6.2-quality-testing-and-scoring.md)
+  - [6.3 Speed Benchmarking (ds4-bench / speed-bench/)](6.3-speed-benchmarking-ds4-bench-speed-bench.md)
+  - [6.4 Capability Evaluation (ds4-eval)](6.4-capability-evaluation-ds4-eval.md)
+  - [6.5 Directional Steering (dir-steering/)](6.5-directional-steering-dir-steering.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [Attention, KV and RoPE Metal Kernels](x1-attention-kv-and-rope-metal-kernels.md)
+- [MMQ and Weight Repacking (cuda/mmq/)](x2-mmq-and-weight-repacking-cuda-mmq.md)
+- [MoE, Projection and Activation Metal Kernels](x3-moe-projection-and-activation-metal-kernels.md)
+- [Utility Metal Kernels](x4-utility-metal-kernels.md)

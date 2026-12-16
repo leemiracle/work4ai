@@ -1,0 +1,33 @@
+# DeepWiki 索引 — cmusatyalab/openface
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 280078 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+  - [1.2 Features and Capabilities](1.2-features-and-capabilities.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 Docker Installation](2.1-docker-installation.md)
+  - [2.2 Manual Installation](2.2-manual-installation.md)
+  - [2.3 Models and Configuration](2.3-models-and-configuration.md)
+- [3 Core Components](3-core-components.md)
+  - [3.1 Face Detection and Alignment](3.1-face-detection-and-alignment.md)
+  - [3.2 Neural Network and Face Embeddings](3.2-neural-network-and-face-embeddings.md)
+  - [3.3 Face Classification and Comparison](3.3-face-classification-and-comparison.md)
+- [4 Demo Applications](4-demo-applications.md)
+  - [4.1 Web Demo](4.1-web-demo.md)
+  - [4.2 Command-Line Demos](4.2-command-line-demos.md)
+  - [4.3 Visualization Tools](4.3-visualization-tools.md)
+- [5 Training](5-training.md)
+  - [5.1 Data Preparation](5.1-data-preparation.md)
+  - [5.2 Training Process](5.2-training-process.md)
+  - [5.3 Model Evaluation](5.3-model-evaluation.md)
+  - [5.4 Training Configuration](5.4-training-configuration.md)
+- [6 Development and Testing](6-development-and-testing.md)
+  - [6.1 CI/CD Pipeline](6.1-ci-cd-pipeline.md)
+  - [6.2 Testing Suite](6.2-testing-suite.md)
+  - [6.3 Model Conversion](6.3-model-conversion.md)
+- [7 Advanced Topics](7-advanced-topics.md)
+  - [7.1 Performance Optimization](7.1-performance-optimization.md)
+  - [7.2 Custom Applications](7.2-custom-applications.md)
+  - [7.3 Extended Evaluation](7.3-extended-evaluation.md)

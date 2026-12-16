@@ -1,0 +1,32 @@
+# DeepWiki 索引 — facebookresearch/fastText
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 261825 字符
+
+- [1 FastText Overview](1-fasttext-overview.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 FastText Class](2.1-fasttext-class.md)
+  - [2.2 Dictionary Implementation](2.2-dictionary-implementation.md)
+  - [2.3 Model Architecture](2.3-model-architecture.md)
+  - [2.4 Command Line Interface](2.4-command-line-interface.md)
+- [3 Matrix Operations](3-matrix-operations.md)
+  - [3.1 Dense Matrix Implementation](3.1-dense-matrix-implementation.md)
+  - [3.2 Vector Operations](3.2-vector-operations.md)
+- [4 Training Algorithms](4-training-algorithms.md)
+  - [4.1 Word Representation Learning](4.1-word-representation-learning.md)
+  - [4.2 Text Classification](4.2-text-classification.md)
+  - [4.3 Evaluation Metrics](4.3-evaluation-metrics.md)
+- [5 Advanced Features](5-advanced-features.md)
+  - [5.1 Model Quantization](5.1-model-quantization.md)
+  - [5.3 Pre-trained Word Vectors](5.3-pre-trained-word-vectors.md)
+- [6 Language Interfaces](6-language-interfaces.md)
+  - [6.1 Python Interface](6.1-python-interface.md)
+  - [6.2 WebAssembly Interface](6.2-webassembly-interface.md)
+- [7 Utilities and Tools](7-utilities-and-tools.md)
+  - [7.1 Word Alignment Tools](7.1-word-alignment-tools.md)
+  - [7.2 Utility Functions](7.2-utility-functions.md)
+- [8 Examples and Tutorials](8-examples-and-tutorials.md)
+  - [8.1 Word Vector Examples](8.1-word-vector-examples.md)
+- [9 Development and Testing](9-development-and-testing.md)
+  - [9.1 Build System](9.1-build-system.md)
+  - [9.2 Testing Framework](9.2-testing-framework.md)

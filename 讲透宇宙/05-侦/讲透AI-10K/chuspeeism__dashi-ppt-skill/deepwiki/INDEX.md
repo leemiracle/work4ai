@@ -1,0 +1,31 @@
+# DeepWiki 索引 — chuspeeism/dashi-ppt-skill
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 175360 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started & Installation](1.1-getting-started-installation.md)
+  - [1.2 Agent Integration & Skill Interface](1.2-agent-integration-skill-interface.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Goal Specification & Deck Composition](2.1-goal-specification-deck-composition.md)
+  - [2.2 Rendering Pipeline](2.2-rendering-pipeline.md)
+  - [2.3 Preview Server & Browser-Side Runtime](2.3-preview-server-browser-side-runtime.md)
+  - [2.4 Export Pipeline (PPTX & PDF)](2.4-export-pipeline-pptx-pdf.md)
+- [3 Theme System](3-theme-system.md)
+  - [3.1 Theme Catalogue & Metadata](3.1-theme-catalogue-metadata.md)
+  - [3.2 Layout Manifest & Layout Query](3.2-layout-manifest-layout-query.md)
+  - [3.3 Theme Runtime Build System](3.3-theme-runtime-build-system.md)
+- [4 Prop Contracts & Validation](4-prop-contracts-validation.md)
+  - [4.1 Prop Contract Core](4.1-prop-contract-core.md)
+  - [4.2 Copy Budgets & Fill Plan](4.2-copy-budgets-fill-plan.md)
+  - [4.3 Goal Spec & Props Validation](4.3-goal-spec-props-validation.md)
+- [5 Media Handling](5-media-handling.md)
+  - [5.1 Media Staging (media:stage)](5.1-media-staging-media-stage.md)
+  - [5.2 Media Slots & Image-Slot Components](5.2-media-slots-image-slot-components.md)
+- [6 Distribution & Publishing](6-distribution-publishing.md)
+  - [6.1 NPM Installer (install.mjs)](6.1-npm-installer-install.mjs.md)
+  - [6.2 Publish Pipeline (publish-npm-skill.mjs)](6.2-publish-pipeline-publish-npm-skill.mjs.md)
+- [7 Contributing & Issue Reporting](7-contributing-issue-reporting.md)
+  - [7.1 Bug Report Template](7.1-bug-report-template.md)
+  - [7.2 Feature Request Template](7.2-feature-request-template.md)
+- [8 Glossary](8-glossary.md)

@@ -1,0 +1,32 @@
+# DeepWiki 索引 — easydiffusion/easydiffusion
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 323559 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture Overview](1.1-architecture-overview.md)
+  - [1.2 Features and Capabilities](1.2-features-and-capabilities.md)
+- [2 User Interface](2-user-interface.md)
+  - [2.1 Text to Image Generation](2.1-text-to-image-generation.md)
+  - [2.2 Image to Image & Inpainting](2.2-image-to-image-inpainting.md)
+  - [2.3 Image Editor](2.3-image-editor.md)
+  - [2.4 Model Selection](2.4-model-selection.md)
+  - [2.5 Image Modifiers System](2.5-image-modifiers-system.md)
+  - [2.6 UI Plugins](2.6-ui-plugins.md)
+  - [2.7 Themes and Customization](2.7-themes-and-customization.md)
+- [3 Backend System](3-backend-system.md)
+  - [3.1 Server API](3.1-server-api.md)
+  - [3.2 Task Management](3.2-task-management.md)
+  - [3.3 Model Management](3.3-model-management.md)
+  - [3.4 Image Generation Pipeline](3.4-image-generation-pipeline.md)
+  - [3.5 Device Management](3.5-device-management.md)
+- [4 Installation and Environment](4-installation-and-environment.md)
+  - [4.1 Installation Process](4.1-installation-process.md)
+  - [4.2 Startup Process](4.2-startup-process.md)
+  - [4.3 Dependency Management](4.3-dependency-management.md)
+  - [4.4 Environment Setup](4.4-environment-setup.md)
+  - [4.5 Build and Distribution](4.5-build-and-distribution.md)
+- [5 Development and Contributing](5-development-and-contributing.md)
+  - [5.1 Development Environment Setup](5.1-development-environment-setup.md)
+  - [5.2 Code Style and Formatting](5.2-code-style-and-formatting.md)
+  - [5.3 Plugin Development](5.3-plugin-development.md)

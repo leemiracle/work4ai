@@ -1,0 +1,32 @@
+# DeepWiki 索引 — deeplearning4j/deeplearning4j
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 516953 字符
+
+- [1 DeepLearning4J Overview](1-deeplearning4j-overview.md)
+- [2 Build System](2-build-system.md)
+  - [2.1 GitHub Actions Workflows](2.1-github-actions-workflows.md)
+  - [2.2 Maven Build Configuration](2.2-maven-build-configuration.md)
+  - [2.3 Native Library Build (CMake)](2.3-native-library-build-cmake.md)
+- [3 Core Libraries](3-core-libraries.md)
+  - [3.1 ND4J API and Factory System](3.1-nd4j-api-and-factory-system.md)
+  - [3.2 NDArray Implementation and Data Structures](3.2-ndarray-implementation-and-data-structures.md)
+  - [3.3 Memory Management](3.3-memory-management.md)
+  - [3.4 Operation Execution and Context](3.4-operation-execution-and-context.md)
+  - [3.5 Operations Framework](3.5-operations-framework.md)
+  - [3.6 Shape Utilities and Linear Algebra](3.6-shape-utilities-and-linear-algebra.md)
+  - [3.7 Array Transforms and Broadcasting](3.7-array-transforms-and-broadcasting.md)
+- [4 SameDiff: Automatic Differentiation](4-samediff-automatic-differentiation.md)
+  - [4.1 Graph Construction and Variables](4.1-graph-construction-and-variables.md)
+  - [4.2 Execution and Memory Management](4.2-execution-and-memory-management.md)
+- [5 Backends and Hardware Acceleration](5-backends-and-hardware-acceleration.md)
+  - [5.1 CPU Backend](5.1-cpu-backend.md)
+  - [5.2 CUDA Backend](5.2-cuda-backend.md)
+- [6 Model Import and Framework Integration](6-model-import-and-framework-integration.md)
+  - [6.1 ONNX and TensorFlow Import System](6.1-onnx-and-tensorflow-import-system.md)
+  - [6.2 Data Serialization and Vectorization](6.2-data-serialization-and-vectorization.md)
+- [7 Testing and Validation](7-testing-and-validation.md)
+  - [7.1 C++ Declarable Operations Tests](7.1-c-declarable-operations-tests.md)
+  - [7.2 Image Processing and Computer Vision Operations](7.2-image-processing-and-computer-vision-operations.md)
+- [8 Advanced Components](8-advanced-components.md)
+  - [8.1 NLP and Word Embeddings](8.1-nlp-and-word-embeddings.md)

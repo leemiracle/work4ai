@@ -1,0 +1,42 @@
+# DeepWiki 索引 — fastai/fastai
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 279859 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture and Design](1.1-architecture-and-design.md)
+  - [1.2 Installation and Setup](1.2-installation-and-setup.md)
+- [2 Core Systems](2-core-systems.md)
+  - [2.1 Learner and Callbacks](2.1-learner-and-callbacks.md)
+  - [2.2 Data Processing Pipeline](2.2-data-processing-pipeline.md)
+  - [2.3 Metrics and Loss Functions](2.3-metrics-and-loss-functions.md)
+  - [2.4 PyTorch Extensions](2.4-pytorch-extensions.md)
+- [3 Domain-Specific Modules](3-domain-specific-modules.md)
+  - [3.1 Computer Vision](3.1-computer-vision.md)
+  - [3.2 Natural Language Processing](3.2-natural-language-processing.md)
+  - [3.3 Tabular Data](3.3-tabular-data.md)
+  - [3.4 Collaborative Filtering and Medical](3.4-collaborative-filtering-and-medical.md)
+- [4 Advanced Features](4-advanced-features.md)
+  - [4.1 Distributed Training](4.1-distributed-training.md)
+  - [4.2 Mixed Precision Training](4.2-mixed-precision-training.md)
+  - [4.3 Experiment Tracking](4.3-experiment-tracking.md)
+- [5 Development and Contribution](5-development-and-contribution.md)
+  - [5.1 CI/CD and Testing](5.1-ci-cd-and-testing.md)
+  - [5.2 Configuration and Version Management](5.2-configuration-and-version-management.md)
+  - [5.3 Developer Guides and Style](5.3-developer-guides-and-style.md)
+- [6 Tutorials and Examples](6-tutorials-and-examples.md)
+  - [6.1 Domain Tutorials](6.1-domain-tutorials.md)
+  - [6.2 Example Scripts and Migration Guides](6.2-example-scripts-and-migration-guides.md)
+  - [6.3 Course and Legacy Notebooks](6.3-course-and-legacy-notebooks.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [External Datasets and Downloads](x1-external-datasets-and-downloads.md)
+- [GANs](x2-gans.md)
+- [Image Augmentation](x3-image-augmentation.md)
+- [Optimizers and Schedulers](x4-optimizers-and-schedulers.md)
+- [Text Data Processing](x5-text-data-processing.md)
+- [Text Models and ULMFiT](x6-text-models-and-ulmfit.md)
+- [Training Callbacks and Interpretation](x7-training-callbacks-and-interpretation.md)
+- [Vision Data Loading](x8-vision-data-loading.md)
+- [Vision Models and Transfer Learning](x9-vision-models-and-transfer-learning.md)
