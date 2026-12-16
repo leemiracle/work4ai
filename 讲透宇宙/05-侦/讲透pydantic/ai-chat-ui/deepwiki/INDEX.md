@@ -1,0 +1,31 @@
+# DeepWiki 索引 — pydantic/ai-chat-ui
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-25
+> 结构 26 页 · 全文 370351 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation](2.1-installation.md)
+  - [2.2 Running the Application](2.2-running-the-application.md)
+- [3 Architecture](3-architecture.md)
+  - [3.1 Frontend Architecture](3.1-frontend-architecture.md)
+  - [3.2 Backend Architecture](3.2-backend-architecture.md)
+  - [3.3 Communication & Data Flow](3.3-communication-data-flow.md)
+- [4 Frontend Development](4-frontend-development.md)
+  - [4.1 Build System](4.1-build-system.md)
+  - [4.2 Main Chat Interface](4.2-main-chat-interface.md)
+  - [4.3 UI Component Library](4.3-ui-component-library.md)
+  - [4.4 Styling & Theming](4.4-styling-theming.md)
+  - [4.5 State Management](4.5-state-management.md)
+- [5 Backend Development](5-backend-development.md)
+  - [5.1 Server Configuration](5.1-server-configuration.md)
+  - [5.2 Pydantic AI Agent](5.2-pydantic-ai-agent.md)
+  - [5.3 LLM Integration & Tools](5.3-llm-integration-tools.md)
+- [6 Development Workflow](6-development-workflow.md)
+  - [6.1 Code Quality Tools](6.1-code-quality-tools.md)
+  - [6.2 Git Hooks & Commit Standards](6.2-git-hooks-commit-standards.md)
+  - [6.3 Dependency Management](6.3-dependency-management.md)
+- [7 Deployment & Release](7-deployment-release.md)
+  - [7.1 Build Process](7.1-build-process.md)
+  - [7.2 CI/CD Pipeline](7.2-ci-cd-pipeline.md)
+  - [7.3 Release Automation](7.3-release-automation.md)

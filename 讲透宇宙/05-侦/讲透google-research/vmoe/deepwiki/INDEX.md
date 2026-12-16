@@ -1,0 +1,30 @@
+# DeepWiki 索引 — google-research/vmoe
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-24
+> 结构 25 页 · 全文 514892 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Training a Model](2.1-training-a-model.md)
+  - [2.2 Evaluating a Model](2.2-evaluating-a-model.md)
+  - [2.3 Fine-tuning from Checkpoints](2.3-fine-tuning-from-checkpoints.md)
+- [3 Model Architecture](3-model-architecture.md)
+  - [3.1 VisionTransformerMoe](3.1-visiontransformermoe.md)
+  - [3.2 MoE Layers and Routing](3.2-moe-layers-and-routing.md)
+- [4 Training System](4-training-system.md)
+  - [4.1 Training Loop and Orchestration](4.1-training-loop-and-orchestration.md)
+  - [4.2 Data Pipeline](4.2-data-pipeline.md)
+  - [4.3 Training Enhancements](4.3-training-enhancements.md)
+- [5 Distributed Computing](5-distributed-computing.md)
+  - [5.1 Mesh and Partitioning](5.1-mesh-and-partitioning.md)
+  - [5.2 SPMD Execution Patterns](5.2-spmd-execution-patterns.md)
+- [6 Checkpoint Management](6-checkpoint-management.md)
+  - [6.1 Sharded Checkpoints](6.1-sharded-checkpoints.md)
+  - [6.2 Checkpoint Initialization](6.2-checkpoint-initialization.md)
+  - [6.3 Parameter Mapping Rules](6.3-parameter-mapping-rules.md)
+- [7 Evaluation Systems](7-evaluation-systems.md)
+  - [7.1 Multi-Dataset Evaluation](7.1-multi-dataset-evaluation.md)
+  - [7.2 Few-Shot Evaluation](7.2-few-shot-evaluation.md)
+- [8 Utilities and Support Systems](8-utilities-and-support-systems.md)
+  - [8.1 General Utilities](8.1-general-utilities.md)
+  - [8.2 Custom Type Serialization](8.2-custom-type-serialization.md)

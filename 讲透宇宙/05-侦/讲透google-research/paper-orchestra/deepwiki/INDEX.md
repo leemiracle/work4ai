@@ -1,0 +1,33 @@
+# DeepWiki 索引 — google-research/paper-orchestra
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-24
+> 结构 28 页 · 全文 174590 字符
+
+- [1 PaperOrchestra Overview](1-paperorchestra-overview.md)
+  - [1.1 Getting Started & Configuration](1.1-getting-started-configuration.md)
+  - [1.2 CLI Entrypoint & Execution](1.2-cli-entrypoint-execution.md)
+- [2 Core Pipeline Architecture](2-core-pipeline-architecture.md)
+  - [2.1 Outline Agent](2.1-outline-agent.md)
+  - [2.2 Literature Review Agent](2.2-literature-review-agent.md)
+  - [2.3 Section Writing Agent](2.3-section-writing-agent.md)
+  - [2.4 Content Refinement Agent](2.4-content-refinement-agent.md)
+  - [2.5 Plotting Agent](2.5-plotting-agent.md)
+- [3 Shared Utilities](3-shared-utilities.md)
+  - [3.1 LLM Backend (Gemini & OpenAI)](3.1-llm-backend-gemini-openai.md)
+  - [3.2 PDF & Content Utilities](3.2-pdf-content-utilities.md)
+  - [3.3 Semantic Scholar Integration](3.3-semantic-scholar-integration.md)
+- [4 Automated Evaluation (Autoraters)](4-automated-evaluation-autoraters.md)
+  - [4.1 AgentReview: Simulated Peer Review](4.1-agentreview-simulated-peer-review.md)
+  - [4.2 Literature Review Quality Rater](4.2-literature-review-quality-rater.md)
+  - [4.3 Citation F1 Evaluator](4.3-citation-f1-evaluator.md)
+  - [4.4 Side-by-Side (SxS) Quality Comparison](4.4-side-by-side-sxs-quality-comparison.md)
+- [5 Streamlit Frontend](5-streamlit-frontend.md)
+  - [5.1 Frontend Application (app.py)](5.1-frontend-application-app.py.md)
+  - [5.2 Frontend Examples & Assets](5.2-frontend-examples-assets.md)
+- [6 LaTeX Templates](6-latex-templates.md)
+  - [6.1 CVPR 2025 Template](6.1-cvpr-2025-template.md)
+  - [6.2 ICLR 2025 Template](6.2-iclr-2025-template.md)
+- [7 Contributing & Governance](7-contributing-governance.md)
+  - [7.1 Contribution Workflow](7.1-contribution-workflow.md)
+  - [7.2 Code of Conduct & License](7.2-code-of-conduct-license.md)
+- [8 Glossary](8-glossary.md)

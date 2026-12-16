@@ -1,0 +1,31 @@
+# DeepWiki 索引 — google-research/seed_rl
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-24
+> 结构 26 页 · 全文 283216 字符
+
+- [1 SEED RL Overview](1-seed-rl-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Supported Environments and Algorithms](1.2-supported-environments-and-algorithms.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 Actor System](2.1-actor-system.md)
+  - [2.2 Learner System](2.2-learner-system.md)
+  - [2.3 gRPC Communication](2.3-grpc-communication.md)
+  - [2.4 Utilities and Data Structures](2.4-utilities-and-data-structures.md)
+- [3 Reinforcement Learning Algorithms](3-reinforcement-learning-algorithms.md)
+  - [3.1 V-trace](3.1-v-trace.md)
+  - [3.2 Soft Actor-Critic (SAC)](3.2-soft-actor-critic-sac.md)
+  - [3.3 R2D2](3.3-r2d2.md)
+- [4 Neural Network Architectures](4-neural-network-architectures.md)
+  - [4.1 MLPandLSTM Architecture](4.1-mlpandlstm-architecture.md)
+  - [4.2 Environment-Specific Networks](4.2-environment-specific-networks.md)
+- [5 Environments](5-environments.md)
+  - [5.1 Atari Integration](5.1-atari-integration.md)
+  - [5.2 DeepMind Lab Integration](5.2-deepmind-lab-integration.md)
+  - [5.3 Football Integration](5.3-football-integration.md)
+  - [5.4 MuJoCo Integration](5.4-mujoco-integration.md)
+- [6 Deployment](6-deployment.md)
+  - [6.1 Local Training](6.1-local-training.md)
+  - [6.2 Cloud Training](6.2-cloud-training.md)
+- [7 Performance and Analysis](7-performance-and-analysis.md)
+  - [7.1 On-Policy RL Analysis](7.1-on-policy-rl-analysis.md)
+  - [7.2 Testing and Validation](7.2-testing-and-validation.md)

@@ -1,0 +1,30 @@
+# DeepWiki 索引 — google-research/ibc
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-24
+> 结构 25 页 · 全文 220762 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core IBC System](2-core-ibc-system.md)
+  - [2.1 IBC Agents](2.1-ibc-agents.md)
+  - [2.2 IBC Policy and Action Generation](2.2-ibc-policy-and-action-generation.md)
+  - [2.3 Training Pipeline](2.3-training-pipeline.md)
+- [3 Environments](3-environments.md)
+  - [3.1 Block Pushing Environments](3.1-block-pushing-environments.md)
+  - [3.2 Particle Environment](3.2-particle-environment.md)
+  - [3.3 Oracle Policies](3.3-oracle-policies.md)
+- [4 Configuration System](4-configuration-system.md)
+  - [4.1 Network Configurations](4.1-network-configurations.md)
+  - [4.2 Task-Specific Configurations](4.2-task-specific-configurations.md)
+- [5 Training and Evaluation](5-training-and-evaluation.md)
+  - [5.1 Training Scripts and Entry Points](5.1-training-scripts-and-entry-points.md)
+  - [5.2 Data Collection and Policy Evaluation](5.2-data-collection-and-policy-evaluation.md)
+  - [5.3 Data Processing Pipeline](5.3-data-processing-pipeline.md)
+- [6 Utilities and Tools](6-utilities-and-tools.md)
+  - [6.1 Video Recording and Visualization](6.1-video-recording-and-visualization.md)
+  - [6.2 Testing Framework](6.2-testing-framework.md)
+- [7 Advanced Topics](7-advanced-topics.md)
+  - [7.1 D4RL Integration](7.1-d4rl-integration.md)
+  - [7.2 EBM Configuration Patterns](7.2-ebm-configuration-patterns.md)
+- [8 Developer Guide](8-developer-guide.md)
+  - [8.1 Getting Started](8.1-getting-started.md)
+  - [8.2 Contributing and Testing](8.2-contributing-and-testing.md)

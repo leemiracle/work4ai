@@ -1,0 +1,30 @@
+# DeepWiki 索引 — google-research/vision_transformer
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-24
+> 结构 25 页 · 全文 268544 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation](1.1-installation.md)
+  - [1.2 Repository Structure](1.2-repository-structure.md)
+- [2 Model Architectures](2-model-architectures.md)
+  - [2.1 Vision Transformer (ViT)](2.1-vision-transformer-vit.md)
+  - [2.2 MLP-Mixer](2.2-mlp-mixer.md)
+  - [2.3 LiT (Locked-image text Tuning)](2.3-lit-locked-image-text-tuning.md)
+  - [2.4 Hybrid Models](2.4-hybrid-models.md)
+- [3 Model Configuration System](3-model-configuration-system.md)
+  - [3.1 Available Configurations](3.1-available-configurations.md)
+  - [3.2 Custom Configurations](3.2-custom-configurations.md)
+- [4 Data Pipeline](4-data-pipeline.md)
+  - [4.1 Working with TensorFlow Datasets](4.1-working-with-tensorflow-datasets.md)
+  - [4.2 Working with Custom Datasets](4.2-working-with-custom-datasets.md)
+- [5 Training System](5-training-system.md)
+  - [5.1 Fine-tuning Models](5.1-fine-tuning-models.md)
+  - [5.2 Performance Measurement](5.2-performance-measurement.md)
+- [6 Checkpoint Management](6-checkpoint-management.md)
+  - [6.1 Pre-trained Model Zoo](6.1-pre-trained-model-zoo.md)
+  - [6.2 Loading and Saving Models](6.2-loading-and-saving-models.md)
+- [7 Tutorials and Examples](7-tutorials-and-examples.md)
+  - [7.1 ViT and AugReg Notebooks](7.1-vit-and-augreg-notebooks.md)
+  - [7.2 LiT Model Notebook](7.2-lit-model-notebook.md)
+- [8 Command Line Interface](8-command-line-interface.md)
+- [9 Development and Contribution](9-development-and-contribution.md)

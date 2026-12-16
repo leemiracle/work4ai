@@ -1,0 +1,32 @@
+# DeepWiki 索引 — google-research/FLAN
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-24
+> 结构 27 页 · 全文 286221 字符
+
+- [1 Overview](1-overview.md)
+- [2 FLAN v2 Architecture](2-flan-v2-architecture.md)
+  - [2.1 System Components](2.1-system-components.md)
+  - [2.2 Data Flow](2.2-data-flow.md)
+- [3 Task Configuration and Registration](3-task-configuration-and-registration.md)
+  - [3.1 TaskConfig Structure](3.1-taskconfig-structure.md)
+  - [3.2 Task Registration Process](3.2-task-registration-process.md)
+  - [3.3 Available Tasks](3.3-available-tasks.md)
+- [4 Data Preprocessing](4-data-preprocessing.md)
+  - [4.1 Preprocessor Types](4.1-preprocessor-types.md)
+  - [4.2 Template-Based Formatting](4.2-template-based-formatting.md)
+  - [4.3 Multiple-Choice and Dialog Processing](4.3-multiple-choice-and-dialog-processing.md)
+- [5 Mixture Creation](5-mixture-creation.md)
+  - [5.1 Sub-mixtures](5.1-sub-mixtures.md)
+  - [5.2 Mixture Configuration](5.2-mixture-configuration.md)
+  - [5.3 Template Variations](5.3-template-variations.md)
+- [6 Few-Shot Learning](6-few-shot-learning.md)
+  - [6.1 Few-Shot Task Registration](6.1-few-shot-task-registration.md)
+  - [6.2 NIv2 Exemplar Data](6.2-niv2-exemplar-data.md)
+  - [6.3 Few-Shot Pruning and Filtering](6.3-few-shot-pruning-and-filtering.md)
+- [7 Chain-of-Thought (CoT) Support](7-chain-of-thought-cot-support.md)
+  - [7.1 CoT Datasets](7.1-cot-datasets.md)
+  - [7.2 CoT Processing](7.2-cot-processing.md)
+- [8 Usage Guide](8-usage-guide.md)
+  - [8.1 Setup and Installation](8.1-setup-and-installation.md)
+  - [8.2 Example Usage](8.2-example-usage.md)
+  - [8.3 Creating Custom Mixtures](8.3-creating-custom-mixtures.md)

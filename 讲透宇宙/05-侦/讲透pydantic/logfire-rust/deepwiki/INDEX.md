@@ -1,0 +1,32 @@
+# DeepWiki 索引 — pydantic/logfire-rust
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-25
+> 结构 27 页 · 全文 469112 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Configuration](2.1-configuration.md)
+  - [2.2 Basic Usage](2.2-basic-usage.md)
+- [3 Core Concepts](3-core-concepts.md)
+  - [3.1 Spans and Tracing](3.1-spans-and-tracing.md)
+  - [3.2 Logging](3.2-logging.md)
+  - [3.3 Metrics](3.3-metrics.md)
+- [4 API Reference](4-api-reference.md)
+  - [4.1 Instrumentation Macros](4.1-instrumentation-macros.md)
+  - [4.2 Configuration API](4.2-configuration-api.md)
+  - [4.3 Lifecycle Management](4.3-lifecycle-management.md)
+- [5 Ecosystem Integration](5-ecosystem-integration.md)
+  - [5.1 Tracing Crate Integration](5.1-tracing-crate-integration.md)
+  - [5.2 Log Crate Integration](5.2-log-crate-integration.md)
+  - [5.3 Web Framework Integration](5.3-web-framework-integration.md)
+- [6 Export and Output](6-export-and-output.md)
+  - [6.1 OTLP Exporters](6.1-otlp-exporters.md)
+  - [6.2 Console Output](6.2-console-output.md)
+  - [6.3 Custom Exporters](6.3-custom-exporters.md)
+- [7 Advanced Topics](7-advanced-topics.md)
+  - [7.1 AWS Lambda Integration](7.1-aws-lambda-integration.md)
+  - [7.2 Testing with Logfire](7.2-testing-with-logfire.md)
+  - [7.3 Internal Span Processing](7.3-internal-span-processing.md)
+- [8 Architecture](8-architecture.md)
+  - [8.1 Internal Architecture](8.1-internal-architecture.md)
+  - [8.2 OpenTelemetry Integration](8.2-opentelemetry-integration.md)

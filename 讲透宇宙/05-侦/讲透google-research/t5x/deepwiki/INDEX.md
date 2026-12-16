@@ -1,0 +1,31 @@
+# DeepWiki 索引 — google-research/t5x
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-24
+> 结构 26 页 · 全文 343806 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Components](2-core-components.md)
+- [3 Training System](3-training-system.md)
+  - [3.1 Training Loop](3.1-training-loop.md)
+  - [3.2 Checkpointing](3.2-checkpointing.md)
+  - [3.3 Metrics](3.3-metrics.md)
+  - [3.4 Train State and Optimizers](3.4-train-state-and-optimizers.md)
+- [4 Models](4-models.md)
+  - [4.1 Base Model Architecture](4.1-base-model-architecture.md)
+  - [4.2 Decoding Strategies](4.2-decoding-strategies.md)
+  - [4.3 Network Layers](4.3-network-layers.md)
+- [5 Inference and Evaluation](5-inference-and-evaluation.md)
+  - [5.1 Inference Pipeline](5.1-inference-pipeline.md)
+  - [5.3 Interactive Usage](5.3-interactive-usage.md)
+- [6 Infrastructure](6-infrastructure.md)
+  - [6.1 Partitioning](6.1-partitioning.md)
+  - [6.2 Configuration System](6.2-configuration-system.md)
+  - [6.3 Model Export](6.3-model-export.md)
+  - [6.4 Loss Functions](6.4-loss-functions.md)
+- [7 Extensions](7-extensions.md)
+  - [7.1 Mixture of Experts](7.1-mixture-of-experts.md)
+  - [7.2 CALM Early Exit](7.2-calm-early-exit.md)
+- [8 Usage Guides](8-usage-guides.md)
+  - [8.1 Training and Fine-tuning](8.1-training-and-fine-tuning.md)
+  - [8.2 Evaluation and Inference](8.2-evaluation-and-inference.md)
+  - [8.3 GPU Usage](8.3-gpu-usage.md)

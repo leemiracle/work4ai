@@ -1,0 +1,33 @@
+# DeepWiki 索引 — google-research/android_world
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-24
+> 结构 28 页 · 全文 370733 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Running Your First Task](1.2-running-your-first-task.md)
+  - [1.3 Docker Container Setup](1.3-docker-container-setup.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Suite and Task Evaluation Framework](2.1-suite-and-task-evaluation-framework.md)
+  - [2.2 Environment and Device Control](2.2-environment-and-device-control.md)
+  - [2.3 UI Representation and State Management](2.3-ui-representation-and-state-management.md)
+- [3 Android Device Interaction](3-android-device-interaction.md)
+  - [3.1 ADB Utilities and Commands](3.1-adb-utilities-and-commands.md)
+  - [3.2 JSON Actions and Actuation System](3.2-json-actions-and-actuation-system.md)
+  - [3.3 File and Storage Operations](3.3-file-and-storage-operations.md)
+- [4 AI Agents and Intelligence](4-ai-agents-and-intelligence.md)
+  - [4.1 M3A and T3A Agent Implementations](4.1-m3a-and-t3a-agent-implementations.md)
+  - [4.2 LLM Integration and Inference](4.2-llm-integration-and-inference.md)
+  - [4.3 Creating Custom Agents](4.3-creating-custom-agents.md)
+- [5 Task Development and Validation](5-task-development-and-validation.md)
+  - [5.1 Task Validation Framework](5.1-task-validation-framework.md)
+  - [5.2 Information Retrieval Tasks](5.2-information-retrieval-tasks.md)
+  - [5.3 Synthetic Data Generation](5.3-synthetic-data-generation.md)
+- [6 Environment Setup and Configuration](6-environment-setup-and-configuration.md)
+  - [6.1 Device and Application Configuration](6.1-device-and-application-configuration.md)
+- [7 Running Evaluation Suites](7-running-evaluation-suites.md)
+  - [7.1 Task Execution and Result Processing](7.1-task-execution-and-result-processing.md)
+- [8 Example Task Implementations](8-example-task-implementations.md)
+  - [8.1 Communication and SMS Tasks](8.1-communication-and-sms-tasks.md)
+  - [8.2 Media and Entertainment Tasks](8.2-media-and-entertainment-tasks.md)
+  - [8.3 Information Retrieval Examples](8.3-information-retrieval-examples.md)

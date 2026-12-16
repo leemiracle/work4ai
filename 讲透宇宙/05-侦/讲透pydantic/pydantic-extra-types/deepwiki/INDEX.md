@@ -1,0 +1,31 @@
+# DeepWiki 索引 — pydantic/pydantic-extra-types
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-25
+> 结构 26 页 · 全文 434561 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Type Categories Overview](1.2-type-categories-overview.md)
+- [2 Temporal Types](2-temporal-types.md)
+- [3 Geographic and Location Types](3-geographic-and-location-types.md)
+- [4 Financial Types](4-financial-types.md)
+  - [4.1 Payment Card Validation](4.1-payment-card-validation.md)
+  - [4.2 Currency and Banking Codes](4.2-currency-and-banking-codes.md)
+- [5 Network and Infrastructure Types](5-network-and-infrastructure-types.md)
+  - [5.1 Phone Number Validation](5.1-phone-number-validation.md)
+  - [5.2 MAC Address Validation](5.2-mac-address-validation.md)
+  - [5.3 Domain and Path Types](5.3-domain-and-path-types.md)
+- [6 Identifier Types](6-identifier-types.md)
+  - [6.1 ISBN Validation](6.1-isbn-validation.md)
+  - [6.2 ULID Type](6.2-ulid-type.md)
+- [7 Internationalization Types](7-internationalization-types.md)
+- [8 Format Validators](8-format-validators.md)
+  - [8.1 Color Type](8.1-color-type.md)
+  - [8.2 Cron Expression Validation](8.2-cron-expression-validation.md)
+- [9 JSON Schema and API Integration](9-json-schema-and-api-integration.md)
+- [10 Development Guide](10-development-guide.md)
+  - [10.1 Development Environment Setup](10.1-development-environment-setup.md)
+  - [10.2 Testing and CI/CD](10.2-testing-and-ci-cd.md)
+- [11 Architecture and Design Patterns](11-architecture-and-design-patterns.md)
+  - [11.1 Pydantic Integration Patterns](11.1-pydantic-integration-patterns.md)
+  - [11.2 Dependency Management Strategy](11.2-dependency-management-strategy.md)

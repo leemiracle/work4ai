@@ -1,0 +1,31 @@
+# DeepWiki 索引 — google-research/dreamer
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-24
+> 结构 26 页 · 全文 193431 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Package Structure](1.1-package-structure.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 Core Architecture](3-core-architecture.md)
+- [4 Control System](4-control-system.md)
+  - [4.1 MPC Agent](4.1-mpc-agent.md)
+  - [4.2 Planning Algorithms](4.2-planning-algorithms.md)
+  - [4.3 Environment Management](4.3-environment-management.md)
+  - [4.4 Simulation and Data Collection](4.4-simulation-and-data-collection.md)
+  - [4.5 Temporal Difference Learning](4.5-temporal-difference-learning.md)
+- [5 Models](5-models.md)
+  - [5.1 Base Model](5.1-base-model.md)
+  - [5.2 RSSM (Recurrent State-Space Model)](5.2-rssm-recurrent-state-space-model.md)
+- [6 Neural Networks](6-neural-networks.md)
+  - [6.1 Feed-Forward Networks](6.1-feed-forward-networks.md)
+  - [6.2 Convolutional Networks](6.2-convolutional-networks.md)
+  - [6.3 Proprioceptive Networks](6.3-proprioceptive-networks.md)
+- [7 Probability Distributions](7-probability-distributions.md)
+  - [7.1 OneHot Distribution](7.1-onehot-distribution.md)
+  - [7.2 TanhNormal Distribution](7.2-tanhnormal-distribution.md)
+- [8 Training System](8-training-system.md)
+  - [8.1 Configuration System](8.1-configuration-system.md)
+  - [8.2 Objective Functions](8.2-objective-functions.md)
+  - [8.3 Utilities](8.3-utilities.md)
+- [9 Repository Information](9-repository-information.md)
+  - [9.1 License and Authors](9.1-license-and-authors.md)

@@ -1,0 +1,32 @@
+# DeepWiki 索引 — google-research/tuning_playbook
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-24
+> 结构 27 页 · 全文 286566 字符
+
+- [1 Deep Learning Tuning Playbook](1-deep-learning-tuning-playbook.md)
+  - [1.1 How to Use This Playbook](1.1-how-to-use-this-playbook.md)
+  - [1.2 Citation and License](1.2-citation-and-license.md)
+  - [1.3 Contributing](1.3-contributing.md)
+- [2 Initial Configuration](2-initial-configuration.md)
+  - [2.1 Model Architecture Selection](2.1-model-architecture-selection.md)
+  - [2.2 Optimizer Selection](2.2-optimizer-selection.md)
+  - [2.3 Batch Size Configuration](2.3-batch-size-configuration.md)
+- [3 Incremental Tuning Strategy](3-incremental-tuning-strategy.md)
+  - [3.1 Exploration vs. Exploitation](3.1-exploration-vs.-exploitation.md)
+  - [3.2 Hyperparameter Classification](3.2-hyperparameter-classification.md)
+  - [3.3 Experiment Design](3.3-experiment-design.md)
+- [4 Result Analysis and Visualization](4-result-analysis-and-visualization.md)
+  - [4.1 Isolation Plots](4.1-isolation-plots.md)
+  - [4.2 Search Space Visualization](4.2-search-space-visualization.md)
+  - [4.3 Training Curves Analysis](4.3-training-curves-analysis.md)
+- [5 Training Duration Decisions](5-training-duration-decisions.md)
+  - [5.1 Compute-Bound Scenarios](5.1-compute-bound-scenarios.md)
+  - [5.2 Non-Compute-Bound Scenarios](5.2-non-compute-bound-scenarios.md)
+- [6 Training Stability](6-training-stability.md)
+  - [6.1 Learning Rate Warmup](6.1-learning-rate-warmup.md)
+  - [6.2 Gradient Clipping](6.2-gradient-clipping.md)
+- [7 Training Pipeline Optimization](7-training-pipeline-optimization.md)
+  - [7.1 Input Pipeline Optimization](7.1-input-pipeline-optimization.md)
+  - [7.2 Evaluation Strategy](7.2-evaluation-strategy.md)
+  - [7.3 Checkpoint Management](7.3-checkpoint-management.md)
+  - [7.4 Multi-Host Considerations](7.4-multi-host-considerations.md)
