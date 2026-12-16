@@ -1,0 +1,33 @@
+# DeepWiki 索引 — snakers4/silero-vad
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-25
+> 结构 28 页 · 全文 274576 字符
+
+- [1 Home](1-home.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Core Components](2.1-core-components.md)
+  - [2.2 Model Loading System](2.2-model-loading-system.md)
+- [3 Installation and Setup](3-installation-and-setup.md)
+- [4 Basic Usage](4-basic-usage.md)
+  - [4.1 Core Functions](4.1-core-functions.md)
+  - [4.2 Using with PyTorch JIT](4.2-using-with-pytorch-jit.md)
+  - [4.3 Using with ONNX](4.3-using-with-onnx.md)
+- [5 Advanced Usage](5-advanced-usage.md)
+  - [5.1 VADIterator for Streaming](5.1-vaditerator-for-streaming.md)
+  - [5.2 Real-time Audio Processing](5.2-real-time-audio-processing.md)
+  - [5.3 Parallel Processing](5.3-parallel-processing.md)
+  - [5.4 Model Tuning](5.4-model-tuning.md)
+- [6 Language Integrations](6-language-integrations.md)
+  - [6.1 Python Examples](6.1-python-examples.md)
+  - [6.2 C++ Integration](6.2-c-integration.md)
+  - [6.3 Java Integration](6.3-java-integration.md)
+  - [6.4 Go Integration](6.4-go-integration.md)
+  - [6.5 C# Integration](6.5-c-integration.md)
+  - [6.6 Rust Integration](6.6-rust-integration.md)
+  - [6.7 Haskell Integration](6.7-haskell-integration.md)
+  - [6.8 Other Languages](6.8-other-languages.md)
+- [7 Special Use Cases](7-special-use-cases.md)
+  - [7.1 Microphone Integration](7.1-microphone-integration.md)
+  - [7.2 WebRTC Integration](7.2-webrtc-integration.md)
+- [8 Data and Datasets](8-data-and-datasets.md)
+- [9 Contributing](9-contributing.md)

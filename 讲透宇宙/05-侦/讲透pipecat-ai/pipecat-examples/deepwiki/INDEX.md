@@ -1,0 +1,30 @@
+# DeepWiki 索引 — pipecat-ai/pipecat-examples
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-25
+> 结构 25 页 · 全文 493847 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Repository Structure](1.2-repository-structure.md)
+  - [1.3 Common Architecture Patterns](1.3-common-architecture-patterns.md)
+- [2 Simple Chatbot Example](2-simple-chatbot-example.md)
+  - [2.1 iOS Client](2.1-ios-client.md)
+  - [2.2 Android Client](2.2-android-client.md)
+  - [2.3 React Native Client](2.3-react-native-client.md)
+  - [2.4 Server Implementation](2.4-server-implementation.md)
+  - [2.5 Configuration and Dependencies](2.5-configuration-and-dependencies.md)
+- [3 Telephony Examples](3-telephony-examples.md)
+  - [3.1 Twilio Inbound Chatbot](3.1-twilio-inbound-chatbot.md)
+  - [3.2 Twilio Outbound Chatbot](3.2-twilio-outbound-chatbot.md)
+  - [3.3 Daily PSTN Dial-in](3.3-daily-pstn-dial-in.md)
+- [4 Cloud Deployment Examples](4-cloud-deployment-examples.md)
+  - [4.1 AWS AgentCore WebSocket Deployment](4.1-aws-agentcore-websocket-deployment.md)
+  - [4.2 AWS AgentCore Pipeline Integration](4.2-aws-agentcore-pipeline-integration.md)
+  - [4.3 Pipecat Cloud P2P WebRTC](4.3-pipecat-cloud-p2p-webrtc.md)
+- [5 Advanced Examples](5-advanced-examples.md)
+  - [5.1 Code Helper with Custom Text Processing](5.1-code-helper-with-custom-text-processing.md)
+  - [5.2 Video Transform Android](5.2-video-transform-android.md)
+- [6 Configuration and Setup](6-configuration-and-setup.md)
+  - [6.1 Environment Variables and API Keys](6.1-environment-variables-and-api-keys.md)
+  - [6.2 Local Development Setup](6.2-local-development-setup.md)
+  - [6.3 Deployment Configurations](6.3-deployment-configurations.md)

@@ -1,0 +1,30 @@
+# DeepWiki 索引 — chidiwilliams/buzz
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-25
+> 结构 25 页 · 全文 235320 字符
+
+- [1 Overview](1-overview.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Application Bootstrap and Initialization](3.1-application-bootstrap-and-initialization.md)
+  - [3.2 Transcription System](3.2-transcription-system.md)
+  - [3.3 Model Management System](3.3-model-management-system.md)
+  - [3.4 Database and Persistence Layer](3.4-database-and-persistence-layer.md)
+  - [3.5 User Interface Components](3.5-user-interface-components.md)
+  - [3.6 Internationalization System](3.6-internationalization-system.md)
+- [4 Features and Usage](4-features-and-usage.md)
+  - [4.1 File Transcription](4.1-file-transcription.md)
+  - [4.2 Live Recording](4.2-live-recording.md)
+  - [4.3 Transcription Viewer and Editor](4.3-transcription-viewer-and-editor.md)
+  - [4.4 Settings and Preferences](4.4-settings-and-preferences.md)
+- [5 Building and Packaging](5-building-and-packaging.md)
+  - [5.1 Dependencies Management](5.1-dependencies-management.md)
+  - [5.2 Build System](5.2-build-system.md)
+  - [5.3 CI/CD Pipeline](5.3-ci-cd-pipeline.md)
+  - [5.4 Distribution Packages](5.4-distribution-packages.md)
+- [6 Development Guide](6-development-guide.md)
+  - [6.1 Setting Up Development Environment](6.1-setting-up-development-environment.md)
+  - [6.2 Code Architecture Deep Dive](6.2-code-architecture-deep-dive.md)
+  - [6.3 Contributing Guidelines](6.3-contributing-guidelines.md)
+- [7 Troubleshooting and FAQ](7-troubleshooting-and-faq.md)
+- [8 Glossary](8-glossary.md)

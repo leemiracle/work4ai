@@ -1,0 +1,30 @@
+# DeepWiki 索引 — rhasspy/piper
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-25
+> 结构 25 页 · 全文 189261 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core TTS Engine](2-core-tts-engine.md)
+  - [2.1 Text Processing and Phonemization](2.1-text-processing-and-phonemization.md)
+  - [2.2 Audio Synthesis](2.2-audio-synthesis.md)
+  - [2.3 Command Line Interface](2.3-command-line-interface.md)
+- [3 Voice Management](3-voice-management.md)
+  - [3.1 Available Voices](3.1-available-voices.md)
+  - [3.2 Voice Configuration](3.2-voice-configuration.md)
+  - [3.3 Voice Download and Management](3.3-voice-download-and-management.md)
+- [4 Training Pipeline](4-training-pipeline.md)
+  - [4.1 Data Preparation](4.1-data-preparation.md)
+  - [4.2 Training Models](4.2-training-models.md)
+  - [4.3 Exporting Models](4.3-exporting-models.md)
+  - [4.4 Model Benchmarking](4.4-model-benchmarking.md)
+- [5 Python Interface](5-python-interface.md)
+  - [5.1 Using the Python API](5.1-using-the-python-api.md)
+  - [5.2 HTTP Server](5.2-http-server.md)
+- [6 Building and Deployment](6-building-and-deployment.md)
+  - [6.1 Building from Source](6.1-building-from-source.md)
+  - [6.2 Containerization](6.2-containerization.md)
+  - [6.3 CI/CD Pipeline](6.3-ci-cd-pipeline.md)
+- [7 Development](7-development.md)
+  - [7.1 Development Environment](7.1-development-environment.md)
+  - [7.2 Code Style and Testing](7.2-code-style-and-testing.md)
+- [8 Glossary](8-glossary.md)

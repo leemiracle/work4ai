@@ -1,0 +1,32 @@
+# DeepWiki 索引 — pipecat-ai/pipecat-client-web
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-25
+> 结构 27 页 · 全文 433960 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Packages](1.2-packages.md)
+  - [1.3 Build Process](1.3-build-process.md)
+- [2 Core JavaScript Client](2-core-javascript-client.md)
+  - [2.1 PipecatClient Class](2.1-pipecatclient-class.md)
+  - [2.2 Connection Lifecycle](2.2-connection-lifecycle.md)
+  - [2.3 Transport Layer](2.3-transport-layer.md)
+  - [2.4 RTVI Protocol](2.4-rtvi-protocol.md)
+  - [2.5 Device Management](2.5-device-management.md)
+  - [2.6 Event System](2.6-event-system.md)
+  - [2.7 Error Handling](2.7-error-handling.md)
+  - [2.8 Message Dispatching](2.8-message-dispatching.md)
+  - [2.9 Configuration](2.9-configuration.md)
+- [3 React Client](3-react-client.md)
+  - [3.1 Provider Setup](3.1-provider-setup.md)
+  - [3.2 State Management](3.2-state-management.md)
+  - [3.3 Media Components](3.3-media-components.md)
+  - [3.4 Control Components](3.4-control-components.md)
+  - [3.5 Hooks](3.5-hooks.md)
+- [4 Usage Guides](4-usage-guides.md)
+  - [4.1 Getting Started](4.1-getting-started.md)
+  - [4.2 Connection and Authentication](4.2-connection-and-authentication.md)
+  - [4.3 Working with Media Devices](4.3-working-with-media-devices.md)
+  - [4.4 Handling Events and Messages](4.4-handling-events-and-messages.md)
+  - [4.5 React Integration Patterns](4.5-react-integration-patterns.md)
+  - [4.6 Advanced Configuration](4.6-advanced-configuration.md)
