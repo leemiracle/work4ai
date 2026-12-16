@@ -1,0 +1,40 @@
+# DeepWiki 索引 — CJReinforce/PURE
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 25 页 · 全文 437994 字符
+
+- [1 Home](1-home.md)
+- [2 Training System](2-training-system.md)
+  - [2.1 PRM Training](2.1-prm-training.md)
+  - [2.2 Supervised Fine-Tuning (SFT)](2.2-supervised-fine-tuning-sft.md)
+  - [2.3 LoRA & PEFT](2.3-lora-peft.md)
+  - [2.4 Reinforcement Learning](2.4-reinforcement-learning.md)
+  - [2.5 Large-Scale Training with Megatron-LM](2.5-large-scale-training-with-megatron-lm.md)
+  - [2.6 Training Configurations](2.6-training-configurations.md)
+- [3 Evaluation System](3-evaluation-system.md)
+  - [3.1 ProcessBench Evaluation](3.1-processbench-evaluation.md)
+  - [3.2 Best-of-N (BoN) Evaluation](3.2-best-of-n-bon-evaluation.md)
+  - [3.3 PRMBench Integration](3.3-prmbench-integration.md)
+- [4 CI/CD & Testing Infrastructure](4-ci-cd-testing-infrastructure.md)
+  - [4.1 Testing Strategy & Architecture](4.1-testing-strategy-architecture.md)
+  - [4.2 End-to-End Training Tests](4.2-end-to-end-training-tests.md)
+  - [4.3 Component & Unit Tests](4.3-component-unit-tests.md)
+  - [4.4 Quality Assurance & Security](4.4-quality-assurance-security.md)
+- [5 Infrastructure & Environment](5-infrastructure-environment.md)
+  - [5.1 Hardware & Self-Hosted Runners](5.1-hardware-self-hosted-runners.md)
+  - [5.2 Container Environments](5.2-container-environments.md)
+  - [5.3 External Service Integrations](5.3-external-service-integrations.md)
+- [6 Developer Guide](6-developer-guide.md)
+  - [6.1 Development Setup](6.1-development-setup.md)
+  - [6.2 Code Style & Formatting](6.2-code-style-formatting.md)
+  - [6.3 Configuration Management](6.3-configuration-management.md)
+
+## 附：结构清单外的页
+- [Dataset & Ray Tests](x1-dataset-ray-tests.md)
+- [Digit Completion E2E Tests](x2-digit-completion-e2e-tests.md)
+- [GSM8K E2E Tests](x3-gsm8k-e2e-tests.md)
+- [Megatron E2E Tests](x4-megatron-e2e-tests.md)
+- [Model Compatibility Tests](x5-model-compatibility-tests.md)
+- [SFT & LoRA E2E Tests](x6-sft-lora-e2e-tests.md)
+- [Sandbox Tests](x7-sandbox-tests.md)
+- [vLLM Integration Tests](x8-vllm-integration-tests.md)

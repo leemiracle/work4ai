@@ -1,0 +1,33 @@
+# DeepWiki 索引 — WangJingyao07/Awesome-GRPO
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 28 页 · 全文 535007 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Training Pipeline](3.1-training-pipeline.md)
+  - [3.2 Generation Worker](3.2-generation-worker.md)
+  - [3.3 Reference Server and Batch Processing](3.3-reference-server-and-batch-processing.md)
+  - [3.4 Configuration System](3.4-configuration-system.md)
+- [4 Algorithm Variants](4-algorithm-variants.md)
+  - [4.1 GRPO - Base Algorithm](4.1-grpo-base-algorithm.md)
+  - [4.2 DAPO - Dynamic Sampling Policy Optimization](4.2-dapo-dynamic-sampling-policy-optimization.md)
+  - [4.3 Dr.GRPO - Debiased Relative GRPO](4.3-dr.grpo-debiased-relative-grpo.md)
+  - [4.4 2-GRPO - Two-Stage GRPO](4.4-2-grpo-two-stage-grpo.md)
+  - [4.5 GTPO - Token-Level Entropy Shaping](4.5-gtpo-token-level-entropy-shaping.md)
+  - [4.6 GSPO - Sequence-Level Entropy Shaping](4.6-gspo-sequence-level-entropy-shaping.md)
+  - [4.7 GMPO - Geometric Mean Policy Optimization](4.7-gmpo-geometric-mean-policy-optimization.md)
+  - [4.8 Other Algorithm Variants](4.8-other-algorithm-variants.md)
+- [5 Implementation Details](5-implementation-details.md)
+  - [5.1 Reward System](5.1-reward-system.md)
+  - [5.2 DeepSpeed Integration](5.2-deepspeed-integration.md)
+  - [5.3 vLLM Integration](5.3-vllm-integration.md)
+  - [5.4 System Prompts and Output Formatting](5.4-system-prompts-and-output-formatting.md)
+- [6 Usage Guide](6-usage-guide.md)
+  - [6.1 Training a Model](6.1-training-a-model.md)
+  - [6.2 Inference and Evaluation](6.2-inference-and-evaluation.md)
+  - [6.3 Configuration Reference](6.3-configuration-reference.md)
+- [7 Research Papers and Theory](7-research-papers-and-theory.md)
+- [8 Troubleshooting and FAQ](8-troubleshooting-and-faq.md)
+- [9 Development and Contributing](9-development-and-contributing.md)

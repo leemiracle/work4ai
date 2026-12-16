@@ -1,0 +1,33 @@
+# DeepWiki 索引 — opendilab/DI-engine
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 28 页 · 全文 435842 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Getting Started](1.2-getting-started.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Configuration System](2.1-configuration-system.md)
+  - [2.2 Task and Context Framework](2.2-task-and-context-framework.md)
+  - [2.3 Middleware System](2.3-middleware-system.md)
+- [3 Environment System](3-environment-system.md)
+  - [3.1 Environment Wrappers](3.1-environment-wrappers.md)
+  - [3.2 Environment Managers](3.2-environment-managers.md)
+- [4 Policy System](4-policy-system.md)
+  - [4.1 Policy Gradient Methods](4.1-policy-gradient-methods.md)
+  - [4.2 Value-Based Methods](4.2-value-based-methods.md)
+  - [4.3 Actor-Critic Methods](4.3-actor-critic-methods.md)
+  - [4.4 Multi-Agent Methods](4.4-multi-agent-methods.md)
+- [5 Model System](5-model-system.md)
+  - [5.1 Model Components](5.1-model-components.md)
+  - [5.2 Model Templates](5.2-model-templates.md)
+  - [5.3 Model Wrappers](5.3-model-wrappers.md)
+- [6 Training Pipelines](6-training-pipelines.md)
+  - [6.1 Serial Pipeline](6.1-serial-pipeline.md)
+  - [6.2 Collectors and Evaluators](6.2-collectors-and-evaluators.md)
+- [7 Deployment and Tools](7-deployment-and-tools.md)
+  - [7.1 Docker Integration](7.1-docker-integration.md)
+  - [7.2 CI/CD Pipeline](7.2-ci-cd-pipeline.md)
+- [8 Utilities](8-utilities.md)
+  - [8.1 PyTorch Utilities](8.1-pytorch-utilities.md)
+  - [8.2 Reinforcement Learning Utilities](8.2-reinforcement-learning-utilities.md)

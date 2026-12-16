@@ -1,0 +1,33 @@
+# DeepWiki 索引 — yandexdataschool/Practical_RL
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 28 页 · 全文 305549 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation & Environment Setup](1.1-installation-environment-setup.md)
+  - [1.2 Course Syllabus & Structure](1.2-course-syllabus-structure.md)
+- [2 Fundamental RL Concepts](2-fundamental-rl-concepts.md)
+  - [2.1 Markov Decision Processes](2.1-markov-decision-processes.md)
+  - [2.2 Cross-Entropy Method](2.2-cross-entropy-method.md)
+  - [2.3 Value Iteration and Q-Learning](2.3-value-iteration-and-q-learning.md)
+  - [2.4 Monte Carlo Tree Search](2.4-monte-carlo-tree-search.md)
+- [3 Deep Q-Networks](3-deep-q-networks.md)
+  - [3.1 DQN Architecture](3.1-dqn-architecture.md)
+  - [3.2 Experience Replay and Training](3.2-experience-replay-and-training.md)
+  - [3.3 DQN Extensions and Improvements](3.3-dqn-extensions-and-improvements.md)
+- [4 Policy Gradient Methods](4-policy-gradient-methods.md)
+  - [4.1 REINFORCE Algorithm](4.1-reinforce-algorithm.md)
+  - [4.2 Advantage Actor-Critic (A2C)](4.2-advantage-actor-critic-a2c.md)
+  - [4.3 Advanced Policy Methods](4.3-advanced-policy-methods.md)
+- [5 Exploration Techniques](5-exploration-techniques.md)
+  - [5.1 Multi-Armed Bandits](5.1-multi-armed-bandits.md)
+  - [5.2 Advanced Exploration Strategies](5.2-advanced-exploration-strategies.md)
+  - [5.3 Q-Learning with Exploration](5.3-q-learning-with-exploration.md)
+- [6 Specialized Topics](6-specialized-topics.md)
+  - [6.1 Sequence-to-Sequence Models](6.1-sequence-to-sequence-models.md)
+  - [6.2 Partially Observable MDPs](6.2-partially-observable-mdps.md)
+  - [6.3 Additional Advanced Topics](6.3-additional-advanced-topics.md)
+- [7 Development Tools](7-development-tools.md)
+  - [7.1 Data Loading and Preprocessing](7.1-data-loading-and-preprocessing.md)
+  - [7.2 Environment Wrappers](7.2-environment-wrappers.md)
+  - [7.3 Educational Resources](7.3-educational-resources.md)

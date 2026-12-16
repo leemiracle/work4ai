@@ -1,0 +1,30 @@
+# DeepWiki 索引 — ikostrikov/pytorch-a2c-ppo-acktr-gail
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 25 页 · 全文 237089 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Requirements](1.1-installation-and-requirements.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+- [2 Training System](2-training-system.md)
+  - [2.1 Main Training Loop](2.1-main-training-loop.md)
+  - [2.2 Experience Collection](2.2-experience-collection.md)
+- [3 Environment System](3-environment-system.md)
+  - [3.1 Environment Creation](3.1-environment-creation.md)
+  - [3.2 Environment Wrappers](3.2-environment-wrappers.md)
+- [4 Policy Models](4-policy-models.md)
+  - [4.1 Network Architectures](4.1-network-architectures.md)
+  - [4.2 Action Distributions](4.2-action-distributions.md)
+- [5 Reinforcement Learning Algorithms](5-reinforcement-learning-algorithms.md)
+  - [5.1 A2C and ACKTR](5.1-a2c-and-acktr.md)
+  - [5.3 KFAC Optimizer](5.3-kfac-optimizer.md)
+- [6 GAIL - Generative Adversarial Imitation Learning](6-gail-generative-adversarial-imitation-learning.md)
+  - [6.1 GAIL Components](6.1-gail-components.md)
+  - [6.2 Using GAIL with RL Algorithms](6.2-using-gail-with-rl-algorithms.md)
+- [7 Running Experiments](7-running-experiments.md)
+  - [7.1 Command Line Arguments](7.1-command-line-arguments.md)
+  - [7.2 Parallel Execution](7.2-parallel-execution.md)
+- [8 Evaluation and Visualization](8-evaluation-and-visualization.md)
+  - [8.1 Evaluating Trained Agents](8.1-evaluating-trained-agents.md)
+  - [8.2 Visualizing Training Results](8.2-visualizing-training-results.md)
+- [9 Utility Functions](9-utility-functions.md)

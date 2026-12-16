@@ -1,0 +1,33 @@
+# DeepWiki 索引 — ugr-sail/sinergym
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 28 页 · 全文 339945 字符
+
+- [1 Overview](1-overview.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Environment System (EplusEnv)](3.1-environment-system-eplusenv.md)
+  - [3.2 Building Configuration (ModelJSON)](3.2-building-configuration-modeljson.md)
+  - [3.3 Simulation Engine Integration](3.3-simulation-engine-integration.md)
+- [4 Environment Configuration](4-environment-configuration.md)
+  - [4.1 Building Models](4.1-building-models.md)
+  - [4.2 Action and Observation Spaces](4.2-action-and-observation-spaces.md)
+- [5 Wrapper System](5-wrapper-system.md)
+  - [5.1 Available Wrappers](5.1-available-wrappers.md)
+- [6 Reward Functions](6-reward-functions.md)
+- [7 Control Strategies](7-control-strategies.md)
+  - [7.1 Rule-Based Controllers](7.1-rule-based-controllers.md)
+  - [7.2 Deep Reinforcement Learning](7.2-deep-reinforcement-learning.md)
+  - [7.3 Training and Evaluation Scripts](7.3-training-and-evaluation-scripts.md)
+- [8 Logging and Monitoring](8-logging-and-monitoring.md)
+  - [8.1 Output Management](8.1-output-management.md)
+  - [8.2 Evaluation and Callbacks](8.2-evaluation-and-callbacks.md)
+- [9 Cloud Deployment and Infrastructure](9-cloud-deployment-and-infrastructure.md)
+  - [9.1 Google Cloud Integration](9.1-google-cloud-integration.md)
+  - [9.2 CI/CD and GitHub Actions](9.2-ci-cd-and-github-actions.md)
+- [10 Advanced Topics](10-advanced-topics.md)
+  - [10.1 Hyperparameter Sweeps](10.1-hyperparameter-sweeps.md)
+  - [10.2 Custom Environment Creation](10.2-custom-environment-creation.md)
+- [11 Examples and Tutorials](11-examples-and-tutorials.md)
+- [12 Development and Contributing](12-development-and-contributing.md)
+- [13 API Reference](13-api-reference.md)

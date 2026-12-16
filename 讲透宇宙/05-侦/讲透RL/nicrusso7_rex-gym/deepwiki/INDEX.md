@@ -1,0 +1,31 @@
+# DeepWiki 索引 — nicrusso7/rex-gym
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 26 页 · 全文 285168 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+- [2 CLI Reference](2-cli-reference.md)
+- [3 Gym Environments](3-gym-environments.md)
+  - [3.1 Environment Registration](3.1-environment-registration.md)
+  - [3.2 Base Environment](3.2-base-environment.md)
+  - [3.3 Control Modes: IK and Open Loop](3.3-control-modes-ik-and-open-loop.md)
+  - [3.4 Gallop Environment](3.4-gallop-environment.md)
+  - [3.5 Walk and Go Environments](3.5-walk-and-go-environments.md)
+  - [3.6 Turn Environment](3.6-turn-environment.md)
+  - [3.7 Standup Environment](3.7-standup-environment.md)
+  - [3.8 Poses Environment](3.8-poses-environment.md)
+  - [3.9 Environment Wrappers](3.9-environment-wrappers.md)
+- [4 Robot Model](4-robot-model.md)
+  - [4.1 Rex Simulation Model](4.1-rex-simulation-model.md)
+  - [4.2 Motor Model](4.2-motor-model.md)
+  - [4.3 Kinematics](4.3-kinematics.md)
+  - [4.4 Gait Planner](4.4-gait-planner.md)
+  - [4.5 Terrain Generation](4.5-terrain-generation.md)
+  - [4.6 URDF and Simulation Assets](4.6-urdf-and-simulation-assets.md)
+- [5 Training System](5-training-system.md)
+  - [5.1 Trainer](5.1-trainer.md)
+  - [5.2 PPO Configuration](5.2-ppo-configuration.md)
+  - [5.3 Pre-trained Policies](5.3-pre-trained-policies.md)
+- [6 Development and Packaging](6-development-and-packaging.md)

@@ -1,0 +1,30 @@
+# DeepWiki 索引 — EvolutionGym/evogym
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 25 页 · 全文 237324 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation](1.1-installation.md)
+  - [1.2 Quick Start](1.2-quick-start.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Core Components](2.1-core-components.md)
+  - [2.2 C++ Simulator](2.2-c-simulator.md)
+  - [2.3 Rendering System](2.3-rendering-system.md)
+- [3 Environments](3-environments.md)
+  - [3.1 Environment Base Classes](3.1-environment-base-classes.md)
+  - [3.2 Available Environments](3.2-available-environments.md)
+  - [3.3 Creating Custom Environments](3.3-creating-custom-environments.md)
+- [4 Optimization Algorithms](4-optimization-algorithms.md)
+  - [4.1 PPO for Controller Optimization](4.1-ppo-for-controller-optimization.md)
+  - [4.2 Genetic Algorithms for Co-Design](4.2-genetic-algorithms-for-co-design.md)
+  - [4.3 Bayesian Optimization for Co-Design](4.3-bayesian-optimization-for-co-design.md)
+  - [4.4 CPPN-NEAT for Co-Design](4.4-cppn-neat-for-co-design.md)
+- [5 Tutorials and Examples](5-tutorials-and-examples.md)
+  - [5.1 Basic API Usage](5.1-basic-api-usage.md)
+  - [5.2 Visualization Tools](5.2-visualization-tools.md)
+  - [5.3 Design Tool](5.3-design-tool.md)
+  - [5.4 Advanced Examples](5.4-advanced-examples.md)
+- [6 Development Guide](6-development-guide.md)
+  - [6.1 Building from Source](6.1-building-from-source.md)
+  - [6.2 Testing Framework](6.2-testing-framework.md)
+  - [6.3 Creating Robot Utilities](6.3-creating-robot-utilities.md)

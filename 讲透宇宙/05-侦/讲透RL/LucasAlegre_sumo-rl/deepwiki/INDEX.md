@@ -1,0 +1,31 @@
+# DeepWiki 索引 — LucasAlegre/sumo-rl
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 26 页 · 全文 188393 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Environment](2-core-environment.md)
+  - [2.1 Traffic Signal Control](2.1-traffic-signal-control.md)
+  - [2.2 Observation Space](2.2-observation-space.md)
+  - [2.3 Action Space](2.3-action-space.md)
+  - [2.4 Reward Functions](2.4-reward-functions.md)
+- [3 RL Frameworks Integration](3-rl-frameworks-integration.md)
+  - [3.1 Gymnasium Interface](3.1-gymnasium-interface.md)
+  - [3.2 PettingZoo Interface](3.2-pettingzoo-interface.md)
+- [4 Reinforcement Learning Agents](4-reinforcement-learning-agents.md)
+  - [4.1 Q-Learning Agent](4.1-q-learning-agent.md)
+  - [4.2 SARSA Agent](4.2-sarsa-agent.md)
+  - [4.3 Deep Learning Agents](4.3-deep-learning-agents.md)
+- [5 Traffic Scenarios](5-traffic-scenarios.md)
+  - [5.1 Single Intersection Experiments](5.1-single-intersection-experiments.md)
+  - [5.2 Grid Networks](5.2-grid-networks.md)
+  - [5.3 RESCO Environments](5.3-resco-environments.md)
+- [6 Utilities](6-utilities.md)
+  - [6.1 Visualization Tools](6.1-visualization-tools.md)
+  - [6.2 Route Generation](6.2-route-generation.md)
+- [7 Development Guide](7-development-guide.md)
+  - [7.1 Installation](7.1-installation.md)
+  - [7.2 Testing](7.2-testing.md)
+  - [7.3 Documentation System](7.3-documentation-system.md)
+  - [7.4 Contributing](7.4-contributing.md)
+- [8 Glossary](8-glossary.md)

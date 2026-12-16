@@ -1,0 +1,33 @@
+# DeepWiki 索引 — xlang-ai/CUA-Gym
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 28 页 · 全文 197518 字符
+
+- [1 CUA-Gym Overview](1-cua-gym-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Architecture Overview](1.2-architecture-overview.md)
+- [2 Pipeline Agents](2-pipeline-agents.md)
+  - [2.1 Task Generation Agent (task-gen)](2.1-task-generation-agent-task-gen.md)
+  - [2.2 Orchestrator Agent](2.2-orchestrator-agent.md)
+  - [2.3 Setup Generator Agent (setup-gen)](2.3-setup-generator-agent-setup-gen.md)
+  - [2.4 Reward Generator Agent (reward-gen)](2.4-reward-generator-agent-reward-gen.md)
+- [3 Infrastructure and Tooling](3-infrastructure-and-tooling.md)
+  - [3.1 VM Environment Layer (env.py and env_cli.py)](3.1-vm-environment-layer-env.py-and-env-cli.py.md)
+  - [3.2 Batch Orchestrator Runner (batch_orchestrator.py)](3.2-batch-orchestrator-runner-batch-orchestrator.py.md)
+  - [3.3 LLM Utilities (llm_utils.py and reward_judge.py)](3.3-llm-utilities-llm-utils.py-and-reward-judge.py.md)
+- [4 Quality Filtering Pipeline](4-quality-filtering-pipeline.md)
+  - [4.1 Majority-Vote LLM Filter](4.1-majority-vote-llm-filter.md)
+  - [4.2 Critic Prompt and Taxonomy](4.2-critic-prompt-and-taxonomy.md)
+- [5 Domain Skills](5-domain-skills.md)
+  - [5.1 Creating Domain Skills (/create-skill command)](5.1-creating-domain-skills-create-skill-command.md)
+  - [5.2 Desktop Application Skills](5.2-desktop-application-skills.md)
+  - [5.3 Browser and Diagramming Skills](5.3-browser-and-diagramming-skills.md)
+  - [5.4 Mock Website Skills and Schemas](5.4-mock-website-skills-and-schemas.md)
+- [6 Dataset and Deployment](6-dataset-and-deployment.md)
+  - [6.1 CUA-Gym Dataset Format](6.1-cua-gym-dataset-format.md)
+  - [6.2 Materializing Dataset URLs (materialize_dataset_urls.py)](6.2-materializing-dataset-urls-materialize-dataset-urls.py.md)
+  - [6.3 CUA-Gym-Hub Mock Web Environments](6.3-cua-gym-hub-mock-web-environments.md)
+- [7 Contributing and Project Governance](7-contributing-and-project-governance.md)
+  - [7.1 Adding New Domain Skills](7.1-adding-new-domain-skills.md)
+  - [7.2 License and Usage Policy](7.2-license-and-usage-policy.md)
+- [8 Glossary](8-glossary.md)

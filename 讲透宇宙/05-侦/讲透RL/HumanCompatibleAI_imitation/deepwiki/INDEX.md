@@ -1,0 +1,32 @@
+# DeepWiki 索引 — HumanCompatibleAI/imitation
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 27 页 · 全文 329059 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation and Setup](2.1-installation-and-setup.md)
+  - [2.2 Quick Start Guide](2.2-quick-start-guide.md)
+- [3 Core Algorithms](3-core-algorithms.md)
+  - [3.1 Behavioral Cloning](3.1-behavioral-cloning.md)
+  - [3.2 DAgger (Dataset Aggregation)](3.2-dagger-dataset-aggregation.md)
+  - [3.3 Adversarial Methods (GAIL & AIRL)](3.3-adversarial-methods-gail-airl.md)
+  - [3.4 Preference Comparisons](3.4-preference-comparisons.md)
+  - [3.5 Other Algorithms](3.5-other-algorithms.md)
+- [4 Data Management](4-data-management.md)
+  - [4.1 Data Types and Structures](4.1-data-types-and-structures.md)
+  - [4.2 Rollouts and Trajectory Generation](4.2-rollouts-and-trajectory-generation.md)
+  - [4.3 Serialization and Registry System](4.3-serialization-and-registry-system.md)
+  - [4.4 Demonstrations and Data Loading](4.4-demonstrations-and-data-loading.md)
+- [5 Training and Execution](5-training-and-execution.md)
+  - [5.1 Training Scripts](5.1-training-scripts.md)
+  - [5.2 Parallel Execution and Analysis](5.2-parallel-execution-and-analysis.md)
+  - [5.3 Benchmarking System](5.3-benchmarking-system.md)
+- [6 Infrastructure and Development](6-infrastructure-and-development.md)
+  - [6.1 Build System and CI/CD](6.1-build-system-and-ci-cd.md)
+  - [6.2 Testing Infrastructure](6.2-testing-infrastructure.md)
+  - [6.3 Documentation System](6.3-documentation-system.md)
+- [7 Advanced Topics](7-advanced-topics.md)
+  - [7.1 Reward Networks and Neural Architectures](7.1-reward-networks-and-neural-architectures.md)
+  - [7.2 Policy Architecture and Interactive Policies](7.2-policy-architecture-and-interactive-policies.md)
+  - [7.3 Tutorials and Examples](7.3-tutorials-and-examples.md)

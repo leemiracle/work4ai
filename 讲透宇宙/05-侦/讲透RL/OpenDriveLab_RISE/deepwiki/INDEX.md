@@ -1,0 +1,33 @@
+# DeepWiki 索引 — OpenDriveLab/RISE
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 28 页 · 全文 252072 字符
+
+- [1 RISE: Overview and Architecture](1-rise-overview-and-architecture.md)
+  - [1.1 Getting Started: Installation and Data Preparation](1.1-getting-started-installation-and-data-preparation.md)
+  - [1.2 Repository Structure and Key Concepts](1.2-repository-structure-and-key-concepts.md)
+- [2 Policy Models](2-policy-models.md)
+  - [2.1 Pi0 / Pi0.5 Vision-Language-Action Model](2.1-pi0-pi0.5-vision-language-action-model.md)
+  - [2.2 Gemma and SigLIP Backbone](2.2-gemma-and-siglip-backbone.md)
+  - [2.3 Data Transforms and Preprocessing Pipeline](2.3-data-transforms-and-preprocessing-pipeline.md)
+- [3 Offline Training and Value Learning](3-offline-training-and-value-learning.md)
+  - [3.1 Offline Training Scripts and Configuration](3.1-offline-training-scripts-and-configuration.md)
+  - [3.2 Dataset Loading: LeRobot Format](3.2-dataset-loading-lerobot-format.md)
+  - [3.3 Policy Serving and Client Interface](3.3-policy-serving-and-client-interface.md)
+- [4 Online RL Training](4-online-rl-training.md)
+  - [4.1 Actor Workers: Training and Inference](4.1-actor-workers-training-and-inference.md)
+  - [4.2 Rollout Workers and Environment](4.2-rollout-workers-and-environment.md)
+  - [4.3 Distributed Scheduler and Cluster Management](4.3-distributed-scheduler-and-cluster-management.md)
+  - [4.4 RL Algorithms: PPO, Advantages, and Loss Functions](4.4-rl-algorithms-ppo-advantages-and-loss-functions.md)
+- [5 Dynamics Model (World Model)](5-dynamics-model-world-model.md)
+  - [5.1 Dynamics Model Architecture](5.1-dynamics-model-architecture.md)
+  - [5.2 Dynamics Model Training](5.2-dynamics-model-training.md)
+  - [5.3 Dynamics Model Inference and Integration](5.3-dynamics-model-inference-and-integration.md)
+- [6 Deployment on Piper Robot](6-deployment-on-piper-robot.md)
+  - [6.1 Real-Time Inference Deployment](6.1-real-time-inference-deployment.md)
+  - [6.2 Data Collection and HDF5 Recording](6.2-data-collection-and-hdf5-recording.md)
+- [7 Toolkits and Utilities](7-toolkits-and-utilities.md)
+  - [7.1 Checkpoint Conversion Pipeline](7.1-checkpoint-conversion-pipeline.md)
+  - [7.2 Auto-Placement and Resource Scheduling](7.2-auto-placement-and-resource-scheduling.md)
+  - [7.3 Weight Resharding and Distributed Utilities](7.3-weight-resharding-and-distributed-utilities.md)
+- [8 Glossary](8-glossary.md)

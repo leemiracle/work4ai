@@ -1,0 +1,42 @@
+# DeepWiki 索引 — Kismuz/btgym
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 30 页 · 全文 479500 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Docker Environment](1.2-docker-environment.md)
+  - [1.3 Example Notebooks](1.3-example-notebooks.md)
+- [2 Environment System](2-environment-system.md)
+  - [2.1 BTgymEnv: Gym Interface](2.1-btgymenv-gym-interface.md)
+  - [2.2 BTgymServer: Backtrader Process](2.2-btgymserver-backtrader-process.md)
+  - [2.3 Action and Observation Spaces](2.3-action-and-observation-spaces.md)
+- [3 Data Feed System](3-data-feed-system.md)
+  - [3.1 Data Hierarchy: Dataset, Domain, Trial, Episode](3.1-data-hierarchy-dataset-domain-trial-episode.md)
+  - [3.2 BTgymDataFeedServer](3.2-btgymdatafeedserver.md)
+  - [3.3 Multi-Asset and Casual Data Feeds](3.3-multi-asset-and-casual-data-feeds.md)
+  - [3.4 Synthetic Data Generators](3.4-synthetic-data-generators.md)
+- [4 Strategy System](4-strategy-system.md)
+  - [4.1 BTgymBaseStrategy](4.1-btgymbasestrategy.md)
+  - [4.2 Strategy Observers](4.2-strategy-observers.md)
+  - [4.3 Signal Scaling and State Preprocessing](4.3-signal-scaling-and-state-preprocessing.md)
+- [5 Algorithms](5-algorithms.md)
+  - [5.1 BaseAAC Framework](5.1-baseaac-framework.md)
+  - [5.2 Policy Networks](5.2-policy-networks.md)
+  - [5.3 Runners and Experience Collection](5.3-runners-and-experience-collection.md)
+  - [5.4 Rollouts and Replay Memory](5.4-rollouts-and-replay-memory.md)
+  - [5.5 Distributed Training: Launcher and Worker](5.5-distributed-training-launcher-and-worker.md)
+  - [5.6 Neural Network Building Blocks](5.6-neural-network-building-blocks.md)
+- [6 Rendering and Monitoring](6-rendering-and-monitoring.md)
+  - [6.1 BTgymRendering](6.1-btgymrendering.md)
+  - [6.2 TensorBoard Monitoring](6.2-tensorboard-monitoring.md)
+- [7 Research Components](7-research-components.md)
+  - [7.1 Model-Based Components](7.1-model-based-components.md)
+  - [7.2 Advanced Algorithm Research](7.2-advanced-algorithm-research.md)
+
+## 附：结构清单外的页
+- [Guided Policy Search (GuidedAAC)](x1-guided-policy-search-guidedaac.md)
+- [Meta-Learning (AMLDG)](x2-meta-learning-amldg.md)
+- [Model-Based Data Feeds](x3-model-based-data-feeds.md)
+- [Model-Based Strategies and OUpAAC](x4-model-based-strategies-and-oupaac.md)
+- [Stochastic Process Models](x5-stochastic-process-models.md)

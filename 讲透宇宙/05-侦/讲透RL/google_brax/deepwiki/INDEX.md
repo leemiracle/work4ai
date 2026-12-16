@@ -1,0 +1,32 @@
+# DeepWiki 索引 — google/brax
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 27 页 · 全文 336091 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Physics System](2-core-physics-system.md)
+  - [2.1 System, State, and Motion](2.1-system-state-and-motion.md)
+  - [2.2 Physics Pipelines](2.2-physics-pipelines.md)
+  - [2.3 MJCF Loading and System Creation](2.3-mjcf-loading-and-system-creation.md)
+- [3 Environments](3-environments.md)
+  - [3.1 Environment Base Classes](3.1-environment-base-classes.md)
+  - [3.2 Standard Environments](3.2-standard-environments.md)
+  - [3.3 Environment Registry and Creation](3.3-environment-registry-and-creation.md)
+  - [3.4 Environment Wrappers](3.4-environment-wrappers.md)
+- [4 Reinforcement Learning](4-reinforcement-learning.md)
+  - [4.1 Training Algorithms](4.1-training-algorithms.md)
+  - [4.2 PPO](4.2-ppo.md)
+  - [4.3 SAC, ES, ARS, and APG](4.3-sac-es-ars-and-apg.md)
+  - [4.4 Neural Network Architecture](4.4-neural-network-architecture.md)
+  - [4.5 Behavior Cloning](4.5-behavior-cloning.md)
+  - [4.6 Training Utilities](4.6-training-utilities.md)
+  - [4.7 Checkpointing and Model Management](4.7-checkpointing-and-model-management.md)
+- [5 I/O and Visualization](5-i-o-and-visualization.md)
+  - [5.1 Serialization](5.1-serialization.md)
+  - [5.2 Visualization](5.2-visualization.md)
+- [6 Integration with External Libraries](6-integration-with-external-libraries.md)
+  - [6.1 PyTorch Integration](6.1-pytorch-integration.md)
+  - [6.2 Gym and DM-Env Compatibility](6.2-gym-and-dm-env-compatibility.md)
+- [7 Development and Deployment](7-development-and-deployment.md)
+  - [7.1 Package Structure and Configuration](7.1-package-structure-and-configuration.md)
+  - [7.2 Continuous Integration and Deployment](7.2-continuous-integration-and-deployment.md)

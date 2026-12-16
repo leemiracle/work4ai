@@ -1,0 +1,33 @@
+# DeepWiki 索引 — Purewhiter/mobilegym
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 28 页 · 全文 190833 字符
+
+- [1 MobileGym Overview](1-mobilegym-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Three-Layer Architecture](1.2-three-layer-architecture.md)
+- [2 OS Layer](2-os-layer.md)
+  - [2.1 Task & Activity Management](2.1-task-activity-management.md)
+  - [2.2 OS State & Persistence](2.2-os-state-persistence.md)
+  - [2.3 OS Services](2.3-os-services.md)
+- [3 Apps Layer](3-apps-layer.md)
+  - [3.1 App Module Contract](3.1-app-module-contract.md)
+  - [3.2 Declarative Navigation System](3.2-declarative-navigation-system.md)
+  - [3.3 App Data & State Model](3.3-app-data-state-model.md)
+  - [3.4 Built-in Apps Catalogue](3.4-built-in-apps-catalogue.md)
+- [4 Benchmark Layer (bench_env)](4-benchmark-layer-bench-env.md)
+  - [4.1 Running Benchmarks](4.1-running-benchmarks.md)
+  - [4.2 Task Authoring](4.2-task-authoring.md)
+  - [4.3 Judge System](4.3-judge-system.md)
+  - [4.4 Task Testing](4.4-task-testing.md)
+  - [4.5 Agent Adapters](4.5-agent-adapters.md)
+  - [4.6 Task Splits & Catalogue](4.6-task-splits-catalogue.md)
+- [5 Infrastructure & Tooling](5-infrastructure-tooling.md)
+  - [5.1 Build Pipeline & Vite Tooling](5.1-build-pipeline-vite-tooling.md)
+  - [5.2 Server & Nginx Gateway](5.2-server-nginx-gateway.md)
+  - [5.3 CI/CD & Demo Deployment](5.3-ci-cd-demo-deployment.md)
+  - [5.4 Development Scripts](5.4-development-scripts.md)
+- [6 Browser Runtime API](6-browser-runtime-api.md)
+  - [6.1 State Snapshot API](6.1-state-snapshot-api.md)
+  - [6.2 Input & Control APIs](6.2-input-control-apis.md)
+- [7 Glossary](7-glossary.md)

@@ -1,0 +1,283 @@
+<!-- source: DeepWiki mcp.deepwiki.com · repo ShangtongZhang/reinforcement-learning-an-introduction · page 3 Tabular Solution Methods · fetched 2026-11-13 -->
+
+# Tabular Solution Methods
+
+<details>
+<summary>Relevant source files</summary>
+
+The following files were used as context for generating this wiki page:
+
+- [README.md](README.md)
+
+</details>
+
+
+
+This document provides an overview of the tabular solution methods implemented in the repository, which represent the foundation of reinforcement learning algorithms. These methods use table-based representations for value functions and policies, with separate entries for each state or state-action pair. For more specific information about function approximation approaches that handle larger state spaces, see [Function Approximation](#5).
+
+## Introduction to Tabular Methods
+
+Tabular solution methods form the backbone of reinforcement learning algorithms, implementing the foundational techniques described in chapters 3-7 of Sutton & Barto's book. These methods represent value functions and policies using explicit tables with entries for each state or state-action pair.
+
+The main categories of tabular methods implemented in this repository include:
+
+```mermaid
+graph TD
+    subgraph "Tabular Solution Methods"
+        direction LR
+        A["Tabular Methods"] --> B["Dynamic Programming"]
+        A --> C["Monte Carlo Methods"]
+        A --> D["Temporal Difference Learning"]
+        
+        B --> B1["Policy Evaluation"]
+        B --> B2["Policy Iteration"]
+        B --> B3["Value Iteration"]
+        
+        C --> C1["MC Prediction"]
+        C --> C2["MC with Exploring Starts"]
+        C --> C3["On-policy MC Control"]
+        C --> C4["Off-policy MC Control"]
+        
+        D --> D1["TD(0) Prediction"]
+        D --> D2["SARSA Control"]
+        D --> D3["Q-Learning Control"]
+        D --> D4["Double Q-Learning"]
+        D --> D5["n-step TD Methods"]
+    end
+```
+
+Sources: README.md
+
+## Implementation Architecture
+
+The repository implements these tabular methods with a common pattern that separates the environment, the learning algorithm, and the visualization components:
+
+```mermaid
+graph LR
+    subgraph "Tabular Methods Implementation Structure"
+        Env["Environment Interface"] --> States["State Representation"]
+        Env --> Rewards["Reward Function"]
+        
+        Algorithm["RL Algorithm"] --> ValFunc["Value Function Table"]
+        Algorithm --> Policy["Policy Table"]
+        
+        ValFunc --> Policy
+        
+        Env --"state, reward"--> Algorithm
+        Algorithm --"action"--> Env
+        
+        Algorithm --> Visualization["Result Visualization"]
+    end
+```
+
+Sources: README.md
+
+## Dynamic Programming Methods
+
+Dynamic Programming (DP) methods solve reinforcement learning problems by iteratively improving value functions and policies using the Bellman equations, assuming a perfect model of the environment.
+
+### Implemented DP Methods
+
+The repository includes implementations of:
+
+1. **Policy Evaluation**: Iteratively computes the value function for a given policy.
+2. **Policy Iteration**: Iterates between policy evaluation and policy improvement.
+3. **Value Iteration**: Directly computes the optimal value function.
+
+### Main Examples
+
+```mermaid
+graph TD
+    subgraph "Dynamic Programming Examples"
+        DP["Dynamic Programming"] --> GW["GridWorld Example"]
+        DP --> CR["Car Rental Problem"]
+        DP --> GP["Gambler's Problem"]
+        
+        GW --> PE["chapter03/grid_world.py: Policy Evaluation"]
+        GW --> PI["chapter04/grid_world.py: Policy Iteration"]
+        
+        CR --> CarVI["chapter04/car_rental.py: Value Iteration"]
+        
+        GP --> GambVI["chapter04/gamblers_problem.py: Value Iteration"]
+    end
+```
+
+#### GridWorld
+- Simple environment to demonstrate basic DP concepts
+- States are positions in a grid
+- Actions are movements in four directions
+
+#### Car Rental Problem
+- Jack's car rental problem from the textbook
+- States represent number of cars at two locations
+- Actions represent car movements between locations
+- Stochastic customer requests and returns
+
+#### Gambler's Problem
+- Agent must decide how much to stake at each step
+- Goal is to reach a target sum
+- Value iteration provides optimal betting strategy
+
+Sources: README.md
+
+## Monte Carlo Methods
+
+Monte Carlo (MC) methods learn from complete episodes of experience, updating value estimates based on the observed returns.
+
+### Implemented MC Methods
+
+The repository implements:
+
+1. **Monte Carlo Prediction**: Estimates the value function for a given policy.
+2. **Monte Carlo with Exploring Starts**: Control method ensuring all state-action pairs are visited.
+3. **On-policy Monte Carlo Control**: Improves policy while following it (ε-greedy).
+4. **Off-policy Monte Carlo Control**: Learns from data generated by a different policy.
+
+### Main Examples
+
+```mermaid
+graph TD
+    subgraph "Monte Carlo Examples"
+        MC["Monte Carlo Methods"] --> BJ["Blackjack Example"]
+        
+        BJ --> BJPred["chapter05/blackjack.py: MC Prediction"]
+        BJ --> BJOnPolicy["chapter05/blackjack.py: On-policy MC Control"]
+        BJ --> BJOffPolicy["chapter05/blackjack.py: Off-policy MC Control"]
+        
+        BJPred --> ValFunc["State-Value Function Approximation"]
+        BJOnPolicy --> OptPolicy["Optimal Policy for Blackjack"]
+        BJOffPolicy --> WIS["Weighted Importance Sampling"]
+    end
+```
+
+#### Blackjack
+- Card game environment with dealer and player
+- States include player's sum, dealer's showing card, and usable ace
+- Action space: stick or hit
+- Monte Carlo methods learn the optimal policy without prior knowledge of the game dynamics
+
+Sources: README.md
+
+## Temporal Difference Learning
+
+Temporal Difference (TD) methods combine ideas from Monte Carlo and Dynamic Programming, learning from incomplete episodes and bootstrapping.
+
+### Implemented TD Methods
+
+The repository includes:
+
+1. **TD(0) Prediction**: Basic TD learning for value function estimation.
+2. **SARSA**: On-policy TD control.
+3. **Q-Learning**: Off-policy TD control.
+4. **Double Q-Learning**: Variant that reduces maximization bias.
+5. **n-step TD Methods**: Generalizations that look n steps ahead.
+
+### Main Examples
+
+```mermaid
+graph TD
+    subgraph "TD Learning Examples"
+        TD["Temporal Difference Learning"] --> RW["Random Walk Example"]
+        TD --> WGW["Windy GridWorld Example"]
+        TD --> CW["Cliff Walking Example"]
+        
+        RW --> RWPred["chapter06/random_walk.py: TD(0) Prediction"]
+        RW --> RWBatch["chapter06/batch_updating.py: Batch TD"]
+        
+        WGW --> WGWSarsa["chapter06/windy_grid_world.py: SARSA"]
+        
+        CW --> CWSarsa["chapter06/cliff_walking.py: SARSA"]
+        CW --> CWQ["chapter06/cliff_walking.py: Q-Learning"]
+        CW --> CWDQ["chapter06/cliff_walking.py: Double Q-Learning"]
+        
+        TD --> NS["n-step TD Methods"]
+        NS --> NSPred["chapter07/random_walk.py: n-step TD Prediction"]
+    end
+```
+
+#### Random Walk
+- Simple 1D environment to compare prediction methods
+- States are positions on a line
+- Transitions move left or right with equal probability
+
+#### Windy GridWorld
+- Extension of GridWorld with "wind" pushing the agent
+- Used to demonstrate SARSA control
+
+#### Cliff Walking
+- GridWorld variant with a cliff region
+- Used to compare SARSA (safer paths) with Q-learning (optimal but risky paths)
+- Also implements Double Q-learning to address maximization bias
+
+Sources: README.md
+
+## Comparison of Tabular Methods
+
+The following table summarizes the key characteristics of the tabular methods implemented in the repository:
+
+| Method | Category | Model Required | Learning Style | Bootstrapping | Example Applications |
+|--------|----------|----------------|----------------|---------------|---------------------|
+| Policy Evaluation | DP | Yes | Iterative | Yes | GridWorld policy assessment |
+| Policy Iteration | DP | Yes | Iterative | Yes | GridWorld optimal policy |
+| Value Iteration | DP | Yes | Iterative | Yes | Car Rental, Gambler's Problem |
+| MC Prediction | MC | No | Episodic | No | Blackjack value function |
+| MC Control | MC | No | Episodic | No | Blackjack optimal strategy |
+| TD(0) | TD | No | Incremental | Yes | Random Walk prediction |
+| SARSA | TD | No | Incremental | Yes | Windy GridWorld, Cliff Walking |
+| Q-Learning | TD | No | Incremental | Yes | Cliff Walking |
+| Double Q-Learning | TD | No | Incremental | Yes | Cliff Walking, Maximization Bias |
+| n-step TD | TD | No | Incremental | Partial | Random Walk comparison |
+
+Sources: README.md
+
+## Implementation Details
+
+The tabular methods share common implementation patterns while differing in specific update rules and exploration strategies:
+
+```mermaid
+graph TD
+    subgraph "Tabular Methods Implementation Components"
+        State["State Representation"] --> TabularValue["Value Function Table"]
+        Action["Action Space"] --> QTable["Action-Value Table"]
+        
+        TabularValue --> PolicyDeriv["Derived Policy"]
+        QTable --> EpsGreedy["Epsilon-Greedy Policy"]
+        
+        Update["Update Rules"] --> DPUpdate["DP: Full Backup"]
+        Update --> MCUpdate["MC: Episode Return"]
+        Update --> TDUpdate["TD: Bootstrapped Update"]
+        
+        Exploration["Exploration Methods"] --> EPSoft["Epsilon-Soft"]
+        Exploration --> ExpStart["Exploring Starts"]
+        Exploration --> UCB["Upper Confidence Bound"]
+    end
+```
+
+### Value Function Representation
+In tabular methods, value functions are stored as:
+- State-value tables (`V(s)`) for prediction and some control algorithms
+- Action-value tables (`Q(s,a)`) for most control algorithms
+
+### Policy Derivation
+- **Deterministic policies**: Taking the action with maximum value
+- **Stochastic policies**: Probability distributions over actions (e.g., ε-greedy)
+
+### Update Mechanisms
+- **DP updates**: Based on Bellman equations using all possible next states
+- **MC updates**: Based on complete episode returns
+- **TD updates**: Based on immediate reward and estimated value of next state
+
+Sources: README.md
+
+## Conclusion
+
+Tabular solution methods provide the foundation for understanding reinforcement learning concepts and algorithms. While limited to problems with small, discrete state spaces, they establish the theoretical principles that extend to more advanced function approximation methods.
+
+For more detailed information on specific categories of tabular methods, refer to:
+- [Dynamic Programming](#3.1)
+- [Monte Carlo Methods](#3.2)
+- [Temporal Difference Learning](#3.3)
+- [TD Control Methods](#3.4)
+
+---
+

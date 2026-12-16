@@ -1,0 +1,33 @@
+# DeepWiki 索引 — inclusionAI/AReno
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 28 页 · 全文 198365 字符
+
+- [1 AReno Overview](1-areno-overview.md)
+  - [1.1 Getting Started: Installation and Environment Setup](1.1-getting-started-installation-and-environment-setup.md)
+  - [1.2 Contributing and Repository Governance](1.2-contributing-and-repository-governance.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Trainer API and Algorithm Registry](2.1-trainer-api-and-algorithm-registry.md)
+  - [2.2 Loss Functions](2.2-loss-functions.md)
+  - [2.3 Engine: Distributed Execution and Worker Protocol](2.3-engine-distributed-execution-and-worker-protocol.md)
+  - [2.4 Engine: Inference, Rollout, and CUDA Graphs](2.4-engine-inference-rollout-and-cuda-graphs.md)
+  - [2.5 Engine: Training Step, Optimizer, and Checkpointing](2.5-engine-training-step-optimizer-and-checkpointing.md)
+- [3 Model Layers and Adapters](3-model-layers-and-adapters.md)
+  - [3.1 Engine Layer Library](3.1-engine-layer-library.md)
+  - [3.2 Supported Model Families and Adapter Registry](3.2-supported-model-families-and-adapter-registry.md)
+- [4 CUDA Acceleration Layer (areno_accel)](4-cuda-acceleration-layer-areno-accel.md)
+  - [4.1 Fused Compute Kernels](4.1-fused-compute-kernels.md)
+  - [4.2 Mixture-of-Experts and Linear Attention Kernels](4.2-mixture-of-experts-and-linear-attention-kernels.md)
+- [5 CLI Reference](5-cli-reference.md)
+  - [5.1 areno train: Training CLI](5.1-areno-train-training-cli.md)
+  - [5.2 areno serve: Inference Server](5.2-areno-serve-inference-server.md)
+  - [5.3 areno check / areno env: Diagnostics CLI](5.3-areno-check-areno-env-diagnostics-cli.md)
+- [6 Agentic Rollout System](6-agentic-rollout-system.md)
+  - [6.1 RolloutSession and Trajectory Assembly](6.1-rolloutsession-and-trajectory-assembly.md)
+  - [6.2 Tool Call Parsers and OpenAI Chat Helpers](6.2-tool-call-parsers-and-openai-chat-helpers.md)
+- [7 Examples and Tutorials](7-examples-and-tutorials.md)
+  - [7.1 Math Reasoning Example (GSPO/RLVR)](7.1-math-reasoning-example-gspo-rlvr.md)
+  - [7.2 Agentic Game Examples (Tic-Tac-Toe, Shopping, DuelGrid)](7.2-agentic-game-examples-tic-tac-toe-shopping-duelgrid.md)
+- [8 Testing Infrastructure](8-testing-infrastructure.md)
+- [9 Packaging and Release](9-packaging-and-release.md)
+- [10 Glossary](10-glossary.md)

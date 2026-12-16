@@ -1,0 +1,30 @@
+# DeepWiki 索引 — silvery107/rl-mpc-locomotion
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 25 页 · 全文 299443 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation](1.1-installation.md)
+  - [1.2 Quick Start Guide](1.2-quick-start-guide.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Hierarchical Control Framework](2.1-hierarchical-control-framework.md)
+  - [2.2 Data Flow](2.2-data-flow.md)
+- [3 MPC Controller](3-mpc-controller.md)
+  - [3.1 Convex MPC Locomotion](3.1-convex-mpc-locomotion.md)
+  - [3.2 Gait Management](3.2-gait-management.md)
+  - [3.3 Foot Trajectory Generation](3.3-foot-trajectory-generation.md)
+- [4 Finite State Machine](4-finite-state-machine.md)
+  - [4.1 Control FSM](4.1-control-fsm.md)
+  - [4.2 FSM States](4.2-fsm-states.md)
+- [5 Reinforcement Learning](5-reinforcement-learning.md)
+  - [5.1 Environment Setup](5.1-environment-setup.md)
+  - [5.2 Weight Policy](5.2-weight-policy.md)
+  - [5.3 Training Process](5.3-training-process.md)
+- [6 Robot Models](6-robot-models.md)
+  - [6.1 Aliengo](6.1-aliengo.md)
+  - [6.2 Go1](6.2-go1.md)
+- [7 Simulation](7-simulation.md)
+  - [7.1 Isaac Gym Integration](7.1-isaac-gym-integration.md)
+  - [7.2 Testing Framework](7.2-testing-framework.md)
+- [8 User Interfaces](8-user-interfaces.md)
+  - [8.1 Gamepad Control](8.1-gamepad-control.md)

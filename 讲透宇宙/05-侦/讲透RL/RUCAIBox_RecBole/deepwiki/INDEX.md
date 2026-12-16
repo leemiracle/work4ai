@@ -1,0 +1,33 @@
+# DeepWiki 索引 — RUCAIBox/RecBole
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 28 页 · 全文 396161 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+- [2 Data Module](2-data-module.md)
+  - [2.1 Dataset Classes](2.1-dataset-classes.md)
+  - [2.2 DataLoaders](2.2-dataloaders.md)
+  - [2.3 Data Transformations](2.3-data-transformations.md)
+  - [2.4 Dataset Configuration](2.4-dataset-configuration.md)
+- [3 Model Module](3-model-module.md)
+  - [3.1 General Recommenders](3.1-general-recommenders.md)
+  - [3.2 Sequential Recommenders](3.2-sequential-recommenders.md)
+  - [3.3 Context-aware Recommenders](3.3-context-aware-recommenders.md)
+  - [3.4 Knowledge-based Recommenders](3.4-knowledge-based-recommenders.md)
+  - [3.5 Neural Architecture Components](3.5-neural-architecture-components.md)
+- [4 Training Module](4-training-module.md)
+  - [4.1 Trainer Classes](4.1-trainer-classes.md)
+  - [4.2 Training Configuration](4.2-training-configuration.md)
+  - [4.3 Hyperparameter Tuning](4.3-hyperparameter-tuning.md)
+- [5 Evaluation Module](5-evaluation-module.md)
+  - [5.1 Evaluation Metrics](5.1-evaluation-metrics.md)
+  - [5.2 Evaluation Process](5.2-evaluation-process.md)
+  - [5.3 Significance Testing](5.3-significance-testing.md)
+- [6 Quick Start Guide](6-quick-start-guide.md)
+  - [6.1 Running Models](6.1-running-models.md)
+  - [6.2 Benchmark Results](6.2-benchmark-results.md)
+- [7 Development Guide](7-development-guide.md)
+  - [7.1 Testing Framework](7.1-testing-framework.md)
+  - [7.2 Creating Custom Components](7.2-creating-custom-components.md)

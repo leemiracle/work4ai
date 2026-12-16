@@ -1,0 +1,30 @@
+# DeepWiki 索引 — alberto-mate/CARLA-SB3-RL-Training-Environment
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 25 页 · 全文 243672 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Quick Start Guide](1.2-quick-start-guide.md)
+- [2 Core Training System](2-core-training-system.md)
+  - [2.1 Experiment Orchestration](2.1-experiment-orchestration.md)
+  - [2.2 Training Script](2.2-training-script.md)
+  - [2.3 Configuration System](2.3-configuration-system.md)
+  - [2.4 Evaluation Pipeline](2.4-evaluation-pipeline.md)
+- [3 CARLA Environment](3-carla-environment.md)
+  - [3.1 CarlaRouteEnv Interface](3.1-carlarouteenv-interface.md)
+  - [3.2 Reward Functions](3.2-reward-functions.md)
+  - [3.3 State Processing](3.3-state-processing.md)
+  - [3.4 Bird's Eye View Environment](3.4-bird-s-eye-view-environment.md)
+- [4 VAE Visual Processing](4-vae-visual-processing.md)
+  - [4.1 VAE Training](4.1-vae-training.md)
+  - [4.2 Data Collection](4.2-data-collection.md)
+  - [4.3 VAE Analysis and Visualization](4.3-vae-analysis-and-visualization.md)
+- [5 Utilities and Extensions](5-utilities-and-extensions.md)
+  - [5.1 Gym Environment Wrappers](5.1-gym-environment-wrappers.md)
+  - [5.2 Training Callbacks](5.2-training-callbacks.md)
+  - [5.3 CARLA Wrappers](5.3-carla-wrappers.md)
+- [6 Examples and Results](6-examples-and-results.md)
+  - [6.1 Training Examples](6.1-training-examples.md)
+  - [6.2 Evaluation Results](6.2-evaluation-results.md)
+  - [6.3 Model Checkpoints](6.3-model-checkpoints.md)

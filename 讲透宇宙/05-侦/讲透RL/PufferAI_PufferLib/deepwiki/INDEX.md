@@ -1,0 +1,42 @@
+# DeepWiki 索引 — PufferAI/PufferLib
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 30 页 · 全文 390855 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Repository Layout](1.2-repository-layout.md)
+- [2 Training Core](2-training-core.md)
+  - [2.1 PuffeRL Rollout and Training Loop](2.1-pufferl-rollout-and-training-loop.md)
+  - [2.2 Neural Architecture and CUDA Kernels](2.2-neural-architecture-and-cuda-kernels.md)
+  - [2.3 Protein Hyperparameter Sweeps](2.3-protein-hyperparameter-sweeps.md)
+  - [2.4 Self-Play, Policy Pools and Bot Ladders](2.4-self-play-policy-pools-and-bot-ladders.md)
+  - [2.5 PufferCPU Inference Runtime](2.5-puffercpu-inference-runtime.md)
+- [3 Configuration System](3-configuration-system.md)
+  - [3.1 default.ini Reference](3.1-default.ini-reference.md)
+  - [3.2 Per-Environment Configs and Sweep Spaces](3.2-per-environment-configs-and-sweep-spaces.md)
+- [4 Environment API](4-environment-api.md)
+  - [4.1 puf_* Contract and pufferenv.h](4.1-puf-contract-and-pufferenv.h.md)
+  - [4.2 CPU vs CUDA Environments](4.2-cpu-vs-cuda-environments.md)
+  - [4.3 Rendering, Human Play and Web Builds](4.3-rendering-human-play-and-web-builds.md)
+  - [4.4 Writing a New Environment](4.4-writing-a-new-environment.md)
+- [5 Ocean Environment Catalog](5-ocean-environment-catalog.md)
+  - [5.1 OSRS Environment Suite](5.1-osrs-environment-suite.md)
+  - [5.2 Large Game Ports: Craftax and NetHack](5.2-large-game-ports-craftax-and-nethack.md)
+  - [5.3 Physics, Robotics and Control Environments](5.3-physics-robotics-and-control-environments.md)
+  - [5.4 Board, Puzzle and Strategy Games](5.4-board-puzzle-and-strategy-games.md)
+  - [5.5 Arcade and Classic Games](5.5-arcade-and-classic-games.md)
+  - [5.6 Multi-Agent and Simulation Environments](5.6-multi-agent-and-simulation-environments.md)
+- [6 Build System and Tooling](6-build-system-and-tooling.md)
+  - [6.1 build.sh Compilation Pipeline](6.1-build.sh-compilation-pipeline.md)
+  - [6.2 Vendored Dependencies and Resources](6.2-vendored-dependencies-and-resources.md)
+  - [6.3 Testing and Benchmarking](6.3-testing-and-benchmarking.md)
+  - [6.4 Constellation Sweep Visualizer](6.4-constellation-sweep-visualizer.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [Colosseum Encounter](x1-colosseum-encounter.md)
+- [Inferno Encounter](x2-inferno-encounter.md)
+- [OSRS Core Engine](x3-osrs-core-engine.md)
+- [OSRS Rendering, GUI and Assets](x4-osrs-rendering-gui-and-assets.md)
+- [Zulrah and PvP Encounters](x5-zulrah-and-pvp-encounters.md)

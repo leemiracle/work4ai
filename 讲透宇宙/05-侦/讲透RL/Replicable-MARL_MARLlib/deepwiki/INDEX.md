@@ -1,0 +1,30 @@
+# DeepWiki 索引 — Replicable-MARL/MARLlib
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 25 页 · 全文 373025 字符
+
+- [1 Introduction to MARLlib](1-introduction-to-marllib.md)
+  - [1.1 Quick Start Guide](1.1-quick-start-guide.md)
+  - [1.2 Core Architecture](1.2-core-architecture.md)
+  - [1.3 Installation](1.3-installation.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 Environment System](2.1-environment-system.md)
+  - [2.2 Algorithm Framework](2.2-algorithm-framework.md)
+  - [2.3 Model Architecture](2.3-model-architecture.md)
+  - [2.4 Training & Execution](2.4-training-execution.md)
+- [3 Algorithms](3-algorithms.md)
+  - [3.1 Algorithm Categories](3.1-algorithm-categories.md)
+  - [3.2 Independent Learning Algorithms](3.2-independent-learning-algorithms.md)
+  - [3.3 Centralized Critic Algorithms](3.3-centralized-critic-algorithms.md)
+  - [3.4 Value Decomposition Algorithms](3.4-value-decomposition-algorithms.md)
+- [4 Environments](4-environments.md)
+  - [4.1 Supported Environments](4.1-supported-environments.md)
+  - [4.2 Adding New Environments](4.2-adding-new-environments.md)
+- [5 Advanced Topics](5-advanced-topics.md)
+  - [5.1 Customizing Models](5.1-customizing-models.md)
+  - [5.2 Hyperparameter Tuning](5.2-hyperparameter-tuning.md)
+  - [5.3 Development & Contribution](5.3-development-contribution.md)
+- [6 Resources](6-resources.md)
+  - [6.1 MARL Background](6.1-marl-background.md)
+  - [6.2 Paper References](6.2-paper-references.md)
+  - [6.3 Roadmap & Future Work](6.3-roadmap-future-work.md)

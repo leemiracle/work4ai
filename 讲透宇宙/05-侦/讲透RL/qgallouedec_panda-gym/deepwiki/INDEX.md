@@ -1,0 +1,42 @@
+# DeepWiki 索引 — qgallouedec/panda-gym
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 29 页 · 全文 507279 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation](2.1-installation.md)
+  - [2.2 Quick Start](2.2-quick-start.md)
+- [3 Architecture](3-architecture.md)
+  - [3.1 Core Abstractions](3.1-core-abstractions.md)
+  - [3.2 PyBullet Wrapper](3.2-pybullet-wrapper.md)
+  - [3.3 Environment Registration System](3.3-environment-registration-system.md)
+- [4 Environments](4-environments.md)
+  - [4.1 Environment Variants](4.1-environment-variants.md)
+  - [4.2 Panda Robot](4.2-panda-robot.md)
+  - [4.3 Tasks Reference](4.3-tasks-reference.md)
+- [5 Usage Guide](5-usage-guide.md)
+  - [5.1 Basic Interaction](5.1-basic-interaction.md)
+  - [5.2 Rendering Options](5.2-rendering-options.md)
+  - [5.3 Manual Control](5.3-manual-control.md)
+  - [5.4 State Management](5.4-state-management.md)
+- [6 Training with Reinforcement Learning](6-training-with-reinforcement-learning.md)
+  - [6.1 Stable-Baselines3 Integration](6.1-stable-baselines3-integration.md)
+  - [6.2 RL Baselines3 Zoo](6.2-rl-baselines3-zoo.md)
+  - [6.3 Training Examples](6.3-training-examples.md)
+- [7 Customization](7-customization.md)
+  - [7.1 Creating Custom Tasks](7.1-creating-custom-tasks.md)
+  - [7.2 Creating Custom Robots](7.2-creating-custom-robots.md)
+  - [7.3 Creating Custom Environments](7.3-creating-custom-environments.md)
+- [8 Development](8-development.md)
+  - [8.1 Testing Infrastructure](8.1-testing-infrastructure.md)
+  - [8.2 Documentation System](8.2-documentation-system.md)
+  - [8.3 Package Distribution](8.3-package-distribution.md)
+
+## 附：结构清单外的页
+- [Flip Task](x1-flip-task.md)
+- [PickAndPlace Task](x2-pickandplace-task.md)
+- [Push Task](x3-push-task.md)
+- [Reach Task](x4-reach-task.md)
+- [Slide Task](x5-slide-task.md)
+- [Stack Task](x6-stack-task.md)

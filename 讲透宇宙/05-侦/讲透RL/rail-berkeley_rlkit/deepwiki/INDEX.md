@@ -1,0 +1,33 @@
+# DeepWiki 索引 — rail-berkeley/rlkit
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 28 页 · 全文 297885 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Framework](2-core-framework.md)
+  - [2.1 Base RL Algorithm](2.1-base-rl-algorithm.md)
+  - [2.2 Online RL Algorithms](2.2-online-rl-algorithms.md)
+  - [2.3 Batch RL Algorithms](2.3-batch-rl-algorithms.md)
+  - [2.4 Logging and Evaluation](2.4-logging-and-evaluation.md)
+- [3 Algorithm Implementations](3-algorithm-implementations.md)
+  - [3.1 Soft Actor-Critic (SAC)](3.1-soft-actor-critic-sac.md)
+  - [3.2 Twin Delayed DDPG (TD3)](3.2-twin-delayed-ddpg-td3.md)
+  - [3.3 Deep Q-Network (DQN)](3.3-deep-q-network-dqn.md)
+  - [3.4 Hindsight Experience Replay (HER)](3.4-hindsight-experience-replay-her.md)
+  - [3.5 Implicit Q-Learning (IQL)](3.5-implicit-q-learning-iql.md)
+  - [3.6 Skew-Fit](3.6-skew-fit.md)
+  - [3.7 PEARL and Meta-RL](3.7-pearl-and-meta-rl.md)
+- [4 Data Collection and Management](4-data-collection-and-management.md)
+  - [4.1 Data Collectors](4.1-data-collectors.md)
+  - [4.2 Replay Buffers](4.2-replay-buffers.md)
+- [5 Environment Interfaces](5-environment-interfaces.md)
+  - [5.1 Environment Wrappers](5.1-environment-wrappers.md)
+  - [5.2 Goal-Conditioned Environments](5.2-goal-conditioned-environments.md)
+  - [5.3 VAE-Wrapped Environments](5.3-vae-wrapped-environments.md)
+- [6 Policies and Exploration](6-policies-and-exploration.md)
+  - [6.1 Policy Classes](6.1-policy-classes.md)
+  - [6.2 Exploration Strategies](6.2-exploration-strategies.md)
+- [7 Experiment Management](7-experiment-management.md)
+  - [7.1 Launcher Utilities](7.1-launcher-utilities.md)
+  - [7.2 Visualization and Analysis](7.2-visualization-and-analysis.md)
+  - [7.3 Example Experiments](7.3-example-experiments.md)

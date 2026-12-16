@@ -1,0 +1,33 @@
+# DeepWiki 索引 — hyunwoongko/nanoRLHF
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-07
+> 结构 28 页 · 全文 555351 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+  - [1.2 Installation and Getting Started](1.2-installation-and-getting-started.md)
+- [2 nanosets: Zero-Copy Data Handling](2-nanosets-zero-copy-data-handling.md)
+  - [2.1 Columnar Array System](2.1-columnar-array-system.md)
+  - [2.2 IPC Serialization Format](2.2-ipc-serialization-format.md)
+  - [2.3 Dataset API and I/O](2.3-dataset-api-and-i-o.md)
+- [3 nanoray: Distributed Computing Runtime](3-nanoray-distributed-computing-runtime.md)
+  - [3.1 Runtime Initialization](3.1-runtime-initialization.md)
+  - [3.2 Session and Remote Execution](3.2-session-and-remote-execution.md)
+  - [3.3 Task Scheduling and Placement Groups](3.3-task-scheduling-and-placement-groups.md)
+- [4 nanotron: 3D Parallelism Engine](4-nanotron-3d-parallelism-engine.md)
+  - [4.1 Model Parallelization Wrappers](4.1-model-parallelization-wrappers.md)
+  - [4.2 Checkpoint Management](4.2-checkpoint-management.md)
+- [5 kernels: GPU Optimization Library](5-kernels-gpu-optimization-library.md)
+  - [5.1 Flash Attention and Paged Attention](5.1-flash-attention-and-paged-attention.md)
+- [6 nanovllm: High-Performance Inference Engine](6-nanovllm-high-performance-inference-engine.md)
+  - [6.1 LLM Engine and Model Runner Architecture](6.1-llm-engine-and-model-runner-architecture.md)
+  - [6.2 Sequence Scheduling and Lifecycle](6.2-sequence-scheduling-and-lifecycle.md)
+  - [6.3 Paged KV Cache and Context Management](6.3-paged-kv-cache-and-context-management.md)
+- [7 nanoverl: RLHF Training Framework](7-nanoverl-rlhf-training-framework.md)
+  - [7.1 Training Infrastructure and Workers](7.1-training-infrastructure-and-workers.md)
+  - [7.2 Supervised Fine-Tuning (SFT)](7.2-supervised-fine-tuning-sft.md)
+  - [7.3 Reinforcement Learning with PPO](7.3-reinforcement-learning-with-ppo.md)
+  - [7.4 RL Training Deep Dive: Actors, Critics, and Rollouts](7.4-rl-training-deep-dive-actors-critics-and-rollouts.md)
+- [8 Complete Training Workflows](8-complete-training-workflows.md)
+  - [8.1 SFT Training Workflow](8.1-sft-training-workflow.md)
+  - [8.2 RL Training Workflow](8.2-rl-training-workflow.md)

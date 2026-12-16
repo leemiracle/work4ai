@@ -1,0 +1,31 @@
+# DeepWiki 索引 — Grid2op/grid2op
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 26 页 · 全文 335968 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation and Setup](2.1-installation-and-setup.md)
+  - [2.2 Basic Usage Examples](2.2-basic-usage-examples.md)
+- [3 Core Environment System](3-core-environment-system.md)
+  - [3.1 Environment Creation and Management](3.1-environment-creation-and-management.md)
+  - [3.2 Actions and Observations](3.2-actions-and-observations.md)
+  - [3.3 Backend System](3.3-backend-system.md)
+  - [3.4 Data Management and Chronics](3.4-data-management-and-chronics.md)
+- [4 Simulation and Execution](4-simulation-and-execution.md)
+  - [4.1 Runner System](4.1-runner-system.md)
+  - [4.2 Episode Management](4.2-episode-management.md)
+  - [4.3 Multi-Environment Training](4.3-multi-environment-training.md)
+- [5 RL Framework Integration](5-rl-framework-integration.md)
+  - [5.1 Gym Compatibility Layer](5.1-gym-compatibility-layer.md)
+  - [5.2 Converters and Data Transformation](5.2-converters-and-data-transformation.md)
+- [6 Advanced Features](6-advanced-features.md)
+  - [6.1 Opponent System](6.1-opponent-system.md)
+  - [6.2 Alert and Reward Systems](6.2-alert-and-reward-systems.md)
+  - [6.3 Simulation Features](6.3-simulation-features.md)
+- [7 Visualization and Analysis](7-visualization-and-analysis.md)
+- [8 Configuration and Parameters](8-configuration-and-parameters.md)
+- [9 Development and Testing](9-development-and-testing.md)
+  - [9.1 Package Structure and Dependencies](9.1-package-structure-and-dependencies.md)
+  - [9.2 Testing Framework](9.2-testing-framework.md)
+- [10 API Reference](10-api-reference.md)
