@@ -1,0 +1,42 @@
+# DeepWiki 索引 — microsoft/markitdown
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 33 页 · 全文 418176 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Installation and Setup](1.2-installation-and-setup.md)
+  - [1.3 Command Line Interface](1.3-command-line-interface.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 MarkItDown Class](2.1-markitdown-class.md)
+  - [2.2 Stream Handling and File Detection](2.2-stream-handling-and-file-detection.md)
+  - [2.3 Exception Handling](2.3-exception-handling.md)
+  - [2.4 URI Handling](2.4-uri-handling.md)
+- [3 Conversion System](3-conversion-system.md)
+  - [3.1 DocumentConverter Interface](3.1-documentconverter-interface.md)
+  - [3.2 Office Document Converters](3.2-office-document-converters.md)
+  - [3.3 PDF Converter](3.3-pdf-converter.md)
+  - [3.4 Web Content Converters](3.4-web-content-converters.md)
+  - [3.5 Media Converters](3.5-media-converters.md)
+  - [3.6 Specialized Converters](3.6-specialized-converters.md)
+  - [3.7 Azure Document Intelligence Integration](3.7-azure-document-intelligence-integration.md)
+  - [3.8 Azure Content Understanding Integration](3.8-azure-content-understanding-integration.md)
+  - [3.9 LLM Integration for Image Captioning](3.9-llm-integration-for-image-captioning.md)
+  - [3.10 External Tool Integration](3.10-external-tool-integration.md)
+- [4 Plugin System](4-plugin-system.md)
+  - [4.1 Plugin Architecture and Registration](4.1-plugin-architecture-and-registration.md)
+  - [4.2 Sample RTF Converter Plugin](4.2-sample-rtf-converter-plugin.md)
+  - [4.3 MarkItDown OCR Plugin](4.3-markitdown-ocr-plugin.md)
+- [5 Integration and Deployment](5-integration-and-deployment.md)
+  - [5.1 MCP Server for AI Assistants](5.1-mcp-server-for-ai-assistants.md)
+  - [5.2 Docker Deployment](5.2-docker-deployment.md)
+  - [5.3 Python API Usage](5.3-python-api-usage.md)
+- [6 Developer Guide](6-developer-guide.md)
+  - [6.1 Testing Framework](6.1-testing-framework.md)
+  - [6.2 CI/CD and Quality Assurance](6.2-ci-cd-and-quality-assurance.md)
+  - [6.3 Project Configuration](6.3-project-configuration.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [DOCX Converter](x1-docx-converter.md)
+- [PPTX Converter](x2-pptx-converter.md)

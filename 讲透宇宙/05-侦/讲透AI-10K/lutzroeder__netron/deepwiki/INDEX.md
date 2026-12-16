@@ -1,0 +1,33 @@
+# DeepWiki 索引 — lutzroeder/netron
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 365470 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Key Features and Supported Formats](1.1-key-features-and-supported-formats.md)
+  - [1.2 Installation Options](1.2-installation-options.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Main Application and View Controller](2.1-main-application-and-view-controller.md)
+  - [2.2 User Interface Components](2.2-user-interface-components.md)
+  - [2.3 Python Server and API](2.3-python-server-and-api.md)
+  - [2.4 Python Execution Environment](2.4-python-execution-environment.md)
+- [3 Model Loading System](3-model-loading-system.md)
+  - [3.1 Model Factory Architecture](3.1-model-factory-architecture.md)
+  - [3.2 Core Data Structures](3.2-core-data-structures.md)
+  - [3.3 Framework-Specific Loaders](3.3-framework-specific-loaders.md)
+  - [3.4 Archive and File Format Support](3.4-archive-and-file-format-support.md)
+- [4 Framework Support and Metadata System](4-framework-support-and-metadata-system.md)
+  - [4.1 Metadata Definition System](4.1-metadata-definition-system.md)
+  - [4.2 Schema Generation and Management](4.2-schema-generation-and-management.md)
+  - [4.3 Protocol Buffer and FlatBuffer Support](4.3-protocol-buffer-and-flatbuffer-support.md)
+- [5 Graph Visualization System](5-graph-visualization-system.md)
+  - [5.1 Graph Layout Algorithm](5.1-graph-layout-algorithm.md)
+  - [5.2 Interaction and Navigation](5.2-interaction-and-navigation.md)
+- [6 Build and Deployment System](6-build-and-deployment-system.md)
+  - [6.1 Build Process and Scripts](6.1-build-process-and-scripts.md)
+  - [6.2 Continuous Integration and Deployment](6.2-continuous-integration-and-deployment.md)
+- [7 Testing System](7-testing-system.md)
+  - [7.1 Test Models and Configuration](7.1-test-models-and-configuration.md)
+  - [7.2 Automated Testing Framework](7.2-automated-testing-framework.md)
+- [8 Development Guide](8-development-guide.md)
+  - [8.1 Adding Support for New Formats](8.1-adding-support-for-new-formats.md)

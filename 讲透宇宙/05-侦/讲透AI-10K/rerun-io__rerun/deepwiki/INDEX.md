@@ -1,0 +1,31 @@
+# DeepWiki 索引 — rerun-io/rerun
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 484121 字符
+
+- [1 Overview](1-overview.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Data Flow Pipeline](2.1-data-flow-pipeline.md)
+  - [2.2 Multi-Language SDK Architecture](2.2-multi-language-sdk-architecture.md)
+  - [2.3 Type System and Code Generation](2.3-type-system-and-code-generation.md)
+- [3 SDK Interfaces](3-sdk-interfaces.md)
+  - [3.1 Python SDK](3.1-python-sdk.md)
+  - [3.2 C++ SDK](3.2-c-sdk.md)
+  - [3.3 Rust SDK](3.3-rust-sdk.md)
+  - [3.4 RecordingStream and LogSinks](3.4-recordingstream-and-logsinks.md)
+- [4 Data Storage and Query System](4-data-storage-and-query-system.md)
+  - [4.1 Chunk Storage](4.1-chunk-storage.md)
+  - [4.2 Dataframe Query API](4.2-dataframe-query-api.md)
+  - [4.3 Catalog System](4.3-catalog-system.md)
+- [5 Viewer Architecture](5-viewer-architecture.md)
+  - [5.1 Application Structure](5.1-application-structure.md)
+  - [5.2 View System and UI Panels](5.2-view-system-and-ui-panels.md)
+  - [5.3 Blueprint System](5.3-blueprint-system.md)
+  - [5.4 Rendering Engine](5.4-rendering-engine.md)
+- [6 Development and Build System](6-development-and-build-system.md)
+  - [6.1 Build Infrastructure](6.1-build-infrastructure.md)
+  - [6.2 CI/CD Pipeline](6.2-ci-cd-pipeline.md)
+  - [6.3 Release Process](6.3-release-process.md)
+  - [6.4 Code Quality and Testing](6.4-code-quality-and-testing.md)
+  - [6.5 Documentation and Examples](6.5-documentation-and-examples.md)
+- [7 Glossary](7-glossary.md)

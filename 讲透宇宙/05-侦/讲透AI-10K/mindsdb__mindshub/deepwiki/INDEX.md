@@ -1,0 +1,30 @@
+# DeepWiki 索引 — mindsdb/mindshub
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 143357 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Platform Concepts and Terminology](1.1-platform-concepts-and-terminology.md)
+  - [1.2 Repository Structure and Submodules](1.2-repository-structure-and-submodules.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Frontend (Electron / Web SPA)](2.1-frontend-electron-web-spa.md)
+  - [2.2 Backend: core_api (cowork-server)](2.2-backend-core-api-cowork-server.md)
+  - [2.3 Backend: core_agent (Anton)](2.3-backend-core-agent-anton.md)
+  - [2.4 Backend: data-vault](2.4-backend-data-vault.md)
+- [3 Developer Setup and Local Development](3-developer-setup-and-local-development.md)
+  - [3.1 Environment Setup](3.1-environment-setup.md)
+  - [3.2 Makefile Reference and Module-Branch Workflow](3.2-makefile-reference-and-module-branch-workflow.md)
+  - [3.3 Data Persistence and the make flush Recovery Procedure](3.3-data-persistence-and-the-make-flush-recovery-procedure.md)
+- [4 Deployment](4-deployment.md)
+  - [4.1 Desktop Application (Electron)](4.1-desktop-application-electron.md)
+  - [4.2 Docker and Web Deployment](4.2-docker-and-web-deployment.md)
+- [5 REST API Reference](5-rest-api-reference.md)
+  - [5.1 Core Resources: Projects, Conversations, and Responses](5.1-core-resources-projects-conversations-and-responses.md)
+  - [5.2 Artifacts, Scratchpads, Skills, Connectors, and Search](5.2-artifacts-scratchpads-skills-connectors-and-search.md)
+- [6 Documentation Site](6-documentation-site.md)
+  - [6.1 MindsDB Platform Documentation Structure (docs.json)](6.1-mindsdb-platform-documentation-structure-docs.json.md)
+  - [6.2 Docs CI/CD: GitHub Pages Deployment](6.2-docs-ci-cd-github-pages-deployment.md)
+- [7 Contributing and Community](7-contributing-and-community.md)
+  - [7.1 Contribution Workflow](7.1-contribution-workflow.md)
+  - [7.2 CLA, Code of Conduct, and Security Policy](7.2-cla-code-of-conduct-and-security-policy.md)
+- [8 Glossary](8-glossary.md)

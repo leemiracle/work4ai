@@ -1,0 +1,33 @@
+# DeepWiki 索引 — marcotcr/lime
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 286175 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation](1.1-installation.md)
+  - [1.2 Core Concepts](1.2-core-concepts.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Core Algorithm](2.1-core-algorithm.md)
+  - [2.2 Explanation Objects](2.2-explanation-objects.md)
+  - [2.3 Discretizers](2.3-discretizers.md)
+  - [2.4 Domain Mappers](2.4-domain-mappers.md)
+  - [2.5 Submodular Pick](2.5-submodular-pick.md)
+- [3 Explainers](3-explainers.md)
+  - [3.1 Tabular Explainer](3.1-tabular-explainer.md)
+  - [3.2 Text Explainer](3.2-text-explainer.md)
+  - [3.3 Image Explainer](3.3-image-explainer.md)
+  - [3.4 Specialized Explainers](3.4-specialized-explainers.md)
+- [4 Visualization](4-visualization.md)
+  - [4.1 HTML & JavaScript](4.1-html-javascript.md)
+  - [4.2 Matplotlib](4.2-matplotlib.md)
+  - [5.1 Tabular Data](5.1-tabular-data.md)
+  - [5.4 Model Integration](5.4-model-integration.md)
+  - [5.5 Regression](5.5-regression.md)
+- [6 Advanced Usage](6-advanced-usage.md)
+  - [6.1 Custom Discretizers](6.1-custom-discretizers.md)
+  - [6.2 Custom Domain Mappers](6.2-custom-domain-mappers.md)
+  - [6.3 Parameter Tuning](6.3-parameter-tuning.md)
+- [7 Development](7-development.md)
+  - [7.1 Development Environment](7.1-development-environment.md)
+  - [7.2 Testing](7.2-testing.md)
+  - [7.3 Documentation](7.3-documentation.md)

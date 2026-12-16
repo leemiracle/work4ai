@@ -1,0 +1,32 @@
+# DeepWiki 索引 — resemble-ai/chatterbox
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 245253 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation and Setup](2.1-installation-and-setup.md)
+  - [2.2 Quick Start Examples](2.2-quick-start-examples.md)
+  - [2.3 Web Interface Applications](2.3-web-interface-applications.md)
+- [3 Model Variants](3-model-variants.md)
+  - [3.1 ChatterboxTurboTTS](3.1-chatterboxturbotts.md)
+  - [3.2 ChatterboxMultilingualTTS](3.2-chatterboxmultilingualtts.md)
+  - [3.3 ChatterboxTTS (Original)](3.3-chatterboxtts-original.md)
+  - [3.4 ChatterboxVC (Voice Conversion)](3.4-chatterboxvc-voice-conversion.md)
+- [4 T3 Model Architecture](4-t3-model-architecture.md)
+  - [4.1 T3 Model Overview and Components](4.1-t3-model-overview-and-components.md)
+  - [4.2 T3 Configuration and Hyperparameters](4.2-t3-configuration-and-hyperparameters.md)
+  - [4.3 T3 Inference and Generation](4.3-t3-inference-and-generation.md)
+- [5 S3Gen Model Architecture](5-s3gen-model-architecture.md)
+  - [5.1 S3Gen Overview and Pipeline](5.1-s3gen-overview-and-pipeline.md)
+  - [5.2 Flow Matching and Diffusion](5.2-flow-matching-and-diffusion.md)
+  - [5.3 CausalMaskedDiffWithXvec Decoder](5.3-causalmaskeddiffwithxvec-decoder.md)
+- [6 Text Processing and Tokenization](6-text-processing-and-tokenization.md)
+  - [6.1 English Tokenization](6.1-english-tokenization.md)
+  - [6.2 Multilingual Text Processing](6.2-multilingual-text-processing.md)
+- [7 Voice Encoder](7-voice-encoder.md)
+  - [7.1 VoiceEncoder Architecture](7.1-voiceencoder-architecture.md)
+  - [7.2 VoiceEncoder Configuration and Integration](7.2-voiceencoder-configuration-and-integration.md)
+- [8 Configuration and Dependencies](8-configuration-and-dependencies.md)
+- [9 Development and Contributing](9-development-and-contributing.md)
+- [10 Glossary](10-glossary.md)

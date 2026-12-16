@@ -1,0 +1,30 @@
+# DeepWiki 索引 — quickwit-oss/tantivy
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 534216 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture and Workspace](1.1-architecture-and-workspace.md)
+- [2 Core Concepts](2-core-concepts.md)
+- [3 Indexing System](3-indexing-system.md)
+  - [3.1 IndexWriter and Lifecycle Management](3.1-indexwriter-and-lifecycle-management.md)
+  - [3.2 SegmentWriter and Field Processing](3.2-segmentwriter-and-field-processing.md)
+  - [3.3 Postings Recording](3.3-postings-recording.md)
+  - [3.4 Segment Merging](3.4-segment-merging.md)
+  - [3.5 Delete Operations](3.5-delete-operations.md)
+- [4 Schema and Data Model](4-schema-and-data-model.md)
+- [5 Query System](5-query-system.md)
+  - [5.1 Query Parsing and Grammar](5.1-query-parsing-and-grammar.md)
+  - [5.2 Query Execution Pipeline](5.2-query-execution-pipeline.md)
+  - [5.3 Scoring and Optimizations](5.3-scoring-and-optimizations.md)
+- [6 Search and Result Collection](6-search-and-result-collection.md)
+  - [6.1 Searcher and IndexReader](6.1-searcher-and-indexreader.md)
+  - [6.2 Collector Framework](6.2-collector-framework.md)
+  - [6.3 Aggregation System](6.3-aggregation-system.md)
+- [7 Fast Fields (Columnar Storage)](7-fast-fields-columnar-storage.md)
+  - [7.1 Fast Field Writing](7.1-fast-field-writing.md)
+  - [7.2 Fast Field Reading](7.2-fast-field-reading.md)
+- [8 Storage Architecture](8-storage-architecture.md)
+  - [8.1 Directory Abstraction](8.1-directory-abstraction.md)
+  - [8.2 Document Store](8.2-document-store.md)
+  - [8.3 Inverted Index Storage](8.3-inverted-index-storage.md)

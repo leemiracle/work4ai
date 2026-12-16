@@ -1,0 +1,42 @@
+# DeepWiki 索引 — openbq-org/OpenBB
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 32 页 · 全文 598390 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started & Installation](1.1-getting-started-installation.md)
+  - [1.2 Examples & Notebooks](1.2-examples-notebooks.md)
+- [2 Core Platform (openbb-core)](2-core-platform-openbb-core.md)
+  - [2.1 Command Runner & Execution Pipeline](2.1-command-runner-execution-pipeline.md)
+  - [2.2 Router & REST API Layer](2.2-router-rest-api-layer.md)
+  - [2.3 OBBject & Data Models](2.3-obbject-data-models.md)
+  - [2.4 Provider Framework](2.4-provider-framework.md)
+  - [2.5 Static Package Builder & Python Interface](2.5-static-package-builder-python-interface.md)
+  - [2.6 Settings, Credentials & Logging](2.6-settings-credentials-logging.md)
+- [3 Router Extensions (Data Domains)](3-router-extensions-data-domains.md)
+  - [3.1 Equity Extension](3.1-equity-extension.md)
+  - [3.2 Economy Extension](3.2-economy-extension.md)
+  - [3.3 Fixed Income & News Extensions](3.3-fixed-income-news-extensions.md)
+  - [3.4 Derivatives, ETF, Index, Currency, Crypto & Commodity](3.4-derivatives-etf-index-currency-crypto-commodity.md)
+  - [3.5 Analysis Extensions: Technical, Quantitative, Econometrics](3.5-analysis-extensions-technical-quantitative-econometrics.md)
+- [4 Data Providers](4-data-providers.md)
+  - [4.1 SEC Provider](4.1-sec-provider.md)
+  - [4.2 Macro Providers: FRED, Federal Reserve, OECD, IMF, ECB, BLS](4.2-macro-providers-fred-federal-reserve-oecd-imf-ecb-bls.md)
+  - [4.3 Market Providers: Nasdaq, CBOE, TMX, FINRA, CFTC, Deribit](4.3-market-providers-nasdaq-cboe-tmx-finra-cftc-deribit.md)
+- [5 Consumption Surfaces](5-consumption-surfaces.md)
+  - [5.1 Platform API & Workspace Widgets](5.1-platform-api-workspace-widgets.md)
+  - [5.2 MCP Server](5.2-mcp-server.md)
+  - [5.3 Command-Line Interface](5.3-command-line-interface.md)
+  - [5.4 Charting OBBject Extension](5.4-charting-obbject-extension.md)
+  - [5.5 Desktop Application (Tauri)](5.5-desktop-application-tauri.md)
+- [6 Developer Workflow & Infrastructure](6-developer-workflow-infrastructure.md)
+  - [6.1 Testing Strategy](6.1-testing-strategy.md)
+  - [6.2 Building New Extensions (Cookiecutter)](6.2-building-new-extensions-cookiecutter.md)
+  - [6.3 Code Quality & Pre-commit](6.3-code-quality-pre-commit.md)
+  - [6.4 CI/CD & GitHub Automation](6.4-ci-cd-github-automation.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [CLI Backends, Dispatchers & Spec Generation](x1-cli-backends-dispatchers-spec-generation.md)
+- [CLI Code Generation](x2-cli-code-generation.md)
+- [Interactive REPL: Controllers, Registry & Routines](x3-interactive-repl-controllers-registry-routines.md)

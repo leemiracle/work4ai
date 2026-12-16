@@ -1,0 +1,42 @@
+# DeepWiki 索引 — simonw/llm
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 34 页 · 全文 312883 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+- [2 Command Line Interface](2-command-line-interface.md)
+  - [2.1 Basic Usage and Commands](2.1-basic-usage-and-commands.md)
+  - [2.2 Interactive Chat Interface](2.2-interactive-chat-interface.md)
+  - [2.3 Configuration Management](2.3-configuration-management.md)
+  - [2.4 Complete Command Reference](2.4-complete-command-reference.md)
+- [3 Model System](3-model-system.md)
+  - [3.1 Model Classes and Abstractions](3.1-model-classes-and-abstractions.md)
+  - [3.2 OpenAI Integration](3.2-openai-integration.md)
+  - [3.3 Model Configuration and Aliases](3.3-model-configuration-and-aliases.md)
+  - [3.4 Messages, Parts and Serialization](3.4-messages-parts-and-serialization.md)
+- [4 Plugin System](4-plugin-system.md)
+  - [4.1 Plugin Ecosystem](4.1-plugin-ecosystem.md)
+  - [4.2 Plugin Development](4.2-plugin-development.md)
+  - [4.3 Advanced Model Plugins](4.3-advanced-model-plugins.md)
+- [5 Advanced Features](5-advanced-features.md)
+  - [5.1 Tool System and Function Calling](5.1-tool-system-and-function-calling.md)
+  - [5.2 Template System](5.2-template-system.md)
+  - [5.3 Schema System and Structured Output](5.3-schema-system-and-structured-output.md)
+  - [5.4 Fragments and Attachments](5.4-fragments-and-attachments.md)
+- [6 Data Management](6-data-management.md)
+  - [6.1 Logging System and Database Schema](6.1-logging-system-and-database-schema.md)
+  - [6.2 Embedding System](6.2-embedding-system.md)
+  - [6.3 Configuration Files](6.3-configuration-files.md)
+- [7 Python API](7-python-api.md)
+  - [7.1 Core API Functions](7.1-core-api-functions.md)
+  - [7.2 Model Interaction and Responses](7.2-model-interaction-and-responses.md)
+  - [7.3 Advanced API Usage](7.3-advanced-api-usage.md)
+- [8 Development and Contributing](8-development-and-contributing.md)
+  - [8.1 Testing Infrastructure](8.1-testing-infrastructure.md)
+  - [8.2 CI/CD and Documentation Build](8.2-ci-cd-and-documentation-build.md)
+- [9 Glossary](9-glossary.md)
+
+## 附：结构清单外的页
+- [LogStore API (llm/logs.py)](x1-logstore-api-llm-logs.py.md)

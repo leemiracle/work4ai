@@ -1,0 +1,30 @@
+# DeepWiki 索引 — leon-ai/leon
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 332315 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core System Architecture](2-core-system-architecture.md)
+  - [2.1 Brain & NLU Processing](2.1-brain-nlu-processing.md)
+  - [2.2 HTTP & Socket Servers](2.2-http-socket-servers.md)
+  - [2.3 LLM Integration](2.3-llm-integration.md)
+- [3 Skill System](3-skill-system.md)
+  - [3.1 Skill Architecture](3.1-skill-architecture.md)
+  - [3.2 Node.js Bridge](3.2-node.js-bridge.md)
+  - [3.3 Python Bridge](3.3-python-bridge.md)
+  - [3.4 Widget System](3.4-widget-system.md)
+  - [3.5 Skill Examples](3.5-skill-examples.md)
+- [4 Voice Processing](4-voice-processing.md)
+  - [4.1 TCP Server Architecture](4.1-tcp-server-architecture.md)
+  - [4.2 Speech Processing](4.2-speech-processing.md)
+- [5 Client Application](5-client-application.md)
+- [6 Setup & Configuration](6-setup-configuration.md)
+  - [6.1 Installation Process](6.1-installation-process.md)
+  - [6.2 Python Environment Setup](6.2-python-environment-setup.md)
+  - [6.3 LLM Setup](6.3-llm-setup.md)
+  - [6.4 Model Training](6.4-model-training.md)
+- [7 Development & Operations](7-development-operations.md)
+  - [7.1 Configuration Schemas](7.1-configuration-schemas.md)
+  - [7.2 Testing & Validation](7.2-testing-validation.md)
+  - [7.3 Building & Releasing](7.3-building-releasing.md)
+  - [7.4 Telemetry & Monitoring](7.4-telemetry-monitoring.md)

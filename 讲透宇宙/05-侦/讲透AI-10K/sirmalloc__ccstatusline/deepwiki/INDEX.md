@@ -1,0 +1,31 @@
+# DeepWiki 索引 — sirmalloc/ccstatusline
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 255171 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation and Setup](2.1-installation-and-setup.md)
+  - [2.2 Using the TUI Configuration](2.2-using-the-tui-configuration.md)
+- [3 Architecture Overview](3-architecture-overview.md)
+  - [3.1 CLI Entry Point](3.1-cli-entry-point.md)
+  - [3.2 Rendering System](3.2-rendering-system.md)
+  - [3.3 Configuration Management](3.3-configuration-management.md)
+- [4 Widget System](4-widget-system.md)
+  - [4.1 Widget Interface and Registry](4.1-widget-interface-and-registry.md)
+  - [4.2 Built-in Widgets](4.2-built-in-widgets.md)
+  - [4.3 Custom and Advanced Widgets](4.3-custom-and-advanced-widgets.md)
+- [5 TUI System](5-tui-system.md)
+  - [5.1 TUI Architecture](5.1-tui-architecture.md)
+  - [5.2 Configuration Screens](5.2-configuration-screens.md)
+- [6 Data Processing](6-data-processing.md)
+  - [6.1 JSONL Processing](6.1-jsonl-processing.md)
+  - [6.2 External Integrations](6.2-external-integrations.md)
+- [7 Development Guide](7-development-guide.md)
+  - [7.1 Build System](7.1-build-system.md)
+  - [7.2 Dependencies and Tech Stack](7.2-dependencies-and-tech-stack.md)
+  - [7.3 Terminal Utilities](7.3-terminal-utilities.md)
+- [8 Reference](8-reference.md)
+  - [8.1 Configuration Reference](8.1-configuration-reference.md)
+  - [8.2 Screenshots and Examples](8.2-screenshots-and-examples.md)
+- [9 Glossary](9-glossary.md)

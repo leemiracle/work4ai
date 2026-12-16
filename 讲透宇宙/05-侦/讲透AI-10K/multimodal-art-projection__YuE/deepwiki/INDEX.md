@@ -1,0 +1,32 @@
+# DeepWiki 索引 — multimodal-art-projection/YuE
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 165377 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+  - [1.2 Licensing and Usage Terms](1.2-licensing-and-usage-terms.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 System Requirements and Packaging](2.1-system-requirements-and-packaging.md)
+  - [2.2 Available Models and Weight Resolution](2.2-available-models-and-weight-resolution.md)
+- [3 Inference System](3-inference-system.md)
+  - [3.1 Generation Pipeline and Request Protocol](3.1-generation-pipeline-and-request-protocol.md)
+  - [3.2 Model Implementations: AR, NAR and VAE](3.2-model-implementations-ar-nar-and-vae.md)
+  - [3.3 Tokenization and Symbolic Plans](3.3-tokenization-and-symbolic-plans.md)
+  - [3.4 Performance Backends and Memory](3.4-performance-backends-and-memory.md)
+  - [3.5 Artifacts, Storage and Reproducibility](3.5-artifacts-storage-and-reproducibility.md)
+- [4 User Guide](4-user-guide.md)
+  - [4.1 CLI and Python API](4.1-cli-and-python-api.md)
+  - [4.2 Generation Modes (cot: full / melody / off)](4.2-generation-modes-cot-full-melody-off.md)
+  - [4.3 Prompt Engineering: Style and Lyrics](4.3-prompt-engineering-style-and-lyrics.md)
+  - [4.4 Examples and Score Editing](4.4-examples-and-score-editing.md)
+- [5 Agent Skill: yue2-music](5-agent-skill-yue2-music.md)
+  - [5.1 Skill Scripts](5.1-skill-scripts.md)
+  - [5.2 Skill References and Workflows](5.2-skill-references-and-workflows.md)
+  - [5.3 Instrumental Sub-Skill](5.3-instrumental-sub-skill.md)
+  - [5.4 Skill Bundling and Release Verification](5.4-skill-bundling-and-release-verification.md)
+- [6 Testing, Benchmarks and Project Assets](6-testing-benchmarks-and-project-assets.md)
+  - [6.1 Test Suite and CI](6.1-test-suite-and-ci.md)
+  - [6.2 Benchmarks and Evaluation](6.2-benchmarks-and-evaluation.md)
+  - [6.3 Documentation Assets and Provenance](6.3-documentation-assets-and-provenance.md)
+- [7 Glossary](7-glossary.md)

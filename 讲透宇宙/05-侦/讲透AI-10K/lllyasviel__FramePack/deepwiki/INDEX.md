@@ -1,0 +1,30 @@
+# DeepWiki 索引 — lllyasviel/FramePack
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 297625 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Key Features](1.1-key-features.md)
+  - [1.2 System Requirements](1.2-system-requirements.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Video Generation Pipeline](2.1-video-generation-pipeline.md)
+  - [2.2 Memory Management](2.2-memory-management.md)
+  - [2.3 Next-Frame-Section Prediction](2.3-next-frame-section-prediction.md)
+- [3 Installation & Setup](3-installation-setup.md)
+  - [3.1 Windows Installation](3.1-windows-installation.md)
+  - [3.2 Linux Installation](3.2-linux-installation.md)
+  - [3.3 Configuration & First Run](3.3-configuration-first-run.md)
+- [4 Usage Guide](4-usage-guide.md)
+  - [4.1 Basic Usage](4.1-basic-usage.md)
+  - [4.2 Parameters & Settings](4.2-parameters-settings.md)
+  - [4.3 Prompt Engineering](4.3-prompt-engineering.md)
+  - [4.4 Performance Optimization](4.4-performance-optimization.md)
+- [5 Core Components](5-core-components.md)
+  - [5.1 Gradio Interface](5.1-gradio-interface.md)
+  - [5.2 Model Loading & Management](5.2-model-loading-management.md)
+  - [5.3 VAE & Encoding Systems](5.3-vae-encoding-systems.md)
+  - [5.4 Utility Functions](5.4-utility-functions.md)
+- [6 Advanced Topics](6-advanced-topics.md)
+  - [6.1 TeaCache Optimization](6.1-teacache-optimization.md)
+  - [6.2 Numerical Methods & Diffusion Models](6.2-numerical-methods-diffusion-models.md)
+- [7 Legal & Licensing](7-legal-licensing.md)

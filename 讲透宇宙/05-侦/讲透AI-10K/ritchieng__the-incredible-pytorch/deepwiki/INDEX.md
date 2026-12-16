@@ -1,0 +1,30 @@
+# DeepWiki 索引 — ritchieng/the-incredible-pytorch
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 271807 字符
+
+- [1 The Incredible PyTorch](1-the-incredible-pytorch.md)
+  - [1.1 How to Use This Resource List](1.1-how-to-use-this-resource-list.md)
+  - [1.2 Contributing Guidelines](1.2-contributing-guidelines.md)
+- [2 Learning Resources](2-learning-resources.md)
+  - [2.1 Official PyTorch Tutorials and Examples](2.1-official-pytorch-tutorials-and-examples.md)
+  - [2.2 Community Tutorials and Courses](2.2-community-tutorials-and-courses.md)
+- [3 Large Language Models (LLMs)](3-large-language-models-llms.md)
+  - [3.1 LLM Implementations and Architectures](3.1-llm-implementations-and-architectures.md)
+  - [3.2 LLM Training and Fine-tuning](3.2-llm-training-and-fine-tuning.md)
+  - [3.3 LLM Inference and Optimization](3.3-llm-inference-and-optimization.md)
+- [4 Computer Vision](4-computer-vision.md)
+  - [4.1 Object Detection and Recognition](4.1-object-detection-and-recognition.md)
+  - [4.2 Image Segmentation](4.2-image-segmentation.md)
+  - [4.3 Pose and Face Recognition](4.3-pose-and-face-recognition.md)
+- [5 Natural Language Processing](5-natural-language-processing.md)
+  - [5.1 Text Processing Fundamentals](5.1-text-processing-fundamentals.md)
+  - [5.2 Text Generation and Question Answering](5.2-text-generation-and-question-answering.md)
+- [6 Optimization and Model Efficiency](6-optimization-and-model-efficiency.md)
+  - [6.1 Optimizers and Training Techniques](6.1-optimizers-and-training-techniques.md)
+  - [6.2 Model Compression and Quantization](6.2-model-compression-and-quantization.md)
+- [7 Specialized Applications](7-specialized-applications.md)
+  - [7.1 Medical and Scientific Applications](7.1-medical-and-scientific-applications.md)
+  - [7.2 3D, Graph, and Geometric Deep Learning](7.2-3d-graph-and-geometric-deep-learning.md)
+  - [7.3 Generative Models and Creative Applications](7.3-generative-models-and-creative-applications.md)
+- [8 Legal Information](8-legal-information.md)

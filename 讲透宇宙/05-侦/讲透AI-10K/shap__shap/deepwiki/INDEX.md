@@ -1,0 +1,30 @@
+# DeepWiki 索引 — shap/shap
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 231226 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 Explainer Base Class](2.1-explainer-base-class.md)
+  - [2.2 Explanation Objects](2.2-explanation-objects.md)
+  - [2.3 Masking System](2.3-masking-system.md)
+- [3 Tree-based Explainers](3-tree-based-explainers.md)
+  - [3.1 TreeExplainer](3.1-treeexplainer.md)
+  - [3.2 GPU Acceleration](3.2-gpu-acceleration.md)
+- [4 Deep Learning Explainers](4-deep-learning-explainers.md)
+  - [4.1 DeepExplainer](4.1-deepexplainer.md)
+  - [4.2 GradientExplainer](4.2-gradientexplainer.md)
+- [5 Model-agnostic Explainers](5-model-agnostic-explainers.md)
+  - [5.1 KernelExplainer and SamplingExplainer](5.1-kernelexplainer-and-samplingexplainer.md)
+  - [5.2 PartitionExplainer and ExactExplainer](5.2-partitionexplainer-and-exactexplainer.md)
+- [6 Visualization System](6-visualization-system.md)
+  - [6.1 Plot Types](6.1-plot-types.md)
+  - [6.2 JavaScript Visualizations](6.2-javascript-visualizations.md)
+- [7 Model Integration](7-model-integration.md)
+  - [7.1 LinearExplainer](7.1-linearexplainer.md)
+  - [7.2 NLP and Text Model Integration](7.2-nlp-and-text-model-integration.md)
+- [8 Datasets and Examples](8-datasets-and-examples.md)
+- [9 Development and Benchmarking](9-development-and-benchmarking.md)
+  - [9.1 Building and Testing](9.1-building-and-testing.md)
+  - [9.2 Benchmarking](9.2-benchmarking.md)
+- [10 Glossary](10-glossary.md)

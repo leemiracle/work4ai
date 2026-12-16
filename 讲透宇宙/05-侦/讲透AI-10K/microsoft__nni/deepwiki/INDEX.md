@@ -1,0 +1,32 @@
+# DeepWiki 索引 — microsoft/nni
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 407667 字符
+
+- [1 NNI Overview](1-nni-overview.md)
+  - [1.1 Installation Guide](1.1-installation-guide.md)
+  - [1.2 Key Concepts](1.2-key-concepts.md)
+- [2 NNI Architecture](2-nni-architecture.md)
+  - [2.1 NNI Manager](2.1-nni-manager.md)
+  - [2.2 Training Services](2.2-training-services.md)
+  - [2.3 Web UI](2.3-web-ui.md)
+  - [2.4 Command Line Interface](2.4-command-line-interface.md)
+- [3 Feature Guides](3-feature-guides.md)
+  - [3.1 Hyperparameter Optimization](3.1-hyperparameter-optimization.md)
+  - [3.2 Neural Architecture Search](3.2-neural-architecture-search.md)
+  - [3.3 Model Compression](3.3-model-compression.md)
+- [4 Experiment Management](4-experiment-management.md)
+  - [4.1 Creating Experiments](4.1-creating-experiments.md)
+  - [4.2 Managing Experiments](4.2-managing-experiments.md)
+  - [4.3 Visualizing Results](4.3-visualizing-results.md)
+- [5 Advanced Components](5-advanced-components.md)
+  - [5.1 Tuners and Assessors](5.1-tuners-and-assessors.md)
+  - [5.2 Trial Dispatcher](5.2-trial-dispatcher.md)
+  - [5.3 Graph Generation](5.3-graph-generation.md)
+- [6 Developer Guide](6-developer-guide.md)
+  - [6.1 CI/CD Pipelines](6.1-ci-cd-pipelines.md)
+  - [6.2 Contributing to NNI](6.2-contributing-to-nni.md)
+  - [6.3 Dependencies Management](6.3-dependencies-management.md)
+- [7 Deployment Options](7-deployment-options.md)
+  - [7.1 Docker Deployment](7.1-docker-deployment.md)
+  - [7.2 Kubernetes Integration](7.2-kubernetes-integration.md)

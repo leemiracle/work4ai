@@ -1,0 +1,33 @@
+# DeepWiki 索引 — pathwaycom/pathway
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 410575 字符
+
+- [1 Pathway Overview](1-pathway-overview.md)
+  - [1.1 Key Concepts](1.1-key-concepts.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Dataflow Engine](2.1-dataflow-engine.md)
+  - [2.2 Schema and Type System](2.2-schema-and-type-system.md)
+  - [2.3 Table Operations](2.3-table-operations.md)
+  - [2.4 Persistence and Monitoring](2.4-persistence-and-monitoring.md)
+- [3 Data Connectors](3-data-connectors.md)
+  - [3.1 File System Connectors](3.1-file-system-connectors.md)
+  - [3.2 Cloud Storage Connectors](3.2-cloud-storage-connectors.md)
+  - [3.3 Streaming Connectors](3.3-streaming-connectors.md)
+  - [3.4 Data Lake Connectors](3.4-data-lake-connectors.md)
+  - [3.5 HTTP and REST Connectors](3.5-http-and-rest-connectors.md)
+  - [3.6 Database Connectors](3.6-database-connectors.md)
+  - [3.7 Third-Party Integrations](3.7-third-party-integrations.md)
+- [4 Advanced Data Processing](4-advanced-data-processing.md)
+  - [4.1 User-Defined Functions](4.1-user-defined-functions.md)
+  - [4.2 Asynchronous Transformations](4.2-asynchronous-transformations.md)
+  - [4.3 Time-Series Processing](4.3-time-series-processing.md)
+  - [4.4 Indexing and Search](4.4-indexing-and-search.md)
+  - [4.5 Reducers and Aggregations](4.5-reducers-and-aggregations.md)
+- [5 LLM and RAG Extensions](5-llm-and-rag-extensions.md)
+  - [5.1 Vector Store and Document Indexing](5.1-vector-store-and-document-indexing.md)
+  - [5.2 LLM Integration](5.2-llm-integration.md)
+  - [5.3 Document Processing and Parsing](5.3-document-processing-and-parsing.md)
+  - [5.4 Question Answering and RAG Systems](5.4-question-answering-and-rag-systems.md)
+- [6 Testing and Development](6-testing-and-development.md)
+- [7 Deployment and Configuration](7-deployment-and-configuration.md)

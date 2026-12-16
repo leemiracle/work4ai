@@ -1,0 +1,31 @@
+# DeepWiki 索引 — numpy/numpy
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 334416 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Array Implementation](2-core-array-implementation.md)
+  - [2.1 ndarray Object](2.1-ndarray-object.md)
+  - [2.2 Data Types and Type System](2.2-data-types-and-type-system.md)
+  - [2.3 Universal Functions (ufuncs)](2.3-universal-functions-ufuncs.md)
+  - [2.4 Array Iteration and Broadcasting](2.4-array-iteration-and-broadcasting.md)
+- [3 Array Operations and Mathematical Functions](3-array-operations-and-mathematical-functions.md)
+  - [3.1 MaskedArray System](3.1-maskedarray-system.md)
+  - [3.2 Linear Algebra Functions](3.2-linear-algebra-functions.md)
+  - [3.3 Basic Array Operations](3.3-basic-array-operations.md)
+- [4 Support Modules](4-support-modules.md)
+  - [4.1 Input/Output Operations](4.1-input-output-operations.md)
+  - [4.2 Random Number Generation](4.2-random-number-generation.md)
+  - [4.3 Fortran to Python Interface (F2PY)](4.3-fortran-to-python-interface-f2py.md)
+  - [4.4 FFT and Polynomial Modules](4.4-fft-and-polynomial-modules.md)
+- [5 Building and Testing](5-building-and-testing.md)
+  - [5.1 Build System](5.1-build-system.md)
+  - [5.2 Testing Framework](5.2-testing-framework.md)
+  - [5.3 CI/CD and Release Process](5.3-ci-cd-and-release-process.md)
+  - [5.4 Documentation System](5.4-documentation-system.md)
+- [6 C API and Extension Development](6-c-api-and-extension-development.md)
+  - [6.1 Array C API](6.1-array-c-api.md)
+  - [6.2 Creating Custom Ufuncs](6.2-creating-custom-ufuncs.md)
+  - [6.3 Type Stubs and Static Typing](6.3-type-stubs-and-static-typing.md)
+  - [6.4 API Compatibility and Migration](6.4-api-compatibility-and-migration.md)
+- [7 Glossary](7-glossary.md)

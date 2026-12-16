@@ -1,0 +1,32 @@
+# DeepWiki 索引 — labmlai/annotated_deep_learning_paper_implementations
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 305049 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Documentation System](1.2-documentation-system.md)
+- [2 Transformer Architectures](2-transformer-architectures.md)
+  - [2.1 Multi-Head Attention](2.1-multi-head-attention.md)
+  - [2.2 Basic Transformer Models](2.2-basic-transformer-models.md)
+  - [2.3 Specialized Transformer Variants](2.3-specialized-transformer-variants.md)
+  - [2.4 kNN Language Modeling](2.4-knn-language-modeling.md)
+- [3 Fine-tuning Techniques](3-fine-tuning-techniques.md)
+  - [3.1 Low-Rank Adaptation (LoRA)](3.1-low-rank-adaptation-lora.md)
+- [4 Generative Models](4-generative-models.md)
+  - [4.1 Diffusion Models](4.1-diffusion-models.md)
+  - [4.2 Generative Adversarial Networks](4.2-generative-adversarial-networks.md)
+  - [4.3 SketchRNN](4.3-sketchrnn.md)
+- [5 Recurrent Networks](5-recurrent-networks.md)
+  - [5.1 LSTM and Variants](5.1-lstm-and-variants.md)
+  - [5.2 HyperNetworks](5.2-hypernetworks.md)
+- [6 Reinforcement Learning](6-reinforcement-learning.md)
+  - [6.1 Proximal Policy Optimization](6.1-proximal-policy-optimization.md)
+  - [6.2 Deep Q-Networks](6.2-deep-q-networks.md)
+- [7 Training Infrastructure](7-training-infrastructure.md)
+  - [7.1 Optimizers](7.1-optimizers.md)
+  - [7.2 Normalization Techniques](7.2-normalization-techniques.md)
+  - [7.3 Experiment Configurations](7.3-experiment-configurations.md)
+- [8 Other Models](8-other-models.md)
+  - [8.1 Graph Attention Networks](8.1-graph-attention-networks.md)
+  - [8.2 Capsule Networks](8.2-capsule-networks.md)

@@ -1,0 +1,30 @@
+# DeepWiki 索引 — langgptai/LangGPT
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 292959 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Core Concepts](1.2-core-concepts.md)
+- [2 Role Template Structure](2-role-template-structure.md)
+  - [2.1 Profile Section](2.1-profile-section.md)
+  - [2.2 Rules Section](2.2-rules-section.md)
+  - [2.3 Workflow Section](2.3-workflow-section.md)
+  - [2.4 Initialization Section](2.4-initialization-section.md)
+- [3 Advanced Features](3-advanced-features.md)
+  - [3.1 Variables](3.1-variables.md)
+  - [3.2 Commands](3.2-commands.md)
+  - [3.3 Reminders](3.3-reminders.md)
+  - [3.4 Conditional Statements](3.4-conditional-statements.md)
+- [4 Prompt Engineering Best Practices](4-prompt-engineering-best-practices.md)
+  - [4.1 Prompt Design Principles](4.1-prompt-design-principles.md)
+  - [4.2 Common Patterns and Anti-patterns](4.2-common-patterns-and-anti-patterns.md)
+- [5 Example Applications](5-example-applications.md)
+  - [5.1 Content Generation](5.1-content-generation.md)
+  - [5.2 Code Generation](5.2-code-generation.md)
+  - [5.3 Fitness and Health Planning](5.3-fitness-and-health-planning.md)
+- [6 Advanced Topics](6-advanced-topics.md)
+  - [6.1 Prompt Chains](6.1-prompt-chains.md)
+  - [6.2 SOM Prompting with SAM](6.2-som-prompting-with-sam.md)
+  - [6.3 Multi-Role Collaboration](6.3-multi-role-collaboration.md)
+- [7 Integration with LLM Platforms](7-integration-with-llm-platforms.md)

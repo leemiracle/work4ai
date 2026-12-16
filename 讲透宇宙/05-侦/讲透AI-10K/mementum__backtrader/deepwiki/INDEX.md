@@ -1,0 +1,32 @@
+# DeepWiki 索引 — mementum/backtrader
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 351566 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Cerebro](2.1-cerebro.md)
+  - [2.2 Strategy](2.2-strategy.md)
+  - [2.3 Broker](2.3-broker.md)
+  - [2.4 Orders and Trades](2.4-orders-and-trades.md)
+- [3 Data Handling System](3-data-handling-system.md)
+  - [3.1 Line Series and Buffers](3.1-line-series-and-buffers.md)
+  - [3.2 Data Feeds](3.2-data-feeds.md)
+  - [3.3 Resampling and Replaying](3.3-resampling-and-replaying.md)
+  - [3.4 Date and Time Handling](3.4-date-and-time-handling.md)
+- [4 Technical Indicators](4-technical-indicators.md)
+  - [4.1 Basic Operations and Common Indicators](4.1-basic-operations-and-common-indicators.md)
+  - [4.2 Moving Averages and Oscillators](4.2-moving-averages-and-oscillators.md)
+  - [4.3 Creating Custom Indicators](4.3-creating-custom-indicators.md)
+- [5 Performance Analysis](5-performance-analysis.md)
+  - [5.1 Analyzers](5.1-analyzers.md)
+  - [5.2 Observers](5.2-observers.md)
+- [6 Visualization](6-visualization.md)
+  - [6.1 Plotting](6.1-plotting.md)
+  - [6.2 Writers and Output](6.2-writers-and-output.md)
+- [7 Live Trading](7-live-trading.md)
+  - [7.1 Interactive Brokers Integration](7.1-interactive-brokers-integration.md)
+  - [7.2 Oanda Integration](7.2-oanda-integration.md)
+  - [7.3 Volume Filling and Slippage](7.3-volume-filling-and-slippage.md)
+- [8 Command Line Tools](8-command-line-tools.md)
+- [9 Testing and Development](9-testing-and-development.md)

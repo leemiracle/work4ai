@@ -1,0 +1,40 @@
+# DeepWiki 索引 — lucidrains/vit-pytorch
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 20 页 · 全文 372883 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Quick Start Guide](1.2-quick-start-guide.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Vision Transformer (ViT)](2.1-vision-transformer-vit.md)
+  - [2.2 SimpleViT](2.2-simplevit.md)
+  - [2.3 Analysis Tools](2.3-analysis-tools.md)
+- [3 ViT Variants](3-vit-variants.md)
+  - [3.1 Multi-Scale Transformers](3.1-multi-scale-transformers.md)
+  - [3.2 Convolutional Transformers](3.2-convolutional-transformers.md)
+  - [3.3 Attention Mechanism Variants](3.3-attention-mechanism-variants.md)
+  - [3.4 Mobile and Efficient Variants](3.4-mobile-and-efficient-variants.md)
+- [4 Special Purpose Variants](4-special-purpose-variants.md)
+  - [4.1 1D and Sequence Transformers](4.1-1d-and-sequence-transformers.md)
+  - [4.2 Video and 3D Transformers](4.2-video-and-3d-transformers.md)
+  - [4.3 NaViT for 3D Data](4.3-navit-for-3d-data.md)
+- [5 Training Techniques](5-training-techniques.md)
+  - [5.1 Knowledge Distillation](5.1-knowledge-distillation.md)
+  - [5.2 Self-Supervised Learning](5.2-self-supervised-learning.md)
+  - [5.3 Variable Resolution Training](5.3-variable-resolution-training.md)
+
+## 附：结构清单外的页
+- [CCT](x1-cct.md)
+- [CaiT](x2-cait.md)
+- [CrossViT](x3-crossvit.md)
+- [CvT](x4-cvt.md)
+- [DINO and EsViT](x5-dino-and-esvit.md)
+- [LeViT](x6-levit.md)
+- [MAE (Masked Autoencoder)](x7-mae-masked-autoencoder.md)
+- [MaxViT and MobileViT](x8-maxvit-and-mobilevit.md)
+- [NesT](x9-nest.md)
+- [PiT and TwinsSVT](x10-pit-and-twinssvt.md)
+- [RvT](x11-rvt.md)
+- [ScalableViT and Patch Merger](x12-scalablevit-and-patch-merger.md)
+- [T2T-ViT](x13-t2t-vit.md)

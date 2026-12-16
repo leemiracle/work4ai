@@ -1,0 +1,33 @@
+# DeepWiki 索引 — onlook-dev/onlook
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 565876 字符
+
+- [1 Overview](1-overview.md)
+- [2 Monorepo Architecture](2-monorepo-architecture.md)
+  - [2.1 Workspace Structure & Build Scripts](2.1-workspace-structure-build-scripts.md)
+  - [2.2 Shared Packages](2.2-shared-packages.md)
+  - [2.3 UI Components & Design System](2.3-ui-components-design-system.md)
+- [3 Web Client Application](3-web-client-application.md)
+  - [3.1 Landing Pages & Marketing](3.1-landing-pages-marketing.md)
+  - [3.2 Project Selection & Creation](3.2-project-selection-creation.md)
+  - [3.3 Main Editor Workspace](3.3-main-editor-workspace.md)
+  - [3.4 Canvas & Frame System](3.4-canvas-frame-system.md)
+  - [3.5 Gesture & Interaction Handling](3.5-gesture-interaction-handling.md)
+- [4 Editor Engine Architecture](4-editor-engine-architecture.md)
+  - [4.1 State Management & Editor Modes](4.1-state-management-editor-modes.md)
+  - [4.2 Element & Template Models](4.2-element-template-models.md)
+- [5 Sandbox Environment](5-sandbox-environment.md)
+  - [5.1 File System Architecture](5.1-file-system-architecture.md)
+  - [5.2 Sync Engine & Provider Integration](5.2-sync-engine-provider-integration.md)
+  - [5.3 Session & Terminal Management](5.3-session-terminal-management.md)
+- [6 AI & Chat System](6-ai-chat-system.md)
+  - [6.1 Chat API & LLM Integration](6.1-chat-api-llm-integration.md)
+  - [6.2 DOM Observation & Context Generation](6.2-dom-observation-context-generation.md)
+  - [6.3 Conversation Management](6.3-conversation-management.md)
+  - [6.4 AI Prompts & System Instructions](6.4-ai-prompts-system-instructions.md)
+  - [6.5 Tool Execution System](6.5-tool-execution-system.md)
+  - [6.6 Message Rendering & UI Components](6.6-message-rendering-ui-components.md)
+- [7 Documentation Site](7-documentation-site.md)
+- [8 Deployment & Self-Hosting](8-deployment-self-hosting.md)
+- [9 Development Setup & Configuration](9-development-setup-configuration.md)
