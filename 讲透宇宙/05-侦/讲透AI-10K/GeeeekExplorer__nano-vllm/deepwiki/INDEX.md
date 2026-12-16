@@ -1,0 +1,32 @@
+# DeepWiki 索引 — GeeeekExplorer/nano-vllm
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 273131 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Architecture Overview](1.2-architecture-overview.md)
+  - [1.3 Performance and Benchmarking](1.3-performance-and-benchmarking.md)
+- [2 Core Engine Components](2-core-engine-components.md)
+  - [2.1 LLMEngine - Main Orchestrator](2.1-llmengine-main-orchestrator.md)
+  - [2.2 ModelRunner - Distributed Execution Engine](2.2-modelrunner-distributed-execution-engine.md)
+  - [2.3 Scheduler - Request Management](2.3-scheduler-request-management.md)
+  - [2.4 BlockManager - Memory Management](2.4-blockmanager-memory-management.md)
+- [3 Model Architecture](3-model-architecture.md)
+  - [3.1 Qwen3 Model Architecture](3.1-qwen3-model-architecture.md)
+  - [3.2 Attention Mechanism](3.2-attention-mechanism.md)
+  - [3.3 Linear Layers and Tensor Parallelism](3.3-linear-layers-and-tensor-parallelism.md)
+  - [3.4 MLP and Activation Functions](3.4-mlp-and-activation-functions.md)
+  - [3.5 Embeddings and Language Model Head](3.5-embeddings-and-language-model-head.md)
+  - [3.6 Normalization Layers](3.6-normalization-layers.md)
+- [4 Configuration and State Management](4-configuration-and-state-management.md)
+  - [4.1 Configuration System](4.1-configuration-system.md)
+  - [4.2 Sequence Management](4.2-sequence-management.md)
+  - [4.3 Sampling Parameters and Token Selection](4.3-sampling-parameters-and-token-selection.md)
+  - [4.4 Context Management](4.4-context-management.md)
+- [5 Utilities and Infrastructure](5-utilities-and-infrastructure.md)
+  - [5.1 Model Loading and Weight Management](5.1-model-loading-and-weight-management.md)
+  - [5.2 Project Structure and Dependencies](5.2-project-structure-and-dependencies.md)
+- [6 Developer Reference](6-developer-reference.md)
+  - [6.1 Example Usage and Benchmarking](6.1-example-usage-and-benchmarking.md)
+  - [6.2 Glossary](6.2-glossary.md)

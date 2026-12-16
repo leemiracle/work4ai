@@ -1,0 +1,31 @@
+# DeepWiki 索引 — YiiGuxing/TranslationPlugin
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 291513 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Plugin Architecture](1.1-plugin-architecture.md)
+  - [1.2 Installation and Configuration](1.2-installation-and-configuration.md)
+- [2 Translation System](2-translation-system.md)
+  - [2.1 Translation Engines](2.1-translation-engines.md)
+  - [2.2 OpenAI Integration](2.2-openai-integration.md)
+  - [2.3 Translate and Replace](2.3-translate-and-replace.md)
+  - [2.4 Documentation Translation](2.4-documentation-translation.md)
+- [3 User Interface](3-user-interface.md)
+  - [3.1 Translation Dialog](3.1-translation-dialog.md)
+  - [3.2 Translation Balloon](3.2-translation-balloon.md)
+  - [3.3 Display Formatting](3.3-display-formatting.md)
+- [4 WordBook System](4-wordbook-system.md)
+  - [4.1 WordBook Service](4.1-wordbook-service.md)
+  - [4.2 WordBook UI](4.2-wordbook-ui.md)
+- [5 Text-to-Speech](5-text-to-speech.md)
+  - [5.1 TTS Engines](5.1-tts-engines.md)
+- [6 Settings System](6-settings-system.md)
+  - [6.1 Language Settings](6.1-language-settings.md)
+  - [6.2 Translation Engine Settings](6.2-translation-engine-settings.md)
+- [7 Plugin Updates](7-plugin-updates.md)
+- [8 Developer Guide](8-developer-guide.md)
+  - [8.1 Build System](8.1-build-system.md)
+  - [8.2 Issue Management](8.2-issue-management.md)
+  - [8.3 Contributing](8.3-contributing.md)
+- [9 Glossary](9-glossary.md)

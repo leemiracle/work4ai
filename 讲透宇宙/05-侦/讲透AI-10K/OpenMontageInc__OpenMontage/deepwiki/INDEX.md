@@ -1,0 +1,43 @@
+# DeepWiki 索引 — OpenMontageInc/OpenMontage
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 33 页 · 全文 337184 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started & Configuration](1.1-getting-started-configuration.md)
+  - [1.2 Repository Layout & Agent Instruction Files](1.2-repository-layout-agent-instruction-files.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 BaseTool Contract & ToolRegistry](2.1-basetool-contract-toolregistry.md)
+  - [2.2 Pipelines & Stage Directors](2.2-pipelines-stage-directors.md)
+  - [2.3 State, Artifacts & Schemas](2.3-state-artifacts-schemas.md)
+  - [2.4 Governance: Cost, Caching & Quality Gates](2.4-governance-cost-caching-quality-gates.md)
+- [3 Provider & Tool Inventory](3-provider-tool-inventory.md)
+  - [3.1 Selectors & Provider Routing](3.1-selectors-provider-routing.md)
+  - [3.2 Video Generation Providers](3.2-video-generation-providers.md)
+  - [3.3 Image Generation & Graphics Tools](3.3-image-generation-graphics-tools.md)
+  - [3.4 Audio: TTS, Music & Mixing](3.4-audio-tts-music-mixing.md)
+  - [3.5 ComfyUI Local Backend](3.5-comfyui-local-backend.md)
+  - [3.6 Stock Media Sources & Clip Cache](3.6-stock-media-sources-clip-cache.md)
+  - [3.7 Editing, Enhancement & Analysis Tools](3.7-editing-enhancement-analysis-tools.md)
+- [4 Composition & Rendering Runtimes](4-composition-rendering-runtimes.md)
+  - [4.1 VideoCompose Orchestration](4.1-videocompose-orchestration.md)
+  - [4.2 Remotion Composer](4.2-remotion-composer.md)
+  - [4.3 Captions & Subtitles Rendering](4.3-captions-subtitles-rendering.md)
+  - [4.4 HyperFrames & Ink Theater Runtimes](4.4-hyperframes-ink-theater-runtimes.md)
+  - [4.5 Style Playbooks & Theming](4.5-style-playbooks-theming.md)
+- [5 Backlot Living Storyboard](5-backlot-living-storyboard.md)
+  - [5.1 Board State Derivation](5.1-board-state-derivation.md)
+  - [5.2 Server, SSE & Web UI](5.2-server-sse-web-ui.md)
+  - [5.3 Backlot Tooling & Simulation Scripts](5.3-backlot-tooling-simulation-scripts.md)
+- [6 Skills & Agent Knowledge Packs](6-skills-agent-knowledge-packs.md)
+  - [6.1 Meta Skills & Creative Guides](6.1-meta-skills-creative-guides.md)
+  - [6.2 Vendor Skill Packs (.agents / .claude)](6.2-vendor-skill-packs-.agents-.claude.md)
+- [7 Testing, CI & Contributing](7-testing-ci-contributing.md)
+  - [7.1 Contract & Tool Test Suites](7.1-contract-tool-test-suites.md)
+  - [7.2 CI, Scripts & Review Process](7.2-ci-scripts-review-process.md)
+- [8 Glossary](8-glossary.md)
+
+## 附：结构清单外的页
+- [Documentary Montage & Cinematic Pipelines](x1-documentary-montage-cinematic-pipelines.md)
+- [Explainer & Animation Pipelines](x2-explainer-animation-pipelines.md)
+- [Talking-Head, Screen-Demo & Character Animation Pipelines](x3-talking-head-screen-demo-character-animation-pipelines.md)

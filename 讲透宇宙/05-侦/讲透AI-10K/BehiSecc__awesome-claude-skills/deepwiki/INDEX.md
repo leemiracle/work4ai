@@ -1,0 +1,30 @@
+# DeepWiki 索引 — BehiSecc/awesome-claude-skills
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 419682 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture and Design](1.1-architecture-and-design.md)
+  - [1.2 How to Use This Registry](1.2-how-to-use-this-registry.md)
+- [2 Skill Categories](2-skill-categories.md)
+  - [2.1 Document Skills](2.1-document-skills.md)
+  - [2.2 Development & Code Tools](2.2-development-code-tools.md)
+  - [2.3 Data & Analysis](2.3-data-analysis.md)
+  - [2.4 Scientific & Research Tools](2.4-scientific-research-tools.md)
+  - [2.5 Writing & Research](2.5-writing-research.md)
+  - [2.6 Learning & Knowledge](2.6-learning-knowledge.md)
+  - [2.7 Media & Content](2.7-media-content.md)
+  - [2.8 Collaboration & Project Management](2.8-collaboration-project-management.md)
+  - [2.9 Security & Web Testing](2.9-security-web-testing.md)
+  - [2.10 Utility & Automation](2.10-utility-automation.md)
+- [3 Repository Ecosystem](3-repository-ecosystem.md)
+  - [3.1 Official Anthropic Skills](3.1-official-anthropic-skills.md)
+  - [3.2 Community Hubs](3.2-community-hubs.md)
+  - [3.3 Specialized Collections](3.3-specialized-collections.md)
+- [4 Cross-Cutting Workflows](4-cross-cutting-workflows.md)
+  - [4.1 Development Workflow](4.1-development-workflow.md)
+  - [4.2 Scientific Research Workflow](4.2-scientific-research-workflow.md)
+  - [4.3 Content Creation Workflow](4.3-content-creation-workflow.md)
+- [5 Contributing to the Registry](5-contributing-to-the-registry.md)
+  - [5.1 Meta-Tools for Skill Creation](5.1-meta-tools-for-skill-creation.md)
+  - [5.2 Contribution Guidelines](5.2-contribution-guidelines.md)

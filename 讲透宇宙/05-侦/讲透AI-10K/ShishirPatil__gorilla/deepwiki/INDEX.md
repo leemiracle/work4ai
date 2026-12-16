@@ -1,0 +1,33 @@
+# DeepWiki 索引 — ShishirPatil/gorilla
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 304076 字符
+
+- [1 Overview](1-overview.md)
+- [2 Berkeley Function Call Leaderboard (BFCL)](2-berkeley-function-call-leaderboard-bfcl.md)
+  - [2.1 Getting Started](2.1-getting-started.md)
+  - [2.2 System Architecture](2.2-system-architecture.md)
+  - [2.3 Test Categories and Datasets](2.3-test-categories-and-datasets.md)
+  - [2.4 Response Generation Pipeline](2.4-response-generation-pipeline.md)
+  - [2.5 Evaluation Process](2.5-evaluation-process.md)
+  - [2.6 Model Handler System](2.6-model-handler-system.md)
+  - [2.7 Multi-Turn Evaluation](2.7-multi-turn-evaluation.md)
+  - [2.8 Agentic Domain Evaluation](2.8-agentic-domain-evaluation.md)
+  - [2.9 Contributing Models](2.9-contributing-models.md)
+- [3 Gorilla Models and OpenFunctions](3-gorilla-models-and-openfunctions.md)
+  - [3.1 OpenFunctions Model Family](3.1-openfunctions-model-family.md)
+  - [3.2 Usage and Inference](3.2-usage-and-inference.md)
+  - [3.3 Gorilla Base Models and APIBench](3.3-gorilla-base-models-and-apibench.md)
+- [4 RAFT Dataset Generation](4-raft-dataset-generation.md)
+  - [4.1 RAFT Pipeline and Configuration](4.1-raft-pipeline-and-configuration.md)
+  - [4.2 RAFT Fine-Tuning and Deployment](4.2-raft-fine-tuning-and-deployment.md)
+- [5 GoEx — Gorilla Execution Engine](5-goex-gorilla-execution-engine.md)
+  - [5.1 GoEx Architecture and Execution Engine](5.1-goex-architecture-and-execution-engine.md)
+  - [5.2 GoEx Authorization and Credentials](5.2-goex-authorization-and-credentials.md)
+- [6 Agent Arena](6-agent-arena.md)
+  - [6.1 Agent Arena Frontend](6.1-agent-arena-frontend.md)
+  - [6.2 Agent Arena Evaluation and ELO Ratings](6.2-agent-arena-evaluation-and-elo-ratings.md)
+- [7 Additional Resources](7-additional-resources.md)
+  - [7.1 Logging and Debugging](7.1-logging-and-debugging.md)
+  - [7.2 CI/CD and Release Process](7.2-ci-cd-and-release-process.md)
+- [8 Glossary](8-glossary.md)

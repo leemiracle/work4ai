@@ -1,0 +1,30 @@
+# DeepWiki 索引 — TheR1D/shell_gpt
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 206974 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Getting Started](1.1-installation-and-getting-started.md)
+  - [1.2 Configuration Reference](1.2-configuration-reference.md)
+- [2 Architecture Overview](2-architecture-overview.md)
+  - [2.1 Completion Pipeline and LLM Backends](2.1-completion-pipeline-and-llm-backends.md)
+  - [2.2 Caching Layer](2.2-caching-layer.md)
+  - [2.3 Output Rendering and Printers](2.3-output-rendering-and-printers.md)
+- [3 Core Components](3-core-components.md)
+  - [3.1 Command-Line Interface](3.1-command-line-interface.md)
+  - [3.2 Configuration System](3.2-configuration-system.md)
+  - [3.3 Handler System](3.3-handler-system.md)
+  - [3.4 Role System](3.4-role-system.md)
+  - [3.5 Function Calling System](3.5-function-calling-system.md)
+- [4 Key Features](4-key-features.md)
+  - [4.1 Shell Command Generation](4.1-shell-command-generation.md)
+  - [4.2 Shell Integration](4.2-shell-integration.md)
+  - [4.3 Code Generation](4.3-code-generation.md)
+  - [4.4 Chat Sessions](4.4-chat-sessions.md)
+  - [4.5 REPL Mode](4.5-repl-mode.md)
+- [5 Development and Deployment](5-development-and-deployment.md)
+  - [5.1 Testing](5.1-testing.md)
+  - [5.2 CI/CD Pipelines](5.2-ci-cd-pipelines.md)
+  - [5.3 Docker Support](5.3-docker-support.md)
+  - [5.4 Contributing Guide](5.4-contributing-guide.md)
+- [6 Glossary](6-glossary.md)

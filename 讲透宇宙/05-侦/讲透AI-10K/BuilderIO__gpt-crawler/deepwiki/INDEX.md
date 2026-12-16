@@ -1,0 +1,30 @@
+# DeepWiki 索引 — BuilderIO/gpt-crawler
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 207497 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Purpose and Features](1.1-purpose-and-features.md)
+  - [1.2 Installation](1.2-installation.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Basic Usage](2.1-basic-usage.md)
+  - [2.2 Configuration](2.2-configuration.md)
+  - [2.3 Output Format](2.3-output-format.md)
+- [3 Deployment Options](3-deployment-options.md)
+  - [3.1 Local CLI Usage](3.1-local-cli-usage.md)
+  - [3.2 Docker Container](3.2-docker-container.md)
+  - [3.3 API Server](3.3-api-server.md)
+- [4 System Architecture](4-system-architecture.md)
+  - [4.1 Core Components](4.1-core-components.md)
+  - [4.2 Data Flow](4.2-data-flow.md)
+  - [4.3 Configuration System](4.3-configuration-system.md)
+- [5 Development Guide](5-development-guide.md)
+  - [5.1 Project Setup](5.1-project-setup.md)
+  - [5.2 Build Process](5.2-build-process.md)
+  - [5.3 Testing](5.3-testing.md)
+  - [5.4 CI/CD Pipeline](5.4-ci-cd-pipeline.md)
+  - [5.5 Release Process](5.5-release-process.md)
+- [6 API Reference](6-api-reference.md)
+  - [6.1 CLI Options](6.1-cli-options.md)
+  - [6.2 Server API](6.2-server-api.md)
+  - [6.3 Core API](6.3-core-api.md)

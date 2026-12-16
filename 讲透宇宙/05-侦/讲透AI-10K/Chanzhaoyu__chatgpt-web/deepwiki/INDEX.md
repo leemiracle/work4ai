@@ -1,0 +1,31 @@
+# DeepWiki 索引 — Chanzhaoyu/chatgpt-web
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 291020 字符
+
+- [1 Overview](1-overview.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Dual API Model](2.1-dual-api-model.md)
+  - [2.2 Data Flow](2.2-data-flow.md)
+- [3 Frontend](3-frontend.md)
+  - [3.1 Chat Interface](3.1-chat-interface.md)
+  - [3.2 Message Rendering](3.2-message-rendering.md)
+  - [3.3 Prompt Management](3.3-prompt-management.md)
+  - [3.4 Settings System](3.4-settings-system.md)
+  - [3.5 State Management](3.5-state-management.md)
+  - [3.6 Internationalization](3.6-internationalization.md)
+- [4 Backend Service](4-backend-service.md)
+  - [4.1 API Endpoints](4.1-api-endpoints.md)
+  - [4.2 ChatGPT Integration](4.2-chatgpt-integration.md)
+  - [4.3 Security and Rate Limiting](4.3-security-and-rate-limiting.md)
+- [5 Configuration](5-configuration.md)
+  - [5.1 Environment Variables](5.1-environment-variables.md)
+  - [5.2 Proxy Configuration](5.2-proxy-configuration.md)
+- [6 Deployment](6-deployment.md)
+  - [6.1 Docker Deployment](6.1-docker-deployment.md)
+  - [6.2 Kubernetes Deployment](6.2-kubernetes-deployment.md)
+  - [6.3 Manual Deployment](6.3-manual-deployment.md)
+- [7 Development Guide](7-development-guide.md)
+  - [7.1 Project Structure](7.1-project-structure.md)
+  - [7.2 Development Setup](7.2-development-setup.md)
+  - [7.3 Visual Documentation](7.3-visual-documentation.md)

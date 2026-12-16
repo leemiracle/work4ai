@@ -1,0 +1,32 @@
+# DeepWiki 索引 — OpenBMB/MiniCPM-V
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 252150 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Model Variants and Capabilities](1.1-model-variants-and-capabilities.md)
+  - [1.2 Architecture and Design](1.2-architecture-and-design.md)
+  - [1.3 Performance and Benchmarks](1.3-performance-and-benchmarks.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation and Dependencies](2.1-installation-and-dependencies.md)
+  - [2.2 Basic Inference](2.2-basic-inference.md)
+  - [2.3 Multi-GPU Inference](2.3-multi-gpu-inference.md)
+- [3 Training and Fine-tuning](3-training-and-fine-tuning.md)
+  - [3.1 Dataset Preparation](3.1-dataset-preparation.md)
+  - [3.2 Training with CPMTrainer](3.2-training-with-cpmtrainer.md)
+  - [3.3 LoRA Fine-tuning](3.3-lora-fine-tuning.md)
+  - [3.4 Distributed Training with DeepSpeed](3.4-distributed-training-with-deepspeed.md)
+  - [3.5 Third-party Training Frameworks](3.5-third-party-training-frameworks.md)
+- [4 Deployment and APIs](4-deployment-and-apis.md)
+  - [4.1 Deployment Options Overview](4.1-deployment-options-overview.md)
+  - [4.2 Python API and Gradio Demos](4.2-python-api-and-gradio-demos.md)
+  - [4.3 Streaming API Server](4.3-streaming-api-server.md)
+  - [4.4 CPU and Edge Deployment](4.4-cpu-and-edge-deployment.md)
+  - [4.5 Quantization and Optimization](4.5-quantization-and-optimization.md)
+- [5 Evaluation and Testing](5-evaluation-and-testing.md)
+  - [5.1 VQA Evaluation Framework](5.1-vqa-evaluation-framework.md)
+  - [5.2 Benchmark Results](5.2-benchmark-results.md)
+- [6 Community and Support](6-community-and-support.md)
+  - [6.1 Community Channels](6.1-community-channels.md)
+  - [6.2 License and Usage Terms](6.2-license-and-usage-terms.md)
+- [7 Glossary](7-glossary.md)

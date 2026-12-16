@@ -1,0 +1,30 @@
+# DeepWiki 索引 — 0x4m4/hexstrike-ai
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 272553 字符
+
+- [1 HexStrike AI Overview](1-hexstrike-ai-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+  - [1.2 Core Components](1.2-core-components.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 Dependencies and Requirements](2.1-dependencies-and-requirements.md)
+  - [2.2 AI Client Configuration](2.2-ai-client-configuration.md)
+- [3 HexStrike Server](3-hexstrike-server.md)
+  - [3.1 REST API Endpoints](3.1-rest-api-endpoints.md)
+  - [3.2 Intelligence Engines](3.2-intelligence-engines.md)
+  - [3.3 Specialized Workflow Managers](3.3-specialized-workflow-managers.md)
+- [4 MCP Client and Tool Orchestration](4-mcp-client-and-tool-orchestration.md)
+  - [4.1 Security Tool Integration](4.1-security-tool-integration.md)
+  - [4.2 AI Agent Interface](4.2-ai-agent-interface.md)
+- [5 Security Tool Arsenal](5-security-tool-arsenal.md)
+  - [5.1 Network and Reconnaissance Tools](5.1-network-and-reconnaissance-tools.md)
+  - [5.2 Web Application Security Tools](5.2-web-application-security-tools.md)
+  - [5.3 Binary Analysis and Reverse Engineering](5.3-binary-analysis-and-reverse-engineering.md)
+  - [5.4 Cloud and Container Security](5.4-cloud-and-container-security.md)
+  - [5.5 CTF and Forensics Tools](5.5-ctf-and-forensics-tools.md)
+- [6 AI-Powered Workflows](6-ai-powered-workflows.md)
+  - [6.1 Autonomous Bug Bounty Hunting](6.1-autonomous-bug-bounty-hunting.md)
+  - [6.2 CTF Challenge Solving](6.2-ctf-challenge-solving.md)
+  - [6.3 Advanced Vulnerability Research](6.3-advanced-vulnerability-research.md)
+- [7 Usage Examples and Screenshots](7-usage-examples-and-screenshots.md)
+- [8 Glossary](8-glossary.md)

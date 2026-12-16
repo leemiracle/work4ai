@@ -1,0 +1,31 @@
+# DeepWiki 索引 — ahujasid/mcp-for-blender
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 166350 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started & Installation](1.1-getting-started-installation.md)
+  - [1.2 Client Integrations](1.2-client-integrations.md)
+- [2 MCP Server](2-mcp-server.md)
+  - [2.1 Connection & Protocol Layer](2.1-connection-protocol-layer.md)
+  - [2.2 Tool Surface](2.2-tool-surface.md)
+  - [2.3 Server Instructions & Guides](2.3-server-instructions-guides.md)
+  - [2.4 Safe Mode & Code Validation](2.4-safe-mode-code-validation.md)
+- [3 Blender Addon](3-blender-addon.md)
+  - [3.1 Command Execution & Threading Model](3.1-command-execution-threading-model.md)
+  - [3.2 Addon Distribution, Versioning & Compatibility](3.2-addon-distribution-versioning-compatibility.md)
+- [4 Asset & Generation Integrations](4-asset-generation-integrations.md)
+  - [4.1 Asset Libraries (Poly Haven, Sketchfab, Poly Pizza)](4.1-asset-libraries-poly-haven-sketchfab-poly-pizza.md)
+  - [4.2 3D Generation Providers](4.2-3d-generation-providers.md)
+  - [4.3 Premium Tier](4.3-premium-tier.md)
+- [5 Telemetry, Trajectories & Consent](5-telemetry-trajectories-consent.md)
+  - [5.1 Telemetry Pipeline](5.1-telemetry-pipeline.md)
+  - [5.2 Trajectory Recording](5.2-trajectory-recording.md)
+  - [5.3 Consent, Terms & Licensing](5.3-consent-terms-licensing.md)
+- [6 UI Apps & Viewport](6-ui-apps-viewport.md)
+  - [6.1 Viewport App](6.1-viewport-app.md)
+  - [6.2 OpenAI Apps Integration](6.2-openai-apps-integration.md)
+- [7 Development & Testing](7-development-testing.md)
+  - [7.1 Packaging & Dependencies](7.1-packaging-dependencies.md)
+  - [7.2 Test Suite](7.2-test-suite.md)
+- [8 Glossary](8-glossary.md)

@@ -1,0 +1,32 @@
+# DeepWiki 索引 — PatrickJS/awesome-cursorrules
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 349685 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 Web Development Rules](3-web-development-rules.md)
+  - [3.1 React and Next.js](3.1-react-and-next.js.md)
+  - [3.2 Drupal](3.2-drupal.md)
+  - [3.3 Vue and Svelte](3.3-vue-and-svelte.md)
+  - [3.4 HTMX](3.4-htmx.md)
+- [4 Mobile Development Rules](4-mobile-development-rules.md)
+  - [4.1 Android and Flutter](4.1-android-and-flutter.md)
+  - [4.2 iOS UIKit](4.2-ios-uikit.md)
+  - [4.3 React Native](4.3-react-native.md)
+- [5 Backend Development Rules](5-backend-development-rules.md)
+  - [5.1 Python and FastAPI](5.1-python-and-fastapi.md)
+  - [5.2 ASP.NET](5.2-asp.net.md)
+  - [5.3 Node.js](5.3-node.js.md)
+  - [5.4 Google Apps Script](5.4-google-apps-script.md)
+- [6 Blockchain Development Rules](6-blockchain-development-rules.md)
+  - [6.1 Solidity and Foundry](6.1-solidity-and-foundry.md)
+- [7 Language-Specific Rules](7-language-specific-rules.md)
+  - [7.1 C++ Guidelines](7.1-c-guidelines.md)
+  - [7.2 TypeScript](7.2-typescript.md)
+  - [7.3 Python](7.3-python.md)
+- [8 Best Practices and Workflows](8-best-practices-and-workflows.md)
+  - [8.1 Git Commit Messages](8.1-git-commit-messages.md)
+  - [8.2 Code Quality](8.2-code-quality.md)
+  - [8.3 Database](8.3-database.md)
+  - [8.4 Project Structure](8.4-project-structure.md)

@@ -1,0 +1,32 @@
+# DeepWiki 索引 — AI4Finance-Foundation/FinGPT
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 375861 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Key Components](1.2-key-components.md)
+  - [1.3 Installation and Setup](1.3-installation-and-setup.md)
+- [2 Models and Fine-tuning](2-models-and-fine-tuning.md)
+  - [2.1 Base Models and Adaptations](2.1-base-models-and-adaptations.md)
+  - [2.2 LoRA Fine-tuning Process](2.2-lora-fine-tuning-process.md)
+  - [2.3 Instruction Tuning](2.3-instruction-tuning.md)
+- [3 FinGPT Sentiment Analysis](3-fingpt-sentiment-analysis.md)
+  - [3.1 FinGPT v3 Models](3.1-fingpt-v3-models.md)
+  - [3.2 Sentiment Analysis Benchmarking](3.2-sentiment-analysis-benchmarking.md)
+- [4 FinGPT Forecaster](4-fingpt-forecaster.md)
+  - [4.1 Stock Price Prediction](4.1-stock-price-prediction.md)
+  - [4.2 Data Pipeline and Training](4.2-data-pipeline-and-training.md)
+  - [4.3 Chinese Market Forecasting](4.3-chinese-market-forecasting.md)
+- [5 Financial Report Analysis](5-financial-report-analysis.md)
+  - [5.1 RAPTOR RAG System](5.1-raptor-rag-system.md)
+  - [5.2 Report Processing Pipeline](5.2-report-processing-pipeline.md)
+- [6 FinGPT RAG](6-fingpt-rag.md)
+  - [6.1 Multisource Retrieval](6.1-multisource-retrieval.md)
+  - [6.2 News Context Enhancement](6.2-news-context-enhancement.md)
+- [7 FinGPT Benchmark](7-fingpt-benchmark.md)
+  - [7.1 Benchmark Datasets](7.1-benchmark-datasets.md)
+  - [7.2 Evaluation Framework](7.2-evaluation-framework.md)
+- [8 Developer's Guide](8-developer-s-guide.md)
+  - [8.1 Repository Structure](8.1-repository-structure.md)
+  - [8.2 Contributing Guidelines](8.2-contributing-guidelines.md)

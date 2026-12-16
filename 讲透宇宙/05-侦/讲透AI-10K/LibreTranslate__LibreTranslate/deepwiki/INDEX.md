@@ -1,0 +1,31 @@
+# DeepWiki 索引 — LibreTranslate/LibreTranslate
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 436778 字符
+
+- [1 Overview](1-overview.md)
+- [2 API Reference](2-api-reference.md)
+  - [2.1 Translation Endpoints](2.1-translation-endpoints.md)
+  - [2.2 Language Detection](2.2-language-detection.md)
+  - [2.3 Language Management](2.3-language-management.md)
+  - [2.4 API Keys and Rate Limiting](2.4-api-keys-and-rate-limiting.md)
+  - [2.5 Suggestions System](2.5-suggestions-system.md)
+- [3 Installation and Deployment](3-installation-and-deployment.md)
+  - [3.1 Python Installation](3.1-python-installation.md)
+  - [3.2 Docker Deployment](3.2-docker-deployment.md)
+  - [3.3 Kubernetes Deployment](3.3-kubernetes-deployment.md)
+  - [3.4 Configuration Options](3.4-configuration-options.md)
+- [4 Web UI](4-web-ui.md)
+  - [4.1 User Interface Components](4.1-user-interface-components.md)
+  - [4.2 Frontend Architecture](4.2-frontend-architecture.md)
+- [5 Internationalization](5-internationalization.md)
+- [6 Architecture](6-architecture.md)
+  - [6.1 Application Core](6.1-application-core.md)
+  - [6.2 Translation Engine Integration](6.2-translation-engine-integration.md)
+  - [6.3 Language Model Management](6.3-language-model-management.md)
+  - [6.4 Caching and Performance](6.4-caching-and-performance.md)
+  - [6.5 Security and Access Control](6.5-security-and-access-control.md)
+- [7 Development Guide](7-development-guide.md)
+  - [7.1 Development Setup](7.1-development-setup.md)
+  - [7.2 Building and Testing](7.2-building-and-testing.md)
+  - [7.3 Contributing](7.3-contributing.md)

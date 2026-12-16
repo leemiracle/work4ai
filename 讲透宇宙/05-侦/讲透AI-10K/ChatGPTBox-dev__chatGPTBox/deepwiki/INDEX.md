@@ -1,0 +1,33 @@
+# DeepWiki 索引 — ChatGPTBox-dev/chatGPTBox
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 254910 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 Architecture](3-architecture.md)
+  - [3.1 Browser Extension Structure](3.1-browser-extension-structure.md)
+  - [3.2 Configuration System](3.2-configuration-system.md)
+  - [3.3 AI Service Integration](3.3-ai-service-integration.md)
+- [4 Core Components](4-core-components.md)
+  - [4.1 Background Script Orchestration](4.1-background-script-orchestration.md)
+  - [4.2 Content Script Integration](4.2-content-script-integration.md)
+  - [4.3 Conversation Interface](4.3-conversation-interface.md)
+  - [4.4 Settings and Popup Interface](4.4-settings-and-popup-interface.md)
+- [5 AI Service Implementations](5-ai-service-implementations.md)
+  - [5.1 ChatGPT Web Integration](5.1-chatgpt-web-integration.md)
+  - [5.2 API Service Framework](5.2-api-service-framework.md)
+  - [5.3 Authentication and Session Management](5.3-authentication-and-session-management.md)
+- [6 Site Adaptations](6-site-adaptations.md)
+  - [6.1 Site Adapter System](6.1-site-adapter-system.md)
+  - [6.2 Site-Specific Implementations](6.2-site-specific-implementations.md)
+- [7 User Interface Components](7-user-interface-components.md)
+  - [7.1 Floating Toolbar and Selection Tools](7.1-floating-toolbar-and-selection-tools.md)
+  - [7.2 Input and Rendering Components](7.2-input-and-rendering-components.md)
+  - [7.3 Model Configuration Interface](7.3-model-configuration-interface.md)
+- [8 Internationalization](8-internationalization.md)
+- [9 Development Guide](9-development-guide.md)
+  - [9.1 Project Structure and Dependencies](9.1-project-structure-and-dependencies.md)
+  - [9.2 Build System and Release Process](9.2-build-system-and-release-process.md)
+  - [9.3 Testing Infrastructure](9.3-testing-infrastructure.md)
+- [10 Glossary](10-glossary.md)

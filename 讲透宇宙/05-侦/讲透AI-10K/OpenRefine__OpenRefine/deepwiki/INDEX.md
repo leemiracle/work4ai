@@ -1,0 +1,42 @@
+# DeepWiki 索引 — OpenRefine/OpenRefine
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 32 页 · 全文 444580 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started and Contributing](1.1-getting-started-and-contributing.md)
+  - [1.2 Repository Layout](1.2-repository-layout.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Build System](2.1-build-system.md)
+  - [2.2 Extension System](2.2-extension-system.md)
+  - [2.3 Application Entry Points](2.3-application-entry-points.md)
+  - [2.4 Core Backend Library (modules/core)](2.4-core-backend-library-modules-core.md)
+  - [2.5 HTTP Command API](2.5-http-command-api.md)
+- [3 Core Functionality](3-core-functionality.md)
+  - [3.1 Data Import System](3.1-data-import-system.md)
+  - [3.2 Data Cleaning and Transformation](3.2-data-cleaning-and-transformation.md)
+  - [3.3 Reconciliation](3.3-reconciliation.md)
+  - [3.4 Faceted Browsing and Filtering](3.4-faceted-browsing-and-filtering.md)
+  - [3.5 Data Export](3.5-data-export.md)
+- [4 User Interface](4-user-interface.md)
+  - [4.1 Client-Side Architecture](4.1-client-side-architecture.md)
+  - [4.2 Project Management Interface](4.2-project-management-interface.md)
+  - [4.3 Data Grid Interface](4.3-data-grid-interface.md)
+  - [4.4 Column Operations and History](4.4-column-operations-and-history.md)
+  - [4.5 Internationalization](4.5-internationalization.md)
+- [5 Testing and Development](5-testing-and-development.md)
+  - [5.1 End-to-End Testing with Cypress](5.1-end-to-end-testing-with-cypress.md)
+  - [5.2 Build and CI/CD Pipeline](5.2-build-and-ci-cd-pipeline.md)
+  - [5.3 Frontend Dependencies and Package Management](5.3-frontend-dependencies-and-package-management.md)
+  - [5.4 Java Unit Tests and Benchmarks](5.4-java-unit-tests-and-benchmarks.md)
+- [6 Extensions](6-extensions.md)
+  - [6.1 Extension Architecture](6.1-extension-architecture.md)
+  - [6.2 Wikibase Extension](6.2-wikibase-extension.md)
+  - [6.3 Database Extension](6.3-database-extension.md)
+  - [6.4 Other Extensions](6.4-other-extensions.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [Clustering Algorithms](x1-clustering-algorithms.md)
+- [GREL and Expression Languages](x2-grel-and-expression-languages.md)
+- [Operations and Recipes](x3-operations-and-recipes.md)

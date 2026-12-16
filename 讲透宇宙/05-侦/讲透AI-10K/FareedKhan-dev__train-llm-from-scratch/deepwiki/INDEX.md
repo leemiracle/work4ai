@@ -1,0 +1,32 @@
+# DeepWiki 索引 — FareedKhan-dev/train-llm-from-scratch
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 172447 字符
+
+- [1 Overview](1-overview.md)
+- [2 Model Architecture](2-model-architecture.md)
+  - [2.1 Transformer Implementation](2.1-transformer-implementation.md)
+  - [2.2 Attention Mechanism](2.2-attention-mechanism.md)
+  - [2.3 Transformer Block](2.3-transformer-block.md)
+  - [2.4 MLP (Multi-Layer Perceptron)](2.4-mlp-multi-layer-perceptron.md)
+- [3 Training System](3-training-system.md)
+  - [3.1 Training Loop](3.1-training-loop.md)
+  - [3.2 Configuration System](3.2-configuration-system.md)
+- [4 Data Pipeline](4-data-pipeline.md)
+  - [4.1 Data Acquisition and Preprocessing](4.1-data-acquisition-and-preprocessing.md)
+  - [4.2 Data Loading](4.2-data-loading.md)
+- [5 Text Generation](5-text-generation.md)
+- [6 Post-Training Alignment Suite](6-post-training-alignment-suite.md)
+  - [6.1 Supervised Fine-Tuning (SFT)](6.1-supervised-fine-tuning-sft.md)
+  - [6.2 Reward Model](6.2-reward-model.md)
+  - [6.3 Direct Preference Optimization (DPO)](6.3-direct-preference-optimization-dpo.md)
+  - [6.4 Proximal Policy Optimization (PPO)](6.4-proximal-policy-optimization-ppo.md)
+  - [6.5 Group Relative Policy Optimization (GRPO)](6.5-group-relative-policy-optimization-grpo.md)
+  - [6.6 Shared Post-Training Infrastructure](6.6-shared-post-training-infrastructure.md)
+- [7 Streamlit Control Panel (UI)](7-streamlit-control-panel-ui.md)
+  - [7.1 UI Architecture and Pages](7.1-ui-architecture-and-pages.md)
+  - [7.2 Job Management and Metrics](7.2-job-management-and-metrics.md)
+- [8 Testing and Evaluation](8-testing-and-evaluation.md)
+  - [8.1 Test Suite](8.1-test-suite.md)
+  - [8.2 GSM8K Evaluation and CI](8.2-gsm8k-evaluation-and-ci.md)
+- [9 Glossary](9-glossary.md)

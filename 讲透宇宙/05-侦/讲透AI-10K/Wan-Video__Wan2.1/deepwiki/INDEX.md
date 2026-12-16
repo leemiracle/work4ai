@@ -1,0 +1,41 @@
+# DeepWiki 索引 — Wan-Video/Wan2.1
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 29 页 · 全文 382496 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation](1.1-installation.md)
+  - [1.2 Quickstart](1.2-quickstart.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 System Overview](2.1-system-overview.md)
+  - [2.2 Core Components](2.2-core-components.md)
+  - [2.3 Model Variants](2.3-model-variants.md)
+- [3 Command Line Interface](3-command-line-interface.md)
+- [4 Prompt Extension](4-prompt-extension.md)
+- [5 User Interfaces](5-user-interfaces.md)
+  - [5.1 Gradio Web Interfaces](5.1-gradio-web-interfaces.md)
+  - [5.2 Diffusers Integration](5.2-diffusers-integration.md)
+- [6 Core Generation Models](6-core-generation-models.md)
+  - [6.1 Text-to-Video (WanT2V)](6.1-text-to-video-want2v.md)
+  - [6.2 Image-to-Video (WanI2V)](6.2-image-to-video-wani2v.md)
+  - [6.3 First-Last-Frame-to-Video (WanFLF2V)](6.3-first-last-frame-to-video-wanflf2v.md)
+  - [6.4 Video Creation and Editing (WanVace)](6.4-video-creation-and-editing-wanvace.md)
+- [7 Utilities and Processing](7-utilities-and-processing.md)
+  - [7.1 Video and Image Processing](7.1-video-and-image-processing.md)
+  - [7.2 Utility Functions](7.2-utility-functions.md)
+- [8 Advanced Topics](8-advanced-topics.md)
+  - [8.1 Distributed Processing](8.1-distributed-processing.md)
+  - [8.2 Memory Optimization](8.2-memory-optimization.md)
+- [9 Developer Guide](9-developer-guide.md)
+  - [9.1 Configuration System](9.1-configuration-system.md)
+  - [9.2 Model Architecture Details](9.2-model-architecture-details.md)
+  - [9.3 API Reference](9.3-api-reference.md)
+- [10 Examples and Assets](10-examples-and-assets.md)
+- [11 Development Tools](11-development-tools.md)
+
+## 附：结构清单外的页
+- [First-Last-Frame-to-Video Interface](x1-first-last-frame-to-video-interface.md)
+- [Image-to-Video Interface](x2-image-to-video-interface.md)
+- [Text-to-Image Interface](x3-text-to-image-interface.md)
+- [Text-to-Video Interface](x4-text-to-video-interface.md)
+- [Video Creation and Editing (VACE) Interface](x5-video-creation-and-editing-vace-interface.md)

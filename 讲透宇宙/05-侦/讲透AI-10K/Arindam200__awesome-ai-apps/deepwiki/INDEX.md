@@ -1,0 +1,30 @@
+# DeepWiki 索引 — Arindam200/awesome-ai-apps
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 242572 字符
+
+- [1 Overview](1-overview.md)
+- [2 Advanced AI Agents](2-advanced-ai-agents.md)
+  - [2.1 Candidate Analyser System](2.1-candidate-analyser-system.md)
+  - [2.2 Job Finder Agent](2.2-job-finder-agent.md)
+- [3 Model Context Protocol (MCP) Agents](3-model-context-protocol-mcp-agents.md)
+  - [3.1 GitHub MCP Agent](3.1-github-mcp-agent.md)
+  - [3.2 LangChain LangGraph MCP Integration](3.2-langchain-langgraph-mcp-integration.md)
+  - [3.3 Couchbase MCP Server](3.3-couchbase-mcp-server.md)
+- [4 RAG Applications](4-rag-applications.md)
+  - [4.1 PDF RAG Analyser](4.1-pdf-rag-analyser.md)
+  - [4.2 Resume Optimizer](4.2-resume-optimizer.md)
+  - [4.3 LlamaIndex RAG Starter](4.3-llamaindex-rag-starter.md)
+- [5 Simple AI Agents and Framework Examples](5-simple-ai-agents-and-framework-examples.md)
+  - [5.1 Agno Framework Examples](5.1-agno-framework-examples.md)
+  - [5.2 Human-in-the-Loop Agent](5.2-human-in-the-loop-agent.md)
+  - [5.3 Newsletter Generation Agent](5.3-newsletter-generation-agent.md)
+  - [5.4 Reasoning Agent](5.4-reasoning-agent.md)
+  - [5.5 Calendar Scheduling Agent](5.5-calendar-scheduling-agent.md)
+- [6 Starter Templates and Framework Integration](6-starter-templates-and-framework-integration.md)
+  - [6.1 Agno Starter Template](6.1-agno-starter-template.md)
+  - [6.2 CrewAI Multi-Agent System](6.2-crewai-multi-agent-system.md)
+  - [6.3 LlamaIndex Task Management Agent](6.3-llamaindex-task-management-agent.md)
+  - [6.4 OpenAI Agents SDK Integration](6.4-openai-agents-sdk-integration.md)
+- [7 Development Guidelines and Contribution](7-development-guidelines-and-contribution.md)
+  - [7.1 Pull Request Templates and Standards](7.1-pull-request-templates-and-standards.md)

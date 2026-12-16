@@ -1,0 +1,30 @@
+# DeepWiki 索引 — PKU-YuanGroup/Open-Sora-Plan
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 296940 字符
+
+- [1 Overview](1-overview.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Model Evolution](2.1-model-evolution.md)
+- [3 Core Components](3-core-components.md)
+  - [3.1 Variational Autoencoders](3.1-variational-autoencoders.md)
+  - [3.2 Diffusion Models](3.2-diffusion-models.md)
+  - [3.3 Prompt Refiner](3.3-prompt-refiner.md)
+- [4 Data Pipeline](4-data-pipeline.md)
+  - [4.1 Dataset Management](4.1-dataset-management.md)
+  - [4.2 Data Preprocessing](4.2-data-preprocessing.md)
+- [5 Training System](5-training-system.md)
+  - [5.1 Text-to-Video Training](5.1-text-to-video-training.md)
+  - [5.2 Image-to-Video Training](5.2-image-to-video-training.md)
+  - [5.3 VAE Training](5.3-vae-training.md)
+- [6 Inference System](6-inference-system.md)
+  - [6.1 Text-to-Video Generation](6.1-text-to-video-generation.md)
+  - [6.2 Image-to-Video Generation](6.2-image-to-video-generation.md)
+  - [6.3 Video Enhancement](6.3-video-enhancement.md)
+- [7 Deployment](7-deployment.md)
+  - [7.1 Web Interface](7.1-web-interface.md)
+  - [7.2 Docker Environment](7.2-docker-environment.md)
+- [8 Technical Reference](8-technical-reference.md)
+  - [8.1 Project Configuration](8.1-project-configuration.md)
+  - [8.2 Training Utilities](8.2-training-utilities.md)
+  - [8.3 Hardware Support](8.3-hardware-support.md)

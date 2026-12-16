@@ -1,0 +1,32 @@
+# DeepWiki 索引 — GaiZhenbiao/ChuanhuChatGPT
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 310819 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Features and Capabilities](1.1-features-and-capabilities.md)
+  - [1.2 Installation and Setup](1.2-installation-and-setup.md)
+- [2 Main Application Architecture](2-main-application-architecture.md)
+  - [2.1 Application Entry Point and UI Management](2.1-application-entry-point-and-ui-management.md)
+  - [2.2 Core Components and Data Flow](2.2-core-components-and-data-flow.md)
+- [3 User Interface System](3-user-interface-system.md)
+  - [3.1 Gradio Integration and Customization](3.1-gradio-integration-and-customization.md)
+  - [3.2 Chat Interface and Styling](3.2-chat-interface-and-styling.md)
+  - [3.3 Client-Side Interaction Management](3.3-client-side-interaction-management.md)
+- [4 Model System](4-model-system.md)
+  - [4.1 Base Model Interface and Architecture](4.1-base-model-interface-and-architecture.md)
+  - [4.2 Model Factory and Selection System](4.2-model-factory-and-selection-system.md)
+  - [4.3 Model Client Implementations](4.3-model-client-implementations.md)
+- [5 Knowledge Base and Agent System](5-knowledge-base-and-agent-system.md)
+  - [5.1 Document Processing and Indexing](5.1-document-processing-and-indexing.md)
+  - [5.2 Agent Capabilities and Tool Integration](5.2-agent-capabilities-and-tool-integration.md)
+- [6 Configuration and State Management](6-configuration-and-state-management.md)
+  - [6.1 Configuration Files and API Management](6.1-configuration-files-and-api-management.md)
+  - [6.2 Model Metadata and System Presets](6.2-model-metadata-and-system-presets.md)
+- [7 Internationalization and Localization](7-internationalization-and-localization.md)
+  - [7.1 Locale Files and Translation System](7.1-locale-files-and-translation-system.md)
+- [8 Utility Functions and Support Systems](8-utility-functions-and-support-systems.md)
+  - [8.1 Model Interaction and UI Utilities](8.1-model-interaction-and-ui-utilities.md)
+  - [8.2 Configuration Setup and System Management](8.2-configuration-setup-and-system-management.md)
+- [9 Update and Maintenance System](9-update-and-maintenance-system.md)
+- [10 Development and Module System](10-development-and-module-system.md)

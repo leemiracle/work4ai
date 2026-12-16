@@ -1,0 +1,32 @@
+# DeepWiki 索引 — NirDiamant/GenAI_Agents
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 486444 字符
+
+- [1 Overview](1-overview.md)
+- [2 Agent Frameworks](2-agent-frameworks.md)
+  - [2.1 LangGraph Workflow System](2.1-langgraph-workflow-system.md)
+  - [2.2 PydanticAI Architecture](2.2-pydanticai-architecture.md)
+  - [2.3 AutoGen Multi-Agent Framework](2.3-autogen-multi-agent-framework.md)
+  - [2.4 Model Context Protocol (MCP)](2.4-model-context-protocol-mcp.md)
+- [3 Agent Architecture Patterns](3-agent-architecture-patterns.md)
+- [4 Simple Agent Implementations](4-simple-agent-implementations.md)
+- [5 Task-Specific Agents](5-task-specific-agents.md)
+  - [5.1 Car Buyer Agent](5.1-car-buyer-agent.md)
+  - [5.2 Project Manager Assistant](5.2-project-manager-assistant.md)
+  - [5.3 ClauseAI: Contract Analysis](5.3-clauseai-contract-analysis.md)
+  - [5.4 E2E Testing Agent](5.4-e2e-testing-agent.md)
+  - [5.5 Taskifier: Task Management](5.5-taskifier-task-management.md)
+  - [5.6 Journalism Assistant](5.6-journalism-assistant.md)
+  - [5.7 Academic Research Agent](5.7-academic-research-agent.md)
+  - [5.8 Systematic Review Agent](5.8-systematic-review-agent.md)
+- [6 Multi-Agent Systems](6-multi-agent-systems.md)
+  - [6.1 Research Team with AutoGen](6.1-research-team-with-autogen.md)
+  - [6.2 Database Discovery Fleet](6.2-database-discovery-fleet.md)
+  - [6.3 Murder Mystery Game](6.3-murder-mystery-game.md)
+- [7 Advanced System Tools](7-advanced-system-tools.md)
+  - [7.1 Graph Inspector System](7.1-graph-inspector-system.md)
+  - [7.2 Weather Disaster Management](7.2-weather-disaster-management.md)
+- [8 Learning and Memory Systems](8-learning-and-memory-systems.md)
+- [9 External Services Integration](9-external-services-integration.md)
+- [10 Contributing Guide](10-contributing-guide.md)
