@@ -1,0 +1,242 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "e2b-awesome-ai-agents",
+    "analyzedAt": "2026-11-12T18:47:40+08:00",
+    "gitCommitHash": "6af02e9230dae8a155fe6e49526dd309c04120b7"
+  },
+  "nodes": [
+    {
+      "id": "file:.DS_Store",
+      "type": "file",
+      "name": ".DS_Store",
+      "filePath": ".DS_Store",
+      "summary": "macOS Finder 自动生成的目录元数据二进制文件（Apple Desktop Services Store），误入版本库的 junk 文件，对项目知识无任何贡献。scanner 将其误判为 code 类别（language=unknown），按甄别条款如实归类为孤立 junk 节点。",
+      "tags": [
+        "junk",
+        "binary",
+        "macos-metadata"
+      ],
+      "complexity": "simple",
+      "languageNotes": "二进制专有格式；建议加入 .understandignore/清理，此节点仅为满足『每文件必有节点』规范而保留。"
+    },
+    {
+      "id": "file:assets/.DS_Store",
+      "type": "file",
+      "name": ".DS_Store",
+      "filePath": "assets/.DS_Store",
+      "summary": "assets/ 目录下的 macOS Finder 元数据二进制 junk 文件，与仓根 .DS_Store 同源同性质，无代码或文档价值。",
+      "tags": [
+        "junk",
+        "binary",
+        "macos-metadata"
+      ],
+      "complexity": "simple",
+      "languageNotes": "同仓根 .DS_Store：scanner 误判 code 类别，实为应忽略的二进制 junk。"
+    },
+    {
+      "id": "config:CODEOWNERS",
+      "type": "config",
+      "name": "CODEOWNERS",
+      "filePath": "CODEOWNERS",
+      "summary": "GitHub 仓库治理配置：以 `*` 通配模式将 @tizkovatereza 声明为全仓文件的默认代码所有者，使所有 PR（包括对 README.md 清单的收录变更）自动请求其审查。",
+      "tags": [
+        "configuration",
+        "governance",
+        "code-review-ownership"
+      ],
+      "complexity": "simple",
+      "languageNotes": "scanner 因 language=unknown 将其标为 code 类别；实为 GitHub 平台配置文件，按甄别条款归为 config 节点。"
+    },
+    {
+      "id": "document:LICENSE.md",
+      "type": "document",
+      "name": "LICENSE.md",
+      "filePath": "LICENSE.md",
+      "summary": "Creative Commons BY-NC-SA 4.0 International 许可证全文（署名-非商业性-相同方式共享），共 10 个条款节，约束本仓 README 清单内容的分发与再利用。",
+      "tags": [
+        "documentation",
+        "license",
+        "legal",
+        "creative-commons"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "仓库全部实质内容：e2b 维护的 🔮 Awesome AI Agents 精选清单，5591 行/223 个项目条目，分『Open-source projects』与『Closed-source projects and companies』两大分区，每条目按 Category/Description/Links 三段式编目，另有 e2b 沙箱集成产品专区（✦ 标记）与社区入口。头部 HTML 注释维护着待收录（TBD）产品清单。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "awesome-list",
+        "curation",
+        "ai-agents"
+      ],
+      "complexity": "complex",
+      "languageNotes": "结构高度规则：2 个 H1 分区 + 223 个 H2 项目条目 + 873 个 section（H3 多为逐条目的 Category/Description/Links 模板段）；标题内嵌外链与 emoji 徽标，含 <details> 折叠块与表单提交入口。文件开头的 <!-- --> 注释块是维护者的待办清单，非展示内容。"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:CODEOWNERS",
+      "target": "document:README.md",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:LICENSE.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "L01",
+      "name": "入口与清单本体",
+      "summary": "README.md（5591 行）是仓库全部实质内容：e2b 维护的 Awesome AI Agents 精选清单，两大分区（开源 71 行起 / 闭源 2964 行起）+ 215 个 H2 链接式条目 + 3 个 e2b 沙箱集成子条目，头部藏维护者 TBD 待办注释块，尾部接 ✴️ 专区与社区入口。",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "L02",
+      "name": "仓库治理",
+      "summary": "GitHub 平台治理配置：CODEOWNERS 以 * 通配把 @tizkovatereza 设为全仓默认代码所有者，所有对清单的 PR 自动请求其审查——单人守门的收录质量控制层。",
+      "nodeIds": [
+        "config:CODEOWNERS"
+      ]
+    },
+    {
+      "id": "L03",
+      "name": "法律与许可",
+      "summary": "LICENSE.md：Creative Commons BY-NC-SA 4.0（署名-非商业-相同方式共享），约束清单文本本身的再分发，与代码仓常见的 MIT 形成对照。",
+      "nodeIds": [
+        "document:LICENSE.md"
+      ]
+    },
+    {
+      "id": "L04",
+      "name": "junk 元数据残留",
+      "summary": "两个 .DS_Store（仓根与 assets/）是 macOS Finder 目录元数据二进制，误入版本库的噪声文件；无知识价值，但作为『每文件必有节点』规范的下界样本保留。",
+      "nodeIds": [
+        "file:.DS_Store",
+        "file:assets/.DS_Store"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "id": "T01",
+      "title": "仓库定位：一个 README 即全部",
+      "summary": "本仓是 e2b（AI agent 沙箱公司）维护的 AI Agent 精选清单，5 个文件中 README.md 占 5591 行，是唯一实质内容；理解本仓=理解这份清单的组织法。",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "T02",
+      "title": "头部导航与社区入口（27-58 行）",
+      "summary": "徽标区（Twitter follow/Code Interpreter 推广）+ Web UI 版本导流（e2b.dev/ai-agents，40/50 行）+ 双分区目录（47-48 行）+『Have anything to add?』表单提交入口（55 行）——清单的读者动线全部在前 70 行铺完。",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "T03",
+      "title": "TBD 待办注释块：维护者的暗面（1-53 行）",
+      "summary": "文件开头的 HTML 注释是维护者待办清单：『Add to visual』（LLM Stack/Devon/UFO/GPT Swarm 等）与『Add to readme list』（Codeium/tinybio 等）两组候选池，渲染不可见，是研究收录 pipeline 的第一手材料。",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "T04",
+      "title": "条目模板解剖：以 Adala 为例（71-97 行）",
+      "summary": "开源区首条目 Adala 展示标准编目格式：H2 标题内嵌项目链接 + 一句话定位 + <details> 折叠块（logo 图 + Category/Description/Links 三段式）；215 个条目绝大多数严格套用此模板。",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "T05",
+      "title": "Category 分类词汇表",
+      "summary": "每条目的 Category 段使用受控词汇（General purpose/Build your own/Multi-agent/Coding/Data 等），跨条目可聚合；这是清单从『链接堆』升格为『可检索数据库』的关键设计。",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "T06",
+      "title": "明星条目巡礼：AutoGPT 与 BabyAGI 家族",
+      "summary": "AutoGPT（348 行，带 utm_source 追踪）、BabyAGI（477 行）及 BabyBeeAGI/BabyCatAGI（506/533 行）等 2023 自主 agent 浪潮的代表条目密集排布于字母序前段，可当作该时期的编年快照读。",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "T07",
+      "title": "闭源区：Closed-source projects and companies（2964 行起）",
+      "summary": "第二大分区收录闭源产品与公司（OpenAI Assistants、各家初创等），条目结构与开源区同构但 Links 段多指向官网/定价页；两区合计构成 2023-2024 AI agent 市场地图。",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "T08",
+      "title": "破损模板特例：React Agent（2376-2407 行）",
+      "summary": "全清单唯一模板破损条目：details 块内误用 ## 级 Description/Links 标题（其余条目为 ### 级），Category 段被吞掉，还有错别字 Gnerate——编目规范的一致性与例外都在这。",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "T09",
+      "title": "✴️ e2b 沙箱集成专区（5516-5545 行）",
+      "summary": "清单尾部的 :eight_pointed_black_star: 专区用 H3 级子条目列出与 e2b 沙箱有集成关系的 AI 应用（Superagent/OpenAI Assistants/Langchain Data Analyst），是清单商业动机最直接的暴露点。",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "T10",
+      "title": "收尾功能区与被注释的出处（5547-5560 行）",
+      "summary": "『Want to use E2B with your AI product?』商务入口 + 『Join the community』社交入口；而真正的出处说明『Who's behind this?』（61-64 行）反被 <!--- ---> 注释掉，渲染不可见。",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "T11",
+      "title": "治理层：CODEOWNERS 单人守门",
+      "summary": "CODEOWNERS 用 * 通配将 @tizkovatereza 设为全仓默认所有者，任何对 README 的收录变更都会自动请求其审查——清单质量的单点控制机制。",
+      "nodeIds": [
+        "config:CODEOWNERS",
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "T12",
+      "title": "许可边界：CC BY-NC-SA 4.0",
+      "summary": "清单文本以 Creative Commons BY-NC-SA 4.0 授权（署名-非商业-相同方式共享），与 awesome 系常见的 CC0/MIT 不同，转载该清单需注意非商业限制与传染性共享义务。",
+      "nodeIds": [
+        "document:LICENSE.md",
+        "document:README.md"
+      ]
+    },
+    {
+      "id": "T13",
+      "title": "噪声下界：.DS_Store 残留",
+      "summary": "仓根与 assets/ 各有一个 macOS Finder 元数据 .DS_Store，是贡献者从 Mac 提交时带入的噪声；提示任何克隆者这类文件应进 .gitignore，也标记了本图谱『每文件必有节点』规范的下界。",
+      "nodeIds": [
+        "file:.DS_Store",
+        "file:assets/.DS_Store"
+      ]
+    }
+  ]
+}

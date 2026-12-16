@@ -1,0 +1,5941 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "4d41c7d1713b16b216d8e062e51a5dd88b20b054",
+  "generatedAt": "2026-11-13T02:21:47.891Z",
+  "files": {
+    ".github/ISSUE_TEMPLATE/bug_report.md": {
+      "filePath": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "contentHash": "851fdc0d4a24d2d628db8bc89a8c5d69034ea6ab1268878207bbbab364d7df90",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    ".github/ISSUE_TEMPLATE/feature_request.md": {
+      "filePath": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "contentHash": "d0a1b686728c97b108622dc7dad627b7ab3d16fe43919747955e27eed86eaaf9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 50,
+      "hasStructuralAnalysis": true
+    },
+    ".github/pull_request_template.md": {
+      "filePath": ".github/pull_request_template.md",
+      "contentHash": "b9eaaef5facd71dd1ed0e44008e8b2d9d1f56e8f9576cae4bd70e07301d535f8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 78,
+      "hasStructuralAnalysis": true
+    },
+    "backend/chat_data.db": {
+      "filePath": "backend/chat_data.db",
+      "contentHash": "03994a914810e8ed1cf3034456566f46a4169df636d5bf7a6f64eb8e17d1a206",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1411,
+      "hasStructuralAnalysis": false
+    },
+    "backend/database.py": {
+      "filePath": "backend/database.py",
+      "contentHash": "e2f1ec0198a6581306c615a3eae6b35cbf1d1f46d04e0b980e4781fd81b7c7fc",
+      "functions": [
+        {
+          "name": "generate_session_title",
+          "params": [
+            "first_message",
+            "max_length"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "classes": [
+        {
+          "name": "ChatDatabase",
+          "methods": [
+            "__init__",
+            "init_database",
+            "create_session",
+            "get_sessions",
+            "get_session",
+            "add_message",
+            "get_messages",
+            "get_conversation_history",
+            "update_session_title",
+            "delete_session",
+            "cleanup_empty_sessions",
+            "get_stats",
+            "add_document_to_session",
+            "get_documents_for_session",
+            "create_index",
+            "get_index",
+            "list_indexes",
+            "add_document_to_index",
+            "link_index_to_session",
+            "get_indexes_for_session",
+            "delete_index",
+            "update_index_metadata",
+            "inspect_and_populate_index_metadata"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 631
+        }
+      ],
+      "imports": [
+        {
+          "source": "sqlite3",
+          "specifiers": [
+            "sqlite3"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Optional",
+            "Tuple"
+          ]
+        }
+      ],
+      "exports": [
+        "ChatDatabase",
+        "generate_session_title"
+      ],
+      "totalLines": 692,
+      "hasStructuralAnalysis": true
+    },
+    "backend/ollama_client.py": {
+      "filePath": "backend/ollama_client.py",
+      "contentHash": "57a74b2c1404bf01d708cb2d2c56b4fb992afd0a5f7071d108375b767c016fc5",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 31
+        }
+      ],
+      "classes": [
+        {
+          "name": "OllamaClient",
+          "methods": [
+            "__init__",
+            "is_ollama_running",
+            "list_models",
+            "pull_model",
+            "chat",
+            "chat_stream"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 162
+        }
+      ],
+      "imports": [
+        {
+          "source": "requests",
+          "specifiers": [
+            "requests"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Optional"
+          ]
+        }
+      ],
+      "exports": [
+        "OllamaClient",
+        "main"
+      ],
+      "totalLines": 202,
+      "hasStructuralAnalysis": true
+    },
+    "backend/README.md": {
+      "filePath": "backend/README.md",
+      "contentHash": "1ff0e4965ab8b5aa658bc78c99c77f5901952ce96fe5609124762797310cbdd0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 93,
+      "hasStructuralAnalysis": true
+    },
+    "backend/requirements.txt": {
+      "filePath": "backend/requirements.txt",
+      "contentHash": "a632a0eb2dd4e7684958f19cc0ec77f940994b032fb29f5bed09e0fb20bff395",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "backend/server.py": {
+      "filePath": "backend/server.py",
+      "contentHash": "bc4525d25044a4d3644e62c6a037940b8a543250a385ab7cbab2abe08c6d9e08",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [
+        {
+          "name": "ReusableTCPServer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "ChatHandler",
+          "methods": [
+            "__init__",
+            "do_OPTIONS",
+            "do_GET",
+            "do_POST",
+            "do_DELETE",
+            "handle_chat",
+            "handle_get_sessions",
+            "handle_cleanup_sessions",
+            "handle_get_session",
+            "handle_get_session_documents",
+            "handle_create_session",
+            "handle_session_chat",
+            "_should_use_rag",
+            "_load_document_overviews",
+            "_route_using_overviews",
+            "_simple_pattern_routing",
+            "_handle_direct_llm_query",
+            "_handle_rag_query",
+            "handle_delete_session",
+            "handle_file_upload",
+            "handle_index_documents",
+            "handle_pdf_upload",
+            "handle_get_models",
+            "handle_get_indexes",
+            "handle_get_index",
+            "handle_create_index",
+            "handle_index_file_upload",
+            "handle_build_index",
+            "handle_link_index_to_session",
+            "handle_get_session_indexes",
+            "handle_delete_index",
+            "handle_rename_session",
+            "send_json_response",
+            "log_message"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 1045
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "http.server",
+          "specifiers": [
+            "http.server"
+          ]
+        },
+        {
+          "source": "socketserver",
+          "specifiers": [
+            "socketserver"
+          ]
+        },
+        {
+          "source": "cgi",
+          "specifiers": [
+            "cgi"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "urllib.parse",
+          "specifiers": [
+            "urlparse",
+            "parse_qs"
+          ]
+        },
+        {
+          "source": "requests",
+          "specifiers": [
+            "requests"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "ollama_client",
+          "specifiers": [
+            "OllamaClient"
+          ]
+        },
+        {
+          "source": "database",
+          "specifiers": [
+            "db",
+            "generate_session_title"
+          ]
+        },
+        {
+          "source": "simple_pdf_processor",
+          "specifiers": [
+            "pdf_module"
+          ]
+        },
+        {
+          "source": "simple_pdf_processor",
+          "specifiers": [
+            "initialize_simple_pdf_processor"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        }
+      ],
+      "exports": [
+        "ReusableTCPServer",
+        "ChatHandler",
+        "main"
+      ],
+      "totalLines": 1142,
+      "hasStructuralAnalysis": true
+    },
+    "backend/simple_pdf_processor.py": {
+      "filePath": "backend/simple_pdf_processor.py",
+      "contentHash": "52e79f12d119e0d128ca3098c905377515fe45855a93711bb5ed37c47139a6f9",
+      "functions": [
+        {
+          "name": "initialize_simple_pdf_processor",
+          "params": [],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "get_simple_pdf_processor",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [
+        {
+          "name": "SimplePDFProcessor",
+          "methods": [
+            "__init__",
+            "init_database",
+            "extract_text_from_pdf",
+            "process_pdf",
+            "get_session_documents",
+            "get_document_content",
+            "delete_session_documents"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 174
+        }
+      ],
+      "imports": [
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any"
+          ]
+        },
+        {
+          "source": "PyPDF2",
+          "specifiers": [
+            "PyPDF2"
+          ]
+        },
+        {
+          "source": "io",
+          "specifiers": [
+            "BytesIO"
+          ]
+        },
+        {
+          "source": "sqlite3",
+          "specifiers": [
+            "sqlite3"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        }
+      ],
+      "exports": [
+        "SimplePDFProcessor",
+        "initialize_simple_pdf_processor",
+        "get_simple_pdf_processor"
+      ],
+      "totalLines": 214,
+      "hasStructuralAnalysis": true
+    },
+    "backend/test_backend.py": {
+      "filePath": "backend/test_backend.py",
+      "contentHash": "9bb8f48779b8e6189514c9d520d961d332f80f4888a35509b49bf5ac9a22d191",
+      "functions": [
+        {
+          "name": "test_health_endpoint",
+          "params": [],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_chat_endpoint",
+          "params": [],
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "test_conversation_history",
+          "params": [],
+          "exported": true,
+          "lineCount": 64
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "requests",
+          "specifiers": [
+            "requests"
+          ]
+        }
+      ],
+      "exports": [
+        "test_health_endpoint",
+        "test_chat_endpoint",
+        "test_conversation_history",
+        "main"
+      ],
+      "totalLines": 153,
+      "hasStructuralAnalysis": true
+    },
+    "backend/test_ollama_connectivity.py": {
+      "filePath": "backend/test_ollama_connectivity.py",
+      "contentHash": "2e393030511e61a45de713c761ed27d06d0a899fcdb504b8e3d96dd13328bea3",
+      "functions": [
+        {
+          "name": "test_ollama_connectivity",
+          "params": [],
+          "exported": true,
+          "lineCount": 28
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        }
+      ],
+      "exports": [
+        "test_ollama_connectivity"
+      ],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "batch_indexing_config.json": {
+      "filePath": "batch_indexing_config.json",
+      "contentHash": "287c908084211f2b5880d7d607cac18d5e05ac6ec0449f2039a52cb403b64ea4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "CONTRIBUTING.md": {
+      "filePath": "CONTRIBUTING.md",
+      "contentHash": "73e8e4805b85c8ddd54ef9a7c1f3d1197d1fd526f395a813e60b2ac9029022cd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 457,
+      "hasStructuralAnalysis": true
+    },
+    "create_index_script.py": {
+      "filePath": "create_index_script.py",
+      "contentHash": "0335fcea1f06eb23aa241e1a25fd05b26b8a2cec4fece1a50dbb7633e7c29613",
+      "functions": [
+        {
+          "name": "create_sample_batch_config",
+          "params": [],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "classes": [
+        {
+          "name": "IndexCreator",
+          "methods": [
+            "__init__",
+            "_load_config",
+            "get_user_input",
+            "select_documents",
+            "configure_processing",
+            "create_index_interactive",
+            "test_index",
+            "batch_create_from_config"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 276
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Optional"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "IndexCreator",
+        "create_sample_batch_config",
+        "main"
+      ],
+      "totalLines": 372,
+      "hasStructuralAnalysis": true
+    },
+    "demo_batch_indexing.py": {
+      "filePath": "demo_batch_indexing.py",
+      "contentHash": "d69baf34cebf40e7aafe6f6a7218a95b5b1e52218c8bf6f58d8af87a3e5646ed",
+      "functions": [
+        {
+          "name": "create_sample_config",
+          "params": [],
+          "exported": true,
+          "lineCount": 77
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 50
+        }
+      ],
+      "classes": [
+        {
+          "name": "BatchIndexingDemo",
+          "methods": [
+            "__init__",
+            "_load_config",
+            "_merge_configurations",
+            "validate_documents",
+            "create_indexes",
+            "create_single_index",
+            "demonstrate_features",
+            "run_demo"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 207
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any",
+            "Optional"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        }
+      ],
+      "exports": [
+        "BatchIndexingDemo",
+        "create_sample_config",
+        "main"
+      ],
+      "totalLines": 386,
+      "hasStructuralAnalysis": true
+    },
+    "DOCKER_README.md": {
+      "filePath": "DOCKER_README.md",
+      "contentHash": "8bdcca698f2e41db53a2a408b19729492c6372e1683025abd90f7aa00fb9273c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 340,
+      "hasStructuralAnalysis": true
+    },
+    "DOCKER_TROUBLESHOOTING.md": {
+      "filePath": "DOCKER_TROUBLESHOOTING.md",
+      "contentHash": "4adc5c41ca980de0185e0569309e44a25302ac1e5558b42aa0d87f6778043394",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 604,
+      "hasStructuralAnalysis": true
+    },
+    "docker-compose.local-ollama.yml": {
+      "filePath": "docker-compose.local-ollama.yml",
+      "contentHash": "8563925e4b54696b07b50e91eda30b393febf18941111b155ca0c179087dd370",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 77,
+      "hasStructuralAnalysis": true
+    },
+    "docker-compose.yml": {
+      "filePath": "docker-compose.yml",
+      "contentHash": "cd7c79b1e362ab6ac1d475d4b303ca2469bfebe07044459576a724e7165010f5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 104,
+      "hasStructuralAnalysis": true
+    },
+    "docker.env": {
+      "filePath": "docker.env",
+      "contentHash": "2883d9a8ca2c6a3255a71adbac88f3ad3fe49685134fea6ec3d221ff9f709e0d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "Dockerfile.backend": {
+      "filePath": "Dockerfile.backend",
+      "contentHash": "a4df636ba636bb9e11e81da0c60cccba40d1f0ce68e163c90c4b43333b63ec29",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": false
+    },
+    "Dockerfile.frontend": {
+      "filePath": "Dockerfile.frontend",
+      "contentHash": "4d3956d8cc96622b366e5ead9203f3e450f9dc941cdac026051874d46eeb0ee1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": false
+    },
+    "Dockerfile.rag-api": {
+      "filePath": "Dockerfile.rag-api",
+      "contentHash": "cf5ff91938b264ec9d4fd13c563dc010c40da77056a43ad84f5f01b081fa657d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": false
+    },
+    "Documentation/api_reference.md": {
+      "filePath": "Documentation/api_reference.md",
+      "contentHash": "38700b184484e981812e577e9dd04fa69103414023e42878008b01756eb06711",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 161,
+      "hasStructuralAnalysis": true
+    },
+    "Documentation/architecture_overview.md": {
+      "filePath": "Documentation/architecture_overview.md",
+      "contentHash": "2592589695ca120506e6e854fb57dcb9d957a5e1fe297f0ee7725039bcc1c7ba",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "Documentation/deployment_guide.md": {
+      "filePath": "Documentation/deployment_guide.md",
+      "contentHash": "c1e76ffd2f9aebddc607587c07ce93eb4f25aca79c396b7cc8fcfb10558fa839",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 598,
+      "hasStructuralAnalysis": true
+    },
+    "Documentation/docker_usage.md": {
+      "filePath": "Documentation/docker_usage.md",
+      "contentHash": "e3d15974ea23f140d71e78b774ca0393fadc5ddd011682a8131098e0a95177c0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 543,
+      "hasStructuralAnalysis": true
+    },
+    "Documentation/improvement_plan.md": {
+      "filePath": "Documentation/improvement_plan.md",
+      "contentHash": "ff07a1e0470b9c9702094e7e4a1545c9e4d26a937d18235b72ba47593691d0ce",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 87,
+      "hasStructuralAnalysis": true
+    },
+    "Documentation/indexing_pipeline.md": {
+      "filePath": "Documentation/indexing_pipeline.md",
+      "contentHash": "7bf27e3cd4781c2bfe818f2dd1763a1309407e805221f68f5333a37782005f7c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 665,
+      "hasStructuralAnalysis": true
+    },
+    "Documentation/installation_guide.md": {
+      "filePath": "Documentation/installation_guide.md",
+      "contentHash": "9d7294cd53f65dd29807be37d3ba7d9be7ae175e0a543efcd09d90a38de30dd6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 542,
+      "hasStructuralAnalysis": true
+    },
+    "Documentation/prompt_inventory.md": {
+      "filePath": "Documentation/prompt_inventory.md",
+      "contentHash": "a55063620a804fe31805a90ee265e854977fd06bb890dd55c107190b33f32a74",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 70,
+      "hasStructuralAnalysis": true
+    },
+    "Documentation/quick_start.md": {
+      "filePath": "Documentation/quick_start.md",
+      "contentHash": "77f9fef2657ce616ff5982efc9e59642d7e1901a29f5c3cb4ebeb030562fa07b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 379,
+      "hasStructuralAnalysis": true
+    },
+    "Documentation/retrieval_pipeline.md": {
+      "filePath": "Documentation/retrieval_pipeline.md",
+      "contentHash": "13846dfe0d3e0c2150f4d441ca4ea231c6d51500a981573225a38371791da477",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 616,
+      "hasStructuralAnalysis": true
+    },
+    "Documentation/system_overview.md": {
+      "filePath": "Documentation/system_overview.md",
+      "contentHash": "3b12fb2e7dea664e4f2962151c9ca266a64215c7ae06138f8bcac30c51d63cb7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 429,
+      "hasStructuralAnalysis": true
+    },
+    "Documentation/triage_system.md": {
+      "filePath": "Documentation/triage_system.md",
+      "contentHash": "6dd47d4752a49df659e5390e4a91babed45815da4d59b0339977a37f60382fdf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "Documentation/verifier.md": {
+      "filePath": "Documentation/verifier.md",
+      "contentHash": "d8a357768af973b8ce6b48fe236819e37834297ff8746348fdd6b7bdec957d7d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "env.example.watsonx": {
+      "filePath": "env.example.watsonx",
+      "contentHash": "9a75442b6029624322214214427ee7e6391d13c2facbb70aa6b7ada6865db119",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": false
+    },
+    "eslint.config.mjs": {
+      "filePath": "eslint.config.mjs",
+      "contentHash": "3de4ba23ff1f687685651cad622700613998de80daa30ac4d82c47776a04019d",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "path",
+          "specifiers": [
+            "dirname"
+          ]
+        },
+        {
+          "source": "url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "@eslint/eslintrc",
+          "specifiers": [
+            "FlatCompat"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "next.config.ts": {
+      "filePath": "next.config.ts",
+      "contentHash": "7bf751d4d25d6ea33aed11b061e6076c55a69da8eaa8fcd616a54dd5a21da936",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "NextConfig"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "2c5dd44dea9feeb3452b55bb5f42d82c404feedce8265d9c7fb757f8cc4af943",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "postcss.config.mjs": {
+      "filePath": "postcss.config.mjs",
+      "contentHash": "141ef24ca27a99d08962210fdf20212d3435fdcfa21b46cd88b44d22f751dfae",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/__init__.py": {
+      "filePath": "rag_system/__init__.py",
+      "contentHash": "cefe6af7183d9fc40a9c8f88401efd5033b59648adfa0a67f3ec045e6c5eadbf",
+      "functions": [
+        {
+          "name": "_hf_auto_login",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 30
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Optional"
+          ]
+        }
+      ],
+      "exports": [
+        "_hf_auto_login"
+      ],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/agent/__init__.py": {
+      "filePath": "rag_system/agent/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/agent/loop.py": {
+      "filePath": "rag_system/agent/loop.py",
+      "contentHash": "2bb17a6056210deeb42fb4b9ff12078c17e5f2091cd517c2d44eb7f5b636ce5b",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Agent",
+          "methods": [
+            "__init__",
+            "_load_overviews",
+            "load_overviews_for_indexes",
+            "_cosine_similarity",
+            "_find_in_semantic_cache",
+            "_format_query_with_history",
+            "_triage_query_async",
+            "_run_graph_query",
+            "_get_cache_key",
+            "_cache_result",
+            "run",
+            "_run_async",
+            "_route_via_overviews"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 668
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Dict",
+            "Any",
+            "Optional"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "concurrent.futures",
+          "specifiers": [
+            "concurrent.futures"
+          ]
+        },
+        {
+          "source": "cachetools",
+          "specifiers": [
+            "TTLCache",
+            "LRUCache"
+          ]
+        },
+        {
+          "source": "rag_system.utils.ollama_client",
+          "specifiers": [
+            "OllamaClient"
+          ]
+        },
+        {
+          "source": "rag_system.pipelines.retrieval_pipeline",
+          "specifiers": [
+            "RetrievalPipeline"
+          ]
+        },
+        {
+          "source": "rag_system.agent.verifier",
+          "specifiers": [
+            "Verifier"
+          ]
+        },
+        {
+          "source": "rag_system.retrieval.query_transformer",
+          "specifiers": [
+            "QueryDecomposer",
+            "GraphQueryTranslator"
+          ]
+        },
+        {
+          "source": "rag_system.retrieval.retrievers",
+          "specifiers": [
+            "GraphRetriever"
+          ]
+        }
+      ],
+      "exports": [
+        "Agent"
+      ],
+      "totalLines": 681,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/agent/verifier.py": {
+      "filePath": "rag_system/agent/verifier.py",
+      "contentHash": "e935254f6a71c4d0805678a18b6d1e0064d821ad6a89a76efe1ce4b8c756cbe5",
+      "functions": [],
+      "classes": [
+        {
+          "name": "VerificationResult",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "Verifier",
+          "methods": [
+            "__init__",
+            "verify_async"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 86
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "rag_system.utils.ollama_client",
+          "specifiers": [
+            "OllamaClient"
+          ]
+        }
+      ],
+      "exports": [
+        "VerificationResult",
+        "Verifier"
+      ],
+      "totalLines": 97,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/api_server_with_progress.py": {
+      "filePath": "rag_system/api_server_with_progress.py",
+      "contentHash": "49f8ce2a5c9959d3296010f7f98c631cc59b1fa76e96653536934f25164e6123",
+      "functions": [
+        {
+          "name": "run_indexing_with_progress",
+          "params": [
+            "file_paths",
+            "session_id"
+          ],
+          "exported": true,
+          "lineCount": 92
+        },
+        {
+          "name": "start_enhanced_server",
+          "params": [
+            "port"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [
+        {
+          "name": "ServerSentEventsHandler",
+          "methods": [
+            "add_connection",
+            "remove_connection",
+            "send_event"
+          ],
+          "properties": [
+            "active_connections"
+          ],
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "RealtimeProgressTracker",
+          "methods": [
+            "__init__",
+            "update",
+            "finish",
+            "_send_progress_update"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 81
+        },
+        {
+          "name": "EnhancedRagApiHandler",
+          "methods": [
+            "do_OPTIONS",
+            "do_GET",
+            "do_POST",
+            "handle_chat",
+            "handle_index_with_progress",
+            "handle_progress_status",
+            "handle_progress_stream",
+            "send_json_response"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 174
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "threading",
+          "specifiers": [
+            "threading"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Dict",
+            "List",
+            "Any"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "urllib.parse",
+          "specifiers": [
+            "urlparse",
+            "parse_qs"
+          ]
+        },
+        {
+          "source": "http.server",
+          "specifiers": [
+            "http.server"
+          ]
+        },
+        {
+          "source": "socketserver",
+          "specifiers": [
+            "socketserver"
+          ]
+        },
+        {
+          "source": "rag_system.main",
+          "specifiers": [
+            "get_agent"
+          ]
+        },
+        {
+          "source": "rag_system.utils.batch_processor",
+          "specifiers": [
+            "ProgressTracker",
+            "timer"
+          ]
+        }
+      ],
+      "exports": [
+        "ServerSentEventsHandler",
+        "RealtimeProgressTracker",
+        "run_indexing_with_progress",
+        "EnhancedRagApiHandler",
+        "start_enhanced_server"
+      ],
+      "totalLines": 443,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/api_server.py": {
+      "filePath": "rag_system/api_server.py",
+      "contentHash": "b99760eba0120abd0b410a8f4b11c4315f7adad94fe2e5ea0211114709594fbe",
+      "functions": [
+        {
+          "name": "_apply_index_embedding_model",
+          "params": [
+            "idx_ids"
+          ],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "_get_table_name_for_session",
+          "params": [
+            "session_id"
+          ],
+          "exported": true,
+          "lineCount": 43
+        },
+        {
+          "name": "start_server",
+          "params": [
+            "port"
+          ],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdvancedRagApiHandler",
+          "methods": [
+            "do_OPTIONS",
+            "do_POST",
+            "do_GET",
+            "handle_chat",
+            "handle_chat_stream",
+            "handle_index",
+            "handle_models",
+            "send_json_response"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 627
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "http.server",
+          "specifiers": [
+            "http.server"
+          ]
+        },
+        {
+          "source": "socketserver",
+          "specifiers": [
+            "socketserver"
+          ]
+        },
+        {
+          "source": "urllib.parse",
+          "specifiers": [
+            "urlparse",
+            "parse_qs"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "requests",
+          "specifiers": [
+            "requests"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "backend.database",
+          "specifiers": [
+            "ChatDatabase",
+            "generate_session_title"
+          ]
+        },
+        {
+          "source": "rag_system.main",
+          "specifiers": [
+            "get_agent"
+          ]
+        },
+        {
+          "source": "rag_system.factory",
+          "specifiers": [
+            "get_indexing_pipeline"
+          ]
+        }
+      ],
+      "exports": [
+        "_apply_index_embedding_model",
+        "_get_table_name_for_session",
+        "AdvancedRagApiHandler",
+        "start_server"
+      ],
+      "totalLines": 757,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/DOCUMENTATION.md": {
+      "filePath": "rag_system/DOCUMENTATION.md",
+      "contentHash": "3c83459ec9d6fff607a60d03b79d242472aee40f7c7deafc992eab44e03f6f4c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/factory.py": {
+      "filePath": "rag_system/factory.py",
+      "contentHash": "83e895ae6c2cf0edb3701b58f20e34c1ed098e091390960cba5d6767d4608e1b",
+      "functions": [
+        {
+          "name": "get_agent",
+          "params": [
+            "mode"
+          ],
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "get_indexing_pipeline",
+          "params": [
+            "mode"
+          ],
+          "exported": true,
+          "lineCount": 33
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "load_dotenv"
+          ]
+        }
+      ],
+      "exports": [
+        "get_agent",
+        "get_indexing_pipeline"
+      ],
+      "totalLines": 82,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/indexing/__init__.py": {
+      "filePath": "rag_system/indexing/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/indexing/contextualizer.py": {
+      "filePath": "rag_system/indexing/contextualizer.py",
+      "contentHash": "5d883cd361dd9e6301c98691ade8eaec7ea71dd8e38f66ed82dd62f2700ae2d4",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ContextualEnricher",
+          "methods": [
+            "__init__",
+            "_generate_summary",
+            "enrich_chunks",
+            "enrich_chunks_sequential"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 154
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any"
+          ]
+        },
+        {
+          "source": "rag_system.utils.ollama_client",
+          "specifiers": [
+            "OllamaClient"
+          ]
+        },
+        {
+          "source": "rag_system.ingestion.chunking",
+          "specifiers": [
+            "create_contextual_window"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        }
+      ],
+      "exports": [
+        "ContextualEnricher"
+      ],
+      "totalLines": 181,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/indexing/embedders.py": {
+      "filePath": "rag_system/indexing/embedders.py",
+      "contentHash": "5a24e34a719d142d5cba24a72f37638f51ea08ec4188f5959c65b9ab788f1551",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LanceDBManager",
+          "methods": [
+            "__init__",
+            "get_table",
+            "create_table"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "VectorIndexer",
+          "methods": [
+            "__init__",
+            "index"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 98
+        }
+      ],
+      "imports": [
+        {
+          "source": "lancedb",
+          "specifiers": [
+            "lancedb"
+          ]
+        },
+        {
+          "source": "pyarrow",
+          "specifiers": [
+            "pa"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        }
+      ],
+      "exports": [
+        "LanceDBManager",
+        "VectorIndexer"
+      ],
+      "totalLines": 159,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/indexing/graph_extractor.py": {
+      "filePath": "rag_system/indexing/graph_extractor.py",
+      "contentHash": "20561d61ea65968c49ac7e5eeb1decf4d0f833b93353f2e7afa66504a65c096a",
+      "functions": [],
+      "classes": [
+        {
+          "name": "GraphExtractor",
+          "methods": [
+            "__init__",
+            "extract"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 82
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "rag_system.utils.ollama_client",
+          "specifiers": [
+            "OllamaClient"
+          ]
+        }
+      ],
+      "exports": [
+        "GraphExtractor"
+      ],
+      "totalLines": 87,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/indexing/latechunk.py": {
+      "filePath": "rag_system/indexing/latechunk.py",
+      "contentHash": "503dbf5533a68ddee0668998b59a9b759eac81e5c35edff95bb3650bfb47054a",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LateChunkEncoder",
+          "methods": [
+            "__init__",
+            "encode"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 68
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Tuple"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "transformers",
+          "specifiers": [
+            "AutoModel",
+            "AutoTokenizer"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        }
+      ],
+      "exports": [
+        "LateChunkEncoder"
+      ],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/indexing/multimodal.py": {
+      "filePath": "rag_system/indexing/multimodal.py",
+      "contentHash": "6b1ac58fd1c247644af1152e6cf842d96360e5cc65e77c0a7244c38927bb3720",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LocalVisionModel",
+          "methods": [
+            "__init__",
+            "embed_image"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "MultimodalProcessor",
+          "methods": [
+            "__init__",
+            "process_and_index"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 55
+        }
+      ],
+      "imports": [
+        {
+          "source": "fitz",
+          "specifiers": [
+            "fitz"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.embedders",
+          "specifiers": [
+            "LanceDBManager",
+            "VectorIndexer"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.representations",
+          "specifiers": [
+            "QwenEmbedder"
+          ]
+        },
+        {
+          "source": "transformers",
+          "specifiers": [
+            "ColPaliForRetrieval",
+            "ColPaliProcessor",
+            "Qwen2TokenizerFast"
+          ]
+        }
+      ],
+      "exports": [
+        "LocalVisionModel",
+        "MultimodalProcessor"
+      ],
+      "totalLines": 124,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/indexing/overview_builder.py": {
+      "filePath": "rag_system/indexing/overview_builder.py",
+      "contentHash": "de0187b65f31223924846b3ecf0351c8005ce6e8ad4442df7f995674e5371fc3",
+      "functions": [],
+      "classes": [
+        {
+          "name": "OverviewBuilder",
+          "methods": [
+            "__init__",
+            "build_and_store"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 40
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any"
+          ]
+        }
+      ],
+      "exports": [
+        "OverviewBuilder"
+      ],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/indexing/representations.py": {
+      "filePath": "rag_system/indexing/representations.py",
+      "contentHash": "593c1019905a944eae064bc539aaa709d4d6d2a2c601f14fcd279a0081cba7c3",
+      "functions": [
+        {
+          "name": "select_embedder",
+          "params": [
+            "model_name",
+            "ollama_host"
+          ],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "EmbeddingModel",
+          "methods": [
+            "create_embeddings"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "QwenEmbedder",
+          "methods": [
+            "__init__",
+            "create_embeddings"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 58
+        },
+        {
+          "name": "EmbeddingGenerator",
+          "methods": [
+            "__init__",
+            "generate"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "OllamaEmbedder",
+          "methods": [
+            "__init__",
+            "_embed_single",
+            "create_embeddings"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 38
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any",
+            "Protocol"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "transformers",
+          "specifiers": [
+            "AutoModel",
+            "AutoTokenizer"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        }
+      ],
+      "exports": [
+        "EmbeddingModel",
+        "QwenEmbedder",
+        "EmbeddingGenerator",
+        "OllamaEmbedder",
+        "select_embedder"
+      ],
+      "totalLines": 167,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/ingestion/__init__.py": {
+      "filePath": "rag_system/ingestion/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/ingestion/chunking.py": {
+      "filePath": "rag_system/ingestion/chunking.py",
+      "contentHash": "9fc28be8698784e1c61437fd11288287f3763bc72f18ca707ca21a088e428b68",
+      "functions": [
+        {
+          "name": "create_contextual_window",
+          "params": [
+            "all_chunks",
+            "chunk_index",
+            "window_size"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "MarkdownRecursiveChunker",
+          "methods": [
+            "__init__",
+            "_token_len",
+            "_split_text",
+            "chunk"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 122
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any",
+            "Optional"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "transformers",
+          "specifiers": [
+            "AutoTokenizer"
+          ]
+        }
+      ],
+      "exports": [
+        "MarkdownRecursiveChunker",
+        "create_contextual_window"
+      ],
+      "totalLines": 155,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/ingestion/docling_chunker.py": {
+      "filePath": "rag_system/ingestion/docling_chunker.py",
+      "contentHash": "439db45fcf4bdf757b668b8b1081a47b8eb166784781008650eb92fd20147284",
+      "functions": [],
+      "classes": [
+        {
+          "name": "DoclingChunker",
+          "methods": [
+            "__init__",
+            "_token_len",
+            "split_markdown",
+            "chunk_document",
+            "chunk"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 232
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any",
+            "Tuple"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "itertools",
+          "specifiers": [
+            "islice"
+          ]
+        },
+        {
+          "source": "rag_system.ingestion.chunking",
+          "specifiers": [
+            "MarkdownRecursiveChunker"
+          ]
+        },
+        {
+          "source": "transformers",
+          "specifiers": [
+            "AutoTokenizer"
+          ]
+        }
+      ],
+      "exports": [
+        "DoclingChunker"
+      ],
+      "totalLines": 250,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/ingestion/document_converter.py": {
+      "filePath": "rag_system/ingestion/document_converter.py",
+      "contentHash": "0ec4e142e164587447ae6ac5f2aa2937226cdf3bd99f9b0692abeb594cde55f3",
+      "functions": [],
+      "classes": [
+        {
+          "name": "DocumentConverter",
+          "methods": [
+            "__init__",
+            "convert_to_markdown",
+            "_convert_pdf_to_markdown",
+            "_convert_txt_to_markdown",
+            "_convert_general_to_markdown",
+            "_perform_conversion"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 127
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Tuple",
+            "Dict",
+            "Any"
+          ]
+        },
+        {
+          "source": "docling.document_converter",
+          "specifiers": [
+            "PdfFormatOption",
+            "DoclingConverter"
+          ]
+        },
+        {
+          "source": "docling.datamodel.pipeline_options",
+          "specifiers": [
+            "PdfPipelineOptions",
+            "OcrMacOptions"
+          ]
+        },
+        {
+          "source": "docling.datamodel.base_models",
+          "specifiers": [
+            "InputFormat"
+          ]
+        },
+        {
+          "source": "fitz",
+          "specifiers": [
+            "fitz"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        }
+      ],
+      "exports": [
+        "DocumentConverter"
+      ],
+      "totalLines": 135,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/main.py": {
+      "filePath": "rag_system/main.py",
+      "contentHash": "52b773a1965eca1502c6176eaf872ae6a102b11dc761cb2dcd6ca850a5c591f3",
+      "functions": [
+        {
+          "name": "get_agent",
+          "params": [
+            "mode"
+          ],
+          "returnType": "Agent",
+          "exported": true,
+          "lineCount": 43
+        },
+        {
+          "name": "validate_model_config",
+          "params": [],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "run_indexing",
+          "params": [
+            "docs_path",
+            "config_mode"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "run_chat",
+          "params": [
+            "query"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "show_graph",
+          "params": [],
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "run_api_server",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "load_dotenv"
+          ]
+        },
+        {
+          "source": "rag_system.agent.loop",
+          "specifiers": [
+            "Agent"
+          ]
+        },
+        {
+          "source": "rag_system.utils.ollama_client",
+          "specifiers": [
+            "OllamaClient"
+          ]
+        }
+      ],
+      "exports": [
+        "get_agent",
+        "validate_model_config",
+        "run_indexing",
+        "run_chat",
+        "show_graph",
+        "run_api_server",
+        "main"
+      ],
+      "totalLines": 370,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/pipelines/__init__.py": {
+      "filePath": "rag_system/pipelines/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/pipelines/indexing_pipeline.py": {
+      "filePath": "rag_system/pipelines/indexing_pipeline.py",
+      "contentHash": "098c2b3bc9a8d83b58bc542dcf4e6097a14e77a8e8f604f4b293645b1d424892",
+      "functions": [],
+      "classes": [
+        {
+          "name": "IndexingPipeline",
+          "methods": [
+            "__init__",
+            "run",
+            "_print_final_statistics"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 346
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "networkx",
+          "specifiers": [
+            "nx"
+          ]
+        },
+        {
+          "source": "rag_system.ingestion.document_converter",
+          "specifiers": [
+            "DocumentConverter"
+          ]
+        },
+        {
+          "source": "rag_system.ingestion.chunking",
+          "specifiers": [
+            "MarkdownRecursiveChunker"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.representations",
+          "specifiers": [
+            "EmbeddingGenerator",
+            "select_embedder"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.embedders",
+          "specifiers": [
+            "LanceDBManager",
+            "VectorIndexer"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.graph_extractor",
+          "specifiers": [
+            "GraphExtractor"
+          ]
+        },
+        {
+          "source": "rag_system.utils.ollama_client",
+          "specifiers": [
+            "OllamaClient"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.contextualizer",
+          "specifiers": [
+            "ContextualEnricher"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.overview_builder",
+          "specifiers": [
+            "OverviewBuilder"
+          ]
+        }
+      ],
+      "exports": [
+        "IndexingPipeline"
+      ],
+      "totalLines": 359,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/pipelines/retrieval_pipeline.py": {
+      "filePath": "rag_system/pipelines/retrieval_pipeline.py",
+      "contentHash": "d630f295d360a14db8d8624e70798dac505c0080bfef03d50eb847c17774f646",
+      "functions": [],
+      "classes": [
+        {
+          "name": "RetrievalPipeline",
+          "methods": [
+            "__init__",
+            "_get_db_manager",
+            "_get_text_embedder",
+            "_get_dense_retriever",
+            "_get_bm25_retriever",
+            "_get_graph_retriever",
+            "_get_reranker",
+            "_get_ai_reranker",
+            "_get_sentence_pruner",
+            "_get_surrounding_chunks_lancedb",
+            "_synthesize_final_answer",
+            "run",
+            "list_document_titles",
+            "retriever",
+            "update_embedding_model"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 531
+        }
+      ],
+      "imports": [
+        {
+          "source": "pymupdf",
+          "specifiers": [
+            "pymupdf"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any",
+            "Tuple",
+            "Optional"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image"
+          ]
+        },
+        {
+          "source": "concurrent.futures",
+          "specifiers": [
+            "concurrent.futures"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "lancedb",
+          "specifiers": [
+            "lancedb"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "threading",
+          "specifiers": [
+            "Lock"
+          ]
+        },
+        {
+          "source": "rag_system.utils.ollama_client",
+          "specifiers": [
+            "OllamaClient"
+          ]
+        },
+        {
+          "source": "rag_system.retrieval.retrievers",
+          "specifiers": [
+            "MultiVectorRetriever",
+            "GraphRetriever"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.multimodal",
+          "specifiers": [
+            "LocalVisionModel"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.representations",
+          "specifiers": [
+            "select_embedder"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.embedders",
+          "specifiers": [
+            "LanceDBManager"
+          ]
+        },
+        {
+          "source": "rag_system.rerankers.reranker",
+          "specifiers": [
+            "QwenReranker"
+          ]
+        },
+        {
+          "source": "rag_system.rerankers.sentence_pruner",
+          "specifiers": [
+            "SentencePruner"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image"
+          ]
+        }
+      ],
+      "exports": [
+        "RetrievalPipeline"
+      ],
+      "totalLines": 573,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/README.md": {
+      "filePath": "rag_system/README.md",
+      "contentHash": "0c59876066206177d6fbd9c393d301a60321b7607c6378077ef87155bf18b969",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 105,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/requirements.txt": {
+      "filePath": "rag_system/requirements.txt",
+      "contentHash": "d7beec3d439f546b725ba4d8c8e7932caf572189637ea5a2895856a39cd0b40f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "rag_system/rerankers/__init__.py": {
+      "filePath": "rag_system/rerankers/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/rerankers/reranker.py": {
+      "filePath": "rag_system/rerankers/reranker.py",
+      "contentHash": "68c439b476caab9f01b4ae1b3f3a8f91b9c0b1a9433dd1fa6a28e2101dd16663",
+      "functions": [],
+      "classes": [
+        {
+          "name": "QwenReranker",
+          "methods": [
+            "__init__",
+            "_format_instruction",
+            "rerank"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 77
+        }
+      ],
+      "imports": [
+        {
+          "source": "transformers",
+          "specifiers": [
+            "AutoModelForSequenceClassification",
+            "AutoTokenizer"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any"
+          ]
+        }
+      ],
+      "exports": [
+        "QwenReranker"
+      ],
+      "totalLines": 106,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/rerankers/sentence_pruner.py": {
+      "filePath": "rag_system/rerankers/sentence_pruner.py",
+      "contentHash": "ab4f8f4b142759ee8bdd1bd7f80f2bca870fd424ac49e02bc1aaf38f54271ae7",
+      "functions": [],
+      "classes": [
+        {
+          "name": "SentencePruner",
+          "methods": [
+            "__init__",
+            "_ensure_model",
+            "prune_documents"
+          ],
+          "properties": [
+            "_init_lock"
+          ],
+          "exported": true,
+          "lineCount": 93
+        }
+      ],
+      "imports": [
+        {
+          "source": "threading",
+          "specifiers": [
+            "Lock"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any"
+          ]
+        }
+      ],
+      "exports": [
+        "SentencePruner"
+      ],
+      "totalLines": 112,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/retrieval/__init__.py": {
+      "filePath": "rag_system/retrieval/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/retrieval/query_transformer.py": {
+      "filePath": "rag_system/retrieval/query_transformer.py",
+      "contentHash": "3838f9295d81f08be9eb3ef8b1f34969f5af6aed539d58aa1db8f6432e44d2f1",
+      "functions": [],
+      "classes": [
+        {
+          "name": "QueryDecomposer",
+          "methods": [
+            "__init__",
+            "decompose"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 288
+        },
+        {
+          "name": "HyDEGenerator",
+          "methods": [
+            "__init__",
+            "generate"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "GraphQueryTranslator",
+          "methods": [
+            "__init__",
+            "_generate_translation_prompt",
+            "translate"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Any",
+            "Dict"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "rag_system.utils.ollama_client",
+          "specifiers": [
+            "OllamaClient"
+          ]
+        }
+      ],
+      "exports": [
+        "QueryDecomposer",
+        "HyDEGenerator",
+        "GraphQueryTranslator"
+      ],
+      "totalLines": 327,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/retrieval/retrievers.py": {
+      "filePath": "rag_system/retrieval/retrievers.py",
+      "contentHash": "40d8b68768a4a3a40723f3fe66c5f46489dc5a6b1ef1539f2683b479b3502178",
+      "functions": [],
+      "classes": [
+        {
+          "name": "GraphRetriever",
+          "methods": [
+            "__init__",
+            "retrieve"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "MultiVectorRetriever",
+          "methods": [
+            "__init__",
+            "retrieve"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 142
+        }
+      ],
+      "imports": [
+        {
+          "source": "lancedb",
+          "specifiers": [
+            "lancedb"
+          ]
+        },
+        {
+          "source": "pickle",
+          "specifiers": [
+            "pickle"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "networkx",
+          "specifiers": [
+            "nx"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image"
+          ]
+        },
+        {
+          "source": "transformers",
+          "specifiers": [
+            "CLIPProcessor",
+            "CLIPModel"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "concurrent.futures",
+          "specifiers": [
+            "concurrent.futures"
+          ]
+        },
+        {
+          "source": "functools",
+          "specifiers": [
+            "lru_cache"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.embedders",
+          "specifiers": [
+            "LanceDBManager"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.representations",
+          "specifiers": [
+            "QwenEmbedder"
+          ]
+        },
+        {
+          "source": "rag_system.indexing.multimodal",
+          "specifiers": [
+            "LocalVisionModel"
+          ]
+        },
+        {
+          "source": "rag_system.utils.logging_utils",
+          "specifiers": [
+            "log_retrieval_results"
+          ]
+        },
+        {
+          "source": "fuzzywuzzy",
+          "specifiers": [
+            "process"
+          ]
+        }
+      ],
+      "exports": [
+        "GraphRetriever",
+        "MultiVectorRetriever"
+      ],
+      "totalLines": 201,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/utils/batch_processor.py": {
+      "filePath": "rag_system/utils/batch_processor.py",
+      "contentHash": "21b5293f6ac51d7a85391521714cdf0f29a69f979821131496e1b730acda4840",
+      "functions": [
+        {
+          "name": "timer",
+          "params": [
+            "operation_name"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "batch_chunks_by_document",
+          "params": [
+            "chunks"
+          ],
+          "returnType": "Dict[str, List[Dict[str, Any]]]",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "estimate_memory_usage",
+          "params": [
+            "chunks"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [
+        {
+          "name": "ProgressTracker",
+          "methods": [
+            "__init__",
+            "update",
+            "_report_progress",
+            "finish"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 47
+        },
+        {
+          "name": "BatchProcessor",
+          "methods": [
+            "__init__",
+            "process_in_batches",
+            "batch_iterator"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 65
+        },
+        {
+          "name": "StreamingProcessor",
+          "methods": [
+            "__init__",
+            "process_streaming"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 52
+        }
+      ],
+      "imports": [
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any",
+            "Callable",
+            "Optional",
+            "Iterator"
+          ]
+        },
+        {
+          "source": "contextlib",
+          "specifiers": [
+            "contextmanager"
+          ]
+        },
+        {
+          "source": "gc",
+          "specifiers": [
+            "gc"
+          ]
+        }
+      ],
+      "exports": [
+        "timer",
+        "ProgressTracker",
+        "BatchProcessor",
+        "StreamingProcessor",
+        "batch_chunks_by_document",
+        "estimate_memory_usage"
+      ],
+      "totalLines": 223,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/utils/logging_utils.py": {
+      "filePath": "rag_system/utils/logging_utils.py",
+      "contentHash": "4f2a03b0199625e5eb658f3ea4fe61f5d9e7f1fdc1013ccd5d3fe3c889bd989f",
+      "functions": [
+        {
+          "name": "log_query",
+          "params": [
+            "query",
+            "sub_queries"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "log_retrieval_results",
+          "params": [
+            "results",
+            "k"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict"
+          ]
+        },
+        {
+          "source": "textwrap",
+          "specifiers": [
+            "shorten"
+          ]
+        }
+      ],
+      "exports": [
+        "log_query",
+        "log_retrieval_results"
+      ],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/utils/ollama_client.py": {
+      "filePath": "rag_system/utils/ollama_client.py",
+      "contentHash": "434a1d22be9026bcc9b06af17c5ecc2c448b665ce7ceeaeba579535f03f89c13",
+      "functions": [],
+      "classes": [
+        {
+          "name": "OllamaClient",
+          "methods": [
+            "__init__",
+            "_image_to_base64",
+            "generate_embedding",
+            "generate_completion",
+            "generate_completion_async",
+            "stream_completion"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 149
+        }
+      ],
+      "imports": [
+        {
+          "source": "requests",
+          "specifiers": [
+            "requests"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any"
+          ]
+        },
+        {
+          "source": "base64",
+          "specifiers": [
+            "base64"
+          ]
+        },
+        {
+          "source": "io",
+          "specifiers": [
+            "BytesIO"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        },
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        }
+      ],
+      "exports": [
+        "OllamaClient"
+      ],
+      "totalLines": 181,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/utils/validate_model_config.py": {
+      "filePath": "rag_system/utils/validate_model_config.py",
+      "contentHash": "7f80baf3964ce86d0fb79ab7233fbcb53f501a6f0c41c76156a892e5e8e7e743",
+      "functions": [
+        {
+          "name": "print_header",
+          "params": [
+            "title"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "print_section",
+          "params": [
+            "title"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "validate_configuration_consistency",
+          "params": [],
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "print_model_usage_map",
+          "params": [],
+          "exported": true,
+          "lineCount": 47
+        },
+        {
+          "name": "test_validation_function",
+          "params": [],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "check_pipeline_configurations",
+          "params": [],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 38
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "rag_system.main",
+          "specifiers": [
+            "PIPELINE_CONFIGS",
+            "OLLAMA_CONFIG",
+            "EXTERNAL_MODELS",
+            "validate_model_config"
+          ]
+        }
+      ],
+      "exports": [
+        "print_header",
+        "print_section",
+        "validate_configuration_consistency",
+        "print_model_usage_map",
+        "test_validation_function",
+        "check_pipeline_configurations",
+        "main"
+      ],
+      "totalLines": 219,
+      "hasStructuralAnalysis": true
+    },
+    "rag_system/utils/watsonx_client.py": {
+      "filePath": "rag_system/utils/watsonx_client.py",
+      "contentHash": "82f57b3823db56a1dea610a19c1d8820bdeb9ba5a6656521e8f4619d3c5e7b80",
+      "functions": [],
+      "classes": [
+        {
+          "name": "WatsonXClient",
+          "methods": [
+            "__init__",
+            "_image_to_base64",
+            "generate_embedding",
+            "generate_completion",
+            "generate_completion_async",
+            "stream_completion"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 215
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Dict",
+            "Any",
+            "Optional"
+          ]
+        },
+        {
+          "source": "base64",
+          "specifiers": [
+            "base64"
+          ]
+        },
+        {
+          "source": "io",
+          "specifiers": [
+            "BytesIO"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image"
+          ]
+        }
+      ],
+      "exports": [
+        "WatsonXClient"
+      ],
+      "totalLines": 247,
+      "hasStructuralAnalysis": true
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "1cec08a57794d79c68ac186ff4c28952c0cfaa956435a6df8746f950162caf29",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 893,
+      "hasStructuralAnalysis": true
+    },
+    "requirements-docker.txt": {
+      "filePath": "requirements-docker.txt",
+      "contentHash": "b775b6b2cb6998c36413369be043f44049a7ff407deafa24bd9720911ea0d66c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": false
+    },
+    "requirements.txt": {
+      "filePath": "requirements.txt",
+      "contentHash": "cfae35d6f9b92b5e4a6803a7a8ded26f161a0b3c0fb5fad0dd579b633fdf19e7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "run_system.py": {
+      "filePath": "run_system.py",
+      "contentHash": "35d707fcc0e16fe7067a9cc533e3927af06f725ac9ce7ff59edb1c021e946b48",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 48
+        }
+      ],
+      "classes": [
+        {
+          "name": "ServiceConfig",
+          "methods": [],
+          "properties": [
+            "name",
+            "command",
+            "port",
+            "cwd",
+            "env",
+            "health_check_path",
+            "startup_delay",
+            "required"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "ColoredFormatter",
+          "methods": [
+            "format"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "ServiceManager",
+          "methods": [
+            "__init__",
+            "setup_logging",
+            "_get_service_configs",
+            "_signal_handler",
+            "is_port_in_use",
+            "check_prerequisites",
+            "_command_exists",
+            "ensure_models",
+            "start_service",
+            "_monitor_service_logs",
+            "health_check",
+            "start_all",
+            "_start_ollama",
+            "_print_status_summary",
+            "shutdown",
+            "_stop_service",
+            "monitor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 405
+        }
+      ],
+      "imports": [
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "threading",
+          "specifiers": [
+            "threading"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "signal",
+          "specifiers": [
+            "signal"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "requests",
+          "specifiers": [
+            "requests"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Dict",
+            "List",
+            "Optional",
+            "TextIO"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "psutil",
+          "specifiers": [
+            "psutil"
+          ]
+        }
+      ],
+      "exports": [
+        "ServiceConfig",
+        "ColoredFormatter",
+        "ServiceManager",
+        "main"
+      ],
+      "totalLines": 541,
+      "hasStructuralAnalysis": true
+    },
+    "setup_rag_system.sh": {
+      "filePath": "setup_rag_system.sh",
+      "contentHash": "319052f5fc4e159d0b7ee930d813afd891a41a2f6b468b28c1e49abdc5fcb98e",
+      "functions": [
+        {
+          "name": "log",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "warn",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "error",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "info",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 520,
+      "hasStructuralAnalysis": true
+    },
+    "simple_create_index.sh": {
+      "filePath": "simple_create_index.sh",
+      "contentHash": "3e7e5bd31c7bc7cdd9c9f6e0d2e9fb5278957b0974cf039f68edf121f06caf09",
+      "functions": [
+        {
+          "name": "print_status",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "print_success",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "print_warning",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "print_error",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "command_exists",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "check_prerequisites",
+          "params": [],
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "validate_documents",
+          "params": [],
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "create_index",
+          "params": [],
+          "exported": false,
+          "lineCount": 85
+        },
+        {
+          "name": "show_usage",
+          "params": [],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 31
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 228,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/globals.css": {
+      "filePath": "src/app/globals.css",
+      "contentHash": "7fec4d3f6780679cfbc067d6d891fb640bff5d22def5047e40ee430f3cfc717e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 150,
+      "hasStructuralAnalysis": false
+    },
+    "src/app/layout.tsx": {
+      "filePath": "src/app/layout.tsx",
+      "contentHash": "b5bbe198593c18efc607d609bc9fee68e38961a1ee1bd0ec7efa64580aeca58f",
+      "functions": [
+        {
+          "name": "RootLayout",
+          "params": [
+            "{\n  children,\n}"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata"
+          ]
+        },
+        {
+          "source": "next/font/google",
+          "specifiers": [
+            "Geist",
+            "Geist_Mono"
+          ]
+        },
+        {
+          "source": "./globals.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [
+        "metadata",
+        "RootLayout"
+      ],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/page.tsx": {
+      "filePath": "src/app/page.tsx",
+      "contentHash": "256094509501ae3c302659bd18662994d1dcce0540ad34465fd37ac5a7d6f061",
+      "functions": [
+        {
+          "name": "Home",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/components/demo",
+          "specifiers": [
+            "Demo"
+          ]
+        }
+      ],
+      "exports": [
+        "Home"
+      ],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/demo.tsx": {
+      "filePath": "src/components/demo.tsx",
+      "contentHash": "e14ec2f6973afff9b1691ba4762a47f0de639b49a9da943bbd9161987c88e0bf",
+      "functions": [
+        {
+          "name": "Demo",
+          "params": [],
+          "exported": true,
+          "lineCount": 175
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "@/components/ui/localgpt-chat",
+          "specifiers": [
+            "LocalGPTChat"
+          ]
+        },
+        {
+          "source": "@/components/ui/session-sidebar",
+          "specifiers": [
+            "SessionSidebar"
+          ]
+        },
+        {
+          "source": "@/components/ui/session-chat",
+          "specifiers": [
+            "SessionChat"
+          ]
+        },
+        {
+          "source": "@/lib/api",
+          "specifiers": [
+            "chatAPI",
+            "ChatSession"
+          ]
+        },
+        {
+          "source": "@/components/LandingMenu",
+          "specifiers": [
+            "LandingMenu"
+          ]
+        },
+        {
+          "source": "@/components/IndexForm",
+          "specifiers": [
+            "IndexForm"
+          ]
+        },
+        {
+          "source": "@/components/SessionIndexInfo",
+          "specifiers": [
+            "SessionIndexInfo"
+          ]
+        },
+        {
+          "source": "@/components/IndexPicker",
+          "specifiers": [
+            "IndexPicker"
+          ]
+        },
+        {
+          "source": "@/components/ui/quick-chat",
+          "specifiers": [
+            "QuickChat"
+          ]
+        }
+      ],
+      "exports": [
+        "Demo"
+      ],
+      "totalLines": 188,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/IndexForm.tsx": {
+      "filePath": "src/components/IndexForm.tsx",
+      "contentHash": "f4f4685dfe9aa26fec9590b7d1987f0ed0ad7afd6a3e7237281faa3f5bbbc077",
+      "functions": [
+        {
+          "name": "IndexForm",
+          "params": [
+            "{ onClose, onIndexed }"
+          ],
+          "exported": true,
+          "lineCount": 209
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "@/components/ui/GlassInput",
+          "specifiers": [
+            "GlassInput"
+          ]
+        },
+        {
+          "source": "@/components/ui/GlassToggle",
+          "specifiers": [
+            "GlassToggle"
+          ]
+        },
+        {
+          "source": "@/components/ui/AccordionGroup",
+          "specifiers": [
+            "AccordionGroup"
+          ]
+        },
+        {
+          "source": "@/components/ModelSelect",
+          "specifiers": [
+            "ModelSelect"
+          ]
+        },
+        {
+          "source": "@/lib/api",
+          "specifiers": [
+            "chatAPI",
+            "ChatSession"
+          ]
+        },
+        {
+          "source": "@/components/ui/InfoTooltip",
+          "specifiers": [
+            "InfoTooltip"
+          ]
+        }
+      ],
+      "exports": [
+        "IndexForm"
+      ],
+      "totalLines": 223,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/IndexPicker.tsx": {
+      "filePath": "src/components/IndexPicker.tsx",
+      "contentHash": "31de9cbab4955c700cf1cc2edf5b4889c8a8b574e7a90f59b71cff13290fe58e",
+      "functions": [
+        {
+          "name": "IndexPicker",
+          "params": [
+            "{ onSelect, onClose }"
+          ],
+          "exported": true,
+          "lineCount": 86
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "@/lib/api",
+          "specifiers": [
+            "chatAPI"
+          ]
+        }
+      ],
+      "exports": [
+        "IndexPicker"
+      ],
+      "totalLines": 94,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/IndexWizard.tsx": {
+      "filePath": "src/components/IndexWizard.tsx",
+      "contentHash": "1285b899e34a4a9c1e41451dd2438a7413d55e5b30a99f5cabc5e41f6ef40b22",
+      "functions": [
+        {
+          "name": "IndexWizard",
+          "params": [
+            "{ onClose }"
+          ],
+          "exported": true,
+          "lineCount": 64
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "@/components/ModelSelect",
+          "specifiers": [
+            "ModelSelect"
+          ]
+        }
+      ],
+      "exports": [
+        "IndexWizard"
+      ],
+      "totalLines": 72,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/LandingMenu.tsx": {
+      "filePath": "src/components/LandingMenu.tsx",
+      "contentHash": "aee045e5626215e111d20c506a4b055235a454a6a24ddfd1c35818ed798171d2",
+      "functions": [
+        {
+          "name": "LandingMenu",
+          "params": [
+            "{ onSelect }"
+          ],
+          "exported": true,
+          "lineCount": 40
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        }
+      ],
+      "exports": [
+        "LandingMenu"
+      ],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Markdown.tsx": {
+      "filePath": "src/components/Markdown.tsx",
+      "contentHash": "f193f61bcc4ff65b4f152dcf5e5d9bdc30dd082527b403acc59070630af9467c",
+      "functions": [
+        {
+          "name": "Markdown",
+          "params": [
+            "{ text, className = '' }"
+          ],
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/dynamic",
+          "specifiers": [
+            "dynamic"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useMemo"
+          ]
+        },
+        {
+          "source": "remark-gfm",
+          "specifiers": [
+            "remarkGfm"
+          ]
+        }
+      ],
+      "exports": [
+        "Markdown"
+      ],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ModelSelect.tsx": {
+      "filePath": "src/components/ModelSelect.tsx",
+      "contentHash": "a5cceb3d7e3dafc5de9115404cddc9c1386453f1d114949dd5f2563817482c0a",
+      "functions": [
+        {
+          "name": "ModelSelect",
+          "params": [
+            "{ value, onChange, type, className, placeholder }"
+          ],
+          "exported": true,
+          "lineCount": 61
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "@/lib/api",
+          "specifiers": [
+            "chatAPI",
+            "ModelsResponse"
+          ]
+        }
+      ],
+      "exports": [
+        "ModelSelect"
+      ],
+      "totalLines": 72,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/SessionIndexInfo.tsx": {
+      "filePath": "src/components/SessionIndexInfo.tsx",
+      "contentHash": "5419a29a5cc7f7e073470ee57571c44bbbd764f70af361e9c93943590707841c",
+      "functions": [
+        {
+          "name": "SessionIndexInfo",
+          "params": [
+            "{ sessionId, onClose }"
+          ],
+          "exported": true,
+          "lineCount": 361
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "@/lib/api",
+          "specifiers": [
+            "chatAPI",
+            "ChatSession"
+          ]
+        }
+      ],
+      "exports": [
+        "SessionIndexInfo"
+      ],
+      "totalLines": 369,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/AccordionGroup.tsx": {
+      "filePath": "src/components/ui/AccordionGroup.tsx",
+      "contentHash": "310edf4c23dc35da175cf60253a89d47019bd1f9675d9939f9f86b2e3af0f4d1",
+      "functions": [
+        {
+          "name": "AccordionGroup",
+          "params": [
+            "{ title, children, defaultOpen }"
+          ],
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        }
+      ],
+      "exports": [
+        "AccordionGroup"
+      ],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/avatar.tsx": {
+      "filePath": "src/components/ui/avatar.tsx",
+      "contentHash": "0b267483166bd1badb7c695c564da405dd4c297c275c473cd20106c26517dbd8",
+      "functions": [
+        {
+          "name": "Avatar",
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "AvatarImage",
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "AvatarFallback",
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "@radix-ui/react-avatar",
+          "specifiers": [
+            "* as AvatarPrimitive"
+          ]
+        },
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        }
+      ],
+      "exports": [
+        "Avatar",
+        "AvatarImage",
+        "AvatarFallback"
+      ],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/badge.tsx": {
+      "filePath": "src/components/ui/badge.tsx",
+      "contentHash": "f41c11fc13e9a1f1b849349cb51b137ddd27de0a17c5339675c789d58f556cc4",
+      "functions": [
+        {
+          "name": "Badge",
+          "params": [
+            "{\n  className,\n  variant,\n  asChild = false,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "@radix-ui/react-slot",
+          "specifiers": [
+            "Slot"
+          ]
+        },
+        {
+          "source": "class-variance-authority",
+          "specifiers": [
+            "cva",
+            "VariantProps"
+          ]
+        },
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        }
+      ],
+      "exports": [
+        "Badge",
+        "badgeVariants"
+      ],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/button.tsx": {
+      "filePath": "src/components/ui/button.tsx",
+      "contentHash": "82403231e33fd3d45b111e5e819df194cdfa7cef9a726770185724a60bd20932",
+      "functions": [
+        {
+          "name": "Button",
+          "params": [
+            "{\n  className,\n  variant,\n  size,\n  asChild = false,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "@radix-ui/react-slot",
+          "specifiers": [
+            "Slot"
+          ]
+        },
+        {
+          "source": "class-variance-authority",
+          "specifiers": [
+            "cva",
+            "VariantProps"
+          ]
+        },
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        }
+      ],
+      "exports": [
+        "Button",
+        "buttonVariants"
+      ],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/chat-bubble-demo.tsx": {
+      "filePath": "src/components/ui/chat-bubble-demo.tsx",
+      "contentHash": "cb97eb7cb9a703f8ec36f5d9fd0266ac3ee9eac873dda07f47afc3e25d3d7b83",
+      "functions": [
+        {
+          "name": "ChatBubbleVariants",
+          "params": [],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "ChatBubbleAiLayout",
+          "params": [],
+          "exported": true,
+          "lineCount": 38
+        },
+        {
+          "name": "ChatBubbleStates",
+          "params": [],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/components/ui/chat-bubble",
+          "specifiers": [
+            "ChatBubble",
+            "ChatBubbleAvatar",
+            "ChatBubbleMessage"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Copy",
+            "RefreshCcw"
+          ]
+        }
+      ],
+      "exports": [
+        "ChatBubbleVariants",
+        "ChatBubbleAiLayout",
+        "ChatBubbleStates"
+      ],
+      "totalLines": 103,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/chat-bubble.tsx": {
+      "filePath": "src/components/ui/chat-bubble.tsx",
+      "contentHash": "5e70ad8c91ef1d04bb6e432f132e4f8572d45ee6650d669e8226875573fac77a",
+      "functions": [
+        {
+          "name": "ChatBubble",
+          "params": [
+            "{\n  variant = \"received\",\n  layout = \"default\", // eslint-disable-line @typescript-eslint/no-unused-vars\n  className,\n  children,\n}"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "ChatBubbleMessage",
+          "params": [
+            "{\n  variant = \"received\",\n  isLoading,\n  className,\n  children,\n}"
+          ],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "ChatBubbleAvatar",
+          "params": [
+            "{\n  src,\n  fallback = \"AI\",\n  className,\n}"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "ChatBubbleAction",
+          "params": [
+            "{\n  icon,\n  onClick,\n  className,\n}"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "ChatBubbleActionWrapper",
+          "params": [
+            "{\n  className,\n  children,\n}"
+          ],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "@/components/ui/avatar",
+          "specifiers": [
+            "Avatar",
+            "AvatarFallback",
+            "AvatarImage"
+          ]
+        },
+        {
+          "source": "@/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "@/components/ui/message-loading",
+          "specifiers": [
+            "MessageLoading"
+          ]
+        }
+      ],
+      "exports": [
+        "ChatBubble",
+        "ChatBubbleMessage",
+        "ChatBubbleAvatar",
+        "ChatBubbleAction",
+        "ChatBubbleActionWrapper"
+      ],
+      "totalLines": 121,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/chat-input.tsx": {
+      "filePath": "src/components/ui/chat-input.tsx",
+      "contentHash": "0637ff560aae45a0d8904991309d9ba9071ff4ddd0b47f34d831e06312cae22a",
+      "functions": [
+        {
+          "name": "ChatInput",
+          "params": [
+            "{ \n  onSendMessage, \n  disabled = false,\n  placeholder = \"Message localGPT...\",\n  className = \"\",\n  onOpenSettings,\n  onAddIndex,\n  leftExtras\n}"
+          ],
+          "exported": true,
+          "lineCount": 196
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState",
+            "useRef"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowUp",
+            "SettingsIcon",
+            "Plus",
+            "X",
+            "FileText"
+          ]
+        },
+        {
+          "source": "@/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "@/lib/types",
+          "specifiers": [
+            "AttachedFile"
+          ]
+        }
+      ],
+      "exports": [
+        "ChatInput"
+      ],
+      "totalLines": 214,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/chat-settings-modal.tsx": {
+      "filePath": "src/components/ui/chat-settings-modal.tsx",
+      "contentHash": "85712ef2a6ee2facbb7cfa2a554b5d3b72faad2ba13c811e678fa4d68513940b",
+      "functions": [
+        {
+          "name": "ChatSettingsModal",
+          "params": [
+            "{ options, onClose }"
+          ],
+          "exported": true,
+          "lineCount": 150
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/components/ui/GlassToggle",
+          "specifiers": [
+            "GlassToggle"
+          ]
+        },
+        {
+          "source": "@/components/ui/InfoTooltip",
+          "specifiers": [
+            "InfoTooltip"
+          ]
+        }
+      ],
+      "exports": [
+        "ChatSettingsModal"
+      ],
+      "totalLines": 204,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/conversation-page.tsx": {
+      "filePath": "src/components/ui/conversation-page.tsx",
+      "contentHash": "879e2c578bd2b203adc0632296ec9b0b2ffe7b1db0ef0f3e0c365cb801dc8a2e",
+      "functions": [
+        {
+          "name": "Citation",
+          "params": [
+            "{doc, idx}"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "CitationsBlock",
+          "params": [
+            "{docs}"
+          ],
+          "exported": false,
+          "lineCount": 26
+        },
+        {
+          "name": "StepIcon",
+          "params": [
+            "{ status }"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "ThinkingText",
+          "params": [
+            "{ text }"
+          ],
+          "exported": false,
+          "lineCount": 26
+        },
+        {
+          "name": "StructuredMessageBlock",
+          "params": [
+            "{ content }"
+          ],
+          "exported": false,
+          "lineCount": 79
+        },
+        {
+          "name": "ConversationPage",
+          "params": [
+            "{ \n  messages, \n  isLoading = false,\n  className = \"\",\n  onAction\n}"
+          ],
+          "exported": true,
+          "lineCount": 218
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useRef",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "@/components/ui/chat-bubble",
+          "specifiers": [
+            "ChatBubbleAvatar"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Copy",
+            "RefreshCcw",
+            "ThumbsUp",
+            "ThumbsDown",
+            "Volume2",
+            "MoreHorizontal",
+            "ChevronDown",
+            "Loader2",
+            "CheckCircle",
+            "XOctagon"
+          ]
+        },
+        {
+          "source": "@/components/ui/scroll-area",
+          "specifiers": [
+            "ScrollArea"
+          ]
+        },
+        {
+          "source": "@/lib/api",
+          "specifiers": [
+            "ChatMessage"
+          ]
+        },
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "@/components/Markdown",
+          "specifiers": [
+            "Markdown"
+          ]
+        },
+        {
+          "source": "@/utils/textNormalization",
+          "specifiers": [
+            "normalizeWhitespace"
+          ]
+        }
+      ],
+      "exports": [
+        "ConversationPage"
+      ],
+      "totalLines": 417,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/dropdown-menu.tsx": {
+      "filePath": "src/components/ui/dropdown-menu.tsx",
+      "contentHash": "9b346378821ba06f9501e4571fd7678cd8819d6833f833daff72bec699565c06",
+      "functions": [
+        {
+          "name": "DropdownMenu",
+          "params": [
+            "{\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "DropdownMenuPortal",
+          "params": [
+            "{\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "DropdownMenuTrigger",
+          "params": [
+            "{\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "DropdownMenuContent",
+          "params": [
+            "{\n  className,\n  sideOffset = 4,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "DropdownMenuGroup",
+          "params": [
+            "{\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "DropdownMenuItem",
+          "params": [
+            "{\n  className,\n  inset,\n  variant = \"default\",\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "DropdownMenuCheckboxItem",
+          "params": [
+            "{\n  className,\n  children,\n  checked,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "DropdownMenuRadioGroup",
+          "params": [
+            "{\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "DropdownMenuRadioItem",
+          "params": [
+            "{\n  className,\n  children,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "DropdownMenuLabel",
+          "params": [
+            "{\n  className,\n  inset,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "DropdownMenuSeparator",
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "DropdownMenuShortcut",
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "DropdownMenuSub",
+          "params": [
+            "{\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "DropdownMenuSubTrigger",
+          "params": [
+            "{\n  className,\n  inset,\n  children,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "DropdownMenuSubContent",
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "@radix-ui/react-dropdown-menu",
+          "specifiers": [
+            "* as DropdownMenuPrimitive"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "CheckIcon",
+            "ChevronRightIcon",
+            "CircleIcon"
+          ]
+        },
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        }
+      ],
+      "exports": [
+        "DropdownMenu",
+        "DropdownMenuPortal",
+        "DropdownMenuTrigger",
+        "DropdownMenuContent",
+        "DropdownMenuGroup",
+        "DropdownMenuLabel",
+        "DropdownMenuItem",
+        "DropdownMenuCheckboxItem",
+        "DropdownMenuRadioGroup",
+        "DropdownMenuRadioItem",
+        "DropdownMenuSeparator",
+        "DropdownMenuShortcut",
+        "DropdownMenuSub",
+        "DropdownMenuSubTrigger",
+        "DropdownMenuSubContent"
+      ],
+      "totalLines": 258,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/empty-chat-state.tsx": {
+      "filePath": "src/components/ui/empty-chat-state.tsx",
+      "contentHash": "571f26bbc58a64e5b51b1855b41115020723c3a659d1d5777305e0660e36df45",
+      "functions": [
+        {
+          "name": "useAutoResizeTextarea",
+          "params": [
+            "{\n    minHeight,\n    maxHeight,\n}"
+          ],
+          "exported": false,
+          "lineCount": 50
+        },
+        {
+          "name": "EmptyChatState",
+          "params": [
+            "{ \n    onSendMessage, \n    disabled = false, \n    placeholder = \"Ask localgpt a question...\" \n}"
+          ],
+          "exported": true,
+          "lineCount": 215
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useRef",
+            "useCallback"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "@/components/ui/textarea",
+          "specifiers": [
+            "Textarea"
+          ]
+        },
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowUpIcon",
+            "Paperclip",
+            "PlusIcon",
+            "X",
+            "FileText"
+          ]
+        },
+        {
+          "source": "@/lib/types",
+          "specifiers": [
+            "AttachedFile"
+          ]
+        }
+      ],
+      "exports": [
+        "EmptyChatState"
+      ],
+      "totalLines": 292,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/GlassInput.tsx": {
+      "filePath": "src/components/ui/GlassInput.tsx",
+      "contentHash": "f95668630fdb618a1b6c4b490067a5b7c338adfdfd054aaefdbf8d6a3b3154e1",
+      "functions": [
+        {
+          "name": "GlassInput",
+          "params": [
+            "props"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "InputHTMLAttributes"
+          ]
+        }
+      ],
+      "exports": [
+        "GlassInput"
+      ],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/GlassSelect.tsx": {
+      "filePath": "src/components/ui/GlassSelect.tsx",
+      "contentHash": "ad9da318f30763597cba8e7750fbe17aca264ec25174eb163d85edb48daddb24",
+      "functions": [
+        {
+          "name": "GlassSelect",
+          "params": [
+            "props"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "SelectHTMLAttributes"
+          ]
+        }
+      ],
+      "exports": [
+        "GlassSelect"
+      ],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/GlassToggle.tsx": {
+      "filePath": "src/components/ui/GlassToggle.tsx",
+      "contentHash": "e273fcfcd65175f4e7b05151d74ece3e8df716433e8dde071daf74b27308a825",
+      "functions": [
+        {
+          "name": "GlassToggle",
+          "params": [
+            "{ checked, onChange }"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        }
+      ],
+      "exports": [
+        "GlassToggle"
+      ],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/InfoTooltip.tsx": {
+      "filePath": "src/components/ui/InfoTooltip.tsx",
+      "contentHash": "b6ec152fbeea01767c3492ccd50577e38ea0894fc49b1c0165172598049ef36d",
+      "functions": [
+        {
+          "name": "InfoTooltip",
+          "params": [
+            "{ text, className = \"\", size = 14 }"
+          ],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Info"
+          ]
+        }
+      ],
+      "exports": [
+        "InfoTooltip"
+      ],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/localgpt-chat.tsx": {
+      "filePath": "src/components/ui/localgpt-chat.tsx",
+      "contentHash": "46ce30550953dad6d2662cebd8e4b2ffaa78f61ec0f2b0673a8f857fca41b3cf",
+      "functions": [
+        {
+          "name": "useAutoResizeTextarea",
+          "params": [
+            "{\n    minHeight,\n    maxHeight,\n}"
+          ],
+          "exported": false,
+          "lineCount": 50
+        },
+        {
+          "name": "LocalGPTChat",
+          "params": [],
+          "exported": true,
+          "lineCount": 100
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useRef",
+            "useCallback"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "@/components/ui/textarea",
+          "specifiers": [
+            "Textarea"
+          ]
+        },
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowUpIcon",
+            "Paperclip",
+            "PlusIcon"
+          ]
+        }
+      ],
+      "exports": [
+        "LocalGPTChat"
+      ],
+      "totalLines": 170,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/message-loading.tsx": {
+      "filePath": "src/components/ui/message-loading.tsx",
+      "contentHash": "2b6e798c9e68e2b33c1ec35e7fcb08e39d4ae84b6382161d6d7760a7b9df7d52",
+      "functions": [
+        {
+          "name": "MessageLoading",
+          "params": [],
+          "exported": true,
+          "lineCount": 44
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "MessageLoading"
+      ],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/quick-chat.tsx": {
+      "filePath": "src/components/ui/quick-chat.tsx",
+      "contentHash": "c1462aa6c0159cb98356f881f83d77663eaa6f0ce876b4d36e1a1cb9f7de28b4",
+      "functions": [
+        {
+          "name": "QuickChat",
+          "params": [
+            "{ sessionId: externalSessionId, onSessionChange, className=\"\" }"
+          ],
+          "exported": true,
+          "lineCount": 124
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "@/components/ui/chat-input",
+          "specifiers": [
+            "ChatInput"
+          ]
+        },
+        {
+          "source": "@/lib/api",
+          "specifiers": [
+            "chatAPI",
+            "ChatMessage"
+          ]
+        },
+        {
+          "source": "@/components/ui/conversation-page",
+          "specifiers": [
+            "ConversationPage"
+          ]
+        },
+        {
+          "source": "@/components/ui/chat-settings-modal",
+          "specifiers": [
+            "ChatSettingsModal"
+          ]
+        }
+      ],
+      "exports": [
+        "QuickChat"
+      ],
+      "totalLines": 138,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/scroll-area.tsx": {
+      "filePath": "src/components/ui/scroll-area.tsx",
+      "contentHash": "2e6a716a53f658f27380c0eaf8462af78a5d6314473086c9a4dbd9eafc570b95",
+      "functions": [
+        {
+          "name": "ScrollArea",
+          "params": [
+            "{\n  className,\n  children,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "ScrollBar",
+          "params": [
+            "{\n  className,\n  orientation = \"vertical\",\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "@radix-ui/react-scroll-area",
+          "specifiers": [
+            "* as ScrollAreaPrimitive"
+          ]
+        },
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        }
+      ],
+      "exports": [
+        "ScrollArea",
+        "ScrollBar"
+      ],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/separator.tsx": {
+      "filePath": "src/components/ui/separator.tsx",
+      "contentHash": "e9dddbd8dbbc0eccd683306481b0f0bbc8e2b60ea97817416ebb9fe7fbbbdca8",
+      "functions": [
+        {
+          "name": "Separator",
+          "params": [
+            "{\n  className,\n  orientation = \"horizontal\",\n  decorative = true,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "@radix-ui/react-separator",
+          "specifiers": [
+            "* as SeparatorPrimitive"
+          ]
+        },
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        }
+      ],
+      "exports": [
+        "Separator"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/session-chat.tsx": {
+      "filePath": "src/components/ui/session-chat.tsx",
+      "contentHash": "8d606b7140b5fbf967704845760b521a146de66843a9ff6ee2fe21d2c56ad73b",
+      "functions": [
+        {
+          "name": "truncate",
+          "params": [
+            "str",
+            "n"
+          ],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "./conversation-page",
+          "specifiers": [
+            "ConversationPage"
+          ]
+        },
+        {
+          "source": "./chat-input",
+          "specifiers": [
+            "ChatInput"
+          ]
+        },
+        {
+          "source": "./empty-chat-state",
+          "specifiers": [
+            "EmptyChatState"
+          ]
+        },
+        {
+          "source": "@/lib/api",
+          "specifiers": [
+            "ChatMessage",
+            "ChatSession",
+            "chatAPI",
+            "generateUUID"
+          ]
+        },
+        {
+          "source": "@/lib/types",
+          "specifiers": [
+            "AttachedFile"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState",
+            "forwardRef",
+            "useImperativeHandle",
+            "useCallback"
+          ]
+        },
+        {
+          "source": "@/utils/textNormalization",
+          "specifiers": [
+            "normalizeStreamingToken"
+          ]
+        },
+        {
+          "source": "./button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "@/lib/api",
+          "specifiers": [
+            "Step"
+          ]
+        },
+        {
+          "source": "@/components/ui/chat-settings-modal",
+          "specifiers": [
+            "ChatSettingsModal"
+          ]
+        },
+        {
+          "source": "@/components/IndexForm",
+          "specifiers": [
+            "IndexForm"
+          ]
+        },
+        {
+          "source": "@/components/SessionIndexInfo",
+          "specifiers": [
+            "SessionIndexInfo"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Database"
+          ]
+        }
+      ],
+      "exports": [
+        "SessionChat"
+      ],
+      "totalLines": 683,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/session-sidebar.tsx": {
+      "filePath": "src/components/ui/session-sidebar.tsx",
+      "contentHash": "d4da79467160a1d1c272f79766e140710fa61cd24cbee5d6cb9f9fc5efea49b1",
+      "functions": [
+        {
+          "name": "SessionSidebar",
+          "params": [
+            "{\n  currentSessionId,\n  onSessionSelect,\n  onNewSession,\n  onSessionDelete,\n  onSessionCreated,\n  className = \"\"\n}"
+          ],
+          "exported": true,
+          "lineCount": 208
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Plus",
+            "MessageSquare",
+            "MoreVertical"
+          ]
+        },
+        {
+          "source": "@/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "@/components/ui/scroll-area",
+          "specifiers": [
+            "ScrollArea"
+          ]
+        },
+        {
+          "source": "@/lib/api",
+          "specifiers": [
+            "ChatSession",
+            "chatAPI"
+          ]
+        }
+      ],
+      "exports": [
+        "SessionSidebar"
+      ],
+      "totalLines": 230,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/sidebar.tsx": {
+      "filePath": "src/components/ui/sidebar.tsx",
+      "contentHash": "9643c787f27d7b9023217006258d5f782624bc085f9e47c49142166b1890170f",
+      "functions": [
+        {
+          "name": "SessionNavBar",
+          "params": [],
+          "exported": true,
+          "lineCount": 182
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "@/components/ui/scroll-area",
+          "specifiers": [
+            "ScrollArea"
+          ]
+        },
+        {
+          "source": "framer-motion",
+          "specifiers": [
+            "motion"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ChevronsUpDown",
+            "LogOut",
+            "MessagesSquare",
+            "Plus",
+            "Settings",
+            "UserCircle"
+          ]
+        },
+        {
+          "source": "@/components/ui/avatar",
+          "specifiers": [
+            "Avatar",
+            "AvatarFallback"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "@/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "@/components/ui/dropdown-menu",
+          "specifiers": [
+            "DropdownMenu",
+            "DropdownMenuContent",
+            "DropdownMenuItem",
+            "DropdownMenuSeparator",
+            "DropdownMenuTrigger"
+          ]
+        },
+        {
+          "source": "@/components/ui/separator",
+          "specifiers": [
+            "Separator"
+          ]
+        }
+      ],
+      "exports": [
+        "SessionNavBar"
+      ],
+      "totalLines": 260,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/skeleton.tsx": {
+      "filePath": "src/components/ui/skeleton.tsx",
+      "contentHash": "f2aea81d8baf2b621945382aabac150e3db40f20d19ac1abea7aff805f1dc33c",
+      "functions": [
+        {
+          "name": "Skeleton",
+          "params": [
+            "{ className, ...props }"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        }
+      ],
+      "exports": [
+        "Skeleton"
+      ],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/textarea.tsx": {
+      "filePath": "src/components/ui/textarea.tsx",
+      "contentHash": "de4e9fb0fd8e8ed10ea2e475ffe202a922ffe77e3f3edb2c517b0781447ad1b4",
+      "functions": [
+        {
+          "name": "Textarea",
+          "params": [
+            "{ className, ...props }"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "@/lib/utils",
+          "specifiers": [
+            "cn"
+          ]
+        }
+      ],
+      "exports": [
+        "Textarea"
+      ],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/api.ts": {
+      "filePath": "src/lib/api.ts",
+      "contentHash": "e696f1722a0caeebd061b94cb366ef3ecd5bea1c2b5d1d8bff82f9e58210cab8",
+      "functions": [
+        {
+          "name": "generateUUID",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [
+        {
+          "name": "ChatAPI",
+          "methods": [
+            "checkHealth",
+            "sendMessage",
+            "messagesToHistory",
+            "getSessions",
+            "createSession",
+            "getSession",
+            "sendSessionMessage",
+            "deleteSession",
+            "renameSession",
+            "cleanupEmptySessions",
+            "uploadFiles",
+            "indexDocuments",
+            "uploadPDFs",
+            "convertDbMessage",
+            "createMessage",
+            "getModels",
+            "getSessionDocuments",
+            "createIndex",
+            "uploadFilesToIndex",
+            "buildIndex",
+            "linkIndexToSession",
+            "listIndexes",
+            "getSessionIndexes",
+            "deleteIndex",
+            "streamSessionMessage"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 548
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "generateUUID",
+        "chatAPI"
+      ],
+      "totalLines": 633,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/types.ts": {
+      "filePath": "src/lib/types.ts",
+      "contentHash": "08f172ac79503a6962b54272127c89d10a4587e7956d5f7af49b6a369a346153",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/utils.ts": {
+      "filePath": "src/lib/utils.ts",
+      "contentHash": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d",
+      "functions": [
+        {
+          "name": "cn",
+          "params": [
+            "...inputs"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "clsx",
+          "specifiers": [
+            "clsx",
+            "ClassValue"
+          ]
+        },
+        {
+          "source": "tailwind-merge",
+          "specifiers": [
+            "twMerge"
+          ]
+        }
+      ],
+      "exports": [
+        "cn"
+      ],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "src/test-upload.html": {
+      "filePath": "src/test-upload.html",
+      "contentHash": "c301348307ad9e6689085e677c8f791853f71bfb7a959a3b1d4c3238d7988e87",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": false
+    },
+    "src/utils/textNormalization.ts": {
+      "filePath": "src/utils/textNormalization.ts",
+      "contentHash": "e058fd9567db895660a396fbb232b746b854413936a33e660b44cf7613b346d9",
+      "functions": [
+        {
+          "name": "normalizeWhitespace",
+          "params": [
+            "text"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "normalizeStreamingToken",
+          "params": [
+            "currentText",
+            "newToken"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "hasExcessiveWhitespace",
+          "params": [
+            "text"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "normalizeWhitespace",
+        "normalizeStreamingToken",
+        "hasExcessiveWhitespace"
+      ],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "start-docker.sh": {
+      "filePath": "start-docker.sh",
+      "contentHash": "d1fd917451b84e19dc9e84850d9dc7f0f81e56794c7ca5e59afd2fe76903f2ba",
+      "functions": [
+        {
+          "name": "check_local_ollama",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "start_with_local_ollama",
+          "params": [],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "start_with_container_ollama",
+          "params": [],
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "show_usage",
+          "params": [],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "stop_containers",
+          "params": [],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "show_logs",
+          "params": [],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "show_status",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 152,
+      "hasStructuralAnalysis": true
+    },
+    "system_health_check.py": {
+      "filePath": "system_health_check.py",
+      "contentHash": "6c82a730b971b1fe402846d8be1a2831712d878552e0e193ed4e9d94985f394a",
+      "functions": [
+        {
+          "name": "print_status",
+          "params": [
+            "message",
+            "success"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "check_imports",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "check_configurations",
+          "params": [],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "check_agent_initialization",
+          "params": [],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "check_embedding_model",
+          "params": [
+            "agent"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "check_database_access",
+          "params": [],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "check_sample_query",
+          "params": [
+            "agent"
+          ],
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 42
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "traceback",
+          "specifiers": [
+            "traceback"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "print_status",
+        "check_imports",
+        "check_configurations",
+        "check_agent_initialization",
+        "check_embedding_model",
+        "check_database_access",
+        "check_sample_query",
+        "main"
+      ],
+      "totalLines": 190,
+      "hasStructuralAnalysis": true
+    },
+    "tailwind.config.js": {
+      "filePath": "tailwind.config.js",
+      "contentHash": "611f87655c0c8eee20ca22380c67d1d3634a11bed643a3912d4a593376b0fdb0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "test_docker_build.sh": {
+      "filePath": "test_docker_build.sh",
+      "contentHash": "bd9176cb72af11aeeaf16f5f7eecabec606e87643dabd2b0a1a9c3e223f17403",
+      "functions": [
+        {
+          "name": "check_docker",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "build_and_test",
+          "params": [],
+          "exported": false,
+          "lineCount": 48
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 98,
+      "hasStructuralAnalysis": true
+    },
+    "test_markdown_streaming.js": {
+      "filePath": "test_markdown_streaming.js",
+      "contentHash": "cfb88a0777b12a0cae8d980bd70453c9ddce4044a6d2c0bc7e103718e8adf1b1",
+      "functions": [
+        {
+          "name": "currentCleanup",
+          "params": [
+            "text"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "improvedCleanup",
+          "params": [
+            "text"
+          ],
+          "exported": false,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 81,
+      "hasStructuralAnalysis": true
+    },
+    "tsconfig.json": {
+      "filePath": "tsconfig.json",
+      "contentHash": "83d292a6930a317ea31ef48e220097d2ca10c6c505f41d5954795acef48ca3b9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "WATSONX_README.md": {
+      "filePath": "WATSONX_README.md",
+      "contentHash": "9a59182d4b70455fef567187a695fc05e0f38f34991ad49ed41e22a967c96f12",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 226,
+      "hasStructuralAnalysis": true
+    }
+  }
+}
