@@ -1,0 +1,30 @@
+# DeepWiki 索引 — hansbonini/sega2asm
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 157263 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started & CLI](1.1-getting-started-cli.md)
+  - [1.2 Example Projects](1.2-example-projects.md)
+  - [1.3 Optional Tooling](1.3-optional-tooling.md)
+- [2 Core Engine](2-core-engine.md)
+  - [2.1 Splitter Pipeline](2.1-splitter-pipeline.md)
+  - [2.2 Configuration & Symbols](2.2-configuration-symbols.md)
+  - [2.3 Shared Primitives (types package)](2.3-shared-primitives-types-package.md)
+- [3 Segment Processors](3-segment-processors.md)
+  - [3.1 Header and Binary Segments](3.1-header-and-binary-segments.md)
+  - [3.2 Code Segments (m68k / z80)](3.2-code-segments-m68k-z80.md)
+  - [3.3 Graphics, PCM and Text Segments](3.3-graphics-pcm-and-text-segments.md)
+- [4 Disassemblers](4-disassemblers.md)
+  - [4.1 M68000 Disassembler](4.1-m68000-disassembler.md)
+  - [4.2 Z80 Disassembler & Shared Core](4.2-z80-disassembler-shared-core.md)
+  - [4.3 Code Analysis & VDP Decoding](4.3-code-analysis-vdp-decoding.md)
+- [5 Compression Subsystem](5-compression-subsystem.md)
+  - [5.1 Registration and Signature Detection](5.1-registration-and-signature-detection.md)
+  - [5.2 LZ / LZSS Codecs](5.2-lz-lzss-codecs.md)
+  - [5.3 Huffman and LZH Codecs](5.3-huffman-and-lzh-codecs.md)
+  - [5.4 RLE and Mixed Codecs](5.4-rle-and-mixed-codecs.md)
+- [6 Graphics Conversion](6-graphics-conversion.md)
+  - [6.1 Bit-Depth Codecs (1/2/4/8 bpp)](6.1-bit-depth-codecs-1-2-4-8-bpp.md)
+  - [6.2 Tile/PNG Output Pipeline](6.2-tile-png-output-pipeline.md)
+- [7 Glossary](7-glossary.md)

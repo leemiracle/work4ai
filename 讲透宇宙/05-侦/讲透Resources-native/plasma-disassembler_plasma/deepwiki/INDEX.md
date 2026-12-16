@@ -1,0 +1,31 @@
+# DeepWiki 索引 — plasma-disassembler/plasma
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 259884 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation](2.1-installation.md)
+  - [2.2 Docker Deployment](2.2-docker-deployment.md)
+- [3 User Guide](3-user-guide.md)
+  - [3.1 Interactive Console](3.1-interactive-console.md)
+  - [3.2 Main Entry Point and UI](3.2-main-entry-point-and-ui.md)
+- [4 Core Architecture](4-core-architecture.md)
+  - [4.1 Analysis Engine and API](4.1-analysis-engine-and-api.md)
+  - [4.2 System Initialization](4.2-system-initialization.md)
+  - [4.3 Database and Memory Management](4.3-database-and-memory-management.md)
+  - [4.4 File Format Support](4.4-file-format-support.md)
+- [5 Architecture Support](5-architecture-support.md)
+  - [5.1 x86/x64 Architecture](5.1-x86-x64-architecture.md)
+  - [5.2 Instruction Rendering](5.2-instruction-rendering.md)
+  - [5.3 MIPS Architecture](5.3-mips-architecture.md)
+- [6 Development](6-development.md)
+  - [6.1 Build and Test System](6.1-build-and-test-system.md)
+  - [6.2 Project Configuration](6.2-project-configuration.md)
+- [7 Examples and Test Cases](7-examples-and-test-cases.md)
+  - [7.1 Basic Analysis Examples](7.1-basic-analysis-examples.md)
+  - [7.2 Network Server Analysis](7.2-network-server-analysis.md)
+  - [7.3 Control Flow Examples](7.3-control-flow-examples.md)
+  - [7.4 Game Logic Analysis](7.4-game-logic-analysis.md)
+  - [7.5 System Initialization Examples](7.5-system-initialization-examples.md)
+  - [7.6 Security Testing Example](7.6-security-testing-example.md)

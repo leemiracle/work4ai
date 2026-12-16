@@ -1,0 +1,30 @@
+# DeepWiki 索引 — GaloisInc/grease
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 288729 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation and Setup](2.1-installation-and-setup.md)
+  - [2.2 Basic Usage](2.2-basic-usage.md)
+- [3 User Guide](3-user-guide.md)
+  - [3.1 Command Line Interface](3.1-command-line-interface.md)
+  - [3.2 Function Overrides](3.2-function-overrides.md)
+  - [3.3 Symbolic I/O and Filesystem](3.3-symbolic-i-o-and-filesystem.md)
+  - [3.4 Preconditions and Refinement](3.4-preconditions-and-refinement.md)
+  - [3.5 Ghidra Integration](3.5-ghidra-integration.md)
+- [4 Architecture](4-architecture.md)
+  - [4.1 Core Components](4.1-core-components.md)
+  - [4.2 Symbolic Execution Engine](4.2-symbolic-execution-engine.md)
+  - [4.3 Binary Analysis Pipeline](4.3-binary-analysis-pipeline.md)
+  - [4.4 Shape System and Memory Modeling](4.4-shape-system-and-memory-modeling.md)
+  - [4.5 Refinement Loop and Heuristics](4.5-refinement-loop-and-heuristics.md)
+- [5 Development](5-development.md)
+  - [5.1 Development Environment Setup](5.1-development-environment-setup.md)
+  - [5.2 Testing Infrastructure](5.2-testing-infrastructure.md)
+  - [5.3 Code Style and Haskell Idioms](5.3-code-style-and-haskell-idioms.md)
+- [6 Reference](6-reference.md)
+  - [6.1 Package Structure](6.1-package-structure.md)
+  - [6.2 S-Expression Language](6.2-s-expression-language.md)
+  - [6.3 Built-in Overrides Reference](6.3-built-in-overrides-reference.md)
+  - [6.4 Test Case Examples](6.4-test-case-examples.md)

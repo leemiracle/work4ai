@@ -1,0 +1,187 @@
+<!-- source: DeepWiki mcp.deepwiki.com · repo ZSShen/ProbeDroid · page 7 Glossary · fetched 2026-11-16 -->
+
+# Glossary
+
+<details>
+<summary>Relevant source files</summary>
+
+The following files were used as context for generating this wiki page:
+
+- [common/globals.h](common/globals.h)
+- [engine/jni/boot.cc](engine/jni/boot.cc)
+- [engine/jni/bridge/org_probedroid_Instrument.cc](engine/jni/bridge/org_probedroid_Instrument.cc)
+- [engine/jni/bridge/org_probedroid_Instrument.h](engine/jni/bridge/org_probedroid_Instrument.h)
+- [engine/jni/gadget.h](engine/jni/gadget.h)
+- [engine/src/org/probedroid/Instrument.java](engine/src/org/probedroid/Instrument.java)
+- [launcher/jni/proc.h](launcher/jni/proc.h)
+
+</details>
+
+
+
+## Purpose and Scope
+This page serves as a technical glossary for ProbeDroid, defining key architectural terms, Android Runtime (ART) internals, native injection components, and marshalling concepts. Each term includes direct code pointers to relevant source files and structures within the codebase.
+
+---
+
+## Launcher and Process Injection Jargon
+
+### Zygote
+The foundational Android system process (`app_process`) responsible for spawning all application processes. ProbeDroid's launcher monitors the zygote to intercept application forks.
+
+### EggHunter
+A core class responsible for hunting the zygote process, tracing forks, capturing target applications, and injecting the native engine library.
+* Defined in: `[launcher/jni/proc.h:67-106]()`
+
+### FunctionTable
+A launcher helper utility that resolves essential dynamic linker functions (`dlopen` and `mmap`) inside target process address spaces.
+* Defined in: `[launcher/jni/proc.h:37-65]()`
+
+### PeekText / PokeText
+Low-level memory read and write primitives used by the injector to inspect and modify remote process memory via system calls or `ptrace`.
+* Defined in: `[launcher/jni/proc.h:101-102]()`
+
+### RemoteFunctionCall
+An architecture-specific mechanism that manipulates register states (`pt_regs`) to force a remote process thread to execute functions like `dlopen`.
+* Defined in: `[launcher/jni/proc.h:100]()`
+
+### Egg Hunting
+The operational phase where the launcher tracks process creation events to catch newly forked application processes before their main thread executes.
+* Defined in: `[launcher/jni/proc.h:93-96]()`
+
+### Thumb Mode
+An ARM instruction set state (16-bit/32-bit instructions) that requires explicit address adjustment (setting the least significant bit) during remote function calls and instrumentation hooking.
+* Referenced in: `[launcher/jni/proc.h:67-106]()`
+
+```mermaid
+title "LauncherConceptsToCode"
+graph TD
+    Zygote["ZygoteProcess"] -->|CapturedBy| EH["proc::EggHunter"]
+    EH -->|ResolvesSymbols| FT["proc::FunctionTable"]
+    EH -->|ReadsWritesMemory| PT["PeekText / PokeText"]
+    EH -->|ExecutesRemoteCode| RFC["RemoteFunctionCall"]
+    
+    subclass EH LauncherClass
+    subclass FT LauncherClass
+    subclass PT LauncherClass
+    subclass RFC LauncherClass
+```
+*Sources: `[launcher/jni/proc.h:37-106]()`*
+
+---
+
+## Native Engine Bootstrap and Gadget Jargon
+
+### Injector-Delivered Symbols (PATH_LIB / PATH_MODULE / NAME_CLASS)
+Configuration strings passed from the launcher into the target process memory space via environment variables or memory parsing, specifying the core library path, analysis module path, and main analysis class.
+* Defined in: `[common/globals.h:51-53]()`
+* Parsed in: `[engine/jni/boot.cc:47-112]()`
+
+### Analysis APK / Module
+An external Java package containing analyst-written instrumentation code loaded dynamically into the target application.
+* Loaded in: `[engine/jni/boot.cc:194-207]()`
+
+### InstrumentGadgetComposer
+An engine component that hooks `ClassLoader.loadClass` to link the analysis APK and register instrumentation gadgets.
+* Defined in: `[engine/jni/gadget.h:49-69]()`
+
+### Gadget
+A dynamic instrumentation hook structure or code stub designed to intercept method execution, route control flows, and execute custom callbacks.
+* Defined in: `[engine/jni/gadget.h:49-181]()`
+
+```mermaid
+title "EngineBootstrapToCode"
+graph TD
+    Config["InjectorDeliveredSymbols"] -->|ParsedBy| Boot["boot::Bootstrap"]
+    Boot -->|LoadsModule| Mod["AnalysisAPK"]
+    Boot -->|DeploysHook| Composer["InstrumentGadgetComposer"]
+    Composer -->|Composes| Gadget["GadgetArchitecture"]
+    
+    subclass Boot EngineClass
+    subclass Composer EngineClass
+    subclass Gadget EngineClass
+```
+*Sources: `[common/globals.h:51-53]`, `[engine/jni/boot.cc:47-112]`, `[engine/jni/gadget.h:49-69]()`*
+
+---
+
+## ART and Native Runtime Internals
+
+### ArtMethod
+The internal AOSP ART data structure representing a Java method, containing compiled code entrypoints, access flags, and metadata.
+* Referenced in: `[engine/jni/bridge/org_probedroid_Instrument.cc:117-118]()`
+
+### Quick Compiled Code
+Optimized native machine code generated by the ART optimizing/quick compiler, executed directly by the runtime when a Java method is invoked.
+* Referenced in: `[engine/jni/bridge/org_probedroid_Instrument.cc:116-118]()`
+
+### JNIEnvExt
+The extended JNI environment structure used internally by ART, providing direct access to local reference cookies, reference tables, and runtime threads.
+* Referenced in: `[engine/jni/gadget.h:189-200]()`
+
+### IndirectReferenceTable
+An ART internal table managing local and global JNI object references allocated during native execution.
+* Referenced in: `[engine/jni/gadget.h:198]()`
+
+### DecodeJObject
+An ART runtime helper function used to resolve opaque `jobject` references back to internal heap object pointers.
+* Referenced in: `[engine/jni/gadget.h:183-230]()`
+
+### Runtime Stack Trace Silencing
+A mechanism (`CloseRuntimeStackTrace`) that prevents ART from attempting to build stack traces when unrecorded or dynamically injected native methods throw exceptions, avoiding null `ArtMethod` crashes.
+* Implemented in: `[engine/jni/bridge/org_probedroid_Instrument.cc:49]()`
+
+### Reentrant Counter
+A global tracking counter (`g_entrant_count`) that prevents recursive re-entry and infinite loops when instrumentation callbacks invoke instrumented methods.
+* Referenced in: `[engine/jni/gadget.h:183-230]()`
+
+### DexClassLoader
+Standard Android class loader utilized by ProbeDroid to load the analysis module's dex file into the application runtime.
+* Referenced in: `[engine/jni/boot.cc:194-207]()`
+
+---
+
+## Marshalling and Method Bundles
+
+### MethodBundle
+The Java-side abstract base class and container defining callback flags (`interceptBefore`, `interceptAfter`) and execution hook methods (`beforeMethodExecute`, `afterMethodExecute`).
+* Defined in: `[engine/src/org/probedroid/Instrument.java:26]()`
+
+### MethodBundleNative
+The native C++ counterpart of `MethodBundle`, holding cached method IDs, signatures, class references, and argument widths.
+* Defined in: `[engine/jni/gadget.h:71-181]()`
+
+### MarshallingYard
+The central coordination engine responsible for extracting method arguments, managing boxing/unboxing, invoking origin methods via `libffi`, and marshalling return values.
+* Defined in: `[engine/jni/gadget.h:183-230]()`
+
+### InputMarshaller / OutputMarshaller
+Architecture-specific register and stack mapping components that extract input arguments from CPU registers/stack and inject return values back.
+* Referenced in: `[engine/jni/gadget.h:187-192]()`
+
+### Boxing / Unboxing
+The process of converting primitive data types (e.g., `int`, `boolean`) into Java wrapper objects (`Integer`, `Boolean`) and vice versa during callback invocation.
+* Referenced in: `[engine/jni/boot.h]()`
+
+### Libffi CIF
+Foreign Function Interface Call Interface (`ffi_cif`) structure configured to dynamically invoke original ART methods with arbitrary argument signatures.
+* Referenced in: `[engine/jni/boot.h]()`
+
+---
+
+## Utilities and Macros
+
+### PROC_SUCC / PROC_FAIL
+Standard return status constants indicating whether a native initialization or execution procedure completed successfully (`0`) or failed (`1`).
+* Defined in: `[common/globals.h:60-63]()`
+
+### FINAL Macro
+An error handling macro used in launcher routines to execute cleanup expressions, set failure status, and jump to the designated exit label.
+* Defined in: `[launcher/jni/proc.h:81-86]()`
+
+### Trampoline
+Assembly stubs or redirected function pointers that divert execution flow from original method entrypoints into ProbeDroid's instrumentation handlers.
+* Referenced in: `[engine/jni/bridge/org_probedroid_Instrument.cc:78]()`
+
+---
+*Sources: `[common/globals.h:60-63]`, `[launcher/jni/proc.h:81-86]`, `[engine/jni/bridge/org_probedroid_Instrument.cc:78]()`*

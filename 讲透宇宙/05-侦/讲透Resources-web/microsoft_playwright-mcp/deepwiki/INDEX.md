@@ -1,0 +1,32 @@
+# DeepWiki 索引 — microsoft/playwright-mcp
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 223186 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 API Reference](1.2-api-reference.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Package Structure and Distribution](2.1-package-structure-and-distribution.md)
+  - [2.2 MCP Server Implementation](2.2-mcp-server-implementation.md)
+  - [2.3 Transport Layer](2.3-transport-layer.md)
+  - [2.4 Browser Context Management](2.4-browser-context-management.md)
+- [3 Tool System](3-tool-system.md)
+  - [3.1 Tool Architecture and Capabilities](3.1-tool-architecture-and-capabilities.md)
+  - [3.2 Core Browser Automation Tools](3.2-core-browser-automation-tools.md)
+  - [3.3 Capability-Gated Tools](3.3-capability-gated-tools.md)
+- [4 Configuration System](4-configuration-system.md)
+  - [4.1 Configuration Schema](4.1-configuration-schema.md)
+  - [4.2 Browser, Server, and Network Options](4.2-browser-server-and-network-options.md)
+- [5 Browser Extension Integration](5-browser-extension-integration.md)
+  - [5.1 Extension Setup and Usage](5.1-extension-setup-and-usage.md)
+  - [5.2 CDP Relay and Connection System](5.2-cdp-relay-and-connection-system.md)
+- [6 Testing Framework](6-testing-framework.md)
+  - [6.1 Test Infrastructure and Fixtures](6.1-test-infrastructure-and-fixtures.md)
+  - [6.2 Test Execution and CI Integration](6.2-test-execution-and-ci-integration.md)
+- [7 Development and Contributing](7-development-and-contributing.md)
+  - [7.1 Build, Release, and CI/CD Pipelines](7.1-build-release-and-ci-cd-pipelines.md)
+  - [7.2 Documentation Maintenance](7.2-documentation-maintenance.md)
+  - [7.3 Project Structure and Conventions](7.3-project-structure-and-conventions.md)
+  - [7.4 Issue Triage and Release Automation Skills](7.4-issue-triage-and-release-automation-skills.md)
+- [8 Glossary](8-glossary.md)

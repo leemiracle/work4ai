@@ -1,0 +1,32 @@
+# DeepWiki 索引 — Decompollaborate/rabbitizer
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 201991 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Supported Architectures](1.2-supported-architectures.md)
+- [2 Core C Library Architecture](2-core-c-library-architecture.md)
+  - [2.1 RabbitizerInstruction: Lifecycle and Bitfield Extraction](2.1-rabbitizerinstruction-lifecycle-and-bitfield-extraction.md)
+  - [2.2 Instruction Identification: UniqueId and Descriptor System](2.2-instruction-identification-uniqueid-and-descriptor-system.md)
+  - [2.3 Disassembly Engine](2.3-disassembly-engine.md)
+  - [2.4 Operand Types and Register System](2.4-operand-types-and-register-system.md)
+  - [2.5 Configuration System (RabbitizerConfig)](2.5-configuration-system-rabbitizerconfig.md)
+- [3 Static Analysis: Register Tracking](3-static-analysis-register-tracking.md)
+  - [3.1 RegistersTracker: Data-Flow Analysis](3.1-registerstracker-data-flow-analysis.md)
+  - [3.2 TrackedRegisterState, LoPairingInfo, and JrRegData](3.2-trackedregisterstate-lopairinginfo-and-jrregdata.md)
+- [4 Language Bindings](4-language-bindings.md)
+  - [4.1 Python Bindings](4.1-python-bindings.md)
+  - [4.2 C++ Bindings](4.2-c-bindings.md)
+  - [4.3 Rust Bindings](4.3-rust-bindings.md)
+- [5 Table Generation System](5-table-generation-system.md)
+  - [5.1 Template Engine and Build Process](5.1-template-engine-and-build-process.md)
+  - [5.2 Instruction Tables (.inc files)](5.2-instruction-tables-.inc-files.md)
+- [6 Build System and CI/CD](6-build-system-and-ci-cd.md)
+  - [6.1 C Library Build (Makefile)](6.1-c-library-build-makefile.md)
+  - [6.2 Python Package Build and PyPI Distribution](6.2-python-package-build-and-pypi-distribution.md)
+  - [6.3 Rust Crate Build and crates.io Publication](6.3-rust-crate-build-and-crates.io-publication.md)
+- [7 Testing](7-testing.md)
+  - [7.1 C Instruction and Logic Tests](7.1-c-instruction-and-logic-tests.md)
+  - [7.2 Python and Assembly Tests](7.2-python-and-assembly-tests.md)
+- [8 Glossary](8-glossary.md)

@@ -1,0 +1,33 @@
+# DeepWiki 索引 — libimobiledevice/libimobiledevice
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 372615 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Build System](1.2-build-system.md)
+  - [1.3 Installation and Dependencies](1.3-installation-and-dependencies.md)
+- [2 Core Library](2-core-library.md)
+  - [2.1 Device Connectivity](2.1-device-connectivity.md)
+  - [2.2 Lockdown Service](2.2-lockdown-service.md)
+  - [2.3 Property List Communication](2.3-property-list-communication.md)
+  - [2.4 User Preferences and Pairing](2.4-user-preferences-and-pairing.md)
+- [3 Device Services](3-device-services.md)
+  - [3.1 File System Access (AFC)](3.1-file-system-access-afc.md)
+  - [3.2 Application Management](3.2-application-management.md)
+  - [3.3 Backup, Sync and Restore](3.3-backup-sync-and-restore.md)
+  - [3.4 Debugging Services](3.4-debugging-services.md)
+  - [3.5 System Logging](3.5-system-logging.md)
+  - [3.6 Device Information Services](3.6-device-information-services.md)
+  - [3.7 Proxy and Notification Services](3.7-proxy-and-notification-services.md)
+- [4 Command-Line Tools](4-command-line-tools.md)
+  - [4.1 Device Information Tools](4.1-device-information-tools.md)
+  - [4.2 Backup and Restore Tools](4.2-backup-and-restore-tools.md)
+  - [4.3 Debugging Tools](4.3-debugging-tools.md)
+  - [4.4 System Monitoring Tools](4.4-system-monitoring-tools.md)
+  - [4.5 File and Device Management Tools](4.5-file-and-device-management-tools.md)
+- [5 Developer Resources](5-developer-resources.md)
+  - [5.1 Python Bindings](5.1-python-bindings.md)
+  - [5.2 API Reference](5.2-api-reference.md)
+  - [5.3 Documentation and Man Pages](5.3-documentation-and-man-pages.md)
+- [6 Glossary](6-glossary.md)

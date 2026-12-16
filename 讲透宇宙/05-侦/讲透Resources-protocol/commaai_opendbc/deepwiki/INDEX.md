@@ -1,0 +1,33 @@
+# DeepWiki 索引 — commaai/opendbc
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 290118 字符
+
+- [1 Introduction to OpenDBC](1-introduction-to-opendbc.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Build System and Dependencies](2.1-build-system-and-dependencies.md)
+  - [2.2 CAN Communication and DBC Processing](2.2-can-communication-and-dbc-processing.md)
+- [3 Safety Framework](3-safety-framework.md)
+  - [3.1 Safety Hooks and Enforcement](3.1-safety-hooks-and-enforcement.md)
+  - [3.2 Safety Testing and Validation](3.2-safety-testing-and-validation.md)
+- [4 Vehicle Fingerprinting and Identification](4-vehicle-fingerprinting-and-identification.md)
+- [5 Car Interface Architecture](5-car-interface-architecture.md)
+  - [5.1 Base Interfaces and Data Structures](5.1-base-interfaces-and-data-structures.md)
+  - [5.2 CarState and CarController Pattern](5.2-carstate-and-carcontroller-pattern.md)
+  - [5.3 Lateral Tuning Data](5.3-lateral-tuning-data.md)
+- [6 Manufacturer Implementations](6-manufacturer-implementations.md)
+  - [6.1 Honda Implementation](6.1-honda-implementation.md)
+  - [6.2 Toyota Implementation](6.2-toyota-implementation.md)
+  - [6.3 Hyundai/Kia Implementation](6.3-hyundai-kia-implementation.md)
+  - [6.4 Volkswagen Implementation](6.4-volkswagen-implementation.md)
+  - [6.5 Ford Implementation](6.5-ford-implementation.md)
+  - [6.6 Tesla Implementation](6.6-tesla-implementation.md)
+  - [6.7 Rivian Implementation](6.7-rivian-implementation.md)
+  - [6.8 Other Manufacturers](6.8-other-manufacturers.md)
+- [7 Testing Framework](7-testing-framework.md)
+  - [7.1 Car Interface Tests](7.1-car-interface-tests.md)
+  - [7.2 Safety Replay and Coverage](7.2-safety-replay-and-coverage.md)
+- [8 Car Documentation System](8-car-documentation-system.md)
+  - [8.1 CarDocs Definitions and Support Types](8.1-cardocs-definitions-and-support-types.md)
+  - [8.2 CARS.md Generation Pipeline](8.2-cars.md-generation-pipeline.md)
+- [9 Glossary](9-glossary.md)

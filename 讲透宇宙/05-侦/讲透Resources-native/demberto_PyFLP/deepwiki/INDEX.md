@@ -1,0 +1,30 @@
+# DeepWiki 索引 — demberto/PyFLP
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 478894 字符
+
+- [1 PyFLP Overview](1-pyflp-overview.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Event System & EventTree](3.1-event-system-eventtree.md)
+  - [3.2 Model Layer & Descriptors](3.2-model-layer-descriptors.md)
+  - [3.3 FLP Binary Format](3.3-flp-binary-format.md)
+  - [3.4 Plugin System](3.4-plugin-system.md)
+- [4 User Guide](4-user-guide.md)
+  - [4.1 Working with Projects](4.1-working-with-projects.md)
+  - [4.2 Channels & Instruments](4.2-channels-instruments.md)
+  - [4.3 Patterns & Notes](4.3-patterns-notes.md)
+  - [4.4 Mixer & Effects](4.4-mixer-effects.md)
+  - [4.5 Arrangements & Tracks](4.5-arrangements-tracks.md)
+  - [4.6 Plugins (VST & Native)](4.6-plugins-vst-native.md)
+- [5 Development Guide](5-development-guide.md)
+  - [5.1 Environment Setup](5.1-environment-setup.md)
+  - [5.2 Testing Strategy](5.2-testing-strategy.md)
+  - [5.3 Contributing Code](5.3-contributing-code.md)
+  - [5.4 CI/CD Pipeline](5.4-ci-cd-pipeline.md)
+  - [5.5 Documentation System](5.5-documentation-system.md)
+- [6 Reference](6-reference.md)
+  - [6.1 Event Types Reference](6.1-event-types-reference.md)
+  - [6.2 Model Classes Reference](6.2-model-classes-reference.md)
+  - [6.3 Limitations & Known Issues](6.3-limitations-known-issues.md)
+  - [6.4 FAQ](6.4-faq.md)

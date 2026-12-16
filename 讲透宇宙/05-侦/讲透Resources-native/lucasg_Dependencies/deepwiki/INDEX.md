@@ -1,0 +1,32 @@
+# DeepWiki 索引 — lucasg/Dependencies
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 369638 字符
+
+- [1 Dependencies: A Modern Dependency Walker](1-dependencies-a-modern-dependency-walker.md)
+  - [1.1 Project Structure](1.1-project-structure.md)
+  - [1.2 Quick Start Guide](1.2-quick-start-guide.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 CLI Tool (Dependencies.exe)](2.1-cli-tool-dependencies.exe.md)
+  - [2.2 GUI Tool (DependenciesGui.exe)](2.2-gui-tool-dependenciesgui.exe.md)
+  - [2.3 PE Analysis Core (DependenciesLib)](2.3-pe-analysis-core-dependencieslib.md)
+  - [2.4 Native Bridge (ClrPhlib)](2.4-native-bridge-clrphlib.md)
+- [3 Core Components](3-core-components.md)
+  - [3.1 Binary Cache](3.1-binary-cache.md)
+  - [3.2 PE File Analysis](3.2-pe-file-analysis.md)
+  - [3.3 Dependency Resolution](3.3-dependency-resolution.md)
+  - [3.4 Symbol Demangling](3.4-symbol-demangling.md)
+  - [3.5 SxS Manifest Processing](3.5-sxs-manifest-processing.md)
+- [4 User Interfaces](4-user-interfaces.md)
+  - [4.1 Command-Line Arguments](4.1-command-line-arguments.md)
+  - [4.2 GUI Components](4.2-gui-components.md)
+  - [4.3 Import/Export Lists](4.3-import-export-lists.md)
+  - [4.4 Settings and Configuration](4.4-settings-and-configuration.md)
+- [5 Building and Deployment](5-building-and-deployment.md)
+  - [5.1 Build Process](5.1-build-process.md)
+  - [5.2 Testing](5.2-testing.md)
+  - [5.3 Deployment Scripts](5.3-deployment-scripts.md)
+- [6 Advanced Topics](6-advanced-topics.md)
+  - [6.1 Windows APIs and NT Internals](6.1-windows-apis-and-nt-internals.md)
+  - [6.2 Extending Dependencies](6.2-extending-dependencies.md)
+  - [6.3 Troubleshooting](6.3-troubleshooting.md)

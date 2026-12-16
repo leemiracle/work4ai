@@ -1,0 +1,33 @@
+# DeepWiki 索引 — nautilusbits/retrokit
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 179979 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started and Environment Setup](1.1-getting-started-and-environment-setup.md)
+  - [1.2 Typical Analysis Workflow](1.2-typical-analysis-workflow.md)
+  - [1.3 Project Roadmap and Changelog](1.3-project-roadmap-and-changelog.md)
+- [2 Command-Line Interface](2-command-line-interface.md)
+  - [2.1 Workspace Model and Paths](2.1-workspace-model-and-paths.md)
+  - [2.2 Standalone Tools (retrokit/tools)](2.2-standalone-tools-retrokit-tools.md)
+  - [2.3 Media and Compression Conversion](2.3-media-and-compression-conversion.md)
+- [3 Binary Format Analysis](3-binary-format-analysis.md)
+  - [3.1 LE/LX Linear Executables and the Ghidra Loader](3.1-le-lx-linear-executables-and-the-ghidra-loader.md)
+  - [3.2 Win32 PE: Rich Headers, RTTI and COM](3.2-win32-pe-rich-headers-rtti-and-com.md)
+  - [3.3 Packer and Protection Detection](3.3-packer-and-protection-detection.md)
+- [4 Analysis Pipeline](4-analysis-pipeline.md)
+  - [4.1 Ghidra Scripts Reference](4.1-ghidra-scripts-reference.md)
+  - [4.2 Calling Conventions and Prototype Recovery](4.2-calling-conventions-and-prototype-recovery.md)
+  - [4.3 Export Artifacts and Re-export Loop](4.3-export-artifacts-and-re-export-loop.md)
+- [5 Library Identification and Signatures](5-library-identification-and-signatures.md)
+  - [5.1 Library Knowledge Base](5.1-library-knowledge-base.md)
+  - [5.2 Signature Format, Building and Learning](5.2-signature-format-building-and-learning.md)
+  - [5.3 Fuzzy Matching Tier](5.3-fuzzy-matching-tier.md)
+- [6 MCP Server and AI Agent Integration](6-mcp-server-and-ai-agent-integration.md)
+  - [6.1 MCP Tools and Protocol](6.1-mcp-tools-and-protocol.md)
+  - [6.2 Agent Guidance and Prompts](6.2-agent-guidance-and-prompts.md)
+- [7 Testing, CI and Project Governance](7-testing-ci-and-project-governance.md)
+  - [7.1 Test Suite and Fixtures](7.1-test-suite-and-fixtures.md)
+  - [7.2 Quality Baselines and Evaluation](7.2-quality-baselines-and-evaluation.md)
+  - [7.3 CI, Mirroring and Contribution Policy](7.3-ci-mirroring-and-contribution-policy.md)
+- [8 Glossary](8-glossary.md)

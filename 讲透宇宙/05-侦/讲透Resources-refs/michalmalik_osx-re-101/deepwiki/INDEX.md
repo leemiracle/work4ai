@@ -1,0 +1,33 @@
+# DeepWiki 索引 — michalmalik/osx-re-101
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 278228 字符
+
+- [1 macOS & iOS Reverse Engineering Knowledge Base](1-macos-ios-reverse-engineering-knowledge-base.md)
+  - [1.1 Knowledge Base Architecture](1.1-knowledge-base-architecture.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Must-Read Resources](2.1-must-read-resources.md)
+  - [2.2 Reference Materials](2.2-reference-materials.md)
+- [3 Core Concepts](3-core-concepts.md)
+  - [3.1 Mach-O Binary Format](3.1-mach-o-binary-format.md)
+  - [3.2 macOS Application Execution](3.2-macos-application-execution.md)
+- [4 Security Research](4-security-research.md)
+  - [4.1 Malware Analysis](4.1-malware-analysis.md)
+  - [4.2 Anti-Debugging and Obfuscation](4.2-anti-debugging-and-obfuscation.md)
+  - [4.3 Binary Infection and Modification](4.3-binary-infection-and-modification.md)
+- [5 Advanced Topics](5-advanced-topics.md)
+  - [5.1 Kernel Extension (KEXT) Development](5.1-kernel-extension-kext-development.md)
+  - [5.2 iOS Research and Jailbreaking](5.2-ios-research-and-jailbreaking.md)
+  - [5.3 Kernel Exploitation](5.3-kernel-exploitation.md)
+- [6 Research and Tutorials](6-research-and-tutorials.md)
+  - [6.1 Academic Research Papers](6.1-academic-research-papers.md)
+  - [6.2 Practical Tutorials and Guides](6.2-practical-tutorials-and-guides.md)
+- [7 Tools and Utilities](7-tools-and-utilities.md)
+  - [7.1 Analysis Tools](7.1-analysis-tools.md)
+  - [7.2 Security Monitoring Tools](7.2-security-monitoring-tools.md)
+- [8 Practical Applications](8-practical-applications.md)
+  - [8.1 Crackmes and Challenges](8.1-crackmes-and-challenges.md)
+  - [8.2 Forensic Artifacts and Analysis](8.2-forensic-artifacts-and-analysis.md)
+- [9 Reference and Further Reading](9-reference-and-further-reading.md)
+  - [9.1 Technical Books](9.1-technical-books.md)
+  - [9.2 Supplementary Resources](9.2-supplementary-resources.md)

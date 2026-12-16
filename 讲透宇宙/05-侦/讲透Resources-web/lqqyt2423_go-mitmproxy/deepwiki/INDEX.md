@@ -1,0 +1,31 @@
+# DeepWiki 索引 — lqqyt2423/go-mitmproxy
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 301898 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Features and Capabilities](1.1-features-and-capabilities.md)
+  - [1.2 Architecture Overview](1.2-architecture-overview.md)
+  - [1.3 Getting Started](1.3-getting-started.md)
+- [2 Core Proxy System](2-core-proxy-system.md)
+  - [2.1 Proxy Configuration](2.1-proxy-configuration.md)
+  - [2.2 Connection Handling](2.2-connection-handling.md)
+  - [2.3 Request and Response Flow](2.3-request-and-response-flow.md)
+  - [2.4 Certificate Management](2.4-certificate-management.md)
+- [3 Addon System](3-addon-system.md)
+  - [3.1 Addon Interface](3.1-addon-interface.md)
+  - [3.2 Built-in Addons](3.2-built-in-addons.md)
+  - [3.3 Creating Custom Addons](3.3-creating-custom-addons.md)
+- [4 Web Interface](4-web-interface.md)
+  - [4.1 Web Server Implementation](4.1-web-server-implementation.md)
+  - [4.2 Flow Management in UI](4.2-flow-management-in-ui.md)
+  - [4.3 Breakpoint and Interception](4.3-breakpoint-and-interception.md)
+- [5 Command Line Interface](5-command-line-interface.md)
+  - [5.1 Command Options](5.1-command-options.md)
+  - [5.2 Configuration Files](5.2-configuration-files.md)
+- [6 Development Guide](6-development-guide.md)
+  - [6.1 Building from Source](6.1-building-from-source.md)
+  - [6.2 Testing and Debugging](6.2-testing-and-debugging.md)
+- [7 Use Cases and Examples](7-use-cases-and-examples.md)
+  - [7.1 API Testing and Debugging](7.1-api-testing-and-debugging.md)
+  - [7.2 Security Analysis](7.2-security-analysis.md)

@@ -1,0 +1,148 @@
+<!-- source: DeepWiki mcp.deepwiki.com · repo danielplohmann/smda · extra page Intel Instruction Escaping and MnemonicTfIdf · fetched 2026-11-16 -->
+
+# Intel Instruction Escaping and MnemonicTfIdf
+
+<details>
+<summary>Relevant source files</summary>
+
+The following files were used as context for generating this wiki page:
+
+- [src/smda/common/labelprovider/OrdinalHelper.py](src/smda/common/labelprovider/OrdinalHelper.py)
+- [src/smda/intel/IndirectCallAnalyzer.py](src/smda/intel/IndirectCallAnalyzer.py)
+- [src/smda/intel/IntelInstructionEscaper.py](src/smda/intel/IntelInstructionEscaper.py)
+- [tests/testArmDisassembler.py](tests/testArmDisassembler.py)
+- [tests/testDefinitionsExpansion.py](tests/testDefinitionsExpansion.py)
+- [tests/testEscaper.py](tests/testEscaper.py)
+- [tests/testEscaperFingerprint.py](tests/testEscaperFingerprint.py)
+- [tests/testIndirectCallAnalyzer.py](tests/testIndirectCallAnalyzer.py)
+- [tests/testPackageMetadata.py](tests/testPackageMetadata.py)
+- [tests/testSmdaInstructionDetail.py](tests/testSmdaInstructionDetail.py)
+
+</details>
+
+
+
+## Purpose and Scope
+This page documents the `IntelInstructionEscaper` and `MnemonicTfIdf` subsystems (`[src/smda/intel/IntelInstructionEscaper.py:51-56]()`). These components provide a normalization and abstraction layer over raw x86/x64 instructions, enabling robust binary similarity hashing (`PicHash`, `OpcHash`) and statistical confidence scoring for function candidates.
+
+Sources: `[src/smda/intel/IntelInstructionEscaper.py:51-56]()`
+
+## IntelInstructionEscaper
+
+The `IntelInstructionEscaper` class (`[src/smda/intel/IntelInstructionEscaper.py:51-56]()`) abstracts information from Capstone-disassembled instructions. It provides methods to categorize mnemonics, wildcard operands, and generate normalized binary representations.
+
+### Mnemonic Grouping
+Instructions are categorized into groups (`A`, `C`, `M`, `S`, `X`) to facilitate structural analysis:
+*   **A (Arithmetic/Logic):** Includes `add`, `sub`, `xor`, `and`, etc. (`[src/smda/intel/IntelInstructionEscaper.py:57-162]()`). This group also includes bit manipulation instructions like `bzhil`, `bextr`, `blcfill`, etc. (`[src/smda/intel/IntelInstructionEscaper.py:120-162]()`).
+*   **C (Control Flow):** Includes `call`, `jmp`, `ret`, `je`, `jne`, `endbr64`, etc. (`[src/smda/intel/IntelInstructionEscaper.py:163-242]()`). This group also includes Control-flow Enforcement Technology (CET) instructions like `endbr32` and `endbr64` (`[src/smda/intel/IntelInstructionEscaper.py:239-242]()`).
+*   **M (Memory/Data Move):** Includes `mov`, `lea`, `movzx`, `cmovcc`, etc. (`[src/smda/intel/IntelInstructionEscaper.py:243-319]()`). This group also includes direct store instructions like `movdir64b` and `movdiri` (`[src/smda/intel/IntelInstructionEscaper.py:318-319]()`).
+*   **S (Stack):** Includes `push`, `pop`, `enter`, `leave`.
+*   **X (Extension/Other):** SIMD instructions (SSE/AVX), system instructions, and others not in the above groups.
+
+Sources: `[src/smda/intel/IntelInstructionEscaper.py:57-319]()`
+
+### Escaping and Wildcarding
+The escaper supports several levels of abstraction for instructions:
+
+| Method | Description |
+|:---|:---|
+| `escapeMnemonic` | Maps a mnemonic to its group (`A`/`C`/`M`/`S`/`X`). |
+| `escapeOperands` | Replaces specific values with generic types like `REG`, `IMM`, or `PTR`. |
+| `escapeBinary` | Wildcards immediate values and memory displacements in the instruction's byte sequence. |
+| `escapeToOpcodeOnly` | Aggressively wildcards all bytes except the primary opcode. |
+
+**RIP-Relative Wildcarding:** The escaper handles x64 RIP-relative addressing by identifying patterns like `[rip + 0x1234]` and wildcarding the corresponding displacement in the binary string (`[src/smda/intel/IntelInstructionEscaper.py:47-49]()`).
+
+**Prefix Handling:** The implementation explicitly skips common Intel prefixes (e.g., `LOCK`, `REP`, `REX`) when calculating where wildcarding should begin in the binary representation (`[tests/testEscaper.py:143-170]()`).
+
+Sources: `[src/smda/intel/IntelInstructionEscaper.py:47-49]()`, `[tests/testEscaper.py:54-183]()`
+
+### Data Flow: Instruction to Escaped Representation
+
+Title: "InstructionEscapingDataFlow"
+```mermaid
+graph TD
+    A["RawInstructionBytes"] --> B["SmdaInstruction"]
+    B --> C["IntelInstructionEscaper"]
+    C --> D{"EscapingMethod"}
+    D -->|getMnemonicGroup| E["GroupA_C_M_S_X"]
+    D -->|getEscapedOperands| F["NormalizedOperandsREG_PTR"]
+    D -->|escapeBinary| G["WildcardedHexstring"]
+    
+    subgraph "EscapingLogic"
+    C1["_ALL_JUMP_MNEMONICS"]
+    C2["_IMMEDIATE_RE"]
+    C3["_PTR_REF_RE"]
+    end
+```
+Sources: `[src/smda/intel/IntelInstructionEscaper.py:22-49]()`, `[tests/testEscaper.py:20-53]()`
+
+## PicHash and OpcHash Generation
+
+SMDA uses the escaper to generate two types of hashes for `SmdaFunction` to aid in identification:
+1.  **OpcHash:** Generated by concatenating the result of `escapeToOpcodeOnly` for every instruction in the function and hashing the result.
+2.  **PicHash (Position-Independent Code Hash):** Generated by concatenating the result of `escapeBinary` (which wildcards relative offsets and immediates) for every instruction and hashing the result.
+
+Sources: `[src/smda/intel/IntelInstructionEscaper.py:51-56]()`
+
+## MnemonicTfIdf Confidence Scoring
+
+The `MnemonicTfIdf` component implements a confidence scoring mechanism based on Term Frequency-Inverse Document Frequency (TF-IDF). It measures how "natural" a sequence of mnemonics looks compared to a large corpus of legitimate code.
+
+### Implementation Details
+*   **Corpus Statistics:** Pre-calculated mnemonic frequencies derived from ground-truth datasets for x86 and x64. These statistics are stored in collection counters.
+*   **IDF Table:** An Inverse Document Frequency table penalizes very common mnemonics (like `mov`) and rewards rare ones. Immutable mapping controls are used to ensure the IDF table remains read-safe.
+*   **Scoring:** Calculates the cumulative information content of a function's mnemonics. A higher score indicates a more "standard" instruction distribution.
+
+Sources: `[src/smda/intel/IntelInstructionEscaper.py:51-56]()`, `[tests/testEscaperFingerprint.py:11-80]()`
+
+### Mnemonic Confidence Data Flow (Natural Language Space to Code Entity Space)
+
+Title: "MnemonicConfidenceBridge"
+```mermaid
+graph LR
+    subgraph "CodeEntitySpace"
+    MN["SmdaFunction.mnemonics"] --> TFIDF["MnemonicTfIdf"]
+    TFIDF --> SCORE["ConfidenceScore"]
+    end
+
+    subgraph "NaturalLanguageSpace"
+    CORPUS["GroundTruthCorpusAndriesse"] --> IDF["_build_idf_table"]
+    IDF -.-> TFIDF
+    end
+```
+Sources: `[src/smda/intel/IntelInstructionEscaper.py:51-56]()`
+
+### Escaper Fingerprint and Compatibility Bridge
+
+Title: "EscaperFingerprintBridge"
+```mermaid
+graph LR
+    subgraph "CodeEntitySpace"
+    INS["SmdaInstruction"] --> ESC["IntelInstructionEscaper"]
+    ESC --> HASH["EscaperOutputFingerprint"]
+    end
+
+    subgraph "NaturalLanguageSpace"
+    CORPUS["_CORPUS"] --> FINGERPRINT["ESCAPER_OUTPUT_FINGERPRINT"]
+    FINGERPRINT -.-> VERSION["SmdaConfig.ESCAPER_DOWNWARD_COMPATIBILITY"]
+    end
+```
+Sources: `[tests/testEscaperFingerprint.py:11-80]()`, `[tests/testPackageMetadata.py:60-66]()`
+
+## Summary of Escaping Patterns
+
+The following table demonstrates how specific Intel instructions are transformed by the `IntelInstructionEscaper`:
+
+| Original Instruction | Mnemonic Group | Escaped Operands | Escaped Binary (Wildcarded) |
+|:---|:---:|:---|:---|
+| `push ebp` | S | `REG` | `55` |
+| `and dword ptr [ebp - 4], 0` | A | `PTR, CONST` | `8365fc00` |
+| `mov eax, 0x80004003` | M | `REG, IMM` | `b803400080` (if outside image) |
+| `jmp dword ptr [eax*4 + 0x401000]` | C | `PTR` | `ff2485????????` |
+| `vcvtss2sd xmm2, xmm14, xmm3` | X | `XREG, XREG, XREG` | `c58e5ad3` |
+
+Sources: `[tests/testEscaper.py:21-42]()`, `[src/smda/intel/IntelInstructionEscaper.py:51-56]()`
+
+---
+

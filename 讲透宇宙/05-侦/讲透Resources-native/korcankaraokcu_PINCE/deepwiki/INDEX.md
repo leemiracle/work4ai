@@ -1,0 +1,30 @@
+# DeepWiki 索引 — korcankaraokcu/PINCE
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 215138 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation](2.1-installation.md)
+  - [2.2 Running PINCE](2.2-running-pince.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Main Application (PINCE.py)](3.1-main-application-pince.py.md)
+  - [3.2 libpince Library](3.2-libpince-library.md)
+  - [3.3 GDB Integration](3.3-gdb-integration.md)
+- [4 User Interface](4-user-interface.md)
+  - [4.1 Main Window](4.1-main-window.md)
+  - [4.2 Memory Viewer](4.2-memory-viewer.md)
+  - [4.3 Address Management](4.3-address-management.md)
+  - [4.4 Memory Visualization](4.4-memory-visualization.md)
+  - [4.5 Specialized Analysis Tools](4.5-specialized-analysis-tools.md)
+  - [4.6 Pointer Scanning](4.6-pointer-scanning.md)
+  - [4.7 Settings & Configuration](4.7-settings-configuration.md)
+  - [4.8 Register Management](4.8-register-management.md)
+- [5 Development](5-development.md)
+  - [5.1 Build System](5.1-build-system.md)
+  - [5.2 Testing Framework](5.2-testing-framework.md)
+  - [5.3 CI/CD & Automation](5.3-ci-cd-automation.md)
+  - [5.4 Internationalization](5.4-internationalization.md)
+  - [5.5 GUI Development](5.5-gui-development.md)
+- [6 Legal & Attribution](6-legal-attribution.md)
+- [7 Glossary](7-glossary.md)

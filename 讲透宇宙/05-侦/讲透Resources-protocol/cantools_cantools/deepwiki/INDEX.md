@@ -1,0 +1,41 @@
+# DeepWiki 索引 — cantools/cantools
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 29 页 · 全文 351642 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation & Setup](1.1-installation-setup.md)
+  - [1.2 Basic Usage](1.2-basic-usage.md)
+- [2 Database Handling](2-database-handling.md)
+  - [2.1 Database Formats](2.1-database-formats.md)
+  - [2.2 Loading & Dumping](2.2-loading-dumping.md)
+  - [2.3 Working with Messages & Signals](2.3-working-with-messages-signals.md)
+- [3 Message Encoding & Decoding](3-message-encoding-decoding.md)
+  - [3.1 Regular Messages](3.1-regular-messages.md)
+  - [3.2 Multiplexed Messages](3.2-multiplexed-messages.md)
+  - [3.3 Container Messages](3.3-container-messages.md)
+- [4 Command Line Interface](4-command-line-interface.md)
+  - [4.1 Decode Command](4.1-decode-command.md)
+  - [4.2 Monitor Command](4.2-monitor-command.md)
+  - [4.3 Plot Command](4.3-plot-command.md)
+  - [4.4 Generate C Source Command](4.4-generate-c-source-command.md)
+  - [4.5 Convert Command](4.5-convert-command.md)
+  - [4.6 Dump Command](4.6-dump-command.md)
+- [5 C Code Generation](5-c-code-generation.md)
+  - [5.1 Generated Code Structure](5.1-generated-code-structure.md)
+  - [5.2 Using Generated C Code](5.2-using-generated-c-code.md)
+  - [5.3 Bit Fields Support](5.3-bit-fields-support.md)
+  - [5.4 Customization Options](5.4-customization-options.md)
+- [6 CAN Bus Testing](6-can-bus-testing.md)
+  - [6.1 Using the Tester](6.1-using-the-tester.md)
+- [7 Advanced Features](7-advanced-features.md)
+  - [7.1 Security Features](7.1-security-features.md)
+  - [7.2 Log Reading](7.2-log-reading.md)
+  - [7.3 Database Caching](7.3-database-caching.md)
+
+## 附：结构清单外的页
+- [ARXML Format](x1-arxml-format.md)
+- [DBC Format](x2-dbc-format.md)
+- [Diagnostics (CDD)](x3-diagnostics-cdd.md)
+- [KCD Format](x4-kcd-format.md)
+- [SYM Format](x5-sym-format.md)

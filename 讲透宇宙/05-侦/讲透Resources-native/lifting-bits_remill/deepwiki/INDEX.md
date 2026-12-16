@@ -1,0 +1,42 @@
+# DeepWiki 索引 — lifting-bits/remill
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 32 页 · 全文 634730 字符
+
+- [1 Overview](1-overview.md)
+- [2 Architecture System](2-architecture-system.md)
+  - [2.1 X86 Architecture](2.1-x86-architecture.md)
+  - [2.2 AArch64 Architecture](2.2-aarch64-architecture.md)
+  - [2.3 AArch32 Architecture](2.3-aarch32-architecture.md)
+  - [2.4 Sleigh-Based Architectures](2.4-sleigh-based-architectures.md)
+- [3 Instruction Lifting System](3-instruction-lifting-system.md)
+  - [3.1 Instruction Representation](3.1-instruction-representation.md)
+  - [3.2 Instruction Lifter](3.2-instruction-lifter.md)
+  - [3.3 Trace Lifter](3.3-trace-lifter.md)
+  - [3.4 Sleigh Lifter](3.4-sleigh-lifter.md)
+- [4 Instruction Semantics](4-instruction-semantics.md)
+  - [4.1 X86 Instruction Semantics](4.1-x86-instruction-semantics.md)
+  - [4.2 AArch64 Instruction Semantics](4.2-aarch64-instruction-semantics.md)
+  - [4.3 AArch32 Instruction Semantics](4.3-aarch32-instruction-semantics.md)
+- [5 Testing Framework](5-testing-framework.md)
+  - [5.1 X86 Testing Framework](5.1-x86-testing-framework.md)
+  - [5.2 AArch64 Testing Framework](5.2-aarch64-testing-framework.md)
+  - [5.3 Test Execution and State Comparison](5.3-test-execution-and-state-comparison.md)
+  - [5.4 Writing Test Cases](5.4-writing-test-cases.md)
+- [6 Runtime Support System](6-runtime-support-system.md)
+  - [6.1 Intrinsics and Memory Access](6.1-intrinsics-and-memory-access.md)
+  - [6.2 State Structures](6.2-state-structures.md)
+  - [6.3 Operators and Helpers](6.3-operators-and-helpers.md)
+- [7 Build System](7-build-system.md)
+  - [7.1 CMake Configuration](7.1-cmake-configuration.md)
+  - [7.2 Dependency Management](7.2-dependency-management.md)
+  - [7.3 Bitcode Compilation](7.3-bitcode-compilation.md)
+  - [7.4 Docker and CI/CD](7.4-docker-and-ci-cd.md)
+- [8 Tools and Utilities](8-tools-and-utilities.md)
+  - [8.1 remill-lift Tool](8.1-remill-lift-tool.md)
+  - [8.2 Development Workflow](8.2-development-workflow.md)
+
+## 附：结构清单外的页
+- [MMX Instructions](x1-mmx-instructions.md)
+- [SSE and AVX Instructions](x2-sse-and-avx-instructions.md)
+- [X87 FPU Instructions](x3-x87-fpu-instructions.md)

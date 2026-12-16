@@ -1,0 +1,31 @@
+# DeepWiki 索引 — DerekSelander/mobdevim
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 160361 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started and CLI Usage](1.1-getting-started-and-cli-usage.md)
+  - [1.2 Build System and Project Configuration](1.2-build-system-and-project-configuration.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 CLI Entrypoint and Action Dispatch](2.1-cli-entrypoint-and-action-dispatch.md)
+  - [2.2 Device Discovery, Pairing and Sessions](2.2-device-discovery-pairing-and-sessions.md)
+  - [2.3 Shared Helpers and Output Formatting](2.3-shared-helpers-and-output-formatting.md)
+  - [2.4 MobileDevice Private API Bindings](2.4-mobiledevice-private-api-bindings.md)
+- [3 Application Management Commands](3-application-management-commands.md)
+  - [3.1 Install, Uninstall and List Applications](3.1-install-uninstall-and-list-applications.md)
+  - [3.2 Launching Applications (-o)](3.2-launching-applications-o.md)
+  - [3.3 Debugging Applications with LLDB (-d/-D)](3.3-debugging-applications-with-lldb-d-d.md)
+- [4 Instruments / DTX Subsystem](4-instruments-dtx-subsystem.md)
+  - [4.1 DTX Protocol and Message Encoding](4.1-dtx-protocol-and-message-encoding.md)
+  - [4.2 Process Listing and Control (-p, -k)](4.2-process-listing-and-control-p-k.md)
+  - [4.3 Instruments Plugin Interfaces](4.3-instruments-plugin-interfaces.md)
+- [5 Device Data and Filesystem Commands](5-device-data-and-filesystem-commands.md)
+  - [5.1 Device Info, Console and Provisioning Profiles](5.1-device-info-console-and-provisioning-profiles.md)
+  - [5.2 Crash Logs Retrieval (-g)](5.2-crash-logs-retrieval-g.md)
+  - [5.3 Sandbox File Transfer: yoink, send, remove](5.3-sandbox-file-transfer-yoink-send-remove.md)
+  - [5.4 Device Backup (-b)](5.4-device-backup-b.md)
+- [6 Device Configuration and Developer Services](6-device-configuration-and-developer-services.md)
+  - [6.1 Wireless Debugging Setup (-w)](6.1-wireless-debugging-setup-w.md)
+  - [6.2 Developer Disk Image Mounting (-I/-M)](6.2-developer-disk-image-mounting-i-m.md)
+  - [6.3 SpringBoard, Location Simulation and Notifications](6.3-springboard-location-simulation-and-notifications.md)
+- [7 Glossary](7-glossary.md)

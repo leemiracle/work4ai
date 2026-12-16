@@ -1,0 +1,30 @@
+# DeepWiki 索引 — mandiant/Ghidrathon
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 233837 字符
+
+- [1 Overview](1-overview.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 Prerequisites and Dependencies](2.1-prerequisites-and-dependencies.md)
+  - [2.2 Configuration Script](2.2-configuration-script.md)
+  - [2.3 Building from Source](2.3-building-from-source.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 GhidrathonInterpreter](3.1-ghidrathoninterpreter.md)
+  - [3.2 Plugin System Integration](3.2-plugin-system-integration.md)
+  - [3.3 Configuration Management](3.3-configuration-management.md)
+- [4 Python-Java Bridge](4-python-java-bridge.md)
+  - [4.1 Jep Wrappers and State Management](4.1-jep-wrappers-and-state-management.md)
+  - [4.2 Python Script Execution](4.2-python-script-execution.md)
+  - [4.3 Java Object Interoperability](4.3-java-object-interoperability.md)
+- [5 User Interfaces](5-user-interfaces.md)
+  - [5.1 Interactive Console](5.1-interactive-console.md)
+  - [5.2 Script Manager Integration](5.2-script-manager-integration.md)
+  - [5.3 Headless Mode](5.3-headless-mode.md)
+- [6 Development and Testing](6-development-and-testing.md)
+  - [6.1 Testing Framework](6.1-testing-framework.md)
+  - [6.2 Python Environment Testing](6.2-python-environment-testing.md)
+  - [6.3 Contributing Guidelines](6.3-contributing-guidelines.md)
+- [7 Examples and Usage](7-examples-and-usage.md)
+  - [7.1 Basic Examples](7.1-basic-examples.md)
+  - [7.2 Advanced Integration](7.2-advanced-integration.md)
+- [8 Troubleshooting](8-troubleshooting.md)

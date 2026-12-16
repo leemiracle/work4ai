@@ -1,0 +1,33 @@
+# DeepWiki 索引 — x64dbg/TitanEngine
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 318409 字符
+
+- [1 TitanEngine Overview](1-titanengine-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 DLL Structure and Initialization](2.1-dll-structure-and-initialization.md)
+  - [2.2 Core Engine Functions](2.2-core-engine-functions.md)
+  - [2.3 Public API and SDK](2.3-public-api-and-sdk.md)
+- [3 Debugging System](3-debugging-system.md)
+  - [3.1 Debug Loop and Event Processing](3.1-debug-loop-and-event-processing.md)
+  - [3.2 Debugger State Management](3.2-debugger-state-management.md)
+  - [3.3 Breakpoint Management](3.3-breakpoint-management.md)
+  - [3.4 CPU Context and Data Structures](3.4-cpu-context-and-data-structures.md)
+  - [3.5 Thread Management and Disassembly](3.5-thread-management-and-disassembly.md)
+- [4 Process Manipulation](4-process-manipulation.md)
+  - [4.1 Handle Management and Native APIs](4.1-handle-management-and-native-apis.md)
+  - [4.2 Code Injection and DLL Loading](4.2-code-injection-and-dll-loading.md)
+  - [4.3 API Hooking and Library Management](4.3-api-hooking-and-library-management.md)
+  - [4.4 Anti-Detection Techniques](4.4-anti-detection-techniques.md)
+- [5 PE File Analysis](5-pe-file-analysis.md)
+  - [5.1 PE File Structure and Parsing](5.1-pe-file-structure-and-parsing.md)
+  - [5.2 Process and Memory Dumping](5.2-process-and-memory-dumping.md)
+  - [5.3 Import Table Reconstruction](5.3-import-table-reconstruction.md)
+  - [5.4 Static File Operations](5.4-static-file-operations.md)
+- [6 Utilities and Support Systems](6-utilities-and-support-systems.md)
+  - [6.1 Threading and Synchronization](6.1-threading-and-synchronization.md)
+  - [6.2 Resource Management](6.2-resource-management.md)
+  - [6.3 LZMA Decompression](6.3-lzma-decompression.md)
+- [7 Build System and Configuration](7-build-system-and-configuration.md)
+  - [7.1 Build Configuration](7.1-build-configuration.md)
+  - [7.2 Dependencies and External Libraries](7.2-dependencies-and-external-libraries.md)

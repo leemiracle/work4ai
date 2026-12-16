@@ -1,0 +1,33 @@
+# DeepWiki 索引 — FLEXTool/FLEX
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 332606 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 FLEXManager](2.1-flexmanager.md)
+  - [2.2 Explorer View Controller](2.2-explorer-view-controller.md)
+  - [2.3 Navigation and Window Management](2.3-navigation-and-window-management.md)
+  - [2.4 Core UI Framework](2.4-core-ui-framework.md)
+- [3 Object Exploration](3-object-exploration.md)
+  - [3.1 Object Explorer System](3.1-object-explorer-system.md)
+  - [3.2 Object Explorer Factory](3.2-object-explorer-factory.md)
+  - [3.3 Shortcuts System](3.3-shortcuts-system.md)
+  - [3.4 Method Calling and Editing](3.4-method-calling-and-editing.md)
+- [4 Network Monitoring](4-network-monitoring.md)
+  - [4.1 Network Observer and Recorder](4.1-network-observer-and-recorder.md)
+  - [4.2 Network Configuration](4.2-network-configuration.md)
+- [5 Runtime Inspection](5-runtime-inspection.md)
+  - [5.1 Runtime Utilities](5.1-runtime-utilities.md)
+  - [5.2 Heap Exploration](5.2-heap-exploration.md)
+  - [5.3 Argument Input System](5.3-argument-input-system.md)
+- [6 Global State Explorers](6-global-state-explorers.md)
+  - [6.1 File Browser and System Logs](6.1-file-browser-and-system-logs.md)
+  - [6.2 Database Browser](6.2-database-browser.md)
+- [7 Core Utilities](7-core-utilities.md)
+  - [7.1 FLEXUtility](7.1-flexutility.md)
+  - [7.2 Configuration and Settings](7.2-configuration-and-settings.md)
+- [8 Build System and Distribution](8-build-system-and-distribution.md)
+  - [8.1 Project Structure](8.1-project-structure.md)
+  - [8.2 Package Management](8.2-package-management.md)
+- [9 Integration Guide](9-integration-guide.md)

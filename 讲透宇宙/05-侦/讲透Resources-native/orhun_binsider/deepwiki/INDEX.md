@@ -1,0 +1,31 @@
+# DeepWiki 索引 — orhun/binsider
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 182588 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture Overview](1.1-architecture-overview.md)
+  - [1.2 Installation Guide](1.2-installation-guide.md)
+  - [1.3 Usage Guide](1.3-usage-guide.md)
+- [2 Core Functionality](2-core-functionality.md)
+  - [2.1 Application Entry Point](2.1-application-entry-point.md)
+  - [2.2 Analyzer System](2.2-analyzer-system.md)
+  - [2.3 ELF Parsing](2.3-elf-parsing.md)
+  - [2.4 File Information Handling](2.4-file-information-handling.md)
+  - [2.5 Dynamic Analysis](2.5-dynamic-analysis.md)
+- [3 Terminal User Interface](3-terminal-user-interface.md)
+  - [3.1 UI Rendering](3.1-ui-rendering.md)
+  - [3.2 State Management](3.2-state-management.md)
+  - [3.3 Event Handling](3.3-event-handling.md)
+  - [3.4 Custom Widgets](3.4-custom-widgets.md)
+- [4 Development Guide](4-development-guide.md)
+  - [4.1 Build System](4.1-build-system.md)
+  - [4.2 CI/CD Pipeline](4.2-ci-cd-pipeline.md)
+  - [4.3 Project Structure](4.3-project-structure.md)
+  - [4.4 Error Handling](4.4-error-handling.md)
+  - [4.5 Library Usage](4.5-library-usage.md)
+- [5 Website](5-website.md)
+  - [5.1 Website Structure](5.1-website-structure.md)
+  - [5.2 Content Management](5.2-content-management.md)
+  - [5.3 Website Deployment](5.3-website-deployment.md)
+- [6 Glossary](6-glossary.md)

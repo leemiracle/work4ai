@@ -1,0 +1,30 @@
+# DeepWiki 索引 — CapacitorSet/box-js
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 158376 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started & Usage](1.1-getting-started-usage.md)
+  - [1.2 Command-Line Flags & Configuration](1.2-command-line-flags-configuration.md)
+- [2 Execution Pipeline](2-execution-pipeline.md)
+  - [2.1 CLI Runner and Worker Orchestration](2.1-cli-runner-and-worker-orchestration.md)
+  - [2.2 analyze.js: Sample Preprocessing and Sandbox Setup](2.2-analyze.js-sample-preprocessing-and-sandbox-setup.md)
+  - [2.3 Code Rewriting and AST Patches](2.3-code-rewriting-and-ast-patches.md)
+  - [2.4 Runtime Patches: Date, Function and Prototypes](2.4-runtime-patches-date-function-and-prototypes.md)
+- [3 Emulation Layer](3-emulation-layer.md)
+  - [3.1 WScript Host Emulation](3.1-wscript-host-emulation.md)
+  - [3.2 File System, Streams and Fake Files](3.2-file-system-streams-and-fake-files.md)
+  - [3.3 WMI and System Reconnaissance](3.3-wmi-and-system-reconnaissance.md)
+  - [3.4 Network and Document Objects](3.4-network-and-document-objects.md)
+  - [3.5 JScript Collections and Helpers](3.5-jscript-collections-and-helpers.md)
+- [4 Browser/HTA Boilerplate Environment](4-browser-hta-boilerplate-environment.md)
+  - [4.1 DOM, Window and HTA Emulation](4.1-dom-window-and-hta-emulation.md)
+  - [4.2 Node Module Overrides and Network Stubs](4.2-node-module-overrides-and-network-stubs.md)
+- [5 Instrumentation and Artifacts](5-instrumentation-and-artifacts.md)
+  - [5.1 lib.js Core Utilities](5.1-lib.js-core-utilities.md)
+  - [5.2 IOCs, Resources and Snippets](5.2-iocs-resources-and-snippets.md)
+- [6 Integrations, Tooling and Development](6-integrations-tooling-and-development.md)
+  - [6.1 REST API and Docker Sandboxing](6.1-rest-api-and-docker-sandboxing.md)
+  - [6.2 box-export and Third-Party Services](6.2-box-export-and-third-party-services.md)
+  - [6.3 Testing, Linting and CI](6.3-testing-linting-and-ci.md)
+- [7 Glossary](7-glossary.md)

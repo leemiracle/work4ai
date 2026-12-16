@@ -1,0 +1,31 @@
+# DeepWiki 索引 — hx1997/dayu
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 270345 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Usage Examples](1.2-usage-examples.md)
+- [2 Decompiler Architecture](2-decompiler-architecture.md)
+  - [2.1 Decompilation Pipeline](2.1-decompilation-pipeline.md)
+  - [2.2 Intermediate Representation System](2.2-intermediate-representation-system.md)
+  - [2.3 Control Flow Graph](2.3-control-flow-graph.md)
+- [3 Core Components](3-core-components.md)
+  - [3.1 Decompiler Class](3.1-decompiler-class.md)
+  - [3.2 Configuration System](3.2-configuration-system.md)
+  - [3.3 Instruction Lifting](3.3-instruction-lifting.md)
+- [4 IR Transformation Stages](4-ir-transformation-stages.md)
+  - [4.1 Raw IR to LLIR](4.1-raw-ir-to-llir.md)
+  - [4.2 LLIR to MLIR](4.2-llir-to-mlir.md)
+  - [4.3 MLIR to HLIR](4.3-mlir-to-hlir.md)
+  - [4.4 HLIR to Pseudocode](4.4-hlir-to-pseudocode.md)
+- [5 Optimization Passes](5-optimization-passes.md)
+  - [5.1 Data Flow Analysis](5.1-data-flow-analysis.md)
+  - [5.2 Copy Propagation](5.2-copy-propagation.md)
+  - [5.3 Variable Allocation](5.3-variable-allocation.md)
+  - [5.4 Peephole Optimization](5.4-peephole-optimization.md)
+  - [5.5 Code Prettification](5.5-code-prettification.md)
+- [6 Control Flow Structuring](6-control-flow-structuring.md)
+  - [6.1 Region Identification](6.1-region-identification.md)
+  - [6.2 Region Reduction](6.2-region-reduction.md)
+  - [6.3 Alternative Algorithm](6.3-alternative-algorithm.md)

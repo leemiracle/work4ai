@@ -1,0 +1,33 @@
+# DeepWiki 索引 — jopohl/urh
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 349976 字符
+
+- [1 Universal Radio Hacker Overview](1-universal-radio-hacker-overview.md)
+  - [1.1 Installation Guide](1.1-installation-guide.md)
+  - [1.2 Command Line Interface](1.2-command-line-interface.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Core Controllers](2.1-core-controllers.md)
+  - [2.2 Plugin System](2.2-plugin-system.md)
+- [3 Device Abstraction Layer](3-device-abstraction-layer.md)
+  - [3.1 Supported SDR Devices](3.1-supported-sdr-devices.md)
+  - [3.2 Backend Management](3.2-backend-management.md)
+  - [3.3 Network SDR Interface](3.3-network-sdr-interface.md)
+- [4 Signal Processing](4-signal-processing.md)
+  - [4.1 Signal Representation](4.1-signal-representation.md)
+  - [4.2 Demodulation](4.2-demodulation.md)
+- [5 Protocol Analysis](5-protocol-analysis.md)
+  - [5.1 Message Types and Labels](5.1-message-types-and-labels.md)
+  - [5.2 Automatic Analysis](5.2-automatic-analysis.md)
+  - [5.3 Encoding/Decoding](5.3-encoding-decoding.md)
+- [6 Signal Generation and Simulation](6-signal-generation-and-simulation.md)
+  - [6.1 Message Generator](6.1-message-generator.md)
+  - [6.2 Fuzzing](6.2-fuzzing.md)
+- [7 User Interface](7-user-interface.md)
+  - [7.1 Send/Receive Dialog](7.1-send-receive-dialog.md)
+  - [7.2 Signal View](7.2-signal-view.md)
+  - [7.3 Analysis View](7.3-analysis-view.md)
+- [8 Development Guide](8-development-guide.md)
+  - [8.1 Build System](8.1-build-system.md)
+  - [8.2 Native Extensions](8.2-native-extensions.md)
+  - [8.3 Release Process](8.3-release-process.md)

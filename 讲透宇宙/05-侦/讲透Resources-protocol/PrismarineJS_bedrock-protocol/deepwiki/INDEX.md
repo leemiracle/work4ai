@@ -1,0 +1,31 @@
+# DeepWiki 索引 — PrismarineJS/bedrock-protocol
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 267187 字符
+
+- [1 Introduction](1-introduction.md)
+  - [1.1 Installation](1.1-installation.md)
+  - [1.2 Quick Start Examples](1.2-quick-start-examples.md)
+- [2 Configuration and Options](2-configuration-and-options.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Connection Base Class](3.1-connection-base-class.md)
+  - [3.2 Protocol and Packets](3.2-protocol-and-packets.md)
+  - [3.3 Network and RakNet](3.3-network-and-raknet.md)
+- [4 Client API](4-client-api.md)
+  - [4.1 Authentication](4.1-authentication.md)
+  - [4.2 Connection Lifecycle](4.2-connection-lifecycle.md)
+  - [4.3 Packet Handling](4.3-packet-handling.md)
+- [5 Server API](5-server-api.md)
+  - [5.1 Player Management](5.1-player-management.md)
+  - [5.2 Authentication Verification](5.2-authentication-verification.md)
+  - [5.3 Server Advertisement](5.3-server-advertisement.md)
+- [6 Relay and Proxy](6-relay-and-proxy.md)
+- [7 Encryption](7-encryption.md)
+- [8 Version Support](8-version-support.md)
+  - [8.1 Protocol Compilation](8.1-protocol-compilation.md)
+- [9 Testing and Development](9-testing-and-development.md)
+  - [9.1 Test Framework](9.1-test-framework.md)
+  - [9.2 Packet Dumps](9.2-packet-dumps.md)
+  - [9.3 CI and Automation](9.3-ci-and-automation.md)
+- [10 Troubleshooting](10-troubleshooting.md)
+- [11 Glossary](11-glossary.md)

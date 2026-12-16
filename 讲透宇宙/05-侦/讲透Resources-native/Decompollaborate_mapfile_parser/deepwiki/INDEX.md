@@ -1,0 +1,30 @@
+# DeepWiki 索引 — Decompollaborate/mapfile_parser
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 169052 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Changelog and Version History](1.2-changelog-and-version-history.md)
+- [2 Core Data Model](2-core-data-model.md)
+  - [2.1 MapFile, Segment, and Section](2.1-mapfile-segment-and-section.md)
+  - [2.2 Symbol](2.2-symbol.md)
+  - [2.3 Lookup and Comparison Types](2.3-lookup-and-comparison-types.md)
+  - [2.4 ProgressStats and SymbolDecompState](2.4-progressstats-and-symboldecompstate.md)
+- [3 Parsing Engine](3-parsing-engine.md)
+  - [3.1 Supported Linker Formats](3.1-supported-linker-formats.md)
+  - [3.2 Parsing Pipeline and Post-Processing](3.2-parsing-pipeline-and-post-processing.md)
+  - [3.3 Partially Linked Files (PLF) Resolution](3.3-partially-linked-files-plf-resolution.md)
+- [4 Rust Core and Python Bindings](4-rust-core-and-python-bindings.md)
+  - [4.1 Rust Crate Structure](4.1-rust-crate-structure.md)
+  - [4.2 Python Layer and pyo3 Bindings](4.2-python-layer-and-pyo3-bindings.md)
+- [5 CLI Frontends](5-cli-frontends.md)
+  - [5.1 Symbol Lookup and Binary Diffing (sym_info, first_diff)](5.1-symbol-lookup-and-binary-diffing-sym-info-first-diff.md)
+  - [5.2 Progress Tracking and Symbol Export (progress, pj64_syms)](5.2-progress-tracking-and-symbol-export-progress-pj64-syms.md)
+  - [5.3 Data Export (jsonify, symbol_sizes_csv)](5.3-data-export-jsonify-symbol-sizes-csv.md)
+  - [5.4 BSS Validation and Objdiff Reporting (bss_check, objdiff_report)](5.4-bss-validation-and-objdiff-reporting-bss-check-objdiff-report.md)
+  - [5.5 Frogress Integration (upload_frogress)](5.5-frogress-integration-upload-frogress.md)
+- [6 Testing Infrastructure](6-testing-infrastructure.md)
+  - [6.1 Test Map Corpus and Output Snapshots](6.1-test-map-corpus-and-output-snapshots.md)
+  - [6.2 CI/CD Pipeline](6.2-ci-cd-pipeline.md)
+- [7 Glossary](7-glossary.md)

@@ -1,0 +1,30 @@
+# DeepWiki 索引 — uxmal/reko
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 406637 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Configuration and Plugin System](1.2-configuration-and-plugin-system.md)
+- [2 Decompilation Pipeline](2-decompilation-pipeline.md)
+  - [2.1 Binary Loading](2.1-binary-loading.md)
+  - [2.2 Code Discovery and Scanning](2.2-code-discovery-and-scanning.md)
+  - [2.3 Data Flow Analysis](2.3-data-flow-analysis.md)
+  - [2.4 Type Analysis and Reconstruction](2.4-type-analysis-and-reconstruction.md)
+  - [2.5 Program Structuring and Output](2.5-program-structuring-and-output.md)
+- [3 Architecture Support](3-architecture-support.md)
+  - [3.1 x86 Architecture](3.1-x86-architecture.md)
+  - [3.2 ARM Architecture](3.2-arm-architecture.md)
+  - [3.3 Other Architectures](3.3-other-architectures.md)
+- [4 Static Analysis System](4-static-analysis-system.md)
+  - [4.1 SSA Transformation](4.1-ssa-transformation.md)
+  - [4.2 Type System](4.2-type-system.md)
+- [5 User Interfaces](5-user-interfaces.md)
+  - [5.1 Windows Forms and Avalonia GUI](5.1-windows-forms-and-avalonia-gui.md)
+  - [5.2 Command-Line Interface and Scripting](5.2-command-line-interface-and-scripting.md)
+- [6 Build System](6-build-system.md)
+- [7 Testing Framework](7-testing-framework.md)
+- [8 Environments and Platforms](8-environments-and-platforms.md)
+  - [8.1 Calling Conventions](8.1-calling-conventions.md)
+  - [8.2 Type Libraries and Metadata](8.2-type-libraries-and-metadata.md)
+- [9 Glossary](9-glossary.md)

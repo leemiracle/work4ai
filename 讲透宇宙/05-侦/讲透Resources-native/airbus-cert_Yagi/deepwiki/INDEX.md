@@ -1,0 +1,31 @@
+# DeepWiki 索引 — airbus-cert/Yagi
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 246715 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture Overview](1.1-architecture-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Building from Source](2.1-building-from-source.md)
+  - [2.2 Installation and Setup](2.2-installation-and-setup.md)
+- [3 Core Decompilation Engine](3-core-decompilation-engine.md)
+  - [3.1 Plugin Initialization](3.1-plugin-initialization.md)
+  - [3.2 Decompilation Process](3.2-decompilation-process.md)
+- [4 IDA Pro Integration](4-ida-pro-integration.md)
+  - [4.1 User Interface and Interaction](4.1-user-interface-and-interaction.md)
+  - [4.2 Data Exchange with IDA](4.2-data-exchange-with-ida.md)
+- [5 Type and Symbol Management](5-type-and-symbol-management.md)
+  - [5.1 Symbol Resolution](5.1-symbol-resolution.md)
+  - [5.2 Type System](5.2-type-system.md)
+- [6 Action System](6-action-system.md)
+  - [6.1 Variable Management Actions](6.1-variable-management-actions.md)
+  - [6.2 Architecture-Specific Actions](6.2-architecture-specific-actions.md)
+- [7 Architecture Support](7-architecture-support.md)
+  - [7.1 Supported Architectures](7.1-supported-architectures.md)
+  - [7.2 Control Flow Guard Support](7.2-control-flow-guard-support.md)
+- [8 Output and Display](8-output-and-display.md)
+- [9 Error Handling and Exceptions](9-error-handling-and-exceptions.md)
+- [10 Development](10-development.md)
+  - [10.1 Testing Framework](10.1-testing-framework.md)
+  - [10.2 Architecture Testing](10.2-architecture-testing.md)
+  - [10.3 Build System Details](10.3-build-system-details.md)

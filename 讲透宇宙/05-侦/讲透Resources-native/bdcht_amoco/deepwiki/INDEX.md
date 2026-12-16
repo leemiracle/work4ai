@@ -1,0 +1,40 @@
+# DeepWiki 索引 — bdcht/amoco
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 30 页 · 全文 207318 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started & Installation](1.1-getting-started-installation.md)
+  - [1.2 Configuration and Logging](1.2-configuration-and-logging.md)
+- [2 Architecture Framework (amoco.arch)](2-architecture-framework-amoco.arch.md)
+  - [2.1 Core Decoding Engine: ispec, instruction, disassembler](2.1-core-decoding-engine-ispec-instruction-disassembler.md)
+  - [2.2 Formatters and Assembly Parsers](2.2-formatters-and-assembly-parsers.md)
+  - [2.3 x86 and x86-64 Backends](2.3-x86-and-x86-64-backends.md)
+  - [2.4 ARM Backends (v7/Thumb and v8/AArch64)](2.4-arm-backends-v7-thumb-and-v8-aarch64.md)
+  - [2.5 SPARC, MIPS and PowerPC Backends](2.5-sparc-mips-and-powerpc-backends.md)
+  - [2.6 Microcontroller, VM and Misc Backends](2.6-microcontroller-vm-and-misc-backends.md)
+- [3 Symbolic Algebra (amoco.cas)](3-symbolic-algebra-amoco.cas.md)
+  - [3.1 Expression Classes](3.1-expression-classes.md)
+  - [3.2 Mappers and State Tracking](3.2-mappers-and-state-tracking.md)
+  - [3.3 SMT Solver Integration](3.3-smt-solver-integration.md)
+- [4 System Layer: Loaders, Memory and Emulation](4-system-layer-loaders-memory-and-emulation.md)
+  - [4.1 Binary Format Loaders](4.1-binary-format-loaders.md)
+  - [4.2 Memory Model (MemoryMap, MemoryZone, datadiv)](4.2-memory-model-memorymap-memoryzone-datadiv.md)
+  - [4.3 Task Environments: OS and Bare-metal Targets](4.3-task-environments-os-and-bare-metal-targets.md)
+  - [4.4 Emulator and Core Execution](4.4-emulator-and-core-execution.md)
+- [5 Static Analysis and Control Flow](5-static-analysis-and-control-flow.md)
+  - [5.1 Code Blocks, Functions and CFG](5.1-code-blocks-functions-and-cfg.md)
+  - [5.2 Disassembly Strategies (lsweep, fforward, lbackward)](5.2-disassembly-strategies-lsweep-fforward-lbackward.md)
+- [6 User Interface](6-user-interface.md)
+  - [6.1 Views and Token Rendering](6.1-views-and-token-rendering.md)
+  - [6.2 CLI, Server and App Entrypoints](6.2-cli-server-and-app-entrypoints.md)
+  - [6.3 Graphics Engines: Qt, rich, textual](6.3-graphics-engines-qt-rich-textual.md)
+- [7 Testing and Project Infrastructure](7-testing-and-project-infrastructure.md)
+  - [7.1 Test Suite Organization](7.1-test-suite-organization.md)
+  - [7.2 Documentation and Packaging](7.2-documentation-and-packaging.md)
+- [8 Glossary](8-glossary.md)
+
+## 附：结构清单外的页
+- [FPU and SSE/MMX Extensions](x1-fpu-and-sse-mmx-extensions.md)
+- [x86/x64 Instruction Semantics (asm.py)](x2-x86-x64-instruction-semantics-asm.py.md)
+- [x86/x64 Instruction Specifications](x3-x86-x64-instruction-specifications.md)

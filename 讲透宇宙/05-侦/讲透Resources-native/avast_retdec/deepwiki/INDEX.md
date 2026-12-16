@@ -1,0 +1,31 @@
+# DeepWiki 索引 — avast/retdec
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 369093 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Installation & Usage](1.2-installation-usage.md)
+  - [1.3 Building from Source](1.3-building-from-source.md)
+- [2 File Format Parsing](2-file-format-parsing.md)
+  - [2.1 PE Format](2.1-pe-format.md)
+  - [2.2 ELF Format](2.2-elf-format.md)
+  - [2.3 Resource Handling](2.3-resource-handling.md)
+- [3 Disassembly and IR Generation](3-disassembly-and-ir-generation.md)
+  - [3.1 Instruction Decoder](3.1-instruction-decoder.md)
+  - [3.2 Capstone to LLVM IR Translation](3.2-capstone-to-llvm-ir-translation.md)
+- [4 LLVM IR Optimization](4-llvm-ir-optimization.md)
+  - [4.1 Parameter and Return Analysis](4.1-parameter-and-return-analysis.md)
+- [5 High-Level Code Generation](5-high-level-code-generation.md)
+  - [5.1 HLL Writers](5.1-hll-writers.md)
+- [6 Supporting Systems](6-supporting-systems.md)
+  - [6.1 Demangler](6.1-demangler.md)
+  - [6.2 Tool Detection with YARA](6.2-tool-detection-with-yara.md)
+  - [6.3 Static Code Analysis](6.3-static-code-analysis.md)
+  - [6.4 Configuration Management](6.4-configuration-management.md)
+- [7 Dependency Management](7-dependency-management.md)
+  - [7.1 LLVM Integration](7.1-llvm-integration.md)
+  - [7.2 YARA Integration](7.2-yara-integration.md)
+  - [8.1 Python Scripts](8.1-python-scripts.md)
+  - [8.2 Type Extraction](8.2-type-extraction.md)
+  - [8.3 CI/CD and Testing](8.3-ci-cd-and-testing.md)

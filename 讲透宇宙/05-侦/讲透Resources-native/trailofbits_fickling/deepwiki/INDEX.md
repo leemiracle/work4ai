@@ -1,0 +1,30 @@
+# DeepWiki 索引 — trailofbits/fickling
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 227471 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Quick Start Guide](1.1-quick-start-guide.md)
+  - [1.2 Installation and Setup](1.2-installation-and-setup.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Pickle Processing Engine](2.1-pickle-processing-engine.md)
+  - [2.2 Security Analysis System](2.2-security-analysis-system.md)
+  - [2.3 ML-Specific Security](2.3-ml-specific-security.md)
+  - [2.4 Runtime Protection Hooks](2.4-runtime-protection-hooks.md)
+- [3 User Interfaces](3-user-interfaces.md)
+  - [3.1 Python API](3.1-python-api.md)
+  - [3.2 Command Line Interface](3.2-command-line-interface.md)
+  - [3.3 Execution Tracing](3.3-execution-tracing.md)
+- [4 Specialized Features](4-specialized-features.md)
+  - [4.1 PyTorch Integration](4.1-pytorch-integration.md)
+  - [4.2 File Format Support](4.2-file-format-support.md)
+  - [4.3 Code Injection and Manipulation](4.3-code-injection-and-manipulation.md)
+- [5 Development and Testing](5-development-and-testing.md)
+  - [5.1 Testing Framework](5.1-testing-framework.md)
+  - [5.2 Build System and CI/CD](5.2-build-system-and-ci-cd.md)
+  - [5.3 Security and Quality Assurance](5.3-security-and-quality-assurance.md)
+- [6 Migration and Compatibility](6-migration-and-compatibility.md)
+  - [6.1 Module Deprecation Guide](6.1-module-deprecation-guide.md)
+- [7 Advanced Topics](7-advanced-topics.md)
+  - [7.1 Benchmarking and Performance](7.1-benchmarking-and-performance.md)
+- [8 Error Handling and Troubleshooting](8-error-handling-and-troubleshooting.md)

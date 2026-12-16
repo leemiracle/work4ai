@@ -1,0 +1,31 @@
+# DeepWiki 索引 — viruscamp/luadec
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 271949 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture Overview](1.1-architecture-overview.md)
+  - [1.2 Installation & Usage](1.2-installation-usage.md)
+- [2 Core Decompilation System](2-core-decompilation-system.md)
+  - [2.1 ProcessCode Function](2.1-processcode-function.md)
+  - [2.2 AST Builder](2.2-ast-builder.md)
+  - [2.3 Expression System](2.3-expression-system.md)
+  - [2.4 Statement System](2.4-statement-system.md)
+  - [2.5 Local Variable Guessing](2.5-local-variable-guessing.md)
+- [3 Tools & Utilities](3-tools-utilities.md)
+  - [3.1 luadec Command-Line Interface](3.1-luadec-command-line-interface.md)
+  - [3.2 luaopswap Utility](3.2-luaopswap-utility.md)
+  - [3.3 luareplace Utility](3.3-luareplace-utility.md)
+  - [3.4 ChunkSpy Disassembler](3.4-chunkspy-disassembler.md)
+- [4 Cross-Version Compatibility](4-cross-version-compatibility.md)
+  - [4.1 Lua 5.1 Support](4.1-lua-5.1-support.md)
+  - [4.2 Lua 5.2 Support](4.2-lua-5.2-support.md)
+  - [4.3 Lua 5.3 Support](4.3-lua-5.3-support.md)
+- [5 Build System](5-build-system.md)
+  - [5.1 Unix/Linux Build](5.1-unix-linux-build.md)
+- [6 Testing & Verification](6-testing-verification.md)
+  - [6.1 Test Suite](6.1-test-suite.md)
+  - [6.2 Function Comparison Tests](6.2-function-comparison-tests.md)
+- [7 Advanced Topics](7-advanced-topics.md)
+  - [7.1 Adding Support for New Lua Versions](7.1-adding-support-for-new-lua-versions.md)
+  - [7.2 Customizing the Decompilation Process](7.2-customizing-the-decompilation-process.md)

@@ -1,0 +1,42 @@
+# DeepWiki 索引 — VirusTotal/yara-x
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 348566 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Workspace and Crates](1.2-workspace-and-crates.md)
+  - [1.3 Module System](1.3-module-system.md)
+  - [1.4 Language Bindings](1.4-language-bindings.md)
+- [2 Core Engine](2-core-engine.md)
+  - [2.1 Parser](2.1-parser.md)
+  - [2.2 Compiler](2.2-compiler.md)
+  - [2.3 Scanner](2.3-scanner.md)
+  - [2.4 Regular Expression Engine](2.4-regular-expression-engine.md)
+  - [2.5 Intermediate Representation](2.5-intermediate-representation.md)
+- [3 Module System](3-module-system.md)
+  - [3.1 File Format Modules](3.1-file-format-modules.md)
+  - [3.2 Creating Custom Modules](3.2-creating-custom-modules.md)
+- [4 User Interfaces](4-user-interfaces.md)
+  - [4.1 Command-Line Interface](4.1-command-line-interface.md)
+  - [4.2 C API](4.2-c-api.md)
+  - [4.3 Python Bindings](4.3-python-bindings.md)
+  - [4.4 Go Bindings](4.4-go-bindings.md)
+  - [4.5 JavaScript/WASM Bindings and Playground](4.5-javascript-wasm-bindings-and-playground.md)
+  - [4.6 Language Server](4.6-language-server.md)
+- [5 Data Serialization](5-data-serialization.md)
+  - [5.1 Protocol Buffers](5.1-protocol-buffers.md)
+  - [5.2 Serialization Formats](5.2-serialization-formats.md)
+- [6 Development](6-development.md)
+  - [6.1 Build System and CI/CD](6.1-build-system-and-ci-cd.md)
+  - [6.2 Testing Framework](6.2-testing-framework.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [Format Command](x1-format-command.md)
+- [Mach-O Module](x2-mach-o-module.md)
+- [Other Commands](x3-other-commands.md)
+- [Other Modules](x4-other-modules.md)
+- [PE Module](x5-pe-module.md)
+- [Scan Command](x6-scan-command.md)
+- [VS Code Extension](x7-vs-code-extension.md)

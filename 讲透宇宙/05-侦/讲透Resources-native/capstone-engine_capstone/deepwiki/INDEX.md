@@ -1,0 +1,32 @@
+# DeepWiki 索引 — capstone-engine/capstone
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 375772 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture and Design](1.1-architecture-and-design.md)
+  - [1.2 Build System and Configuration](1.2-build-system-and-configuration.md)
+  - [1.3 Supported CPU Architectures](1.3-supported-cpu-architectures.md)
+- [2 Core API](2-core-api.md)
+  - [2.1 Basic Usage](2.1-basic-usage.md)
+  - [2.2 API Reference](2.2-api-reference.md)
+  - [2.3 Detail Mode](2.3-detail-mode.md)
+  - [2.4 Memory Management](2.4-memory-management.md)
+- [3 Architecture-Specific Modules](3-architecture-specific-modules.md)
+  - [3.1 X86 Architecture](3.1-x86-architecture.md)
+  - [3.2 ARM and AArch64 Architectures](3.2-arm-and-aarch64-architectures.md)
+  - [3.3 MIPS Architecture](3.3-mips-architecture.md)
+  - [3.4 PowerPC Architecture](3.4-powerpc-architecture.md)
+  - [3.5 Other Architectures](3.5-other-architectures.md)
+- [4 Language Bindings](4-language-bindings.md)
+  - [4.1 Python Bindings](4.1-python-bindings.md)
+  - [4.2 Java Bindings](4.2-java-bindings.md)
+  - [4.3 Other Bindings](4.3-other-bindings.md)
+- [5 Tools and Utilities](5-tools-and-utilities.md)
+  - [5.1 cstool](5.1-cstool.md)
+  - [5.2 Test Suite](5.2-test-suite.md)
+- [6 Developer Guide](6-developer-guide.md)
+  - [6.1 Extending Capstone](6.1-extending-capstone.md)
+  - [6.2 Contributing](6.2-contributing.md)
+  - [6.3 Maintenance and Release Process](6.3-maintenance-and-release-process.md)
+- [7 Glossary](7-glossary.md)

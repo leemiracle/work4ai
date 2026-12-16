@@ -1,0 +1,32 @@
+# DeepWiki 索引 — cert-ee/cuckoo3
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 376241 字符
+
+- [1 Overview](1-overview.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Core Engine](2.1-core-engine.md)
+  - [2.2 Web Interface Architecture](2.2-web-interface-architecture.md)
+  - [2.3 Processing Pipeline](2.3-processing-pipeline.md)
+  - [2.4 Storage and Data Management](2.4-storage-and-data-management.md)
+- [3 Installation and Setup](3-installation-and-setup.md)
+- [4 User Interface Guide](4-user-interface-guide.md)
+  - [4.1 Dashboard and Statistics](4.1-dashboard-and-statistics.md)
+  - [4.2 Submitting Samples](4.2-submitting-samples.md)
+  - [4.3 Analysis Results](4.3-analysis-results.md)
+  - [4.4 Search and Discovery](4.4-search-and-discovery.md)
+- [5 Configuration](5-configuration.md)
+  - [5.1 Core Configuration](5.1-core-configuration.md)
+  - [5.2 Machinery Configuration](5.2-machinery-configuration.md)
+  - [5.3 Processing Configuration](5.3-processing-configuration.md)
+  - [5.4 External Integrations Configuration](5.4-external-integrations-configuration.md)
+- [6 Analysis Pipeline Deep Dive](6-analysis-pipeline-deep-dive.md)
+  - [6.1 State Management and Workflow](6.1-state-management-and-workflow.md)
+  - [6.2 Static Analysis](6.2-static-analysis.md)
+  - [6.3 Dynamic Analysis](6.3-dynamic-analysis.md)
+  - [6.4 Processing and Reporting](6.4-processing-and-reporting.md)
+- [7 Distributed Deployment](7-distributed-deployment.md)
+- [8 External Integrations](8-external-integrations.md)
+  - [8.1 Elasticsearch Integration](8.1-elasticsearch-integration.md)
+  - [8.2 Threat Intelligence Platforms](8.2-threat-intelligence-platforms.md)
+- [9 Development Guide](9-development-guide.md)

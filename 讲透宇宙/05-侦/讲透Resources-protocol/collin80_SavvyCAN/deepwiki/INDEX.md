@@ -1,0 +1,32 @@
+# DeepWiki 索引 — collin80/SavvyCAN
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 328861 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 Main Window](2.1-main-window.md)
+  - [2.2 CAN Frame Model](2.2-can-frame-model.md)
+- [3 CAN Bus Connections](3-can-bus-connections.md)
+  - [3.1 Connection Manager](3.1-connection-manager.md)
+  - [3.2 Connection Types](3.2-connection-types.md)
+  - [3.3 Connection Window](3.3-connection-window.md)
+- [4 Data Persistence](4-data-persistence.md)
+  - [4.1 Frame File I/O](4.1-frame-file-i-o.md)
+- [5 DBC File Handling](5-dbc-file-handling.md)
+  - [5.1 DBC Handler](5.1-dbc-handler.md)
+  - [5.2 DBC Editor UI](5.2-dbc-editor-ui.md)
+- [6 Analysis Tools](6-analysis-tools.md)
+  - [6.1 Graphing Window](6.1-graphing-window.md)
+  - [6.2 Frame Information Window](6.2-frame-information-window.md)
+  - [6.3 Flow View Window](6.3-flow-view-window.md)
+  - [6.4 Frame Playback](6.4-frame-playback.md)
+  - [6.5 CAN Sniffer](6.5-can-sniffer.md)
+- [7 Protocol Support](7-protocol-support.md)
+  - [7.1 Frame Sending](7.1-frame-sending.md)
+  - [7.2 ISOTP Protocol](7.2-isotp-protocol.md)
+  - [7.3 UDS Protocol](7.3-uds-protocol.md)
+- [8 Scripting System](8-scripting-system.md)
+- [9 Build & Deployment](9-build-deployment.md)
+  - [9.1 GitHub Actions](9.1-github-actions.md)
+  - [9.2 Travis CI](9.2-travis-ci.md)

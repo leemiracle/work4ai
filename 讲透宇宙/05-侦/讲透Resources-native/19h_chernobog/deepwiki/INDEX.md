@@ -1,0 +1,40 @@
+# DeepWiki 索引 — 19h/chernobog
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 31 页 · 全文 490861 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started and Build System](1.1-getting-started-and-build-system.md)
+  - [1.2 Plugin Lifecycle and Configuration](1.2-plugin-lifecycle-and-configuration.md)
+  - [1.3 IDC/Python Scripting API](1.3-idc-python-scripting-api.md)
+- [2 Native IDA Analysis Engine](2-native-ida-analysis-engine.md)
+  - [2.1 x86 Abstract Interpretation](2.1-x86-abstract-interpretation.md)
+  - [2.2 Instruction Classifiers and Get-PC Recovery](2.2-instruction-classifiers-and-get-pc-recovery.md)
+  - [2.3 Proof Lifecycle and Database Updates](2.3-proof-lifecycle-and-database-updates.md)
+  - [2.4 Ownerless Region Analysis](2.4-ownerless-region-analysis.md)
+  - [2.5 Early Hex-Rays and SDK Compatibility](2.5-early-hex-rays-and-sdk-compatibility.md)
+- [3 Microcode Deobfuscation (MBA)](3-microcode-deobfuscation-mba.md)
+  - [3.1 AST and Pattern Infrastructure](3.1-ast-and-pattern-infrastructure.md)
+  - [3.2 Rule Registry and Rule Families](3.2-rule-registry-and-rule-families.md)
+  - [3.3 Z3 Rule Verification](3.3-z3-rule-verification.md)
+  - [3.4 MBA Diagnostics and Semantic Audits](3.4-mba-diagnostics-and-semantic-audits.md)
+- [4 Control-Flow and Ctree Handlers](4-control-flow-and-ctree-handlers.md)
+  - [4.1 Control Flow Flattening Recovery](4.1-control-flow-flattening-recovery.md)
+  - [4.2 Indirect Calls, Branches and Pointers](4.2-indirect-calls-branches-and-pointers.md)
+  - [4.3 Constant Folding and Global Constants](4.3-constant-folding-and-global-constants.md)
+  - [4.4 String Decryption and Annotation](4.4-string-decryption-and-annotation.md)
+- [5 Hybrid Emulation and Evidence](5-hybrid-emulation-and-evidence.md)
+  - [5.1 Emulation Driver and Program Model](5.1-emulation-driver-and-program-model.md)
+  - [5.2 Evidence Model and Views](5.2-evidence-model-and-views.md)
+  - [5.3 Runtime String Recovery](5.3-runtime-string-recovery.md)
+  - [5.4 VM Region Modeling and Temporal State](5.4-vm-region-modeling-and-temporal-state.md)
+  - [5.5 Native Runtime Shadowing and Checkpoints](5.5-native-runtime-shadowing-and-checkpoints.md)
+- [6 Testing, Corpora and Evidence Ledger](6-testing-corpora-and-evidence-ledger.md)
+  - [6.1 Native Fixtures and IDA Probes](6.1-native-fixtures-and-ida-probes.md)
+  - [6.2 Protected Sample Corpora](6.2-protected-sample-corpora.md)
+  - [6.3 Evidence Documents and Implementation Ledger](6.3-evidence-documents-and-implementation-ledger.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [Flags, Conditions and Partial Results](x1-flags-conditions-and-partial-results.md)
+- [String/REP Instruction Memory Model](x2-string-rep-instruction-memory-model.md)

@@ -1,0 +1,31 @@
+# DeepWiki 索引 — icedland/iced
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 403765 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Features](1.2-features.md)
+  - [1.3 Language Support](1.3-language-support.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 Instruction Structure](2.1-instruction-structure.md)
+  - [2.2 Decoder](2.2-decoder.md)
+  - [2.3 Encoder](2.3-encoder.md)
+  - [2.4 Block Encoder](2.4-block-encoder.md)
+  - [2.5 Formatters](2.5-formatters.md)
+  - [2.6 Instruction Info](2.6-instruction-info.md)
+- [3 Language Implementations](3-language-implementations.md)
+  - [3.1 C# Implementation](3.1-c-implementation.md)
+  - [3.2 Rust Implementation](3.2-rust-implementation.md)
+  - [3.3 JavaScript Bindings](3.3-javascript-bindings.md)
+  - [3.4 Python Bindings](3.4-python-bindings.md)
+  - [3.5 Lua Bindings](3.5-lua-bindings.md)
+  - [3.6 Java Implementation](3.6-java-implementation.md)
+- [4 Code Generation](4-code-generation.md)
+  - [4.1 Instruction Definitions](4.1-instruction-definitions.md)
+  - [4.2 Assembler Generation](4.2-assembler-generation.md)
+  - [4.3 Code Assembler](4.3-code-assembler.md)
+- [5 Build and Release Pipeline](5-build-and-release-pipeline.md)
+  - [5.1 Build Process](5.1-build-process.md)
+  - [5.2 CI/CD Workflow](5.2-ci-cd-workflow.md)
+  - [5.3 Testing Framework](5.3-testing-framework.md)

@@ -1,0 +1,31 @@
+# DeepWiki 索引 — hasherezade/hollows_hunter
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 278987 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Purpose and Features](1.1-purpose-and-features.md)
+  - [1.2 Architecture](1.2-architecture.md)
+  - [1.3 External Dependencies](1.3-external-dependencies.md)
+- [2 Installation and Building](2-installation-and-building.md)
+  - [2.1 Requirements](2.1-requirements.md)
+  - [2.2 Build Instructions](2.2-build-instructions.md)
+  - [2.3 CI/CD and Testing](2.3-ci-cd-and-testing.md)
+- [3 Core Components](3-core-components.md)
+  - [3.1 Main Scanner (HHScanner)](3.1-main-scanner-hhscanner.md)
+  - [3.2 ETW Monitoring System](3.2-etw-monitoring-system.md)
+  - [3.3 Parameter System](3.3-parameter-system.md)
+  - [3.4 Reporting System](3.4-reporting-system.md)
+- [4 Command Line Interface](4-command-line-interface.md)
+  - [4.1 Command Arguments Reference](4.1-command-arguments-reference.md)
+  - [4.2 Configuration Options](4.2-configuration-options.md)
+  - [4.3 Output Formats](4.3-output-formats.md)
+- [5 Technical Details](5-technical-details.md)
+  - [5.1 PE-sieve Integration](5.1-pe-sieve-integration.md)
+  - [5.2 Process Memory Analysis](5.2-process-memory-analysis.md)
+  - [5.3 Detection Methods](5.3-detection-methods.md)
+  - [5.4 Utility Components](5.4-utility-components.md)
+- [6 Advanced Usage](6-advanced-usage.md)
+  - [6.1 ETW Event Monitoring](6.1-etw-event-monitoring.md)
+  - [6.2 Custom Scan Configurations](6.2-custom-scan-configurations.md)
+  - [6.3 Continuous Monitoring](6.3-continuous-monitoring.md)

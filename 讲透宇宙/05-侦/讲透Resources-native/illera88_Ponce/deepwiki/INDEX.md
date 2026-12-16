@@ -1,0 +1,32 @@
+# DeepWiki 索引 — illera88/Ponce
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 295088 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 What is Ponce](1.1-what-is-ponce.md)
+  - [1.2 Key Features and Use Cases](1.2-key-features-and-use-cases.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation](2.1-installation.md)
+  - [2.2 Configuration](2.2-configuration.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Plugin Lifecycle and Integration](3.1-plugin-lifecycle-and-integration.md)
+  - [3.2 Triton Framework Integration](3.2-triton-framework-integration.md)
+- [4 Analysis Engines](4-analysis-engines.md)
+  - [4.1 Symbolic Engine](4.1-symbolic-engine.md)
+  - [4.2 Taint Engine](4.2-taint-engine.md)
+  - [4.3 Snapshot System](4.3-snapshot-system.md)
+- [5 User Interface](5-user-interface.md)
+  - [5.1 Actions and Shortcuts](5.1-actions-and-shortcuts.md)
+  - [5.2 Symbolic Variable Management](5.2-symbolic-variable-management.md)
+  - [5.3 Input Forms and Dialogs](5.3-input-forms-and-dialogs.md)
+- [6 Advanced Features](6-advanced-features.md)
+  - [6.1 Function Blacklisting](6.1-function-blacklisting.md)
+  - [6.2 Hex-Rays Integration](6.2-hex-rays-integration.md)
+  - [6.3 SMT Solving and Constraint Manipulation](6.3-smt-solving-and-constraint-manipulation.md)
+- [7 Build System](7-build-system.md)
+  - [7.1 CMake Build Configuration](7.1-cmake-build-configuration.md)
+  - [7.2 Continuous Integration](7.2-continuous-integration.md)
+- [8 Development and Troubleshooting](8-development-and-troubleshooting.md)
+  - [8.1 Limitations and Known Issues](8.1-limitations-and-known-issues.md)
+  - [8.2 Code Organization](8.2-code-organization.md)

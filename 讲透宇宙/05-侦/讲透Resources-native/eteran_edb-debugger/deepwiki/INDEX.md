@@ -1,0 +1,31 @@
+# DeepWiki 索引 — eteran/edb-debugger
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 312554 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Main Application](3.1-main-application.md)
+  - [3.2 Plugin System](3.2-plugin-system.md)
+  - [3.3 State Management](3.3-state-management.md)
+- [4 Platform Support](4-platform-support.md)
+  - [4.1 Linux Debugging](4.1-linux-debugging.md)
+  - [4.2 Windows Debugging](4.2-windows-debugging.md)
+  - [4.3 Other Platforms](4.3-other-platforms.md)
+- [5 Architecture Support](5-architecture-support.md)
+  - [5.1 x86 Architecture](5.1-x86-architecture.md)
+  - [5.2 ARM Architecture](5.2-arm-architecture.md)
+  - [5.3 Instruction Analysis](5.3-instruction-analysis.md)
+- [6 User Interface](6-user-interface.md)
+  - [6.1 Main Window](6.1-main-window.md)
+  - [6.2 Register Views](6.2-register-views.md)
+  - [6.3 Dialogs and Tools](6.3-dialogs-and-tools.md)
+- [7 Plugin Reference](7-plugin-reference.md)
+  - [7.1 DebuggerCore Plugin](7.1-debuggercore-plugin.md)
+  - [7.2 Analysis Plugins](7.2-analysis-plugins.md)
+  - [7.3 Utility Plugins](7.3-utility-plugins.md)
+- [8 Development](8-development.md)
+  - [8.1 Build System](8.1-build-system.md)
+  - [8.2 Plugin Development](8.2-plugin-development.md)
+  - [8.3 Contributing](8.3-contributing.md)

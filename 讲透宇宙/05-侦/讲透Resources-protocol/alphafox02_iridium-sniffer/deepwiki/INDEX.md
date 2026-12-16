@@ -1,0 +1,32 @@
+# DeepWiki 索引 — alphafox02/iridium-sniffer
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 176940 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Command-Line Reference](1.2-command-line-reference.md)
+  - [1.3 Hardware Setup Examples](1.3-hardware-setup-examples.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Threading and Queue Model](2.1-threading-and-queue-model.md)
+  - [2.2 Burst Detection](2.2-burst-detection.md)
+  - [2.3 Burst Downmixing and Matched Filtering](2.3-burst-downmixing-and-matched-filtering.md)
+  - [2.4 QPSK Demodulation and Frame Output](2.4-qpsk-demodulation-and-frame-output.md)
+- [3 Protocol Decoding](3-protocol-decoding.md)
+  - [3.1 Frame Decoder (IRA and IBC)](3.1-frame-decoder-ira-and-ibc.md)
+  - [3.2 IDA Decoder and Multi-Burst Reassembly](3.2-ida-decoder-and-multi-burst-reassembly.md)
+  - [3.3 SBD and ACARS Decoding](3.3-sbd-and-acars-decoding.md)
+- [4 SDR Backends and Input Sources](4-sdr-backends-and-input-sources.md)
+  - [4.1 Hardware SDR Backends](4.1-hardware-sdr-backends.md)
+  - [4.2 Network and File Input Sources](4.2-network-and-file-input-sources.md)
+- [5 Output Interfaces and Visualization](5-output-interfaces-and-visualization.md)
+  - [5.1 Web Map Server](5.1-web-map-server.md)
+  - [5.2 Auxiliary Output Interfaces](5.2-auxiliary-output-interfaces.md)
+- [6 Signal Processing Internals](6-signal-processing-internals.md)
+  - [6.1 SIMD Optimization Layer](6.1-simd-optimization-layer.md)
+  - [6.2 Doppler Positioning Solver](6.2-doppler-positioning-solver.md)
+- [7 GPU Acceleration](7-gpu-acceleration.md)
+- [8 Build System and Testing](8-build-system-and-testing.md)
+  - [8.1 CMake Build Configuration](8.1-cmake-build-configuration.md)
+  - [8.2 Testing and Validation](8.2-testing-and-validation.md)
+- [9 Glossary](9-glossary.md)

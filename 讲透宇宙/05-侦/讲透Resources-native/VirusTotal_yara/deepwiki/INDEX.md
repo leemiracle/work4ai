@@ -1,0 +1,32 @@
+# DeepWiki 索引 — VirusTotal/yara
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 330552 字符
+
+- [1 YARA Overview](1-yara-overview.md)
+  - [1.1 Key Components and Architectural Overview](1.1-key-components-and-architectural-overview.md)
+- [2 Rule Compilation and Parsing](2-rule-compilation-and-parsing.md)
+  - [2.1 Grammar and Syntax](2.1-grammar-and-syntax.md)
+  - [2.2 Lexical Analysis](2.2-lexical-analysis.md)
+  - [2.3 Rule Compilation Pipeline](2.3-rule-compilation-pipeline.md)
+- [3 Rule Scanning and Execution](3-rule-scanning-and-execution.md)
+  - [3.1 Scanner Architecture](3.1-scanner-architecture.md)
+  - [3.2 Process Memory Scanning](3.2-process-memory-scanning.md)
+- [4 Pattern Matching Engine](4-pattern-matching-engine.md)
+  - [4.1 Regular Expression Engine](4.1-regular-expression-engine.md)
+  - [4.2 Atom Extraction and Aho-Corasick](4.2-atom-extraction-and-aho-corasick.md)
+  - [4.3 Hex Strings and Complex Patterns](4.3-hex-strings-and-complex-patterns.md)
+- [5 Module System](5-module-system.md)
+  - [5.1 Module Architecture](5.1-module-architecture.md)
+  - [5.2 PE Module](5.2-pe-module.md)
+  - [5.3 Other File Format Modules](5.3-other-file-format-modules.md)
+- [6 Memory Management](6-memory-management.md)
+  - [6.1 Arena Allocator](6.1-arena-allocator.md)
+  - [6.2 Object System](6.2-object-system.md)
+- [7 API and Interfaces](7-api-and-interfaces.md)
+  - [7.1 C API](7.1-c-api.md)
+  - [7.2 Command Line Tools](7.2-command-line-tools.md)
+- [8 Build and Configuration](8-build-and-configuration.md)
+  - [8.1 Unix/Linux Build](8.1-unix-linux-build.md)
+  - [8.2 Windows Build](8.2-windows-build.md)
+  - [8.3 Configuration Options](8.3-configuration-options.md)

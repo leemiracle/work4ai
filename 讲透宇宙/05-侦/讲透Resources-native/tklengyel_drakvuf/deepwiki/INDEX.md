@@ -1,0 +1,30 @@
+# DeepWiki 索引 — tklengyel/drakvuf
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 322736 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Getting Started](1.2-getting-started.md)
+  - [1.3 Building and Installation](1.3-building-and-installation.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 Main Program Flow](2.1-main-program-flow.md)
+  - [2.2 Virtual Machine Introspection](2.2-virtual-machine-introspection.md)
+  - [2.3 Trap System](2.3-trap-system.md)
+  - [2.4 OS Abstraction Layer](2.4-os-abstraction-layer.md)
+  - [2.5 Xen Interaction](2.5-xen-interaction.md)
+- [3 Injection System](3-injection-system.md)
+  - [3.1 Process Injection](3.1-process-injection.md)
+  - [3.2 User-Mode Hooking](3.2-user-mode-hooking.md)
+- [4 Plugin System](4-plugin-system.md)
+  - [4.1 Plugin Architecture](4.1-plugin-architecture.md)
+  - [4.2 System Call Monitoring](4.2-system-call-monitoring.md)
+  - [4.3 File Operations Monitoring](4.3-file-operations-monitoring.md)
+  - [4.4 Process Monitoring](4.4-process-monitoring.md)
+  - [4.5 Memory Dumping](4.5-memory-dumping.md)
+  - [4.6 Socket Monitoring](4.6-socket-monitoring.md)
+  - [4.7 API Monitoring](4.7-api-monitoring.md)
+- [5 Development](5-development.md)
+  - [5.1 CI/CD Pipeline](5.1-ci-cd-pipeline.md)
+  - [5.2 Interactive Debugging with REPL](5.2-interactive-debugging-with-repl.md)
+  - [5.3 Creating Custom Plugins](5.3-creating-custom-plugins.md)

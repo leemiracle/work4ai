@@ -1,0 +1,31 @@
+# DeepWiki 索引 — hasherezade/tiny_tracer
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 223932 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Instrumentation Callbacks](2.1-instrumentation-callbacks.md)
+  - [2.2 Address Monitoring and Events](2.2-address-monitoring-and-events.md)
+- [3 Anti-Analysis Systems](3-anti-analysis-systems.md)
+  - [3.1 Anti-Debugging Features](3.1-anti-debugging-features.md)
+  - [3.2 Anti-VM Detection](3.2-anti-vm-detection.md)
+  - [3.3 Evasion Monitoring Framework](3.3-evasion-monitoring-framework.md)
+- [4 Configuration and Settings](4-configuration-and-settings.md)
+  - [4.1 Settings System Architecture](4.1-settings-system-architecture.md)
+  - [4.2 Configuration Files](4.2-configuration-files.md)
+  - [4.3 Function Watch Lists](4.3-function-watch-lists.md)
+- [5 Monitoring and Logging](5-monitoring-and-logging.md)
+  - [5.1 Trace Logging System](5.1-trace-logging-system.md)
+  - [5.2 Function Call Monitoring](5.2-function-call-monitoring.md)
+  - [5.3 Process and Module Information](5.3-process-and-module-information.md)
+  - [5.4 Return Value Tracking](5.4-return-value-tracking.md)
+- [6 Deployment and Usage](6-deployment-and-usage.md)
+  - [6.1 Building TinyTracer](6.1-building-tinytracer.md)
+  - [6.2 Installation and Setup](6.2-installation-and-setup.md)
+  - [6.3 Running TinyTracer](6.3-running-tinytracer.md)
+  - [6.4 Windows Integration](6.4-windows-integration.md)
+- [7 Supporting Systems](7-supporting-systems.md)
+  - [7.1 Utility Functions](7.1-utility-functions.md)
+  - [7.2 Disassembly Cache](7.2-disassembly-cache.md)
+- [8 Glossary](8-glossary.md)

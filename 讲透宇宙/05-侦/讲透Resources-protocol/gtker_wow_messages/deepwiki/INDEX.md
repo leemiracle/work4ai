@@ -1,0 +1,33 @@
+# DeepWiki 索引 — gtker/wow_messages
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 433185 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Version Support](1.2-version-support.md)
+- [2 Message Definition System](2-message-definition-system.md)
+  - [2.1 WOWM Language Specification](2.1-wowm-language-specification.md)
+  - [2.2 Intermediate Representation](2.2-intermediate-representation.md)
+- [3 Message Parser](3-message-parser.md)
+  - [3.1 Parser Workflow](3.1-parser-workflow.md)
+  - [3.2 Code Generation](3.2-code-generation.md)
+- [4 Generated Libraries](4-generated-libraries.md)
+  - [4.1 Login Messages](4.1-login-messages.md)
+  - [4.2 World Messages](4.2-world-messages.md)
+  - [4.3 Message Handling](4.3-message-handling.md)
+- [5 Data Structures](5-data-structures.md)
+  - [5.1 Containers and Messages](5.1-containers-and-messages.md)
+  - [5.2 Update Masks](5.2-update-masks.md)
+  - [5.3 Enums and Flags](5.3-enums-and-flags.md)
+- [6 Game Data](6-game-data.md)
+  - [6.1 Item System](6.1-item-system.md)
+  - [6.2 Spell System](6.2-spell-system.md)
+- [7 Authentication and Communication](7-authentication-and-communication.md)
+  - [7.1 Authentication Flow](7.1-authentication-flow.md)
+  - [7.2 World Communication](7.2-world-communication.md)
+- [8 Message Statistics and Analysis](8-message-statistics-and-analysis.md)
+  - [8.1 Message Completeness](8.1-message-completeness.md)
+- [9 Developer Guide](9-developer-guide.md)
+  - [9.1 Creating New Messages](9.1-creating-new-messages.md)
+  - [9.2 Using Generated Libraries](9.2-using-generated-libraries.md)

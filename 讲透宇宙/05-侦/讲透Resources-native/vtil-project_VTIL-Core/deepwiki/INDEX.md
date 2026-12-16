@@ -1,0 +1,32 @@
+# DeepWiki 索引 — vtil-project/VTIL-Core
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 305662 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Build System](2.1-build-system.md)
+  - [2.2 Project Structure](2.2-project-structure.md)
+- [3 Core Architecture](3-core-architecture.md)
+  - [3.1 Instructions and Basic Blocks](3.1-instructions-and-basic-blocks.md)
+  - [3.2 Routines and Control Flow](3.2-routines-and-control-flow.md)
+  - [3.3 Registers and Architecture](3.3-registers-and-architecture.md)
+- [4 Symbolic Execution System](4-symbolic-execution-system.md)
+  - [4.1 Symbolic Expressions and Variables](4.1-symbolic-expressions-and-variables.md)
+  - [4.2 Tracing and Analysis](4.2-tracing-and-analysis.md)
+  - [4.3 Expression Translation](4.3-expression-translation.md)
+- [5 Expression Simplification](5-expression-simplification.md)
+  - [5.1 Simplification Engine](5.1-simplification-engine.md)
+  - [5.2 Directive System](5.2-directive-system.md)
+- [6 Compiler Framework](6-compiler-framework.md)
+  - [6.1 Optimization Passes](6.1-optimization-passes.md)
+  - [6.2 Pass Interface and Framework](6.2-pass-interface-and-framework.md)
+  - [6.3 Virtual Machine Interface](6.3-virtual-machine-interface.md)
+- [7 Foundation Libraries](7-foundation-libraries.md)
+  - [7.1 Math and Bitwise Operations](7.1-math-and-bitwise-operations.md)
+  - [7.2 Memory Management](7.2-memory-management.md)
+  - [7.3 I/O and Formatting](7.3-i-o-and-formatting.md)
+  - [7.4 Utility Classes](7.4-utility-classes.md)
+- [8 Advanced Topics](8-advanced-topics.md)
+  - [8.1 Image Format Support](8.1-image-format-support.md)
+  - [8.2 Architecture Support](8.2-architecture-support.md)

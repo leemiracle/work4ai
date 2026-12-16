@@ -1,0 +1,33 @@
+# DeepWiki 索引 — hasherezade/pe-sieve
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 282305 字符
+
+- [1 Overview](1-overview.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Core Engine](2.1-core-engine.md)
+  - [2.2 Scanning Workflow](2.2-scanning-workflow.md)
+- [3 Scanner System](3-scanner-system.md)
+  - [3.1 Thread Scanner](3.1-thread-scanner.md)
+  - [3.2 Artefact Scanner](3.2-artefact-scanner.md)
+  - [3.3 Working Set Scanner](3.3-working-set-scanner.md)
+  - [3.4 Code Scanner](3.4-code-scanner.md)
+  - [3.5 Hook Detection](3.5-hook-detection.md)
+  - [3.6 IAT Scanner](3.6-iat-scanner.md)
+  - [3.7 Mapping Scanner](3.7-mapping-scanner.md)
+- [4 Memory Access System](4-memory-access-system.md)
+  - [4.1 Module Data Management](4.1-module-data-management.md)
+  - [4.2 Working Set Enumeration](4.2-working-set-enumeration.md)
+- [5 Reporting System](5-reporting-system.md)
+- [6 Post-Processing](6-post-processing.md)
+  - [6.1 Results Dumper](6.1-results-dumper.md)
+  - [6.2 PE Reconstruction](6.2-pe-reconstruction.md)
+  - [6.3 Import Reconstruction](6.3-import-reconstruction.md)
+- [7 Detection Techniques](7-detection-techniques.md)
+  - [7.1 Pattern Matching](7.1-pattern-matching.md)
+- [8 Utility Functions](8-utility-functions.md)
+  - [8.1 Path Conversion](8.1-path-conversion.md)
+  - [8.2 Module Caching](8.2-module-caching.md)
+- [9 API Reference](9-api-reference.md)
+- [10 Command Line Usage](10-command-line-usage.md)
+  - [10.1 Parameter System](10.1-parameter-system.md)

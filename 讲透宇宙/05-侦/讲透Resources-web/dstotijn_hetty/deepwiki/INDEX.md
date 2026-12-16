@@ -1,0 +1,30 @@
+# DeepWiki 索引 — dstotijn/hetty
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 267726 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Getting Started](1.1-installation-and-getting-started.md)
+  - [1.2 Architecture Overview](1.2-architecture-overview.md)
+- [2 Core Concepts](2-core-concepts.md)
+  - [2.1 Projects](2.1-projects.md)
+  - [2.2 HTTP Request Logs](2.2-http-request-logs.md)
+  - [2.3 Scope and Filtering](2.3-scope-and-filtering.md)
+  - [2.4 Request Interception](2.4-request-interception.md)
+- [3 System Architecture](3-system-architecture.md)
+  - [3.1 Command Structure and Initialization](3.1-command-structure-and-initialization.md)
+  - [3.2 HTTP Proxy and MITM](3.2-http-proxy-and-mitm.md)
+  - [3.3 Database and Storage](3.3-database-and-storage.md)
+  - [3.4 GraphQL API](3.4-graphql-api.md)
+  - [3.5 Service Relationships](3.5-service-relationships.md)
+- [4 User Interface](4-user-interface.md)
+  - [4.1 Admin Interface Overview](4.1-admin-interface-overview.md)
+  - [4.2 Request Logs UI](4.2-request-logs-ui.md)
+  - [4.3 Request Sender](4.3-request-sender.md)
+  - [4.4 Request Interception](4.4-request-interception.md)
+  - [4.5 Project Management](4.5-project-management.md)
+- [5 Developer Guide](5-developer-guide.md)
+  - [5.1 Building from Source](5.1-building-from-source.md)
+  - [5.2 Docker Deployment](5.2-docker-deployment.md)
+  - [5.3 Dependencies](5.3-dependencies.md)
+  - [5.4 Extending Hetty](5.4-extending-hetty.md)

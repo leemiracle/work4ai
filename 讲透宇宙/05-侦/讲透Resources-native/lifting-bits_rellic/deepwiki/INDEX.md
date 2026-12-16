@@ -1,0 +1,32 @@
+# DeepWiki 索引 — lifting-bits/rellic
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 431446 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation](2.1-installation.md)
+  - [2.2 Basic Usage](2.2-basic-usage.md)
+- [3 Architecture](3-architecture.md)
+  - [3.1 Decompilation Pipeline](3.1-decompilation-pipeline.md)
+  - [3.2 IR to AST Translation](3.2-ir-to-ast-translation.md)
+  - [3.3 AST Refinement Passes](3.3-ast-refinement-passes.md)
+  - [3.4 Type Recovery](3.4-type-recovery.md)
+- [4 Tools](4-tools.md)
+  - [4.1 rellic-decomp](4.1-rellic-decomp.md)
+  - [4.2 rellic-xref](4.2-rellic-xref.md)
+  - [4.3 rellic-repl](4.3-rellic-repl.md)
+  - [4.4 rellic-headergen](4.4-rellic-headergen.md)
+  - [4.5 IDA Pro Plugin](4.5-ida-pro-plugin.md)
+- [5 Build System](5-build-system.md)
+  - [5.1 Building from Source](5.1-building-from-source.md)
+  - [5.2 CMake Presets](5.2-cmake-presets.md)
+  - [5.3 Docker Support](5.3-docker-support.md)
+- [6 Development](6-development.md)
+  - [6.1 CI/CD Pipeline](6.1-ci-cd-pipeline.md)
+  - [6.2 Testing Framework](6.2-testing-framework.md)
+  - [6.3 AnghaBench Benchmarking](6.3-anghabench-benchmarking.md)
+- [7 Advanced Topics](7-advanced-topics.md)
+  - [7.1 AST Utilities](7.1-ast-utilities.md)
+  - [7.2 Z3 Integration](7.2-z3-integration.md)
+  - [7.3 Provenance Tracking](7.3-provenance-tracking.md)

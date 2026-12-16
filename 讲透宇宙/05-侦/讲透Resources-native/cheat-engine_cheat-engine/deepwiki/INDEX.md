@@ -1,0 +1,30 @@
+# DeepWiki 索引 — cheat-engine/cheat-engine
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 373898 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Getting Started](1.2-getting-started.md)
+- [2 Memory System](2-memory-system.md)
+  - [2.1 Memory Records](2.1-memory-records.md)
+  - [2.2 Memory Browser](2.2-memory-browser.md)
+  - [2.3 Structure Dissector](2.3-structure-dissector.md)
+- [3 Scanning System](3-scanning-system.md)
+  - [3.1 Pointer Scanner](3.1-pointer-scanner.md)
+- [4 Debugging System](4-debugging-system.md)
+  - [4.1 Debugger](4.1-debugger.md)
+  - [4.2 Tracer](4.2-tracer.md)
+  - [4.3 Disassembler](4.3-disassembler.md)
+- [5 Scripting System](5-scripting-system.md)
+  - [5.1 Lua Integration](5.1-lua-integration.md)
+  - [5.2 Lua API Reference](5.2-lua-api-reference.md)
+  - [5.3 Lua Engine UI](5.3-lua-engine-ui.md)
+  - [5.4 .NET/Mono Integration](5.4-.net-mono-integration.md)
+  - [5.5 Form Designer](5.5-form-designer.md)
+- [6 Advanced Features](6-advanced-features.md)
+  - [6.1 CEServer](6.1-ceserver.md)
+  - [6.2 DBVM](6.2-dbvm.md)
+  - [6.3 Kernel Driver](6.3-kernel-driver.md)
+- [7 Visualization Tools](7-visualization-tools.md)
+  - [7.1 Pseudocode Diagrams](7.1-pseudocode-diagrams.md)

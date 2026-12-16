@@ -1,0 +1,31 @@
+# DeepWiki 索引 — gdabah/distorm
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 298212 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Features and Capabilities](1.1-features-and-capabilities.md)
+  - [1.2 Project Structure](1.2-project-structure.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Core Components](2.1-core-components.md)
+  - [2.2 Disassembly Process Flow](2.2-disassembly-process-flow.md)
+  - [2.3 Instruction Representation](2.3-instruction-representation.md)
+- [3 API Documentation](3-api-documentation.md)
+  - [3.1 C/C++ API](3.1-c-c-api.md)
+  - [3.2 Python API](3.2-python-api.md)
+  - [3.3 Java API](3.3-java-api.md)
+  - [3.4 C# API](3.4-c-api.md)
+- [4 Technical Details](4-technical-details.md)
+  - [4.1 Instruction Tables and Mnemonics](4.1-instruction-tables-and-mnemonics.md)
+  - [4.2 Operand Handling](4.2-operand-handling.md)
+  - [4.3 Prefix Decoding](4.3-prefix-decoding.md)
+  - [4.4 String and Text Formatting](4.4-string-and-text-formatting.md)
+- [5 Build and Deployment](5-build-and-deployment.md)
+  - [5.1 Building on Linux/macOS](5.1-building-on-linux-macos.md)
+  - [5.2 Building on Windows](5.2-building-on-windows.md)
+  - [5.3 Python Package](5.3-python-package.md)
+  - [5.4 CI/CD Pipeline](5.4-ci-cd-pipeline.md)
+- [6 Development Guide](6-development-guide.md)
+  - [6.1 Instruction Table Generation](6.1-instruction-table-generation.md)
+  - [6.2 Testing Framework](6.2-testing-framework.md)
+  - [6.3 Contributing Guidelines](6.3-contributing-guidelines.md)

@@ -1,0 +1,31 @@
+# DeepWiki 索引 — GrammaTech/gtirb
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 284184 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Examples and Use Cases](1.2-examples-and-use-cases.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Data Model Hierarchy](2.1-data-model-hierarchy.md)
+  - [2.2 Memory Management and Node System](2.2-memory-management-and-node-system.md)
+  - [2.3 ByteIntervals and Block Types](2.3-byteintervals-and-block-types.md)
+  - [2.4 Control Flow Graph](2.4-control-flow-graph.md)
+  - [2.5 Symbolic Expressions](2.5-symbolic-expressions.md)
+  - [2.6 AuxData System](2.6-auxdata-system.md)
+- [3 Language APIs](3-language-apis.md)
+  - [3.1 C++ API](3.1-c-api.md)
+  - [3.2 Python API](3.2-python-api.md)
+  - [3.3 Common Lisp API](3.3-common-lisp-api.md)
+  - [3.4 Java API](3.4-java-api.md)
+- [4 Build System and CI/CD](4-build-system-and-ci-cd.md)
+  - [4.1 CMake Configuration](4.1-cmake-configuration.md)
+  - [4.2 CI/CD Pipeline](4.2-ci-cd-pipeline.md)
+  - [4.3 Packaging and Distribution](4.3-packaging-and-distribution.md)
+  - [4.4 Development Environment](4.4-development-environment.md)
+- [5 Serialization and Data Exchange](5-serialization-and-data-exchange.md)
+  - [5.1 Protocol Buffers and Codecs](5.1-protocol-buffers-and-codecs.md)
+  - [5.2 Error Handling](5.2-error-handling.md)
+- [6 Development and Contributing](6-development-and-contributing.md)
+  - [6.1 Contributing Guidelines](6.1-contributing-guidelines.md)
+  - [6.2 Versioning and Releases](6.2-versioning-and-releases.md)

@@ -1,0 +1,33 @@
+# DeepWiki 索引 — KasperskyLab/hrtng
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 350870 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Plugin Lifecycle and Action Registration](1.1-plugin-lifecycle-and-action-registration.md)
+  - [1.2 Configuration System](1.2-configuration-system.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 Build System and CI](2.1-build-system-and-ci.md)
+  - [2.2 Runtime Data Files](2.2-runtime-data-files.md)
+- [3 Core Features Overview](3-core-features-overview.md)
+  - [3.1 Variable Renaming System](3.1-variable-renaming-system.md)
+  - [3.2 Structure Analysis and Manipulation](3.2-structure-analysis-and-manipulation.md)
+  - [3.3 Microcode Signatures (MSIG)](3.3-microcode-signatures-msig.md)
+  - [3.4 String Decryption and Analysis](3.4-string-decryption-and-analysis.md)
+  - [3.5 Literals, Enums and Type Casting](3.5-literals-enums-and-type-casting.md)
+  - [3.6 Refactoring and Code Readability](3.6-refactoring-and-code-readability.md)
+- [4 Deobfuscation Techniques](4-deobfuscation-techniques.md)
+  - [4.1 Control Flow Unflattening](4.1-control-flow-unflattening.md)
+  - [4.2 De-inlining](4.2-de-inlining.md)
+  - [4.3 Microcode Optimization](4.3-microcode-optimization.md)
+  - [4.4 API Hash Resolution](4.4-api-hash-resolution.md)
+- [5 Tools and Utilities](5-tools-and-utilities.md)
+  - [5.1 Microcode Explorer](5.1-microcode-explorer.md)
+  - [5.2 AVX Lifter and Appcall Viewer](5.2-avx-lifter-and-appcall-viewer.md)
+  - [5.3 COM Helper](5.3-com-helper.md)
+  - [5.4 Patching and Binary Modification](5.4-patching-and-binary-modification.md)
+- [6 Developer Reference](6-developer-reference.md)
+  - [6.1 Utility Functions and Helpers](6.1-utility-functions-and-helpers.md)
+  - [6.2 IDA SDK Compatibility Layer](6.2-ida-sdk-compatibility-layer.md)
+  - [6.3 Contributing to HRTNG](6.3-contributing-to-hrtng.md)
+- [7 Glossary](7-glossary.md)

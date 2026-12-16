@@ -1,0 +1,32 @@
+# DeepWiki 索引 — QBDI/QBDI
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 363766 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture Overview](1.1-architecture-overview.md)
+  - [1.2 Cross-Platform Support](1.2-cross-platform-support.md)
+- [2 Core Engine](2-core-engine.md)
+  - [2.1 Engine and ExecBlockManager](2.1-engine-and-execblockmanager.md)
+  - [2.2 Callback System](2.2-callback-system.md)
+  - [2.3 Memory Access Instrumentation](2.3-memory-access-instrumentation.md)
+  - [2.4 Instruction Analysis](2.4-instruction-analysis.md)
+  - [2.5 Architecture-Specific Implementation](2.5-architecture-specific-implementation.md)
+- [3 API Reference](3-api-reference.md)
+  - [3.1 C++ API](3.1-c-api.md)
+  - [3.2 C API](3.2-c-api.md)
+  - [3.3 Python API (PyQBDI)](3.3-python-api-pyqbdi.md)
+  - [3.4 Frida JavaScript API](3.4-frida-javascript-api.md)
+- [4 Tools and Utilities](4-tools-and-utilities.md)
+  - [4.1 QBDIPreload](4.1-qbdipreload.md)
+  - [4.2 PyQBDI Preload](4.2-pyqbdi-preload.md)
+  - [4.3 Validator](4.3-validator.md)
+- [5 Build System](5-build-system.md)
+  - [5.1 CMake Configuration](5.1-cmake-configuration.md)
+  - [5.2 LLVM Integration](5.2-llvm-integration.md)
+  - [5.3 Python Package Building](5.3-python-package-building.md)
+- [6 CI/CD and Packaging](6-ci-cd-and-packaging.md)
+  - [6.1 GitHub Actions Workflows](6.1-github-actions-workflows.md)
+  - [6.2 Docker Packaging](6.2-docker-packaging.md)
+  - [6.3 Documentation System](6.3-documentation-system.md)
+- [7 Contributing](7-contributing.md)

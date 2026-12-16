@@ -1,0 +1,32 @@
+# DeepWiki 索引 — blackberry/pe_tree
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 266465 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Project Information](1.1-project-information.md)
+  - [1.2 Architecture Overview](1.2-architecture-overview.md)
+- [2 Core PE Analysis Engine](2-core-pe-analysis-engine.md)
+  - [2.1 PE File Parsing and Tree Construction](2.1-pe-file-parsing-and-tree-construction.md)
+  - [2.2 PE File Hashing System](2.2-pe-file-hashing-system.md)
+  - [2.3 PE File Reconstruction and Dumping](2.3-pe-file-reconstruction-and-dumping.md)
+- [3 User Interface Framework](3-user-interface-framework.md)
+  - [3.1 Main GUI Form](3.1-main-gui-form.md)
+  - [3.2 PE File Visualization](3.2-pe-file-visualization.md)
+  - [3.3 Context Menus and User Interactions](3.3-context-menus-and-user-interactions.md)
+  - [3.4 Tree View Components](3.4-tree-view-components.md)
+- [4 Runtime System](4-runtime-system.md)
+  - [4.1 Runtime Abstraction Layer](4.1-runtime-abstraction-layer.md)
+  - [4.2 Application Runtime](4.2-application-runtime.md)
+- [5 External Tool Integrations](5-external-tool-integrations.md)
+  - [5.1 IDA Pro Integration](5.1-ida-pro-integration.md)
+  - [5.2 Ghidra Integration](5.2-ghidra-integration.md)
+  - [5.3 Memory Forensics Tools](5.3-memory-forensics-tools.md)
+  - [5.4 Minidump Analysis](5.4-minidump-analysis.md)
+- [6 Deployment and Installation](6-deployment-and-installation.md)
+  - [6.1 Installation and Packaging](6.1-installation-and-packaging.md)
+  - [6.2 Application Entry Points](6.2-application-entry-points.md)
+- [7 Supporting Components](7-supporting-components.md)
+  - [7.1 Utility Functions](7.1-utility-functions.md)
+  - [7.2 Dialog Components](7.2-dialog-components.md)
+  - [7.3 File System Operations](7.3-file-system-operations.md)

@@ -1,0 +1,31 @@
+# DeepWiki 索引 — AloneMonkey/MonkeyDev
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 215901 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Features and Capabilities](1.1-features-and-capabilities.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 Installing MonkeyDev](2.1-installing-monkeydev.md)
+  - [2.2 Updating MonkeyDev](2.2-updating-monkeydev.md)
+  - [2.4 Configuration](2.4-configuration.md)
+- [3 Command-Line Tools](3-command-line-tools.md)
+  - [3.1 md CLI Tool](3.1-md-cli-tool.md)
+  - [3.2 monkeyparser Utility](3.2-monkeyparser-utility.md)
+  - [3.3 Class-Dump Utility](3.3-class-dump-utility.md)
+- [4 iOS Application Packaging](4-ios-application-packaging.md)
+  - [4.1 pack.sh Script](4.1-pack.sh-script.md)
+  - [4.2 Dylib Injection](4.2-dylib-injection.md)
+  - [4.3 Code Signing](4.3-code-signing.md)
+- [5 Frameworks and Libraries](5-frameworks-and-libraries.md)
+  - [5.1 libsubstrate.dylib](5.1-libsubstrate.dylib.md)
+  - [5.2 Cycript Integration](5.2-cycript-integration.md)
+  - [5.3 RevealServer Framework](5.3-revealserver-framework.md)
+  - [5.4 FridaGadget Integration](5.4-fridagadget-integration.md)
+- [6 Target Application](6-target-application.md)
+  - [6.1 UI Components](6.1-ui-components.md)
+- [7 Development Guide](7-development-guide.md)
+  - [7.1 Creating Tweaks](7.1-creating-tweaks.md)
+  - [7.2 Debugging Techniques](7.2-debugging-techniques.md)
+  - [7.3 Best Practices](7.3-best-practices.md)

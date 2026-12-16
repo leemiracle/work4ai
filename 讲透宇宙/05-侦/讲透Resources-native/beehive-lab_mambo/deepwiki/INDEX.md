@@ -1,0 +1,33 @@
+# DeepWiki 索引 — beehive-lab/mambo
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 28 页 · 全文 188371 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started and Build System](1.1-getting-started-and-build-system.md)
+  - [1.2 Tutorials and Learning Resources](1.2-tutorials-and-learning-resources.md)
+- [2 Core DBM Engine](2-core-dbm-engine.md)
+  - [2.1 Global and Thread State, Code Cache](2.1-global-and-thread-state-code-cache.md)
+  - [2.2 Dispatcher and Fragment Lookup](2.2-dispatcher-and-fragment-lookup.md)
+  - [2.3 Traces and Hot Path Optimisation](2.3-traces-and-hot-path-optimisation.md)
+  - [2.4 Signals and Lazy Unlinking](2.4-signals-and-lazy-unlinking.md)
+  - [2.5 System Call Interception](2.5-system-call-interception.md)
+  - [2.6 Low-level Runtime Helpers](2.6-low-level-runtime-helpers.md)
+- [3 Architecture Support](3-architecture-support.md)
+  - [3.1 AArch32 (A32/T32) Scanners](3.1-aarch32-a32-t32-scanners.md)
+  - [3.2 AArch64 Scanner](3.2-aarch64-scanner.md)
+  - [3.3 RISC-V Support](3.3-risc-v-support.md)
+  - [3.4 PIE Encoder/Decoder Generation](3.4-pie-encoder-decoder-generation.md)
+- [4 Plugin API](4-plugin-api.md)
+  - [4.1 mambo_context and Callback Registration](4.1-mambo-context-and-callback-registration.md)
+  - [4.2 Code Emission Helpers](4.2-code-emission-helpers.md)
+  - [4.3 Instruction Analysis Utilities](4.3-instruction-analysis-utilities.md)
+- [5 Bundled Plugins](5-bundled-plugins.md)
+  - [5.1 Cache Simulation (cachesim)](5.1-cache-simulation-cachesim.md)
+  - [5.2 Memory Checking (memcheck)](5.2-memory-checking-memcheck.md)
+  - [5.3 Data Race Detection (datarace)](5.3-data-race-detection-datarace.md)
+  - [5.4 Tracing and Profiling Plugins](5.4-tracing-and-profiling-plugins.md)
+- [6 Testing](6-testing.md)
+  - [6.1 Runtime Behaviour Tests](6.1-runtime-behaviour-tests.md)
+  - [6.2 Instruction-level Tests](6.2-instruction-level-tests.md)
+- [7 Glossary](7-glossary.md)

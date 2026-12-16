@@ -1,0 +1,30 @@
+# DeepWiki 索引 — FWGS/freevgui
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 146542 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Building FreeVGUI](1.1-building-freevgui.md)
+  - [1.2 ABI Compatibility and Core Utilities](1.2-abi-compatibility-and-core-utilities.md)
+- [2 Core Framework](2-core-framework.md)
+  - [2.1 App and Event Loop](2.1-app-and-event-loop.md)
+  - [2.2 Panel Hierarchy and Painting](2.2-panel-hierarchy-and-painting.md)
+  - [2.3 Signals and Event Handlers](2.3-signals-and-event-handlers.md)
+  - [2.4 Layout, Scheme and BuildGroup](2.4-layout-scheme-and-buildgroup.md)
+- [3 Rendering and Resources](3-rendering-and-resources.md)
+  - [3.1 Surface Abstraction](3.1-surface-abstraction.md)
+  - [3.2 Images, Bitmaps and Borders](3.2-images-bitmaps-and-borders.md)
+  - [3.3 Font System](3.3-font-system.md)
+  - [3.4 Streams and File Images](3.4-streams-and-file-images.md)
+- [4 Controls Library](4-controls-library.md)
+  - [4.1 Basic Widgets: Label, Button, ProgressBar](4.1-basic-widgets-label-button-progressbar.md)
+  - [4.2 Text Input Controls](4.2-text-input-controls.md)
+  - [4.3 Containers: Frames, Tabs, Scroll, Menus](4.3-containers-frames-tabs-scroll-menus.md)
+  - [4.4 Data Views: Table, Header, TreeFolder](4.4-data-views-table-header-treefolder.md)
+  - [4.5 Dialogs and Wizards](4.5-dialogs-and-wizards.md)
+  - [4.6 Desktop Environment](4.6-desktop-environment.md)
+- [5 Platform Backends](5-platform-backends.md)
+  - [5.1 POSIX Backend](5.1-posix-backend.md)
+  - [5.2 Win32 Backend](5.2-win32-backend.md)
+  - [5.3 Xash3D-FWGS Integration](5.3-xash3d-fwgs-integration.md)
+- [6 Glossary](6-glossary.md)

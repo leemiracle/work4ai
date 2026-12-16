@@ -1,0 +1,31 @@
+# DeepWiki 索引 — gchq/CyberChef
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 298087 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Data Processing Engine](2.1-data-processing-engine.md)
+  - [2.2 Web Application Architecture](2.2-web-application-architecture.md)
+  - [2.3 Input/Output System](2.3-input-output-system.md)
+  - [2.4 Node.js API](2.4-node.js-api.md)
+- [3 Build and Development](3-build-and-development.md)
+  - [3.1 Build System and Configuration](3.1-build-system-and-configuration.md)
+  - [3.2 CI/CD and Deployment](3.2-ci-cd-and-deployment.md)
+- [4 Operations System](4-operations-system.md)
+  - [4.1 Operation Structure and UI](4.1-operation-structure-and-ui.md)
+  - [4.2 File Analysis Operations](4.2-file-analysis-operations.md)
+  - [4.3 Cryptographic Operations](4.3-cryptographic-operations.md)
+  - [4.4 Historical Cipher Operations](4.4-historical-cipher-operations.md)
+  - [4.5 Magic Operation](4.5-magic-operation.md)
+  - [4.6 Image Processing Operations](4.6-image-processing-operations.md)
+  - [4.7 Text Encoding Operations](4.7-text-encoding-operations.md)
+  - [4.8 Data Extraction Operations](4.8-data-extraction-operations.md)
+  - [4.9 QR Code and Barcode Operations](4.9-qr-code-and-barcode-operations.md)
+- [5 Testing Architecture](5-testing-architecture.md)
+  - [5.1 Node API Testing](5.1-node-api-testing.md)
+  - [5.2 Operation Testing](5.2-operation-testing.md)
+  - [5.3 Browser Testing](5.3-browser-testing.md)
+- [6 User Interface](6-user-interface.md)
+  - [6.1 Styling System](6.1-styling-system.md)
+- [7 Glossary](7-glossary.md)

@@ -1,0 +1,30 @@
+# DeepWiki 索引 — mandiant/capa
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 315585 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation](1.1-installation.md)
+  - [1.2 Basic Usage](1.2-basic-usage.md)
+- [2 Rule System](2-rule-system.md)
+  - [2.1 Rule Format](2.1-rule-format.md)
+  - [2.2 Rule Matching Engine](2.2-rule-matching-engine.md)
+  - [2.3 Writing Custom Rules](2.3-writing-custom-rules.md)
+- [3 Feature Extraction](3-feature-extraction.md)
+  - [3.1 Static Analysis](3.1-static-analysis.md)
+  - [3.2 Dynamic Analysis](3.2-dynamic-analysis.md)
+  - [3.3 Supported Backends](3.3-supported-backends.md)
+- [4 Analysis Pipeline](4-analysis-pipeline.md)
+  - [4.1 Result Document](4.1-result-document.md)
+  - [4.2 Output Formats](4.2-output-formats.md)
+- [5 IDE Integrations](5-ide-integrations.md)
+  - [5.1 IDA Pro Plugin](5.1-ida-pro-plugin.md)
+  - [5.2 Binary Ninja Integration](5.2-binary-ninja-integration.md)
+  - [5.3 Ghidra Integration](5.3-ghidra-integration.md)
+- [6 Advanced Usage](6-advanced-usage.md)
+  - [6.1 Rule Cache](6.1-rule-cache.md)
+  - [6.2 Batch Processing](6.2-batch-processing.md)
+- [7 Development](7-development.md)
+  - [7.1 Testing Framework](7.1-testing-framework.md)
+  - [7.2 CI/CD Pipeline](7.2-ci-cd-pipeline.md)
+  - [7.3 Contributing Guidelines](7.3-contributing-guidelines.md)

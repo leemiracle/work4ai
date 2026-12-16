@@ -1,0 +1,42 @@
+# DeepWiki 索引 — 0xeb/libghidra
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 234562 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started and Installation](1.1-getting-started-and-installation.md)
+  - [1.2 Architecture and Request Flow](1.2-architecture-and-request-flow.md)
+  - [1.3 Examples Catalog](1.3-examples-catalog.md)
+- [2 Protocol and RPC Contract](2-protocol-and-rpc-contract.md)
+  - [2.1 Proto Service Definitions](2.1-proto-service-definitions.md)
+  - [2.2 Code Generation Pipeline](2.2-code-generation-pipeline.md)
+  - [2.3 Generated Stubs by Language](2.3-generated-stubs-by-language.md)
+- [3 C++ SDK](3-c-sdk.md)
+  - [3.1 Public API Surface and Models](3.1-public-api-surface-and-models.md)
+  - [3.2 HttpClient Transport](3.2-httpclient-transport.md)
+  - [3.3 Local Offline Backend](3.3-local-offline-backend.md)
+  - [3.4 C++ Build System](3.4-c-build-system.md)
+- [4 Language Bindings and Clients](4-language-bindings-and-clients.md)
+  - [4.1 Python Package](4.1-python-package.md)
+  - [4.2 Rust Crate](4.2-rust-crate.md)
+  - [4.3 Headless Launch Support](4.3-headless-launch-support.md)
+- [5 Ghidra Java Host Extension](5-ghidra-java-host-extension.md)
+  - [5.1 Host Bootstrap and HTTP Server](5.1-host-bootstrap-and-http-server.md)
+  - [5.2 RPC Dispatch and Service Handlers](5.2-rpc-dispatch-and-service-handlers.md)
+  - [5.3 Runtime Layer](5.3-runtime-layer.md)
+- [6 Build, CI and Release Engineering](6-build-ci-and-release-engineering.md)
+  - [6.1 CI Workflow Jobs](6.1-ci-workflow-jobs.md)
+  - [6.2 Versioning and Release Artifacts](6.2-versioning-and-release-artifacts.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [Arch Adapter, Decompiler Pool and Symbols](x1-arch-adapter-decompiler-pool-and-symbols.md)
+- [Embedded Decompiler Engine](x2-embedded-decompiler-engine.md)
+- [Functions, Decompiler and Xrefs Runtimes](x3-functions-decompiler-and-xrefs-runtimes.md)
+- [Ghidra Source Patches and Spec Embedding](x4-ghidra-source-patches-and-spec-embedding.md)
+- [Listing, Memory, Symbols and Types Runtimes](x5-listing-memory-symbols-and-types-runtimes.md)
+- [Python CLI Tools](x6-python-cli-tools.md)
+- [Python Native Bindings and Wheels](x7-python-native-bindings-and-wheels.md)
+- [Rust Dependencies and Lockfile](x8-rust-dependencies-and-lockfile.md)
+- [Rust Local Backend and CXX Bridge](x9-rust-local-backend-and-cxx-bridge.md)
+- [Session, Health and Analysis Runtimes](x10-session-health-and-analysis-runtimes.md)

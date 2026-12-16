@@ -1,0 +1,32 @@
+# DeepWiki 索引 — DES-Lab/AALpy
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 27 页 · 全文 291687 字符
+
+- [1 AALpy Overview](1-aalpy-overview.md)
+  - [1.1 Installation and Quick Start](1.1-installation-and-quick-start.md)
+  - [1.2 Key Concepts](1.2-key-concepts.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Automaton Base Classes](2.1-automaton-base-classes.md)
+  - [2.2 System Under Learning Interface](2.2-system-under-learning-interface.md)
+  - [2.3 Equivalence Oracles](2.3-equivalence-oracles.md)
+- [3 Active Learning Algorithms](3-active-learning-algorithms.md)
+  - [3.1 L* Algorithm Family](3.1-l-algorithm-family.md)
+  - [3.2 Stochastic Learning](3.2-stochastic-learning.md)
+  - [3.3 Non-Deterministic Learning](3.3-non-deterministic-learning.md)
+- [4 Passive Learning Algorithms](4-passive-learning-algorithms.md)
+  - [4.1 Generalized State Merging Framework](4.1-generalized-state-merging-framework.md)
+  - [4.2 RPNI Algorithm Family](4.2-rpni-algorithm-family.md)
+  - [4.3 Alergia for Stochastic Models](4.3-alergia-for-stochastic-models.md)
+- [5 Automaton Types Reference](5-automaton-types-reference.md)
+  - [5.1 Deterministic Automata](5.1-deterministic-automata.md)
+  - [5.2 Stochastic Automata](5.2-stochastic-automata.md)
+  - [5.3 Pushdown Automata](5.3-pushdown-automata.md)
+  - [5.4 Non-Deterministic Automata](5.4-non-deterministic-automata.md)
+- [6 Utilities and Tools](6-utilities-and-tools.md)
+  - [6.1 Model Generation and Validation](6.1-model-generation-and-validation.md)
+  - [6.2 Visualization and File I/O](6.2-visualization-and-file-i-o.md)
+- [7 Advanced Topics](7-advanced-topics.md)
+  - [7.1 Counterexample Processing Strategies](7.1-counterexample-processing-strategies.md)
+  - [7.2 Adaptive and Reference-Guided Learning](7.2-adaptive-and-reference-guided-learning.md)
+- [8 Testing and Benchmarks](8-testing-and-benchmarks.md)

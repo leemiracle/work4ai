@@ -1,0 +1,31 @@
+# DeepWiki 索引 — cea-sec/miasm
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 26 页 · 全文 314624 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 Expression System](2.1-expression-system.md)
+  - [2.2 Intermediate Representation (IR)](2.2-intermediate-representation-ir.md)
+  - [2.3 Architecture Support](2.3-architecture-support.md)
+  - [2.4 Graph System](2.4-graph-system.md)
+- [3 Analysis Capabilities](3-analysis-capabilities.md)
+  - [3.1 Data Flow Analysis](3.1-data-flow-analysis.md)
+  - [3.2 Dependency Graph](3.2-dependency-graph.md)
+  - [3.3 Symbolic Execution](3.3-symbolic-execution.md)
+  - [3.4 Dynamic Symbolic Execution](3.4-dynamic-symbolic-execution.md)
+  - [3.5 Binary Analysis](3.5-binary-analysis.md)
+- [4 Emulation System](4-emulation-system.md)
+  - [4.1 JIT Compilation](4.1-jit-compilation.md)
+  - [4.2 Sandbox Environment](4.2-sandbox-environment.md)
+  - [4.3 Windows API Simulation](4.3-windows-api-simulation.md)
+- [5 Integration and Extensions](5-integration-and-extensions.md)
+  - [5.1 IDA Pro Integration](5.1-ida-pro-integration.md)
+  - [5.2 Z3/SMT2 Integration](5.2-z3-smt2-integration.md)
+  - [5.3 C Type Inference](5.3-c-type-inference.md)
+- [6 Binary Handling](6-binary-handling.md)
+  - [6.1 Binary Streams](6.1-binary-streams.md)
+  - [6.2 PE/ELF Loading](6.2-pe-elf-loading.md)
+- [7 Testing Framework](7-testing-framework.md)
+  - [7.1 Regression Testing](7.1-regression-testing.md)
+  - [7.2 Architecture Testing](7.2-architecture-testing.md)
