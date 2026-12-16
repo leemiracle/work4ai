@@ -1,0 +1,47 @@
+---
+productId: upper.ttrpg
+status: preview
+lastVerified: 2026-10-28
+---
+# TTRPGs and AI game mastering
+
+> Preview: production, rule adjudication, AI hosting, and saves exist. The complete multiplayer experience is unfinished; public online multiplayer is not deployed.
+
+
+## Room operations and timeout recovery
+
+After a failed room operation, inspect its original operation and current state. Cancellation and timeout apply through response-body reading. Definitively rejected commands release waiting while retaining author drafts. Unknown-result operations keep their receipts for inspection before the next action. Existing saves are checked against their original seats and player authorization, and runtime media follow the current viewer and instance. See [PR #256](https://github.com/yuanbw2025/storyforge/pull/256).
+
+## Try an existing campaign
+
+Open TTRPG → Library / Play (跑团 → 作品库 / 游玩) and select Fog Harbor: The Last Lamp (雾港：最后一盏灯). AI game-master experiences require a working model configuration. Do not confuse this with the no-API Fog Harbor: The Lost-Tide Bells (雾港：失潮钟声).
+
+Check the work's requirements, start a session, and follow the host's prompts. After pausing, find progress under Sessions and resume (团局与续团).
+
+## Create a campaign
+
+1. Create or select a work in the library and open Production (制作台).
+2. Configure world/instructions, campaign vision, rules/house rules, host/seats, character-creation policy, plot structure, information/consensus, and media plans.
+3. Optionally organize candidates through Planning conversation (方案会谈); review and confirm the production plan.
+4. Start Production flow (制作流程), checking campaign/scenes, character sheets, maps, and handbooks.
+5. Resolve blocking issues under Checks and playtest (检查与试玩), then open Publishing and versions (发布与版本).
+6. Play from a definite product version using the tabletop, character inventory, and session records.
+
+## Open TTRPG trial and narration
+
+In the development-preview library, enable Open TTRPG trial (启用开放跑团试用（实验性）), then choose New open TTRPG (preview) (新建开放跑团（预览）). This preference is saved only in the current browser. Existing scripted works and saves remain.
+
+1. Review the frozen world, goals, rules, and budget in the production workspace. Use author design and consultation to prepare requirements. Saving a draft does not generate content; explicitly start after reviewing the plan.
+2. Review campaign, character, and situation candidates, freeze a release, and start a session. Shared facts, clue sharing, Oracle, and action consequences retain their authorization and confirmation steps. Host, companion, and player knowledge stay separate.
+3. After interruption, inspect session records and pending results, then use recovery for the original run. Do not repeatedly resend unknown-result calls or edit saves to bypass settlement.
+4. Use Narration preview and selection (旁白试听与选择) before starting to audition voices and adjust speed. Newly generated narration uses the selected voice; existing audio retains its original voice, with playback speed adjustable separately. Generated tracks still require listening and confirmation; playing is not adoption.
+
+Local Qwen synthesis requires an Apple Silicon Mac with its runtime configured; it does not establish local generation on every device. More than 30 effective turns, independent full human play, and listening quality still require acceptance. Public online multiplayer remains unavailable. Source: [PR #196](https://github.com/yuanbw2025/storyforge/pull/196).
+
+## Rules, secrets, and saves
+
+The system distinguishes information available to the host, players, and NPCs. Adjudication and effects are recorded in events and saves. Authors must still check secret distribution and whether rulings match the group's agreement.
+
+An Online room page does not mean public multiplayer is available. Complete media, field-by-field output editing, and multiplayer services still have boundaries.
+
+Continue: Sealing and release · Model configuration.
