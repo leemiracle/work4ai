@@ -1,0 +1,30 @@
+# DeepWiki 索引 — MiniMax-AI/One-RL-to-See-Them-All
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-14
+> 结构 25 页 · 全文 248725 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Key Results and Performance](1.1-key-results-and-performance.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation and Dependencies](2.1-installation-and-dependencies.md)
+  - [2.2 Quick Start Training](2.2-quick-start-training.md)
+- [3 V-Triune Framework](3-v-triune-framework.md)
+  - [3.1 Sample-Level Data Formatting](3.1-sample-level-data-formatting.md)
+  - [3.2 Verifier-Level Reward Computation](3.2-verifier-level-reward-computation.md)
+  - [3.3 Source-Level Metric Monitoring](3.3-source-level-metric-monitoring.md)
+- [4 Reward System](4-reward-system.md)
+  - [4.1 Reward Server Architecture](4.1-reward-server-architecture.md)
+  - [4.2 Verification System](4.2-verification-system.md)
+  - [4.3 Detection and Computer Vision Utilities](4.3-detection-and-computer-vision-utilities.md)
+  - [4.4 COCO Dataset Integration](4.4-coco-dataset-integration.md)
+- [5 Model Infrastructure](5-model-infrastructure.md)
+  - [5.1 VERL Model System](5.1-verl-model-system.md)
+  - [5.2 Llama Model Implementations](5.2-llama-model-implementations.md)
+  - [5.3 Checkpoint Management](5.3-checkpoint-management.md)
+- [6 Training and Deployment](6-training-and-deployment.md)
+  - [6.1 Training Configuration and Execution](6.1-training-configuration-and-execution.md)
+  - [6.2 Model Merging and Conversion](6.2-model-merging-and-conversion.md)
+  - [6.3 Containerized Deployment](6.3-containerized-deployment.md)
+- [7 Development and Advanced Topics](7-development-and-advanced-topics.md)
+  - [7.1 Development Environment Setup](7.1-development-environment-setup.md)
+  - [7.2 Extending the Verification System](7.2-extending-the-verification-system.md)

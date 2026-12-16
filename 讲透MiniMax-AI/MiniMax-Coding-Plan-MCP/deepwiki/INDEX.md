@@ -1,0 +1,42 @@
+# DeepWiki 索引 — MiniMax-AI/MiniMax-Coding-Plan-MCP
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-14
+> 结构 32 页 · 全文 491172 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation](2.1-installation.md)
+  - [2.2 Configuration](2.2-configuration.md)
+  - [2.3 MCP Client Setup](2.3-mcp-client-setup.md)
+  - [2.4 Regional API Setup](2.4-regional-api-setup.md)
+- [3 Core Server Architecture](3-core-server-architecture.md)
+  - [3.1 Server Initialization](3.1-server-initialization.md)
+  - [3.2 FastMCP Integration](3.2-fastmcp-integration.md)
+  - [3.3 API Client](3.3-api-client.md)
+- [4 Tools](4-tools.md)
+  - [4.1 web_search Tool](4.1-web-search-tool.md)
+  - [4.2 understand_image Tool](4.2-understand-image-tool.md)
+- [5 Error Handling](5-error-handling.md)
+  - [5.1 Exception Types](5.1-exception-types.md)
+  - [5.2 Common Issues and Troubleshooting](5.2-common-issues-and-troubleshooting.md)
+- [6 Development](6-development.md)
+  - [6.1 Development Environment Setup](6.1-development-environment-setup.md)
+  - [6.2 Running in Development Mode](6.2-running-in-development-mode.md)
+  - [6.3 Testing](6.3-testing.md)
+  - [6.4 Code Quality Tools](6.4-code-quality-tools.md)
+  - [6.5 Building and Deployment](6.5-building-and-deployment.md)
+- [7 API Reference](7-api-reference.md)
+  - [7.1 Utility Functions](7.1-utility-functions.md)
+  - [7.2 Constants and Configuration](7.2-constants-and-configuration.md)
+  - [7.3 Package Structure](7.3-package-structure.md)
+- [8 Advanced Topics](8-advanced-topics.md)
+  - [8.1 Transport Mechanisms](8.1-transport-mechanisms.md)
+  - [8.2 Resource Mode Configuration](8.2-resource-mode-configuration.md)
+  - [8.3 Custom Client Integration](8.3-custom-client-integration.md)
+- [9 Contributing](9-contributing.md)
+- [10 License](10-license.md)
+
+## 附：结构清单外的页
+- [Image Processing Pipeline](x1-image-processing-pipeline.md)
+- [understand_image API Call Flow](x2-understand-image-api-call-flow.md)
+- [web_search API Call Flow](x3-web-search-api-call-flow.md)

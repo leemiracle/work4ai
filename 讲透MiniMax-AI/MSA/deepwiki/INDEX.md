@@ -1,0 +1,30 @@
+# DeepWiki 索引 — MiniMax-AI/MSA
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-14
+> 结构 25 页 · 全文 188041 字符
+
+- [1 MiniMax Sparse Attention (MSA) — Overview](1-minimax-sparse-attention-msa-overview.md)
+  - [1.1 Getting Started: Installation and Warmup](1.1-getting-started-installation-and-warmup.md)
+  - [1.2 Architecture Overview: Two Stacks and the Bridge](1.2-architecture-overview-two-stacks-and-the-bridge.md)
+- [2 csrc JIT Stack: Dense FMHA and Sparse TopK](2-csrc-jit-stack-dense-fmha-and-sparse-topk.md)
+  - [2.1 Python API: fmha_sm100_plan, fmha_sm100, and sparse_topk_select](2.1-python-api-fmha-sm100-plan-fmha-sm100-and-sparse-topk-select.md)
+  - [2.2 JIT Compilation System](2.2-jit-compilation-system.md)
+  - [2.3 CUDA Kernel Implementation: Params, Planner, and Reduction](2.3-cuda-kernel-implementation-params-planner-and-reduction.md)
+  - [2.4 CUTLASS Kernel Headers: Warp-Specialized Forward Pass](2.4-cutlass-kernel-headers-warp-specialized-forward-pass.md)
+  - [2.5 Utility Headers: Vector Types, Masking, Memory, and Tracing](2.5-utility-headers-vector-types-masking-memory-and-tracing.md)
+- [3 CuTe-DSL Stack: Block-Sparse Attention](3-cute-dsl-stack-block-sparse-attention.md)
+  - [3.1 Public Interface: sparse_atten_func and SparseDecodePagedAttentionWrapper](3.1-public-interface-sparse-atten-func-and-sparsedecodepagedattentionwrapper.md)
+  - [3.2 Sparse Forward Kernels: BF16, FP8, and NVFP4](3.2-sparse-forward-kernels-bf16-fp8-and-nvfp4.md)
+  - [3.3 Paged FP8 Decode Kernel and Decode Schedule](3.3-paged-fp8-decode-kernel-and-decode-schedule.md)
+  - [3.4 Tile Schedulers: Static, Persistent, and CLC](3.4-tile-schedulers-static-persistent-and-clc.md)
+  - [3.5 CSR Metadata: Building and Using Sparse Indices](3.5-csr-metadata-building-and-using-sparse-indices.md)
+  - [3.6 FP4 Indexer: Block-Score Computation](3.6-fp4-indexer-block-score-computation.md)
+  - [3.7 Quantization Utilities: NVFP4 and FP8](3.7-quantization-utilities-nvfp4-and-fp8.md)
+  - [3.8 CuTe-DSL Common Utilities](3.8-cute-dsl-common-utilities.md)
+- [4 Testing and Validation](4-testing-and-validation.md)
+  - [4.1 Integration and Smoke Tests](4.1-integration-and-smoke-tests.md)
+  - [4.2 Regression Tests and CuTe-DSL Tests](4.2-regression-tests-and-cute-dsl-tests.md)
+- [5 Benchmarking](5-benchmarking.md)
+  - [5.1 bench_sparse_attention_ops.py: Full Sweep Benchmark](5.1-bench-sparse-attention-ops.py-full-sweep-benchmark.md)
+  - [5.2 CuTe-DSL Benchmarks: Sparse Attention and FP4 Indexer](5.2-cute-dsl-benchmarks-sparse-attention-and-fp4-indexer.md)
+- [6 Glossary](6-glossary.md)

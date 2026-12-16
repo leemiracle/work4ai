@@ -1,0 +1,33 @@
+# DeepWiki 索引 — MiniMax-AI/MiniMax-M2.5
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-14
+> 结构 28 页 · 全文 468609 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 Model Capabilities](3-model-capabilities.md)
+- [4 MiniMax Agent Platform](4-minimax-agent-platform.md)
+- [5 API Platform](5-api-platform.md)
+- [6 Local Deployment](6-local-deployment.md)
+  - [6.1 Choosing a Deployment Method](6.1-choosing-a-deployment-method.md)
+  - [6.2 SGLang Deployment](6.2-sglang-deployment.md)
+  - [6.3 vLLM Deployment](6.3-vllm-deployment.md)
+  - [6.4 Transformers Deployment](6.4-transformers-deployment.md)
+  - [6.5 Hardware Requirements and Configuration](6.5-hardware-requirements-and-configuration.md)
+  - [6.6 Deployment Troubleshooting](6.6-deployment-troubleshooting.md)
+- [7 Tool Calling](7-tool-calling.md)
+  - [7.1 Tool Definition Format](7.1-tool-definition-format.md)
+  - [7.2 Automatic Tool Call Parsing](7.2-automatic-tool-call-parsing.md)
+  - [7.3 Manual Tool Call Parsing](7.3-manual-tool-call-parsing.md)
+  - [7.4 Tool Execution and Results](7.4-tool-execution-and-results.md)
+- [8 Training Architecture](8-training-architecture.md)
+  - [8.1 Forge RL Framework](8.1-forge-rl-framework.md)
+  - [8.2 RL Algorithms and Rewards](8.2-rl-algorithms-and-rewards.md)
+  - [8.3 Training Optimizations](8.3-training-optimizations.md)
+- [9 Performance and Benchmarks](9-performance-and-benchmarks.md)
+  - [9.1 Coding Benchmarks](9.1-coding-benchmarks.md)
+  - [9.2 Search and Tool Use Benchmarks](9.2-search-and-tool-use-benchmarks.md)
+  - [9.3 Agent and Office Work Benchmarks](9.3-agent-and-office-work-benchmarks.md)
+  - [9.4 Efficiency and Cost Analysis](9.4-efficiency-and-cost-analysis.md)
+- [10 License and Terms](10-license-and-terms.md)
+- [11 Support and Contact](11-support-and-contact.md)

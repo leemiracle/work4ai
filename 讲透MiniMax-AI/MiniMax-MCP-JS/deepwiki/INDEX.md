@@ -1,0 +1,32 @@
+# DeepWiki 索引 — MiniMax-AI/MiniMax-MCP-JS
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-12-14
+> 结构 27 页 · 全文 283218 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Key Features](1.1-key-features.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation](2.1-installation.md)
+  - [2.2 Configuration](2.2-configuration.md)
+  - [2.3 Basic Usage Examples](2.3-basic-usage-examples.md)
+- [3 System Architecture](3-system-architecture.md)
+  - [3.1 Configuration System](3.1-configuration-system.md)
+  - [3.2 Transport Modes](3.2-transport-modes.md)
+  - [3.3 Resource Management](3.3-resource-management.md)
+- [4 API Layer](4-api-layer.md)
+  - [4.1 Media Service](4.1-media-service.md)
+  - [4.2 Text-to-Speech API](4.2-text-to-speech-api.md)
+  - [4.3 Image Generation API](4.3-image-generation-api.md)
+  - [4.4 Video Generation API](4.4-video-generation-api.md)
+  - [4.5 Voice Cloning API](4.5-voice-cloning-api.md)
+- [5 Tools Reference](5-tools-reference.md)
+  - [5.1 text_to_audio Tool](5.1-text-to-audio-tool.md)
+  - [5.2 text_to_image Tool](5.2-text-to-image-tool.md)
+  - [5.3 generate_video Tool](5.3-generate-video-tool.md)
+  - [5.4 voice_clone Tool](5.4-voice-clone-tool.md)
+- [6 Integration with MCP Clients](6-integration-with-mcp-clients.md)
+- [7 Deployment](7-deployment.md)
+  - [7.1 Docker Deployment](7.1-docker-deployment.md)
+- [8 Development Guide](8-development-guide.md)
+  - [8.1 Project Structure](8.1-project-structure.md)
+  - [8.2 Dependencies](8.2-dependencies.md)
