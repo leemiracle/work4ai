@@ -1,0 +1,41 @@
+# DeepWiki 索引 — mit-han-lab/spatten
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-22
+> 结构 29 页 · 全文 582222 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+  - [1.2 Key Concepts](1.2-key-concepts.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Software Installation](2.1-software-installation.md)
+  - [2.2 Running SpAtten Llama Chatbot](2.2-running-spatten-llama-chatbot.md)
+  - [2.3 Hardware Simulation Setup](2.3-hardware-simulation-setup.md)
+- [3 Software Guide](3-software-guide.md)
+  - [3.1 KV Cache Optimization](3.1-kv-cache-optimization.md)
+  - [3.2 Token Pruning Strategy](3.2-token-pruning-strategy.md)
+  - [3.3 API Reference](3.3-api-reference.md)
+- [4 Hardware Architecture](4-hardware-architecture.md)
+  - [4.1 Pipeline Overview](4.1-pipeline-overview.md)
+  - [4.2 Core Components](4.2-core-components.md)
+  - [4.3 Memory System](4.3-memory-system.md)
+  - [4.4 Progressive Quantization](4.4-progressive-quantization.md)
+  - [4.5 Utility Components](4.5-utility-components.md)
+- [5 Simulation and Testing](5-simulation-and-testing.md)
+  - [5.1 Simulation Infrastructure](5.1-simulation-infrastructure.md)
+  - [5.2 Running Hardware Simulations](5.2-running-hardware-simulations.md)
+  - [5.3 Workload Generation](5.3-workload-generation.md)
+  - [5.4 Performance Analysis](5.4-performance-analysis.md)
+- [6 Development Guide](6-development-guide.md)
+  - [6.1 Build System](6.1-build-system.md)
+  - [6.2 Configuration System](6.2-configuration-system.md)
+  - [6.3 Adding New Components](6.3-adding-new-components.md)
+- [7 Reference](7-reference.md)
+  - [7.1 License and Citation](7.1-license-and-citation.md)
+  - [7.2 Glossary](7.2-glossary.md)
+
+## 附：结构清单外的页
+- [Buffer Management](x1-buffer-management.md)
+- [Compute Units](x2-compute-units.md)
+- [Matrix Fetcher](x3-matrix-fetcher.md)
+- [SpAttenController](x4-spattencontroller.md)
+- [TopK Engine](x5-topk-engine.md)

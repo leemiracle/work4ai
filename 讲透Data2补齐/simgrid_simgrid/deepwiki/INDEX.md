@@ -1,0 +1,32 @@
+# DeepWiki 索引 — simgrid/simgrid
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-22
+> 结构 27 页 · 全文 418115 字符
+
+- [1 SimGrid Overview](1-simgrid-overview.md)
+  - [1.1 Architecture and Core Components](1.1-architecture-and-core-components.md)
+  - [1.2 Installation and Configuration](1.2-installation-and-configuration.md)
+- [2 Build System](2-build-system.md)
+  - [2.1 CMake Configuration](2.1-cmake-configuration.md)
+  - [2.2 Package Definitions](2.2-package-definitions.md)
+- [3 Actor System](3-actor-system.md)
+  - [3.1 Actor Implementation](3.1-actor-implementation.md)
+  - [3.2 Actor Activities](3.2-actor-activities.md)
+- [4 Network and Platform Modeling](4-network-and-platform-modeling.md)
+  - [4.1 Host and Link Resources](4.1-host-and-link-resources.md)
+  - [4.2 NetZones and Routing](4.2-netzones-and-routing.md)
+- [5 MPI Simulation (SMPI)](5-mpi-simulation-smpi.md)
+  - [5.1 SMPI Architecture](5.1-smpi-architecture.md)
+  - [5.2 SMPI Runtime and Compilation](5.2-smpi-runtime-and-compilation.md)
+- [6 Model Checking](6-model-checking.md)
+  - [6.1 Model Checking Architecture](6.1-model-checking-architecture.md)
+  - [6.2 Communication Determinism](6.2-communication-determinism.md)
+- [7 Programming Interfaces](7-programming-interfaces.md)
+  - [7.1 Python Bindings](7.1-python-bindings.md)
+  - [7.2 Java Bindings](7.2-java-bindings.md)
+- [8 Instrumentation and Tracing](8-instrumentation-and-tracing.md)
+  - [8.1 Logging System](8.1-logging-system.md)
+  - [8.2 Performance Visualization](8.2-performance-visualization.md)
+- [9 Advanced Topics](9-advanced-topics.md)
+  - [9.1 Configuration System](9.1-configuration-system.md)
+  - [9.2 Parallel Execution](9.2-parallel-execution.md)

@@ -1,0 +1,30 @@
+# DeepWiki 索引 — umd-memsys/DRAMsim3
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-22
+> 结构 25 页 · 全文 252869 字符
+
+- [1 Overview](1-overview.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Memory System Interface](2.1-memory-system-interface.md)
+  - [2.2 Data Structures](2.2-data-structures.md)
+- [3 Configuration System](3-configuration-system.md)
+  - [3.1 Address Mapping](3.1-address-mapping.md)
+  - [3.2 Timing Parameters](3.2-timing-parameters.md)
+- [4 Controller](4-controller.md)
+  - [4.1 Command Queue](4.1-command-queue.md)
+  - [4.2 Channel State](4.2-channel-state.md)
+  - [4.3 Bank State](4.3-bank-state.md)
+  - [4.4 Refresh Mechanism](4.4-refresh-mechanism.md)
+- [5 Memory Technologies](5-memory-technologies.md)
+  - [5.1 JEDEC DRAM Systems](5.1-jedec-dram-systems.md)
+  - [5.2 HMC Memory System](5.2-hmc-memory-system.md)
+  - [5.3 STT-MRAM Configuration](5.3-stt-mram-configuration.md)
+  - [5.4 Ideal Memory System](5.4-ideal-memory-system.md)
+- [6 CPU Interface](6-cpu-interface.md)
+  - [6.1 Trace-Based Simulation](6.1-trace-based-simulation.md)
+- [7 Statistics Collection](7-statistics-collection.md)
+- [8 Thermal Modeling](8-thermal-modeling.md)
+  - [8.1 Thermal Replay](8.1-thermal-replay.md)
+  - [8.2 Visualization Tools](8.2-visualization-tools.md)
+- [9 Build System](9-build-system.md)
+  - [9.1 Integration with Other Simulators](9.1-integration-with-other-simulators.md)

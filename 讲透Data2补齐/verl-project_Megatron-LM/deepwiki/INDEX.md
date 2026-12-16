@@ -1,0 +1,33 @@
+# DeepWiki 索引 — verl-project/Megatron-LM
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-22
+> 结构 28 页 · 全文 255865 字符
+
+- [1 Megatron Lite Overview](1-megatron-lite-overview.md)
+  - [1.1 Getting Started & Repository Layout](1.1-getting-started-repository-layout.md)
+  - [1.2 Core Concepts & Terminology](1.2-core-concepts-terminology.md)
+- [2 Runtime Architecture](2-runtime-architecture.md)
+  - [2.1 MegatronLite Runtime Backend (mlite)](2.1-megatronlite-runtime-backend-mlite.md)
+  - [2.2 Dynamic Context Parallelism Plugin](2.2-dynamic-context-parallelism-plugin.md)
+  - [2.3 Reference Backends: Bridge & MBridge](2.3-reference-backends-bridge-mbridge.md)
+- [3 Model Implementations](3-model-implementations.md)
+  - [3.1 Qwen3 MoE & Qwen3.5 Models](3.1-qwen3-moe-qwen3.5-models.md)
+  - [3.2 DeepSeek-V4 Model](3.2-deepseek-v4-model.md)
+  - [3.3 Kimi K2 & GLM-5 Models](3.3-kimi-k2-glm-5-models.md)
+- [4 Primitive Layer](4-primitive-layer.md)
+  - [4.1 Parallelism Primitives](4.1-parallelism-primitives.md)
+  - [4.2 Attention Modules](4.2-attention-modules.md)
+  - [4.3 Mixture-of-Experts (MoE) Primitives](4.3-mixture-of-experts-moe-primitives.md)
+  - [4.4 Optimizers](4.4-optimizers.md)
+  - [4.5 Checkpoint & Weight I/O](4.5-checkpoint-weight-i-o.md)
+  - [4.6 Quantization Primitives](4.6-quantization-primitives.md)
+  - [4.7 Custom Kernels & Ops](4.7-custom-kernels-ops.md)
+- [5 VERL Integration](5-verl-integration.md)
+  - [5.1 MegatronLiteEngine & VERL Engine Config](5.1-megatronliteengine-verl-engine-config.md)
+  - [5.2 Compatibility Layer & Weight Resync](5.2-compatibility-layer-weight-resync.md)
+  - [5.3 VERL Launch Scripts & Recipes](5.3-verl-launch-scripts-recipes.md)
+- [6 Miles Integration](6-miles-integration.md)
+- [7 Testing Infrastructure](7-testing-infrastructure.md)
+  - [7.1 Unit Tests](7.1-unit-tests.md)
+  - [7.2 Smoke Tests & Benchmark Correctness](7.2-smoke-tests-benchmark-correctness.md)
+- [8 Glossary](8-glossary.md)

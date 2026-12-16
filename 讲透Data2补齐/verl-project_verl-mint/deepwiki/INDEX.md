@@ -1,0 +1,30 @@
+# DeepWiki 索引 — verl-project/verl-mint
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-22
+> 结构 25 页 · 全文 163626 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Architecture Overview](1.2-architecture-overview.md)
+- [2 Core Service Layer](2-core-service-layer.md)
+  - [2.1 MintService and Sub-Services](2.1-mintservice-and-sub-services.md)
+  - [2.2 BackendRouter and Session Management](2.2-backendrouter-and-session-management.md)
+  - [2.3 Data Contracts and Schemas](2.3-data-contracts-and-schemas.md)
+- [3 FastAPI Application Layer](3-fastapi-application-layer.md)
+  - [3.1 REST API Endpoints](3.1-rest-api-endpoints.md)
+  - [3.2 Async Future Store and Session State](3.2-async-future-store-and-session-state.md)
+- [4 Backend Implementations](4-backend-implementations.md)
+  - [4.1 Qwen SFT Backend](4.1-qwen-sft-backend.md)
+  - [4.2 veRL Backend](4.2-verl-backend.md)
+  - [4.3 MinT Training Adapter](4.3-mint-training-adapter.md)
+- [5 Model Registry and Storage](5-model-registry-and-storage.md)
+  - [5.1 Model Registry](5.1-model-registry.md)
+  - [5.2 Storage and Artifact Management](5.2-storage-and-artifact-management.md)
+- [6 Testing Infrastructure](6-testing-infrastructure.md)
+  - [6.1 Unit Tests](6.1-unit-tests.md)
+  - [6.2 veRL Backend Tests and Fake Runtime](6.2-verl-backend-tests-and-fake-runtime.md)
+- [7 Scripts and Smoke Tests](7-scripts-and-smoke-tests.md)
+  - [7.1 Server-Side Smoke Scripts](7.1-server-side-smoke-scripts.md)
+  - [7.2 Client-Side Smoke Scripts and Scenarios](7.2-client-side-smoke-scripts-and-scenarios.md)
+- [8 Contributing and Project Maintenance](8-contributing-and-project-maintenance.md)
+- [9 Glossary](9-glossary.md)

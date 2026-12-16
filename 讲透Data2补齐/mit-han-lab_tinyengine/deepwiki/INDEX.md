@@ -1,0 +1,32 @@
+# DeepWiki 索引 — mit-han-lab/tinyengine
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-22
+> 结构 27 页 · 全文 302157 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Memory Optimization Techniques](1.1-memory-optimization-techniques.md)
+  - [1.2 Installation and Setup](1.2-installation-and-setup.md)
+- [2 Code Generation Pipeline](2-code-generation-pipeline.md)
+  - [2.1 TFLite Conversion](2.1-tflite-conversion.md)
+  - [2.2 Memory Scheduling](2.2-memory-scheduling.md)
+  - [2.3 Operator Code Generation](2.3-operator-code-generation.md)
+- [3 Core Inference Functions](3-core-inference-functions.md)
+  - [3.1 Convolution Operations](3.1-convolution-operations.md)
+  - [3.2 Image-to-Column Transformation](3.2-image-to-column-transformation.md)
+  - [3.3 Quantization and Requantization](3.3-quantization-and-requantization.md)
+- [4 Deployment Examples](4-deployment-examples.md)
+  - [4.1 OpenMV Camera Deployment](4.1-openmv-camera-deployment.md)
+  - [4.2 STM32 Microcontroller Deployment](4.2-stm32-microcontroller-deployment.md)
+  - [4.3 On-Device Training](4.3-on-device-training.md)
+- [5 Visual Wake Words (VWW) Example](5-visual-wake-words-vww-example.md)
+  - [5.1 Person Detection Example](5.1-person-detection-example.md)
+  - [5.2 Face Mask Detection Example](5.2-face-mask-detection-example.md)
+- [6 Performance Optimization](6-performance-optimization.md)
+  - [6.1 Matrix Multiplication Optimization](6.1-matrix-multiplication-optimization.md)
+  - [6.2 Benchmark Results](6.2-benchmark-results.md)
+- [7 Tutorials](7-tutorials.md)
+  - [7.1 Inference Tutorial](7.1-inference-tutorial.md)
+  - [7.2 Training Tutorial](7.2-training-tutorial.md)
+- [8 Model Compatibility](8-model-compatibility.md)
+  - [8.1 Supported Operators](8.1-supported-operators.md)
+  - [8.2 Testing and Verification](8.2-testing-and-verification.md)

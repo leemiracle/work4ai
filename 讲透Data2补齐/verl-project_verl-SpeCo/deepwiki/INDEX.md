@@ -1,0 +1,32 @@
+# DeepWiki 索引 — verl-project/verl-SpeCo
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-22
+> 结构 27 页 · 全文 207696 字符
+
+- [1 Overview: verl-SpeCo](1-overview-verl-speco.md)
+  - [1.1 Getting Started: Installation and Configuration](1.1-getting-started-installation-and-configuration.md)
+  - [1.2 Example Scripts and Quickstart Recipes](1.2-example-scripts-and-quickstart-recipes.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 SpecoTaskRunner and SpecoRayPPOTrainer](2.1-specotaskrunner-and-specorayppotrainer.md)
+  - [2.2 SpecoWorker: Distributed Drafter Training](2.2-specoworker-distributed-drafter-training.md)
+  - [2.3 Drafter Weight Publishing and Rollout Synchronization](2.3-drafter-weight-publishing-and-rollout-synchronization.md)
+- [3 Speculative Decoding Algorithms](3-speculative-decoding-algorithms.md)
+  - [3.1 EAGLE3: Architecture and Training Backend](3.1-eagle3-architecture-and-training-backend.md)
+  - [3.2 DFLASH: Architecture and Training Backend](3.2-dflash-architecture-and-training-backend.md)
+  - [3.3 DSPARK: Architecture and Training Backend](3.3-dspark-architecture-and-training-backend.md)
+  - [3.4 P-EAGLE: Parallel Drafting Algorithm](3.4-p-eagle-parallel-drafting-algorithm.md)
+  - [3.5 Domino: DFlash with GRU Correction Head](3.5-domino-dflash-with-gru-correction-head.md)
+  - [3.6 EAGLE1 and EAGLE2: Architecture and Training Backend](3.6-eagle1-and-eagle2-architecture-and-training-backend.md)
+- [4 Rollout Engine Integrations](4-rollout-engine-integrations.md)
+  - [4.1 vLLM Runtime Integration](4.1-vllm-runtime-integration.md)
+  - [4.2 SGLang Runtime Integration](4.2-sglang-runtime-integration.md)
+- [5 Hidden State Collection (Old-Logprob Runtime)](5-hidden-state-collection-old-logprob-runtime.md)
+  - [5.1 oldlogprob_runtime: Monkey-Patching and Capture Lifecycle](5.1-oldlogprob-runtime-monkey-patching-and-capture-lifecycle.md)
+  - [5.2 Layer ID Resolution and Hidden Layout Contracts](5.2-layer-id-resolution-and-hidden-layout-contracts.md)
+- [6 Data Pipeline](6-data-pipeline.md)
+  - [6.1 Dataset Preprocessing and Chat Templates](6.1-dataset-preprocessing-and-chat-templates.md)
+  - [6.2 DataBuffer: Multi-Step Sample Accumulation](6.2-databuffer-multi-step-sample-accumulation.md)
+- [7 Testing and CI](7-testing-and-ci.md)
+  - [7.1 Unit and Integration Test Suite](7.1-unit-and-integration-test-suite.md)
+  - [7.2 Hardware CI: GPU and NPU Example Tests](7.2-hardware-ci-gpu-and-npu-example-tests.md)
+- [8 Glossary](8-glossary.md)
