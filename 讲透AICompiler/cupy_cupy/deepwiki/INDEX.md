@@ -1,0 +1,31 @@
+# DeepWiki 索引 — cupy/cupy
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 26 页 · 全文 308579 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Array System](2-core-array-system.md)
+  - [2.1 Array Creation and Manipulation](2.1-array-creation-and-manipulation.md)
+  - [2.2 Interoperability Protocols](2.2-interoperability-protocols.md)
+- [3 GPU Acceleration and CUDA Integration](3-gpu-acceleration-and-cuda-integration.md)
+  - [3.1 Memory Management](3.1-memory-management.md)
+  - [3.2 Device Management](3.2-device-management.md)
+  - [3.3 Kernel Compilation and Execution](3.3-kernel-compilation-and-execution.md)
+  - [3.4 Texture and Surface Memory](3.4-texture-and-surface-memory.md)
+  - [3.5 CUB and cuTENSOR Library Integration](3.5-cub-and-cutensor-library-integration.md)
+  - [3.6 JIT Kernel Authoring](3.6-jit-kernel-authoring.md)
+- [4 Mathematical Operations](4-mathematical-operations.md)
+  - [4.1 Reduction Operations](4.1-reduction-operations.md)
+  - [4.2 FFT (Fast Fourier Transform)](4.2-fft-fast-fourier-transform.md)
+  - [4.3 Element-wise and Universal Functions](4.3-element-wise-and-universal-functions.md)
+  - [4.4 Linear Algebra](4.4-linear-algebra.md)
+- [5 Specialized Functionality](5-specialized-functionality.md)
+  - [5.1 Random Number Generation](5.1-random-number-generation.md)
+  - [5.2 Sparse Matrix Operations](5.2-sparse-matrix-operations.md)
+  - [5.3 Distributed Computing](5.3-distributed-computing.md)
+  - [5.4 cupyx.scipy Ecosystem](5.4-cupyx.scipy-ecosystem.md)
+- [6 Development and Testing](6-development-and-testing.md)
+  - [6.1 Installation and Build System](6.1-installation-and-build-system.md)
+  - [6.2 Testing Framework](6.2-testing-framework.md)
+  - [6.3 CI/CD System](6.3-ci-cd-system.md)
+- [7 Glossary](7-glossary.md)

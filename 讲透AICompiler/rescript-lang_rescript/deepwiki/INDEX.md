@@ -1,0 +1,43 @@
+# DeepWiki 索引 — rescript-lang/rescript
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 31 页 · 全文 550384 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Package Distribution](1.1-package-distribution.md)
+  - [1.2 Architecture Overview](1.2-architecture-overview.md)
+- [2 ReScript Toolchain](2-rescript-toolchain.md)
+  - [2.1 ReScript Compiler (bsc)](2.1-rescript-compiler-bsc.md)
+  - [2.2 Build Systems](2.2-build-systems.md)
+  - [2.3 Command-Line Interface](2.3-command-line-interface.md)
+  - [2.4 Standard Library](2.4-standard-library.md)
+  - [2.5 Playground Compiler](2.5-playground-compiler.md)
+- [3 Language Processing](3-language-processing.md)
+  - [3.1 Syntax Parser](3.1-syntax-parser.md)
+  - [3.2 AST Processing and Transformation](3.2-ast-processing-and-transformation.md)
+  - [3.3 Pretty Printer](3.3-pretty-printer.md)
+  - [3.4 JSX Transformation](3.4-jsx-transformation.md)
+  - [3.5 External Declarations and JS Interop](3.5-external-declarations-and-js-interop.md)
+- [4 Static Analysis and Tooling](4-static-analysis-and-tooling.md)
+  - [4.1 Reanalyze Tool](4.1-reanalyze-tool.md)
+  - [4.2 Editor Support and LSP](4.2-editor-support-and-lsp.md)
+  - [4.3 GenType - TypeScript Generation](4.3-gentype-typescript-generation.md)
+- [5 Project Configuration](5-project-configuration.md)
+  - [5.1 Build Configuration Schema](5.1-build-configuration-schema.md)
+  - [5.2 Configuration Options Reference](5.2-configuration-options-reference.md)
+- [6 Development Workflow](6-development-workflow.md)
+  - [6.1 CI/CD Pipeline](6.1-ci-cd-pipeline.md)
+  - [6.2 Building from Source](6.2-building-from-source.md)
+  - [6.3 Testing Infrastructure](6.3-testing-infrastructure.md)
+  - [6.4 Release Process](6.4-release-process.md)
+  - [6.5 Version Management](6.5-version-management.md)
+- [7 Platform Support](7-platform-support.md)
+  - [7.1 Platform-Specific Packages](7.1-platform-specific-packages.md)
+  - [7.2 Build Artifacts and Executables](7.2-build-artifacts-and-executables.md)
+
+## 附：结构清单外的页
+- [Belt Data Structures](x1-belt-data-structures.md)
+- [Core Modules and Data Structures](x2-core-modules-and-data-structures.md)
+- [JavaScript Bindings](x3-javascript-bindings.md)
+- [Legacy Build System (Ninja)](x4-legacy-build-system-ninja.md)
+- [Rewatch Build System](x5-rewatch-build-system.md)

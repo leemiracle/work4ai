@@ -1,0 +1,42 @@
+# DeepWiki 索引 — mvt-project/mvt
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 32 页 · 全文 305213 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Command-Line Interfaces](1.1-command-line-interfaces.md)
+  - [1.2 Consensual Forensics and Usage Ethics](1.2-consensual-forensics-and-usage-ethics.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Indicators of Compromise System](2.1-indicators-of-compromise-system.md)
+  - [2.2 Command Execution Framework](2.2-command-execution-framework.md)
+  - [2.3 Module Architecture](2.3-module-architecture.md)
+  - [2.4 Alerts, Results and Output Files](2.4-alerts-results-and-output-files.md)
+- [3 iOS Analysis](3-ios-analysis.md)
+  - [3.1 iOS Data Sources](3.1-ios-data-sources.md)
+  - [3.2 iOS Forensic Modules](3.2-ios-forensic-modules.md)
+  - [3.3 iOS Version Management](3.3-ios-version-management.md)
+  - [3.4 iOS Sysdiagnose Analysis](3.4-ios-sysdiagnose-analysis.md)
+- [4 Android Analysis](4-android-analysis.md)
+  - [4.1 Android Data Sources](4.1-android-data-sources.md)
+  - [4.2 Android Backup Analysis](4.2-android-backup-analysis.md)
+  - [4.3 Android System Parsing](4.3-android-system-parsing.md)
+  - [4.4 Android Quick Forensics (AndroidQF)](4.4-android-quick-forensics-androidqf.md)
+  - [4.5 Android Intrusion Logs](4.5-android-intrusion-logs.md)
+- [5 Deployment](5-deployment.md)
+  - [5.1 Installation](5.1-installation.md)
+  - [5.2 Docker Deployment](5.2-docker-deployment.md)
+  - [5.3 Update and Maintenance System](5.3-update-and-maintenance-system.md)
+- [6 Development and Testing](6-development-and-testing.md)
+  - [6.1 Project Configuration](6.1-project-configuration.md)
+  - [6.2 Testing Framework](6.2-testing-framework.md)
+  - [6.3 Documentation System](6.3-documentation-system.md)
+- [7 Extensibility and Plugins](7-extensibility-and-plugins.md)
+  - [7.1 Custom Modules](7.1-custom-modules.md)
+  - [7.2 Custom Commands and CLI Plugins](7.2-custom-commands-and-cli-plugins.md)
+  - [7.3 Plugin Configuration and Updates](7.3-plugin-configuration-and-updates.md)
+- [8 Glossary](8-glossary.md)
+
+## 附：结构清单外的页
+- [Dumpsys Artifact Parsers](x1-dumpsys-artifact-parsers.md)
+- [Settings, Getprop and System State](x2-settings-getprop-and-system-state.md)
+- [Tombstone Crash Analysis](x3-tombstone-crash-analysis.md)

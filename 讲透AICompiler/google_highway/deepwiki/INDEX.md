@@ -1,0 +1,33 @@
+# DeepWiki 索引 — google/highway
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 28 页 · 全文 260494 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Type System and Tags](2.1-type-system-and-tags.md)
+  - [2.2 Dispatch Mechanism](2.2-dispatch-mechanism.md)
+  - [2.3 Vector Operations API](2.3-vector-operations-api.md)
+- [3 Platform-Specific Implementations](3-platform-specific-implementations.md)
+  - [3.1 x86 Implementation](3.1-x86-implementation.md)
+  - [3.2 ARM Implementation](3.2-arm-implementation.md)
+  - [3.3 RISC-V and Other Architectures](3.3-risc-v-and-other-architectures.md)
+  - [3.4 Fallback Implementations](3.4-fallback-implementations.md)
+- [4 Testing Framework](4-testing-framework.md)
+  - [4.1 Test Infrastructure](4.1-test-infrastructure.md)
+  - [4.2 Operation Verification](4.2-operation-verification.md)
+- [5 Build System and CI/CD](5-build-system-and-ci-cd.md)
+  - [5.1 Build Configuration](5.1-build-configuration.md)
+  - [5.2 Continuous Integration](5.2-continuous-integration.md)
+- [6 Utility Libraries](6-utility-libraries.md)
+  - [6.1 Vectorized QuickSort (VQSort)](6.1-vectorized-quicksort-vqsort.md)
+  - [6.2 SIMD Math Functions](6.2-simd-math-functions.md)
+  - [6.3 Thread Pool](6.3-thread-pool.md)
+  - [6.4 Memory Management](6.4-memory-management.md)
+  - [6.5 Loop Unrolling Framework](6.5-loop-unrolling-framework.md)
+  - [6.6 Environment Detection](6.6-environment-detection.md)
+  - [6.7 Additional Contrib Algorithms](6.7-additional-contrib-algorithms.md)
+- [7 Examples and Benchmarking](7-examples-and-benchmarking.md)
+  - [7.1 Example Programs](7.1-example-programs.md)
+  - [7.2 Nanobenchmark and Profiling](7.2-nanobenchmark-and-profiling.md)
+- [8 Glossary](8-glossary.md)

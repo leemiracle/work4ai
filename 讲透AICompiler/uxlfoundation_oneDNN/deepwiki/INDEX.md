@@ -1,0 +1,32 @@
+# DeepWiki 索引 — uxlfoundation/oneDNN
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 27 页 · 全文 426573 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core System Architecture](2-core-system-architecture.md)
+  - [2.1 API Layer and Type System](2.1-api-layer-and-type-system.md)
+  - [2.2 Primitive Execution Framework](2.2-primitive-execution-framework.md)
+  - [2.3 MatMul Primitive Infrastructure](2.3-matmul-primitive-infrastructure.md)
+  - [2.4 Verbose Logging and Profiling System](2.4-verbose-logging-and-profiling-system.md)
+- [3 CPU Backend Implementation](3-cpu-backend-implementation.md)
+  - [3.1 BRGEMM MatMul Primitive](3.1-brgemm-matmul-primitive.md)
+  - [3.2 BRGEMM Convolution Primitive](3.2-brgemm-convolution-primitive.md)
+  - [3.3 AArch64 and RISC-V CPU Backends](3.3-aarch64-and-risc-v-cpu-backends.md)
+- [4 GPU Backend Implementation](4-gpu-backend-implementation.md)
+  - [4.1 GPU GEMM JIT Generation](4.1-gpu-gemm-jit-generation.md)
+  - [4.2 GPU JIT IR Core System](4.2-gpu-jit-ir-core-system.md)
+  - [4.3 GPU JIT Tensor and Memory System](4.3-gpu-jit-tensor-and-memory-system.md)
+  - [4.4 SDPA Primitive for Attention](4.4-sdpa-primitive-for-attention.md)
+  - [4.5 Vendor GPU Backends (NVIDIA, AMD, Generic SYCL)](4.5-vendor-gpu-backends-nvidia-amd-generic-sycl.md)
+- [5 Graph API and Optimization](5-graph-api-and-optimization.md)
+  - [5.1 Graph Backend Architecture](5.1-graph-backend-architecture.md)
+  - [5.2 Graph Transformation Passes](5.2-graph-transformation-passes.md)
+- [6 Testing and Validation Infrastructure](6-testing-and-validation-infrastructure.md)
+  - [6.1 benchdnn Core Framework](6.1-benchdnn-core-framework.md)
+  - [6.2 benchdnn Primitive Drivers](6.2-benchdnn-primitive-drivers.md)
+  - [6.3 Graph Testing Infrastructure](6.3-graph-testing-infrastructure.md)
+- [7 Development Infrastructure](7-development-infrastructure.md)
+  - [7.1 CI/CD and Automation](7.1-ci-cd-and-automation.md)
+  - [7.2 Build System and Configuration](7.2-build-system-and-configuration.md)
+- [8 Glossary](8-glossary.md)

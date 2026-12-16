@@ -1,0 +1,30 @@
+# DeepWiki 索引 — pytorch/glow
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 25 页 · 全文 342134 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Key Concepts and Terminology](1.1-key-concepts-and-terminology.md)
+- [2 Core Representation](2-core-representation.md)
+  - [2.1 Graph Representation](2.1-graph-representation.md)
+  - [2.2 Tensor System](2.2-tensor-system.md)
+  - [2.3 Intermediate Representation (IR)](2.3-intermediate-representation-ir.md)
+- [3 Model Importers](3-model-importers.md)
+  - [3.1 PyTorch Integration](3.1-pytorch-integration.md)
+  - [3.2 ONNX Model Loading](3.2-onnx-model-loading.md)
+- [4 Optimization System](4-optimization-system.md)
+  - [4.1 Graph Optimization](4.1-graph-optimization.md)
+  - [4.2 Backend-Specific Optimizations](4.2-backend-specific-optimizations.md)
+- [5 Backend System](5-backend-system.md)
+  - [5.1 CPU Backend](5.1-cpu-backend.md)
+  - [5.2 OpenCL Backend](5.2-opencl-backend.md)
+  - [5.3 NNPI Backend](5.3-nnpi-backend.md)
+- [6 Runtime System](6-runtime-system.md)
+  - [6.1 Host Manager](6.1-host-manager.md)
+  - [6.2 Partitioning System](6.2-partitioning-system.md)
+- [7 Quantization](7-quantization.md)
+  - [7.1 Quantization Configuration](7.1-quantization-configuration.md)
+  - [7.2 Calibration and Profiling](7.2-calibration-and-profiling.md)
+- [8 Building and Testing](8-building-and-testing.md)
+  - [8.1 Example Networks](8.1-example-networks.md)
+  - [8.2 Testing Infrastructure](8.2-testing-infrastructure.md)

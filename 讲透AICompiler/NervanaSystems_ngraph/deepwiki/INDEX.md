@@ -1,0 +1,31 @@
+# DeepWiki 索引 — NervanaSystems/ngraph
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 26 页 · 全文 325119 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Graph Representation](2.1-graph-representation.md)
+  - [2.2 Operation System and Constants](2.2-operation-system-and-constants.md)
+- [3 Frontend Systems](3-frontend-systems.md)
+  - [3.1 ONNX Model Import](3.1-onnx-model-import.md)
+  - [3.2 Python API](3.2-python-api.md)
+  - [3.3 Graph Serialization](3.3-graph-serialization.md)
+- [4 Optimization System](4-optimization-system.md)
+  - [4.1 Pass Infrastructure and Pattern Matching](4.1-pass-infrastructure-and-pattern-matching.md)
+  - [4.2 Constant Folding](4.2-constant-folding.md)
+  - [4.3 Algebraic Simplification and Other Passes](4.3-algebraic-simplification-and-other-passes.md)
+- [5 Backend and Execution](5-backend-and-execution.md)
+  - [5.1 Backend Architecture](5.1-backend-architecture.md)
+  - [5.2 CPU Backend](5.2-cpu-backend.md)
+  - [5.3 Code Generation System](5.3-code-generation-system.md)
+  - [5.4 Interpreter Backend](5.4-interpreter-backend.md)
+  - [5.5 MLIR Backend (Experimental)](5.5-mlir-backend-experimental.md)
+- [6 Build and Infrastructure](6-build-and-infrastructure.md)
+  - [6.1 Build System and Dependencies](6.1-build-system-and-dependencies.md)
+  - [6.2 Python Bindings Build](6.2-python-bindings-build.md)
+  - [6.3 Core Utilities](6.3-core-utilities.md)
+- [7 Testing and Development Tools](7-testing-and-development-tools.md)
+  - [7.1 Testing Infrastructure](7.1-testing-infrastructure.md)
+  - [7.2 Benchmarking and Visualization](7.2-benchmarking-and-visualization.md)
+  - [7.3 Autodifferentiation Testing](7.3-autodifferentiation-testing.md)

@@ -1,0 +1,32 @@
+# DeepWiki 索引 — AutoGPTQ/AutoGPTQ
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 27 页 · 全文 295340 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Key Features](1.1-key-features.md)
+  - [1.2 System Requirements](1.2-system-requirements.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 BaseGPTQForCausalLM](2.1-basegptqforcausallm.md)
+  - [2.2 Quantization Process](2.2-quantization-process.md)
+  - [2.3 AutoGPTQForCausalLM Factory](2.3-autogptqforcausallm-factory.md)
+- [3 Model Implementations](3-model-implementations.md)
+  - [3.1 Llama and Other Popular Models](3.1-llama-and-other-popular-models.md)
+  - [3.2 Custom Model Support](3.2-custom-model-support.md)
+- [4 Quantized Linear Layers](4-quantized-linear-layers.md)
+  - [4.1 CUDA Implementation](4.1-cuda-implementation.md)
+  - [4.2 Exllama Implementation](4.2-exllama-implementation.md)
+  - [4.3 Marlin Implementation](4.3-marlin-implementation.md)
+  - [4.4 Other Backends](4.4-other-backends.md)
+- [5 Installation and Building](5-installation-and-building.md)
+  - [5.1 CUDA Build Process](5.1-cuda-build-process.md)
+  - [5.2 ROCm Build Process](5.2-rocm-build-process.md)
+- [6 Usage Guide](6-usage-guide.md)
+  - [6.1 Basic Quantization](6.1-basic-quantization.md)
+  - [6.2 Inference and Generation](6.2-inference-and-generation.md)
+  - [6.3 Evaluation Tasks](6.3-evaluation-tasks.md)
+- [7 Advanced Features](7-advanced-features.md)
+  - [7.1 PEFT Integration](7.1-peft-integration.md)
+  - [7.2 Fused Attention Modules](7.2-fused-attention-modules.md)
+- [8 Testing and Quality Assurance](8-testing-and-quality-assurance.md)
+  - [8.1 Testing Framework](8.1-testing-framework.md)

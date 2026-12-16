@@ -1,0 +1,31 @@
+# DeepWiki 索引 — sleuthkit/sleuthkit
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 492998 字符
+
+- [1 Overview](1-overview.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Database and Case Management](2.1-database-and-case-management.md)
+  - [2.2 JNI Bridge and Native Interface](2.2-jni-bridge-and-native-interface.md)
+- [3 Java API](3-java-api.md)
+  - [3.1 Content and File Model](3.1-content-and-file-model.md)
+  - [3.2 Blackboard and Artifacts System](3.2-blackboard-and-artifacts-system.md)
+  - [3.3 Timeline Management](3.3-timeline-management.md)
+  - [3.4 OS Account and Host Management](3.4-os-account-and-host-management.md)
+  - [3.5 Communications Analysis](3.5-communications-analysis.md)
+  - [3.6 Tagging and Scoring](3.6-tagging-and-scoring.md)
+- [4 Core C/C++ Components](4-core-c-c-components.md)
+  - [4.1 File System Support](4.1-file-system-support.md)
+  - [4.2 Image Format Handling](4.2-image-format-handling.md)
+  - [4.3 Hash Database Management](4.3-hash-database-management.md)
+  - [4.4 Automation Framework](4.4-automation-framework.md)
+- [5 Tools and Utilities](5-tools-and-utilities.md)
+  - [5.1 Logical Imager](5.1-logical-imager.md)
+  - [5.2 Command-Line Forensic Tools](5.2-command-line-forensic-tools.md)
+  - [5.3 fiwalk Disk Analysis Tool](5.3-fiwalk-disk-analysis-tool.md)
+  - [5.4 mactime Timeline Generation](5.4-mactime-timeline-generation.md)
+- [6 Build and Configuration](6-build-and-configuration.md)
+  - [6.1 Build System](6.1-build-system.md)
+  - [6.2 CI/CD Pipelines](6.2-ci-cd-pipelines.md)
+  - [6.3 Release Management](6.3-release-management.md)
+  - [6.4 Testing Infrastructure](6.4-testing-infrastructure.md)

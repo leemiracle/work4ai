@@ -1,0 +1,30 @@
+# DeepWiki 索引 — tensor-compiler/taco
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 25 页 · 全文 296569 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Command Line Interface](1.2-command-line-interface.md)
+- [2 Tensor Representation](2-tensor-representation.md)
+  - [2.1 Tensor Storage](2.1-tensor-storage.md)
+  - [2.2 Tensor Formats](2.2-tensor-formats.md)
+  - [2.3 Data Types and Dimensions](2.3-data-types-and-dimensions.md)
+- [3 Index Notation](3-index-notation.md)
+  - [3.1 Expression and Statement Nodes](3.1-expression-and-statement-nodes.md)
+  - [3.2 Parsing Tensor Expressions](3.2-parsing-tensor-expressions.md)
+  - [3.3 Transformations and Scheduling](3.3-transformations-and-scheduling.md)
+- [4 Lowering Process](4-lowering-process.md)
+  - [4.1 The Lowerer Framework](4.1-the-lowerer-framework.md)
+  - [4.2 Merge Lattice](4.2-merge-lattice.md)
+  - [4.3 Iteration and Tensor Paths](4.3-iteration-and-tensor-paths.md)
+  - [4.4 Workspace Management](4.4-workspace-management.md)
+- [5 Intermediate Representation](5-intermediate-representation.md)
+  - [5.1 IR Nodes](5.1-ir-nodes.md)
+  - [5.2 IR Visitors and Rewriters](5.2-ir-visitors-and-rewriters.md)
+- [6 Code Generation](6-code-generation.md)
+  - [6.1 C Code Generation](6.1-c-code-generation.md)
+  - [6.2 CUDA Code Generation](6.2-cuda-code-generation.md)
+  - [6.3 Target Architecture Specification](6.3-target-architecture-specification.md)
+- [7 Python Bindings](7-python-bindings.md)
+- [8 Testing Infrastructure](8-testing-infrastructure.md)

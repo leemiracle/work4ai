@@ -1,0 +1,32 @@
+# DeepWiki 索引 — facebookincubator/AITemplate
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 27 页 · 全文 390969 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Tensor and Operator System](2.1-tensor-and-operator-system.md)
+  - [2.2 Compilation Pipeline](2.2-compilation-pipeline.md)
+  - [2.3 Graph Visualization and Debugging](2.3-graph-visualization-and-debugging.md)
+- [3 FX2AIT: PyTorch to AITemplate](3-fx2ait-pytorch-to-aitemplate.md)
+  - [3.1 Operator Conversion](3.1-operator-conversion.md)
+  - [3.2 Tensor Specifications](3.2-tensor-specifications.md)
+  - [3.3 Graph Splitting and AITModule](3.3-graph-splitting-and-aitmodule.md)
+- [4 Backend System](4-backend-system.md)
+  - [4.1 CUDA and ROCm Target Definitions](4.1-cuda-and-rocm-target-definitions.md)
+  - [4.2 Builder and Compilation Process](4.2-builder-and-compilation-process.md)
+- [5 Operations](5-operations.md)
+  - [5.1 Matrix Multiplication (GEMM)](5.1-matrix-multiplication-gemm.md)
+  - [5.2 Elementwise and Fused Operations](5.2-elementwise-and-fused-operations.md)
+  - [5.3 Reduction Operations](5.3-reduction-operations.md)
+  - [5.4 Softmax](5.4-softmax.md)
+  - [5.5 Jagged Tensor Operations](5.5-jagged-tensor-operations.md)
+  - [5.6 Attention and Transformer Blocks](5.6-attention-and-transformer-blocks.md)
+- [6 Graph Optimizations](6-graph-optimizations.md)
+  - [6.1 Graph Transformation Pipeline](6.1-graph-transformation-pipeline.md)
+  - [6.2 Operator Fusion](6.2-operator-fusion.md)
+  - [6.3 Constant Folding](6.3-constant-folding.md)
+  - [6.4 No-Op Removal](6.4-no-op-removal.md)
+- [7 Applications and Examples](7-applications-and-examples.md)
+  - [7.1 Stable Diffusion Optimization](7.1-stable-diffusion-optimization.md)
+  - [7.2 Testing and Profiling](7.2-testing-and-profiling.md)

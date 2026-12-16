@@ -1,0 +1,33 @@
+# DeepWiki 索引 — gluon-lang/gluon
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 28 页 · 全文 332859 字符
+
+- [1 Gluon Overview](1-gluon-overview.md)
+- [2 Compiler Frontend](2-compiler-frontend.md)
+  - [2.1 Parser and AST](2.1-parser-and-ast.md)
+  - [2.2 Compilation Pipeline](2.2-compilation-pipeline.md)
+  - [2.3 Module System and Imports](2.3-module-system-and-imports.md)
+- [3 Type System](3-type-system.md)
+  - [3.1 Type Representation](3.1-type-representation.md)
+  - [3.2 Type Checking](3.2-type-checking.md)
+  - [3.3 Implicit Parameters](3.3-implicit-parameters.md)
+  - [3.4 Metadata and Renaming](3.4-metadata-and-renaming.md)
+- [4 Virtual Machine](4-virtual-machine.md)
+  - [4.1 VM Core](4.1-vm-core.md)
+  - [4.2 Thread and Execution](4.2-thread-and-execution.md)
+  - [4.3 Value Representation](4.3-value-representation.md)
+  - [4.4 Garbage Collection](4.4-garbage-collection.md)
+  - [4.5 Core Expression System](4.5-core-expression-system.md)
+- [5 API and Integration](5-api-and-integration.md)
+  - [5.1 VM API](5.1-vm-api.md)
+  - [5.2 Foreign Function Interface](5.2-foreign-function-interface.md)
+  - [5.3 Serialization](5.3-serialization.md)
+- [6 Developer Tools](6-developer-tools.md)
+  - [6.1 REPL](6.1-repl.md)
+  - [6.2 Code Completion](6.2-code-completion.md)
+  - [6.3 Error Reporting](6.3-error-reporting.md)
+- [7 Standard Library](7-standard-library.md)
+  - [7.1 Prelude](7.1-prelude.md)
+  - [7.2 Parser Combinator Library](7.2-parser-combinator-library.md)
+- [8 Testing and CI](8-testing-and-ci.md)

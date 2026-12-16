@@ -1,0 +1,31 @@
+# DeepWiki 索引 — XiaoMi/mace
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 26 页 · 全文 325126 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+  - [1.2 Supported Platforms and Hardware](1.2-supported-platforms-and-hardware.md)
+- [2 Model Conversion Pipeline](2-model-conversion-pipeline.md)
+  - [2.1 Transformer and Optimization](2.1-transformer-and-optimization.md)
+  - [2.2 Creating Engine from Models](2.2-creating-engine-from-models.md)
+- [3 Core Runtime System](3-core-runtime-system.md)
+  - [3.1 Tensor and Workspace](3.1-tensor-and-workspace.md)
+  - [3.2 Parameter Tuning and Optimization](3.2-parameter-tuning-and-optimization.md)
+- [4 Operations Library](4-operations-library.md)
+  - [4.1 Convolution Operations](4.1-convolution-operations.md)
+  - [4.2 Pooling Operations](4.2-pooling-operations.md)
+  - [4.3 Element-wise Operations](4.3-element-wise-operations.md)
+- [5 Hardware Backends](5-hardware-backends.md)
+  - [5.1 CPU Runtime](5.1-cpu-runtime.md)
+  - [5.2 OpenCL GPU Runtime](5.2-opencl-gpu-runtime.md)
+  - [5.3 Hexagon DSP Runtime](5.3-hexagon-dsp-runtime.md)
+  - [5.4 APU Runtime](5.4-apu-runtime.md)
+- [6 Build System and Deployment](6-build-system-and-deployment.md)
+  - [6.1 Bazel Build Configuration](6.1-bazel-build-configuration.md)
+  - [6.2 Docker Development Environment](6.2-docker-development-environment.md)
+  - [6.3 CMake Build System](6.3-cmake-build-system.md)
+- [7 Advanced Topics](7-advanced-topics.md)
+  - [7.1 Quantization](7.1-quantization.md)
+  - [7.2 Model Adaptation and Transformation](7.2-model-adaptation-and-transformation.md)
+  - [7.3 Custom Op Development](7.3-custom-op-development.md)

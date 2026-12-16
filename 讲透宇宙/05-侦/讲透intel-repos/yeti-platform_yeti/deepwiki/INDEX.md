@@ -1,0 +1,33 @@
+# DeepWiki 索引 — yeti-platform/yeti
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 28 页 · 全文 382451 字符
+
+- [1 YETI Platform Overview](1-yeti-platform-overview.md)
+  - [1.1 Installation and Deployment](1.1-installation-and-deployment.md)
+  - [1.2 Configuration Options](1.2-configuration-options.md)
+- [2 Core Data Architecture](2-core-data-architecture.md)
+  - [2.1 Observables](2.1-observables.md)
+  - [2.2 Entities](2.2-entities.md)
+  - [2.3 Indicators](2.3-indicators.md)
+  - [2.4 Graph Relationships](2.4-graph-relationships.md)
+  - [2.5 DFIQ (Digital Forensics Intelligence Quotient)](2.5-dfiq-digital-forensics-intelligence-quotient.md)
+- [3 API Reference](3-api-reference.md)
+  - [3.1 Observables API](3.1-observables-api.md)
+  - [3.2 Indicators API](3.2-indicators-api.md)
+  - [3.3 Entities API](3.3-entities-api.md)
+  - [3.4 Graph API](3.4-graph-api.md)
+  - [3.5 DFIQ API](3.5-dfiq-api.md)
+  - [3.6 Authentication and Authorization](3.6-authentication-and-authorization.md)
+- [4 Task Management System](4-task-management-system.md)
+  - [4.1 Feed Tasks](4.1-feed-tasks.md)
+  - [4.2 Analytics Tasks](4.2-analytics-tasks.md)
+  - [4.3 Export Tasks](4.3-export-tasks.md)
+  - [4.4 Event System](4.4-event-system.md)
+- [5 Threat Intelligence Integration](5-threat-intelligence-integration.md)
+  - [5.1 VirusTotal Integration](5.1-virustotal-integration.md)
+  - [5.2 MISP Integration](5.2-misp-integration.md)
+  - [5.3 Other Threat Feeds](5.3-other-threat-feeds.md)
+- [6 Extending YETI](6-extending-yeti.md)
+  - [6.1 Creating Custom Feeds](6.1-creating-custom-feeds.md)
+  - [6.2 Creating Custom Analytics](6.2-creating-custom-analytics.md)

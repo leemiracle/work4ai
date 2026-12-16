@@ -1,0 +1,31 @@
+# DeepWiki 索引 — parallel101/course
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 26 页 · 全文 305715 字符
+
+- [1 Course Overview](1-course-overview.md)
+- [2 Modern C++ Features](2-modern-c-features.md)
+  - [2.1 Memory Management with the Pig Struct](2.1-memory-management-with-the-pig-struct.md)
+  - [2.2 Move Semantics and RAII](2.2-move-semantics-and-raii.md)
+  - [2.3 Design Patterns and Best Practices](2.3-design-patterns-and-best-practices.md)
+- [3 Concurrency and Atomic Operations](3-concurrency-and-atomic-operations.md)
+  - [3.1 MTTest Framework](3.1-mttest-framework.md)
+  - [3.2 Thread Synchronization Primitives](3.2-thread-synchronization-primitives.md)
+  - [3.3 Lock-free Data Structures](3.3-lock-free-data-structures.md)
+- [4 Static Reflection System](4-static-reflection-system.md)
+  - [4.1 REFLECT Macro and Implementation](4.1-reflect-macro-and-implementation.md)
+  - [4.2 JSON Serialization](4.2-json-serialization.md)
+- [5 CUDA Programming](5-cuda-programming.md)
+  - [5.1 Modern CUDA Development](5.1-modern-cuda-development.md)
+  - [5.2 CUDA Smoke Simulation](5.2-cuda-smoke-simulation.md)
+  - [5.3 CUDA Texture and Surface Access](5.3-cuda-texture-and-surface-access.md)
+  - [5.4 Stencil Operations with CUDA](5.4-stencil-operations-with-cuda.md)
+- [6 Performance and Benchmarking](6-performance-and-benchmarking.md)
+  - [6.1 Memory Alignment and Cache Effects](6.1-memory-alignment-and-cache-effects.md)
+  - [6.2 Spatial Data Structures](6.2-spatial-data-structures.md)
+- [7 Memory Tracking and Analysis](7-memory-tracking-and-analysis.md)
+  - [7.1 malloc/new Hooking](7.1-malloc-new-hooking.md)
+  - [7.2 Memory Leak Detection](7.2-memory-leak-detection.md)
+- [8 Testing and Experimentation](8-testing-and-experimentation.md)
+  - [8.1 Expression Node Testing](8.1-expression-node-testing.md)
+  - [8.2 Undefined Behavior Detection](8.2-undefined-behavior-detection.md)

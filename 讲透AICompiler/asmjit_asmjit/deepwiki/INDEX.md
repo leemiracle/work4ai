@@ -1,0 +1,40 @@
+# DeepWiki 索引 — asmjit/asmjit
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 26 页 · 全文 366373 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Emitter Hierarchy](2.1-emitter-hierarchy.md)
+  - [2.2 Code Generation Pipeline](2.2-code-generation-pipeline.md)
+  - [2.3 Operand System](2.3-operand-system.md)
+  - [2.4 Function and Calling Conventions](2.4-function-and-calling-conventions.md)
+  - [2.5 Node System](2.5-node-system.md)
+- [3 Memory Management](3-memory-management.md)
+  - [3.1 Virtual Memory Layer](3.1-virtual-memory-layer.md)
+  - [3.2 JIT Allocator](3.2-jit-allocator.md)
+  - [3.3 JIT Runtime](3.3-jit-runtime.md)
+- [4 Architecture Backends](4-architecture-backends.md)
+  - [4.1 X86/X64 Backend](4.1-x86-x64-backend.md)
+  - [4.2 AArch64 Backend](4.2-aarch64-backend.md)
+  - [4.3 UniCompiler](4.3-unicompiler.md)
+- [5 Build System](5-build-system.md)
+  - [5.1 CMake Configuration](5.1-cmake-configuration.md)
+  - [5.2 Feature Flags and Modularity](5.2-feature-flags-and-modularity.md)
+  - [5.3 Platform Detection and Dependencies](5.3-platform-detection-and-dependencies.md)
+  - [5.4 Compiler Flags and Optimization](5.4-compiler-flags-and-optimization.md)
+- [6 Testing and CI/CD](6-testing-and-ci-cd.md)
+  - [6.1 Test Suite](6.1-test-suite.md)
+  - [6.2 CI/CD Pipeline](6.2-ci-cd-pipeline.md)
+  - [6.3 Diagnostic and Sanitizer Builds](6.3-diagnostic-and-sanitizer-builds.md)
+  - [6.4 Cross-Platform Testing Strategy](6.4-cross-platform-testing-strategy.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [AArch64 Instruction Database](x1-aarch64-instruction-database.md)
+- [AArch64 Table Generation System](x2-aarch64-table-generation-system.md)
+- [X86 Instruction Database](x3-x86-instruction-database.md)
+- [X86 Instruction Signatures](x4-x86-instruction-signatures.md)
+- [X86 Opcode Encoding](x5-x86-opcode-encoding.md)
+- [X86 Read/Write Information](x6-x86-read-write-information.md)
+- [X86 Table Generation System](x7-x86-table-generation-system.md)

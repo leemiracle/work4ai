@@ -1,0 +1,42 @@
+# DeepWiki 索引 — mirage-project/mirage
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 32 页 · 全文 425961 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation Guide](1.1-installation-guide.md)
+- [2 Graph API System](2-graph-api-system.md)
+  - [2.1 KNGraph: Kernel-Level Graph API](2.1-kngraph-kernel-level-graph-api.md)
+  - [2.2 TBGraph: Threadblock-Level Graph API](2.2-tbgraph-threadblock-level-graph-api.md)
+  - [2.3 Type System and Operators](2.3-type-system-and-operators.md)
+  - [2.4 Superoptimization](2.4-superoptimization.md)
+- [3 Persistent Kernel System](3-persistent-kernel-system.md)
+  - [3.1 Architecture and Design](3.1-architecture-and-design.md)
+  - [3.2 Python API and Layer Definitions](3.2-python-api-and-layer-definitions.md)
+  - [3.3 Task Graph Generation and Runtime](3.3-task-graph-generation-and-runtime.md)
+  - [3.4 Worker and Scheduler Execution](3.4-worker-and-scheduler-execution.md)
+  - [3.5 CUDA Kernel Implementations](3.5-cuda-kernel-implementations.md)
+  - [3.6 Paged KV-Cache Management](3.6-paged-kv-cache-management.md)
+  - [3.7 Speculative Decoding](3.7-speculative-decoding.md)
+  - [3.8 Multi-GPU Support](3.8-multi-gpu-support.md)
+- [4 Transpilation System](4-transpilation-system.md)
+  - [4.1 Transpiler Architecture](4.1-transpiler-architecture.md)
+  - [4.2 CUDA Code Generation](4.2-cuda-code-generation.md)
+  - [4.3 Memory Layout Optimization](4.3-memory-layout-optimization.md)
+  - [4.4 Triton and NKI Transpilers](4.4-triton-and-nki-transpilers.md)
+- [5 LLM Integration](5-llm-integration.md)
+  - [5.1 Integration Patterns](5.1-integration-patterns.md)
+  - [5.2 Qwen Model Example](5.2-qwen-model-example.md)
+  - [5.3 Demo Examples and Use Cases](5.3-demo-examples-and-use-cases.md)
+  - [5.4 Online Serving Engine](5.4-online-serving-engine.md)
+  - [5.5 DeepSeek V3 and MLA Models](5.5-deepseek-v3-and-mla-models.md)
+- [6 Build System and Development](6-build-system-and-development.md)
+  - [6.1 Build System and Dependencies](6.1-build-system-and-dependencies.md)
+  - [6.2 CI/CD Pipeline](6.2-ci-cd-pipeline.md)
+  - [6.3 Testing Infrastructure](6.3-testing-infrastructure.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [Attention Kernels](x1-attention-kernels.md)
+- [Hopper and Blackwell Optimizations](x2-hopper-and-blackwell-optimizations.md)
+- [Linear Algebra Kernels](x3-linear-algebra-kernels.md)

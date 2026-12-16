@@ -1,0 +1,30 @@
+# DeepWiki 索引 — HIPS/autograd
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 25 页 · 全文 241060 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core System](2-core-system.md)
+  - [2.1 Automatic Differentiation Core](2.1-automatic-differentiation-core.md)
+  - [2.2 Convenience Wrappers](2.2-convenience-wrappers.md)
+  - [2.3 Vector Spaces](2.3-vector-spaces.md)
+  - [2.4 Containers and Boxes](2.4-containers-and-boxes.md)
+- [3 NumPy Integration](3-numpy-integration.md)
+  - [3.1 NumPy Wrappers](3.1-numpy-wrappers.md)
+  - [3.2 Vector-Jacobian Products (VJPs)](3.2-vector-jacobian-products-vjps.md)
+  - [3.3 Jacobian-Vector Products (JVPs)](3.3-jacobian-vector-products-jvps.md)
+  - [3.4 Linear Algebra Operations](3.4-linear-algebra-operations.md)
+  - [3.5 FFT Operations](3.5-fft-operations.md)
+- [4 SciPy Integration](4-scipy-integration.md)
+  - [4.1 SciPy Stats](4.1-scipy-stats.md)
+  - [4.2 SciPy Signal](4.2-scipy-signal.md)
+  - [4.3 SciPy Special Functions](4.3-scipy-special-functions.md)
+  - [4.4 SciPy Linear Algebra](4.4-scipy-linear-algebra.md)
+- [5 Testing Framework](5-testing-framework.md)
+  - [5.1 Systematic Testing](5.1-systematic-testing.md)
+  - [5.2 Gradient Verification](5.2-gradient-verification.md)
+  - [5.3 SciPy Testing](5.3-scipy-testing.md)
+- [6 Usage Examples](6-usage-examples.md)
+  - [6.1 Neural Networks](6.1-neural-networks.md)
+  - [6.2 Fluid Simulation](6.2-fluid-simulation.md)
+  - [6.3 Custom Gradients](6.3-custom-gradients.md)

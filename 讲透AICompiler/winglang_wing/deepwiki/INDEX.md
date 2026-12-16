@@ -1,0 +1,31 @@
+# DeepWiki 索引 — winglang/wing
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 26 页 · 全文 305649 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Getting Started](1.2-getting-started.md)
+- [2 Wing Language](2-wing-language.md)
+  - [2.1 Preflight and Inflight](2.1-preflight-and-inflight.md)
+  - [2.2 Type System](2.2-type-system.md)
+  - [2.3 Language Reference](2.3-language-reference.md)
+- [3 Wing SDK](3-wing-sdk.md)
+  - [3.1 Cloud Resources](3.1-cloud-resources.md)
+  - [3.2 Simulator](3.2-simulator.md)
+  - [3.3 Compatibility Matrix](3.3-compatibility-matrix.md)
+- [4 Compilation and Deployment](4-compilation-and-deployment.md)
+  - [4.1 Compilation Process](4.1-compilation-process.md)
+  - [4.2 Deployment Targets](4.2-deployment-targets.md)
+- [5 Developer Tools](5-developer-tools.md)
+  - [5.1 Wing CLI](5.1-wing-cli.md)
+  - [5.2 Wing Console](5.2-wing-console.md)
+  - [5.3 VS Code Extension](5.3-vs-code-extension.md)
+- [6 Development and Contributing](6-development-and-contributing.md)
+  - [6.1 Repository Structure](6.1-repository-structure.md)
+  - [6.2 Build System](6.2-build-system.md)
+  - [6.3 Testing Framework](6.3-testing-framework.md)
+  - [6.4 CI/CD Pipeline](6.4-ci-cd-pipeline.md)
+- [7 Guides and Tutorials](7-guides-and-tutorials.md)
+  - [7.1 AWS Deployment Guide](7.1-aws-deployment-guide.md)
+  - [7.2 Building React Applications](7.2-building-react-applications.md)

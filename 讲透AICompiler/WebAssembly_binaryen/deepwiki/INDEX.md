@@ -1,0 +1,31 @@
+# DeepWiki 索引 — WebAssembly/binaryen
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 26 页 · 全文 283257 字符
+
+- [1 Introduction to Binaryen](1-introduction-to-binaryen.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 WebAssembly Binary Format Handling](2.1-webassembly-binary-format-handling.md)
+  - [2.2 IR and Module Structure](2.2-ir-and-module-structure.md)
+  - [2.3 WebAssembly Type System](2.3-webassembly-type-system.md)
+  - [2.4 Validation](2.4-validation.md)
+- [3 Optimization Framework](3-optimization-framework.md)
+  - [3.1 Pass Registry and Runner](3.1-pass-registry-and-runner.md)
+  - [3.2 Instruction Optimization](3.2-instruction-optimization.md)
+  - [3.3 Control Flow Optimization](3.3-control-flow-optimization.md)
+  - [3.4 Constant Propagation and Value Analysis](3.4-constant-propagation-and-value-analysis.md)
+  - [3.5 Type-Based Optimizations](3.5-type-based-optimizations.md)
+  - [3.6 Asyncify Transformation](3.6-asyncify-transformation.md)
+- [4 Command-line Tools](4-command-line-tools.md)
+  - [4.1 wasm-opt: The WebAssembly Optimizer](4.1-wasm-opt-the-webassembly-optimizer.md)
+  - [4.2 Emscripten Integration Tools](4.2-emscripten-integration-tools.md)
+  - [4.3 wasm2js: WebAssembly to JavaScript](4.3-wasm2js-webassembly-to-javascript.md)
+  - [4.4 Specialized Tools](4.4-specialized-tools.md)
+- [5 APIs](5-apis.md)
+  - [5.1 C API](5.1-c-api.md)
+  - [5.2 JavaScript API](5.2-javascript-api.md)
+- [6 Testing and Quality Assurance](6-testing-and-quality-assurance.md)
+  - [6.1 Test Suite](6.1-test-suite.md)
+  - [6.2 Fuzzing System](6.2-fuzzing-system.md)
+- [7 Build System](7-build-system.md)
+- [8 Glossary](8-glossary.md)

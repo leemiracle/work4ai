@@ -1,0 +1,33 @@
+# DeepWiki 索引 — chainer/chainer
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 28 页 · 全文 362988 字符
+
+- [1 Introduction to Chainer](1-introduction-to-chainer.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 Variable and FunctionNode](2.1-variable-and-functionnode.md)
+  - [2.2 Link and Chain](2.2-link-and-chain.md)
+  - [2.3 Computational Graph](2.3-computational-graph.md)
+  - [2.4 Optimizers](2.4-optimizers.md)
+  - [2.5 Gradient Checking](2.5-gradient-checking.md)
+- [3 Backend System](3-backend-system.md)
+  - [3.1 Device Abstraction](3.1-device-abstraction.md)
+  - [3.2 CUDA Support](3.2-cuda-support.md)
+  - [3.3 ChainerX Device System](3.3-chainerx-device-system.md)
+- [4 Functions and Links](4-functions-and-links.md)
+  - [4.1 Basic Mathematical Operations](4.1-basic-mathematical-operations.md)
+  - [4.2 Neural Network Layers](4.2-neural-network-layers.md)
+  - [4.3 Convolution Operations](4.3-convolution-operations.md)
+  - [4.4 Pooling Operations](4.4-pooling-operations.md)
+  - [4.5 Normalization Functions](4.5-normalization-functions.md)
+  - [4.6 Loss Functions](4.6-loss-functions.md)
+- [5 ChainerX](5-chainerx.md)
+  - [5.1 Array Operations in ChainerX](5.1-array-operations-in-chainerx.md)
+  - [5.2 Linear Algebra in ChainerX](5.2-linear-algebra-in-chainerx.md)
+- [6 Training System](6-training-system.md)
+  - [6.1 Trainer and Updater](6.1-trainer-and-updater.md)
+  - [6.2 Extensions and Serialization](6.2-extensions-and-serialization.md)
+- [7 Pre-trained Models](7-pre-trained-models.md)
+  - [7.1 Vision Models](7.1-vision-models.md)
+- [8 Developer Reference](8-developer-reference.md)
+  - [8.1 Documentation System](8.1-documentation-system.md)

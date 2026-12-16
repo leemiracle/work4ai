@@ -1,0 +1,32 @@
+# DeepWiki 索引 — scala-native/scala-native
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 27 页 · 全文 670417 字符
+
+- [1 Overview](1-overview.md)
+- [2 Build System](2-build-system.md)
+  - [2.1 Project Structure and Version Management](2.1-project-structure-and-version-management.md)
+  - [2.2 SBT Plugin and Native Configuration](2.2-sbt-plugin-and-native-configuration.md)
+  - [2.3 CI/CD and Testing Matrix](2.3-ci-cd-and-testing-matrix.md)
+- [3 Compiler Pipeline](3-compiler-pipeline.md)
+  - [3.1 Compiler Plugin and NIR Generation](3.1-compiler-plugin-and-nir-generation.md)
+  - [3.2 Native Intermediate Representation (NIR)](3.2-native-intermediate-representation-nir.md)
+  - [3.3 Reachability Analysis and Linking](3.3-reachability-analysis-and-linking.md)
+  - [3.4 NIR Lowering and Runtime Integration](3.4-nir-lowering-and-runtime-integration.md)
+  - [3.5 Code Generation and LLVM Backend](3.5-code-generation-and-llvm-backend.md)
+  - [3.6 Optimization](3.6-optimization.md)
+- [4 Runtime System](4-runtime-system.md)
+  - [4.1 Core Runtime and Intrinsics](4.1-core-runtime-and-intrinsics.md)
+  - [4.2 Memory Management and Arrays](4.2-memory-management-and-arrays.md)
+  - [4.3 Threading and Synchronization](4.3-threading-and-synchronization.md)
+  - [4.4 Exception Handling](4.4-exception-handling.md)
+- [5 Java Standard Library Implementation](5-java-standard-library-implementation.md)
+  - [5.1 Core Classes](5.1-core-classes.md)
+  - [5.2 I/O and File Descriptors](5.2-i-o-and-file-descriptors.md)
+  - [5.3 File System Operations](5.3-file-system-operations.md)
+  - [5.4 Networking](5.4-networking.md)
+  - [5.5 Process Management](5.5-process-management.md)
+- [6 Development and Contribution](6-development-and-contribution.md)
+  - [6.1 Testing Infrastructure](6.1-testing-infrastructure.md)
+  - [6.2 Code Style and Formatting](6.2-code-style-and-formatting.md)
+  - [6.3 Documentation and Changelog Management](6.3-documentation-and-changelog-management.md)

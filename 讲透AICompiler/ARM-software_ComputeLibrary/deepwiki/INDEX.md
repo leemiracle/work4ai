@@ -1,0 +1,31 @@
+# DeepWiki 索引 — ARM-software/ComputeLibrary
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 26 页 · 全文 293854 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture Overview](1.1-architecture-overview.md)
+  - [1.2 Supported Hardware](1.2-supported-hardware.md)
+- [2 Building the Library](2-building-the-library.md)
+  - [2.1 SCons Build System](2.1-scons-build-system.md)
+  - [2.2 CMake Build System](2.2-cmake-build-system.md)
+  - [2.3 Bazel Build System](2.3-bazel-build-system.md)
+  - [2.4 Android Build](2.4-android-build.md)
+- [3 Core Library Components](3-core-library-components.md)
+  - [3.1 CPU Backend](3.1-cpu-backend.md)
+  - [3.2 GPU Backend](3.2-gpu-backend.md)
+  - [3.3 Tensor Interface](3.3-tensor-interface.md)
+  - [3.4 Feature Detection](3.4-feature-detection.md)
+- [4 Operators](4-operators.md)
+  - [4.1 Convolution](4.1-convolution.md)
+  - [4.2 GEMM Operations](4.2-gemm-operations.md)
+  - [4.3 Specialized Operators](4.3-specialized-operators.md)
+- [5 Runtime](5-runtime.md)
+  - [5.1 Scheduler](5.1-scheduler.md)
+  - [5.2 Memory Management](5.2-memory-management.md)
+- [6 Graph API](6-graph-api.md)
+- [7 Using the Library](7-using-the-library.md)
+  - [7.1 Examples](7.1-examples.md)
+  - [7.2 Validation Framework](7.2-validation-framework.md)
+- [8 Documentation System](8-documentation-system.md)
+- [9 Release History and Changelog](9-release-history-and-changelog.md)

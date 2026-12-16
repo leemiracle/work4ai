@@ -1,0 +1,30 @@
+# DeepWiki 索引 — tinygo-org/tinygo
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 25 页 · 全文 351135 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Supported Platforms](1.2-supported-platforms.md)
+- [2 Compiler Architecture](2-compiler-architecture.md)
+  - [2.1 Compilation Pipeline](2.1-compilation-pipeline.md)
+  - [2.2 Interface and Defer Handling](2.2-interface-and-defer-handling.md)
+  - [2.3 CGo Support](2.3-cgo-support.md)
+  - [2.4 Symbol Management](2.4-symbol-management.md)
+- [3 Runtime System](3-runtime-system.md)
+  - [3.1 Memory Management and Garbage Collection](3.1-memory-management-and-garbage-collection.md)
+  - [3.2 Error Handling and Panics](3.2-error-handling-and-panics.md)
+  - [3.3 Reflection System](3.3-reflection-system.md)
+  - [3.4 File System and Syscalls](3.4-file-system-and-syscalls.md)
+- [4 Hardware Abstraction Layer](4-hardware-abstraction-layer.md)
+  - [4.1 Pin and GPIO Management](4.1-pin-and-gpio-management.md)
+  - [4.2 Communication Protocols (UART, SPI, I2C)](4.2-communication-protocols-uart-spi-i2c.md)
+  - [4.3 Interrupt Handling](4.3-interrupt-handling.md)
+- [5 Build System](5-build-system.md)
+  - [5.1 LLVM Integration](5.1-llvm-integration.md)
+  - [5.2 Cross-Compilation](5.2-cross-compilation.md)
+  - [5.3 CI/CD System](5.3-ci-cd-system.md)
+- [6 Advanced Features](6-advanced-features.md)
+  - [6.1 Partial Evaluation](6.1-partial-evaluation.md)
+  - [6.2 WebAssembly Support](6.2-webassembly-support.md)
+  - [6.3 Size Optimization Techniques](6.3-size-optimization-techniques.md)

@@ -1,0 +1,31 @@
+# DeepWiki 索引 — sdiehl/write-you-a-haskell
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 26 页 · 全文 217499 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 Theoretical Foundations](3-theoretical-foundations.md)
+  - [3.1 Lambda Calculus](3.1-lambda-calculus.md)
+  - [3.2 Type Systems](3.2-type-systems.md)
+  - [3.3 Parsing Theory](3.3-parsing-theory.md)
+  - [3.4 Evaluation Strategies](3.4-evaluation-strategies.md)
+  - [3.5 Algebraic Data Types](3.5-algebraic-data-types.md)
+- [4 ProtoHaskell Compiler](4-protohaskell-compiler.md)
+  - [4.1 Compiler Pipeline Overview](4.1-compiler-pipeline-overview.md)
+  - [4.2 Frontend Processing](4.2-frontend-processing.md)
+  - [4.3 Type Inference](4.3-type-inference.md)
+  - [4.4 Core Language](4.4-core-language.md)
+  - [4.5 Evaluation and Interpretation](4.5-evaluation-and-interpretation.md)
+- [5 Advanced Language Features](5-advanced-language-features.md)
+  - [5.1 Advanced Parsing](5.1-advanced-parsing.md)
+  - [5.2 Pattern Matching and Desugaring](5.2-pattern-matching-and-desugaring.md)
+- [6 Code Generation](6-code-generation.md)
+  - [6.1 LLVM Backend](6.1-llvm-backend.md)
+- [7 Examples and Tutorials](7-examples-and-tutorials.md)
+  - [7.1 Calculator Language](7.1-calculator-language.md)
+  - [7.2 Poly Language](7.2-poly-language.md)
+  - [7.3 Alex and Happy Examples](7.3-alex-and-happy-examples.md)
+- [8 Development and Maintenance](8-development-and-maintenance.md)
+  - [8.1 Documentation System](8.1-documentation-system.md)
+  - [8.2 Contributing and Deployment](8.2-contributing-and-deployment.md)

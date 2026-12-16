@@ -1,0 +1,31 @@
+# DeepWiki 索引 — tensorflow/tfjs
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 26 页 · 全文 390059 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Packages and Components](1.1-packages-and-components.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 WebGL Backend](2.1-webgl-backend.md)
+  - [2.2 WebGPU Backend](2.2-webgpu-backend.md)
+  - [2.3 WebAssembly Backend](2.3-webassembly-backend.md)
+  - [2.4 Node.js Backends](2.4-node.js-backends.md)
+- [3 High-Level APIs](3-high-level-apis.md)
+  - [3.1 Layers API](3.1-layers-api.md)
+  - [3.2 Data API](3.2-data-api.md)
+  - [3.3 Visualization Tools](3.3-visualization-tools.md)
+- [4 Model Conversion and Loading](4-model-conversion-and-loading.md)
+  - [4.1 Model Formats and Loading](4.1-model-formats-and-loading.md)
+  - [4.2 Python Conversion Tools](4.2-python-conversion-tools.md)
+- [5 Platform Extensions](5-platform-extensions.md)
+  - [5.1 React Native Platform](5.1-react-native-platform.md)
+  - [5.2 TFLite and TFDF Integration](5.2-tflite-and-tfdf-integration.md)
+  - [5.3 AutoML and Inference Tools](5.3-automl-and-inference-tools.md)
+- [6 Build and Release System](6-build-and-release-system.md)
+  - [6.1 Package Management and Dependencies](6.1-package-management-and-dependencies.md)
+  - [6.2 Release and Publishing Process](6.2-release-and-publishing-process.md)
+- [7 Testing and Benchmarking](7-testing-and-benchmarking.md)
+  - [7.1 Testing Infrastructure](7.1-testing-infrastructure.md)
+  - [7.2 Performance Benchmarking](7.2-performance-benchmarking.md)
+- [8 Development Environment](8-development-environment.md)
+- [9 Glossary](9-glossary.md)
