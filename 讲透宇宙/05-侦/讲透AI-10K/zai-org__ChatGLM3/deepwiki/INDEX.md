@@ -1,0 +1,32 @@
+# DeepWiki 索引 — zai-org/ChatGLM3
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 296765 字符
+
+- [1 ChatGLM3 Overview](1-chatglm3-overview.md)
+  - [1.1 Installation and Quick Start](1.1-installation-and-quick-start.md)
+  - [1.2 System Requirements and Dependencies](1.2-system-requirements-and-dependencies.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Model and Tokenizer System](2.1-model-and-tokenizer-system.md)
+  - [2.2 Conversation Format Specification](2.2-conversation-format-specification.md)
+- [3 API Server and Client Systems](3-api-server-and-client-systems.md)
+  - [3.1 OpenAI-Compatible API Server](3.1-openai-compatible-api-server.md)
+  - [3.2 Client Libraries and Usage Examples](3.2-client-libraries-and-usage-examples.md)
+- [4 Fine-tuning and Model Customization](4-fine-tuning-and-model-customization.md)
+  - [4.1 Fine-tuning Methods (SFT, LoRA, P-Tuning v2)](4.1-fine-tuning-methods-sft-lora-p-tuning-v2.md)
+  - [4.2 Training Configuration and Parameters](4.2-training-configuration-and-parameters.md)
+  - [4.3 Fine-tuning Workflows and Examples](4.3-fine-tuning-workflows-and-examples.md)
+- [5 Demo Applications and User Interfaces](5-demo-applications-and-user-interfaces.md)
+  - [5.1 Web-based Demos](5.1-web-based-demos.md)
+  - [5.2 Command Line Interfaces](5.2-command-line-interfaces.md)
+  - [5.3 Integration Examples and Framework Support](5.3-integration-examples-and-framework-support.md)
+- [6 Advanced Features](6-advanced-features.md)
+  - [6.1 Tool Integration and Function Calling](6.1-tool-integration-and-function-calling.md)
+  - [6.2 Code Interpretation and Execution](6.2-code-interpretation-and-execution.md)
+  - [6.3 Hardware Optimization and Performance](6.3-hardware-optimization-and-performance.md)
+- [7 Deployment and Production](7-deployment-and-production.md)
+  - [7.1 Docker Deployment](7.1-docker-deployment.md)
+  - [7.2 Hardware-Specific Deployment Strategies](7.2-hardware-specific-deployment-strategies.md)
+- [8 Development and Contributing](8-development-and-contributing.md)
+  - [8.1 Contributing Guidelines](8.1-contributing-guidelines.md)
+  - [8.2 System Architecture and Internal Design](8.2-system-architecture-and-internal-design.md)

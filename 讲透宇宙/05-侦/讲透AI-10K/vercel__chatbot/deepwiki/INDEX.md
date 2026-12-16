@@ -1,0 +1,32 @@
+# DeepWiki 索引 — vercel/chatbot
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 252164 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 Architecture](3-architecture.md)
+  - [3.1 Chat System Core](3.1-chat-system-core.md)
+  - [3.2 AI Model Integration](3.2-ai-model-integration.md)
+  - [3.3 Database Layer](3.3-database-layer.md)
+  - [3.4 Authentication and Authorization](3.4-authentication-and-authorization.md)
+- [4 Core Features](4-core-features.md)
+  - [4.1 Chat Interface](4.1-chat-interface.md)
+  - [4.2 Message System](4.2-message-system.md)
+  - [4.3 Multimodal Input](4.3-multimodal-input.md)
+  - [4.4 AI Tools and Function Calling](4.4-ai-tools-and-function-calling.md)
+  - [4.5 Artifacts and Document Editing](4.5-artifacts-and-document-editing.md)
+- [5 API Reference](5-api-reference.md)
+  - [5.1 Chat API](5.1-chat-api.md)
+  - [5.2 Resource APIs](5.2-resource-apis.md)
+  - [5.3 Server Actions](5.3-server-actions.md)
+- [6 Frontend Components](6-frontend-components.md)
+  - [6.1 Layout and Theming](6.1-layout-and-theming.md)
+  - [6.2 UI Component Library](6.2-ui-component-library.md)
+  - [6.3 Data Streaming and Real-time Updates](6.3-data-streaming-and-real-time-updates.md)
+- [7 Development](7-development.md)
+  - [7.1 Testing](7.1-testing.md)
+  - [7.2 TypeScript Configuration](7.2-typescript-configuration.md)
+  - [7.3 Utility Functions and Helpers](7.3-utility-functions-and-helpers.md)
+- [8 Deployment and Operations](8-deployment-and-operations.md)
+- [9 Glossary](9-glossary.md)

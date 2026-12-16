@@ -1,0 +1,31 @@
+# DeepWiki 索引 — wonderwhy-er/DesktopCommanderMCP
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 220076 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation Methods](2.1-installation-methods.md)
+  - [2.2 Configuration](2.2-configuration.md)
+  - [2.3 Docker Deployment](2.3-docker-deployment.md)
+- [3 Architecture](3-architecture.md)
+  - [3.1 Core Components](3.1-core-components.md)
+  - [3.2 Security Model](3.2-security-model.md)
+  - [3.3 Command Execution Flow](3.3-command-execution-flow.md)
+- [4 Tool Reference](4-tool-reference.md)
+  - [4.1 Configuration Tools](4.1-configuration-tools.md)
+  - [4.2 Filesystem Tools](4.2-filesystem-tools.md)
+  - [4.3 Terminal Tools](4.3-terminal-tools.md)
+  - [4.4 Text Editing Tools](4.4-text-editing-tools.md)
+  - [4.5 Search Tools](4.5-search-tools.md)
+- [5 Development Guide](5-development-guide.md)
+  - [5.1 Building and Testing](5.1-building-and-testing.md)
+  - [5.2 Project Structure](5.2-project-structure.md)
+- [6 Advanced Topics](6-advanced-topics.md)
+  - [6.1 Telemetry and Privacy](6.1-telemetry-and-privacy.md)
+  - [6.2 System Detection](6.2-system-detection.md)
+  - [6.3 Web Interface](6.3-web-interface.md)
+  - [6.4 Remote Device](6.4-remote-device.md)
+  - [6.5 UI Components](6.5-ui-components.md)
+  - [6.6 Plugin and Skills Integration](6.6-plugin-and-skills-integration.md)
+- [7 Glossary](7-glossary.md)

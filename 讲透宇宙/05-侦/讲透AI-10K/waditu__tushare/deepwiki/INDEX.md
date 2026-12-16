@@ -1,0 +1,30 @@
+# DeepWiki 索引 — waditu/tushare
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 25 页 · 全文 286217 字符
+
+- [1 Overview of TuShare](1-overview-of-tushare.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 API Surface](1.2-api-surface.md)
+- [2 Stock Data System](2-stock-data-system.md)
+  - [2.1 Trading Data](2.1-trading-data.md)
+  - [2.2 Fundamental Data](2.2-fundamental-data.md)
+  - [2.3 Reference Data](2.3-reference-data.md)
+  - [2.4 Stock Classification](2.4-stock-classification.md)
+  - [2.5 LHB (Long Hu Bang) and Billboard Data](2.5-lhb-long-hu-bang-and-billboard-data.md)
+  - [2.6 News and Events](2.6-news-and-events.md)
+  - [2.7 Macroeconomic Indicators](2.7-macroeconomic-indicators.md)
+- [3 Alternative Markets](3-alternative-markets.md)
+  - [3.1 Futures Market Data](3.1-futures-market-data.md)
+  - [3.2 Fund NAV Data](3.2-fund-nav-data.md)
+  - [3.3 SHIBOR and Interest Rate Data](3.3-shibor-and-interest-rate-data.md)
+  - [3.4 Cryptocurrency Market Data](3.4-cryptocurrency-market-data.md)
+- [4 Premium Services](4-premium-services.md)
+  - [4.1 TuShare Pro API](4.1-tushare-pro-api.md)
+  - [4.2 Trader API](4.2-trader-api.md)
+- [5 Utilities and Data Management](5-utilities-and-data-management.md)
+  - [5.1 Date Utilities](5.1-date-utilities.md)
+  - [5.2 Data Storage Options](5.2-data-storage-options.md)
+- [6 Developer Information](6-developer-information.md)
+  - [6.1 Common Issues and Troubleshooting](6.1-common-issues-and-troubleshooting.md)
+  - [6.2 Testing Framework](6.2-testing-framework.md)

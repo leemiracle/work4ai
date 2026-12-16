@@ -1,0 +1,8 @@
+# Coverage Check
+
+- repo: vwxyzjn/cleanrl
+- fetched: 2026-11-19
+- 结构清单页数: 33
+- 落盘页数: 33
+
+- 覆盖: 33/33 (100%)

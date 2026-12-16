@@ -1,0 +1,31 @@
+# DeepWiki 索引 — vega/altair
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 219339 字符
+
+- [1 Overview of Altair](1-overview-of-altair.md)
+  - [1.1 Architecture and Design Principles](1.1-architecture-and-design-principles.md)
+  - [1.2 Installation and Dependencies](1.2-installation-and-dependencies.md)
+- [2 Core API and Schema Generation](2-core-api-and-schema-generation.md)
+  - [2.1 Chart API](2.1-chart-api.md)
+  - [2.2 Schema Generation System](2.2-schema-generation-system.md)
+- [3 Data Handling and Transformation](3-data-handling-and-transformation.md)
+  - [3.1 Data Transformer Registry](3.1-data-transformer-registry.md)
+  - [3.2 Large Dataset Handling](3.2-large-dataset-handling.md)
+  - [3.3 Built-in Datasets](3.3-built-in-datasets.md)
+- [4 Visualization Components](4-visualization-components.md)
+  - [4.1 Marks and Encodings](4.1-marks-and-encodings.md)
+  - [4.2 Compound Charts](4.2-compound-charts.md)
+  - [4.3 Geographical Visualization](4.3-geographical-visualization.md)
+- [5 Interactivity and Expressions](5-interactivity-and-expressions.md)
+  - [5.1 Selections and Parameters](5.1-selections-and-parameters.md)
+  - [5.2 Vega-Lite Expression System](5.2-vega-lite-expression-system.md)
+- [6 Rendering and Display](6-rendering-and-display.md)
+  - [6.1 Renderer System](6.1-renderer-system.md)
+  - [6.2 Chart Export](6.2-chart-export.md)
+  - [6.3 Jupyter Integration](6.3-jupyter-integration.md)
+- [7 Development and Extension](7-development-and-extension.md)
+  - [7.1 Build and Release Pipeline](7.1-build-and-release-pipeline.md)
+  - [7.2 Documentation System](7.2-documentation-system.md)
+  - [7.3 Theming System](7.3-theming-system.md)
+- [8 Glossary](8-glossary.md)

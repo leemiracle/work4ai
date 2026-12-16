@@ -1,0 +1,31 @@
+# DeepWiki 索引 — yzhao062/pyod
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 26 页 · 全文 285708 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation](1.1-installation.md)
+  - [1.2 Quick Start](1.2-quick-start.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 BaseDetector Class](2.1-basedetector-class.md)
+  - [2.2 API Reference](2.2-api-reference.md)
+- [3 Models](3-models.md)
+  - [3.1 Proximity-Based Models](3.1-proximity-based-models.md)
+  - [3.2 Linear Models](3.2-linear-models.md)
+  - [3.3 Probabilistic Models](3.3-probabilistic-models.md)
+  - [3.4 Ensemble Methods](3.4-ensemble-methods.md)
+  - [3.5 Deep Learning Models](3.5-deep-learning-models.md)
+  - [3.6 Graph-Based Models](3.6-graph-based-models.md)
+- [4 Utilities](4-utilities.md)
+  - [4.1 Data Generation](4.1-data-generation.md)
+  - [4.2 Evaluation Metrics](4.2-evaluation-metrics.md)
+  - [4.3 Score Combination Methods](4.3-score-combination-methods.md)
+- [5 Advanced Features](5-advanced-features.md)
+  - [5.2 Model Persistence](5.2-model-persistence.md)
+  - [5.3 GPU Acceleration](5.3-gpu-acceleration.md)
+- [6 Examples](6-examples.md)
+  - [6.1 Benchmarking Models](6.1-benchmarking-models.md)
+  - [6.2 Real-World Applications](6.2-real-world-applications.md)
+- [7 Development Guide](7-development-guide.md)
+  - [7.1 Testing Framework](7.1-testing-framework.md)
+  - [7.2 Contributing Guidelines](7.2-contributing-guidelines.md)

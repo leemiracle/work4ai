@@ -1,0 +1,32 @@
+# DeepWiki 索引 — zai-org/ChatGLM-6B
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 270413 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Dependencies](1.1-installation-and-dependencies.md)
+  - [1.2 Model Variants and Quantization](1.2-model-variants-and-quantization.md)
+- [2 User Interfaces](2-user-interfaces.md)
+  - [2.1 Command Line Interface](2.1-command-line-interface.md)
+  - [2.2 Web Interfaces](2.2-web-interfaces.md)
+  - [2.3 Vision Capabilities](2.3-vision-capabilities.md)
+  - [2.4 REST API Service](2.4-rest-api-service.md)
+- [3 Model Deployment](3-model-deployment.md)
+  - [3.1 Single GPU Deployment](3.1-single-gpu-deployment.md)
+  - [3.2 Multi-GPU and Distributed Deployment](3.2-multi-gpu-and-distributed-deployment.md)
+  - [3.3 CPU and Alternative Hardware](3.3-cpu-and-alternative-hardware.md)
+- [4 Fine-tuning with P-Tuning v2](4-fine-tuning-with-p-tuning-v2.md)
+  - [4.1 Training Setup and Configuration](4.1-training-setup-and-configuration.md)
+  - [4.2 Training Process and Scripts](4.2-training-process-and-scripts.md)
+  - [4.3 Advanced Training Techniques](4.3-advanced-training-techniques.md)
+  - [4.4 Evaluation and Model Testing](4.4-evaluation-and-model-testing.md)
+  - [4.5 Custom Datasets and Data Preparation](4.5-custom-datasets-and-data-preparation.md)
+  - [4.6 Deployment of Fine-tuned Models](4.6-deployment-of-fine-tuned-models.md)
+- [5 Ecosystem and Community](5-ecosystem-and-community.md)
+  - [5.1 Third-party Integrations](5.1-third-party-integrations.md)
+  - [5.2 Community Resources and Support](5.2-community-resources-and-support.md)
+  - [5.3 Model Improvement and Feedback](5.3-model-improvement-and-feedback.md)
+- [6 Legal and Licensing](6-legal-and-licensing.md)
+- [7 Development and Contributing](7-development-and-contributing.md)
+  - [7.1 Reporting Issues and Feature Requests](7.1-reporting-issues-and-feature-requests.md)
+- [8 Resources and Assets](8-resources-and-assets.md)
