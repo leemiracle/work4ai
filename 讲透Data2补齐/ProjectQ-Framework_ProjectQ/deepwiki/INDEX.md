@@ -1,0 +1,43 @@
+# DeepWiki 索引 — ProjectQ-Framework/ProjectQ
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-22
+> 结构 30 页 · 全文 276595 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started & Installation](1.1-getting-started-installation.md)
+  - [1.2 Examples and Tutorials](1.2-examples-and-tutorials.md)
+- [2 Core Language: Operations and Types](2-core-language-operations-and-types.md)
+  - [2.1 Gate Hierarchy and Standard Gates](2.1-gate-hierarchy-and-standard-gates.md)
+  - [2.2 Meta-Gates, Commands, Qubits and Registers](2.2-meta-gates-commands-qubits-and-registers.md)
+  - [2.3 Qubit Operators and Time Evolution](2.3-qubit-operators-and-time-evolution.md)
+  - [2.4 Meta Instructions (Compute/Uncompute, Loop, Control, Dagger)](2.4-meta-instructions-compute-uncompute-loop-control-dagger.md)
+- [3 Compiler Engine Pipeline](3-compiler-engine-pipeline.md)
+  - [3.1 MainEngine and BasicEngine](3.1-mainengine-and-basicengine.md)
+  - [3.2 Optimization and Command Rewriting Engines](3.2-optimization-and-command-rewriting-engines.md)
+  - [3.3 Decomposition Replacer Engine](3.3-decomposition-replacer-engine.md)
+  - [3.4 Qubit Mappers](3.4-qubit-mappers.md)
+- [4 Decomposition Rules and Compiler Setups](4-decomposition-rules-and-compiler-setups.md)
+  - [4.1 Setup Modules (default, linear, grid, restrictedgateset, hardware setups)](4.1-setup-modules-default-linear-grid-restrictedgateset-hardware-setups.md)
+  - [4.2 Single-Qubit and Rotation Decompositions](4.2-single-qubit-and-rotation-decompositions.md)
+  - [4.3 Multi-Qubit and Algorithmic Decompositions](4.3-multi-qubit-and-algorithmic-decompositions.md)
+- [5 Backends](5-backends.md)
+  - [5.1 Simulator Backends](5.1-simulator-backends.md)
+  - [5.2 Analysis and Visualization Backends](5.2-analysis-and-visualization-backends.md)
+  - [5.3 Cloud Hardware Backends](5.3-cloud-hardware-backends.md)
+- [6 Libraries (projectq.libs)](6-libraries-projectq.libs.md)
+  - [6.1 Quantum Math Library](6.1-quantum-math-library.md)
+  - [6.2 RevKit Integration](6.2-revkit-integration.md)
+- [7 Build, CI and Release Engineering](7-build-ci-and-release-engineering.md)
+  - [7.1 Build System and Packaging](7.1-build-system-and-packaging.md)
+  - [7.2 Continuous Integration and Code Quality](7.2-continuous-integration-and-code-quality.md)
+  - [7.3 Release Process and Changelog](7.3-release-process-and-changelog.md)
+  - [7.4 Documentation Generation](7.4-documentation-generation.md)
+- [8 Glossary](8-glossary.md)
+
+## 附：结构清单外的页
+- [AWS Braket and Azure Quantum Backends](x1-aws-braket-and-azure-quantum-backends.md)
+- [C++ Kernels and SIMD Intrinsics](x2-c-kernels-and-simd-intrinsics.md)
+- [Classical and Unitary Simulators](x3-classical-and-unitary-simulators.md)
+- [IBM Quantum Backend](x4-ibm-quantum-backend.md)
+- [IonQ and AQT Backends](x5-ionq-and-aqt-backends.md)
+- [Python/C++ State-Vector Simulator](x6-python-c-state-vector-simulator.md)
