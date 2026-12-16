@@ -1,0 +1,43 @@
+# DeepWiki 索引 — InternLM/xtuner
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 33 页 · 全文 380048 字符
+
+- [1 Introduction to XTuner](1-introduction-to-xtuner.md)
+  - [1.1 Getting Started and Installation](1.1-getting-started-and-installation.md)
+  - [1.2 Example Configurations and Recipes](1.2-example-configurations-and-recipes.md)
+  - [1.3 Documentation Site and Developer Tooling](1.3-documentation-site-and-developer-tooling.md)
+- [2 Core V1 Architecture](2-core-v1-architecture.md)
+  - [2.1 Training Infrastructure](2.1-training-infrastructure.md)
+  - [2.2 Model Architecture and Components](2.2-model-architecture-and-components.md)
+  - [2.3 Data Processing Pipeline](2.3-data-processing-pipeline.md)
+  - [2.4 Distributed Training and Parallelism](2.4-distributed-training-and-parallelism.md)
+  - [2.5 GLM-5 Models and Sparse MLA](2.5-glm-5-models-and-sparse-mla.md)
+- [3 Training Workflows](3-training-workflows.md)
+  - [3.1 Supervised Fine-Tuning Workflow](3.1-supervised-fine-tuning-workflow.md)
+  - [3.2 Reinforcement Learning with Ray](3.2-reinforcement-learning-with-ray.md)
+  - [3.3 Configuration System and Setup](3.3-configuration-system-and-setup.md)
+- [4 Data Systems](4-data-systems.md)
+  - [4.1 Dataset Loading and Tokenization](4.1-dataset-loading-and-tokenization.md)
+  - [4.2 Packing, Sampling, and Collation](4.2-packing-sampling-and-collation.md)
+- [5 Multimodal Model Support](5-multimodal-model-support.md)
+  - [5.1 Vision-Language Model Architecture](5.1-vision-language-model-architecture.md)
+  - [5.2 Multimodal Training and Inference](5.2-multimodal-training-and-inference.md)
+- [6 Command-Line Interface and Tools](6-command-line-interface-and-tools.md)
+  - [6.1 Training and Evaluation Commands](6.1-training-and-evaluation-commands.md)
+  - [6.2 Interactive Chat Interface](6.2-interactive-chat-interface.md)
+  - [6.3 Model Conversion and Management](6.3-model-conversion-and-management.md)
+- [7 Optimization and Performance](7-optimization-and-performance.md)
+  - [7.1 Module Dispatch System](7.1-module-dispatch-system.md)
+  - [7.2 Attention Implementations and Optimizations](7.2-attention-implementations-and-optimizations.md)
+  - [7.3 Float8 Training and Advanced Optimizers](7.3-float8-training-and-advanced-optimizers.md)
+  - [7.4 Runtime Patches, Profiling, and Metrics](7.4-runtime-patches-profiling-and-metrics.md)
+- [8 Testing and Development](8-testing-and-development.md)
+  - [8.1 Unit and Integration Tests](8.1-unit-and-integration-tests.md)
+  - [8.2 CI/CD and Autotest Framework](8.2-ci-cd-and-autotest-framework.md)
+- [9 Glossary](9-glossary.md)
+
+## 附：结构清单外的页
+- [Agent Loops and Sandbox Execution](x1-agent-loops-and-sandbox-execution.md)
+- [On-Policy Distillation](x2-on-policy-distillation.md)
+- [RL Observability: Tracing and Metrics](x3-rl-observability-tracing-and-metrics.md)

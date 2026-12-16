@@ -1,0 +1,32 @@
+# DeepWiki 索引 — InternLM/InternLM
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 310779 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Model Family](1.1-model-family.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+  - [1.3 Installation](1.3-installation.md)
+- [2 Models](2-models.md)
+  - [2.1 InternLM3 Models](2.1-internlm3-models.md)
+  - [2.2 InternLM2.5 Models](2.2-internlm2.5-models.md)
+  - [2.3 InternLM2 Models](2.3-internlm2-models.md)
+- [3 Usage and Interfaces](3-usage-and-interfaces.md)
+  - [3.1 Transformers Interface](3.1-transformers-interface.md)
+  - [3.2 Web Demo](3.2-web-demo.md)
+  - [3.3 LMDeploy for Inference](3.3-lmdeploy-for-inference.md)
+  - [3.4 OpenAOE Group Chat](3.4-openaoe-group-chat.md)
+  - [3.5 Agent System](3.5-agent-system.md)
+  - [3.6 PAL Inference](3.6-pal-inference.md)
+- [4 Development and Training](4-development-and-training.md)
+  - [4.1 Fine-tuning with XTuner](4.1-fine-tuning-with-xtuner.md)
+  - [4.2 Model Conversion Tools](4.2-model-conversion-tools.md)
+  - [4.3 NPU Support](4.3-npu-support.md)
+- [5 Ecosystem and Integration](5-ecosystem-and-integration.md)
+  - [5.1 Training Ecosystem](5.1-training-ecosystem.md)
+  - [5.2 Inference Ecosystem](5.2-inference-ecosystem.md)
+  - [5.3 Application Frameworks](5.3-application-frameworks.md)
+- [6 Contributing](6-contributing.md)
+  - [6.1 Testing and CI/CD](6.1-testing-and-ci-cd.md)
+  - [6.2 Code Quality and Standards](6.2-code-quality-and-standards.md)
+  - [6.3 Repository Maintenance](6.3-repository-maintenance.md)

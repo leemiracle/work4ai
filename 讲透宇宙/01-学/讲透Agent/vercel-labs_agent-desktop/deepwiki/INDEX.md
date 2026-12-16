@@ -1,0 +1,43 @@
+# DeepWiki 索引 — vercel-labs/agent-desktop
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-13
+> 结构 33 页 · 全文 288446 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started & Installation](1.1-getting-started-installation.md)
+  - [1.2 Core Concepts](1.2-core-concepts.md)
+  - [1.3 Contributing & Engineering Standards](1.3-contributing-engineering-standards.md)
+- [2 Core Engine (agent-desktop-core)](2-core-engine-agent-desktop-core.md)
+  - [2.1 Snapshots, Refs and Resolution](2.1-snapshots-refs-and-resolution.md)
+  - [2.2 Actions and Actionability](2.2-actions-and-actionability.md)
+  - [2.3 Waiting and Synchronization](2.3-waiting-and-synchronization.md)
+  - [2.4 Pointer, Drag and Cursor Overlay Core](2.4-pointer-drag-and-cursor-overlay-core.md)
+  - [2.5 System, Apps, Windows and Notifications](2.5-system-apps-windows-and-notifications.md)
+- [3 CLI Binary and Dispatch](3-cli-binary-and-dispatch.md)
+  - [3.1 CLI Argument Surface and Contracts](3.1-cli-argument-surface-and-contracts.md)
+  - [3.2 Dispatch, Policy and Batch Execution](3.2-dispatch-policy-and-batch-execution.md)
+  - [3.3 Command Host and Visual Debug](3.3-command-host-and-visual-debug.md)
+- [4 Platform Adapters](4-platform-adapters.md)
+  - [4.1 macOS Adapter](4.1-macos-adapter.md)
+  - [4.2 Windows Adapter](4.2-windows-adapter.md)
+  - [4.3 Linux Adapter](4.3-linux-adapter.md)
+- [5 FFI C Library](5-ffi-c-library.md)
+  - [5.1 C API Reference and ABI Versioning](5.1-c-api-reference-and-abi-versioning.md)
+  - [5.2 FFI Testing and Build/Link Guidance](5.2-ffi-testing-and-build-link-guidance.md)
+- [6 Testing and Quality Infrastructure](6-testing-and-quality-infrastructure.md)
+  - [6.1 End-to-End Harnesses and Fixture Apps](6.1-end-to-end-harnesses-and-fixture-apps.md)
+  - [6.2 Probes and Capability Matrices](6.2-probes-and-capability-matrices.md)
+  - [6.3 npm Package Tests and Release Validation](6.3-npm-package-tests-and-release-validation.md)
+- [7 Build, Release and Distribution](7-build-release-and-distribution.md)
+  - [7.1 CI/CD Workflows](7.1-ci-cd-workflows.md)
+  - [7.2 npm Package and Postinstall Pipeline](7.2-npm-package-and-postinstall-pipeline.md)
+- [8 Documentation, Skills and Agent Tooling](8-documentation-skills-and-agent-tooling.md)
+  - [8.1 Docs Site (apps/docs)](8.1-docs-site-apps-docs.md)
+  - [8.2 Agent Skills Packages](8.2-agent-skills-packages.md)
+  - [8.3 Internal Repo Agent Tooling and Solution Notes](8.3-internal-repo-agent-tooling-and-solution-notes.md)
+- [9 Glossary](9-glossary.md)
+
+## 附：结构清单外的页
+- [Windows Shell Surfaces and Cursor Overlay](x1-windows-shell-surfaces-and-cursor-overlay.md)
+- [macOS Cursor Overlay](x2-macos-cursor-overlay.md)
+- [macOS Notifications](x3-macos-notifications.md)

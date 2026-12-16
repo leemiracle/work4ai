@@ -1,0 +1,32 @@
+# DeepWiki 索引 — HKUDS/AutoSwarm
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-19
+> 结构 27 页 · 全文 189480 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started and Installation](1.1-getting-started-and-installation.md)
+  - [1.2 Localization and Documentation Assets](1.2-localization-and-documentation-assets.md)
+  - [1.3 Legacy v1.0.0 Archive (OpenOPC)](1.3-legacy-v1.0.0-archive-openopc.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 CLI and Command Dispatch](2.1-cli-and-command-dispatch.md)
+  - [2.2 Execution Engine and Runner](2.2-execution-engine-and-runner.md)
+  - [2.3 Records and State Storage](2.3-records-and-state-storage.md)
+  - [2.4 Platform Primitives and Process Control](2.4-platform-primitives-and-process-control.md)
+- [3 Provider Integration Layer](3-provider-integration-layer.md)
+  - [3.1 Provider Discovery and Setup](3.1-provider-discovery-and-setup.md)
+  - [3.2 Native Transports and ACP](3.2-native-transports-and-acp.md)
+  - [3.3 Nanobot Bridge](3.3-nanobot-bridge.md)
+  - [3.4 Model and Capability Selection](3.4-model-and-capability-selection.md)
+- [4 Coordination: Messaging, Approvals, Interactions](4-coordination-messaging-approvals-interactions.md)
+  - [4.1 Messaging and Delivery](4.1-messaging-and-delivery.md)
+  - [4.2 Approvals and Permissions](4.2-approvals-and-permissions.md)
+  - [4.3 Native Interactions and Elicitation](4.3-native-interactions-and-elicitation.md)
+- [5 AutoSwarm Desk](5-autoswarm-desk.md)
+  - [5.1 Desk Backend (src/autoswarm/desk)](5.1-desk-backend-src-autoswarm-desk.md)
+  - [5.2 Electron Main Process and Renderer](5.2-electron-main-process-and-renderer.md)
+  - [5.3 Desk Packaging and Release](5.3-desk-packaging-and-release.md)
+- [6 Testing, Tooling, and CI](6-testing-tooling-and-ci.md)
+  - [6.1 Python Test Suite and Fixtures](6.1-python-test-suite-and-fixtures.md)
+  - [6.2 Build Checks and Distribution Validation](6.2-build-checks-and-distribution-validation.md)
+  - [6.3 Download Statistics Pipeline](6.3-download-statistics-pipeline.md)
+- [7 Glossary](7-glossary.md)
