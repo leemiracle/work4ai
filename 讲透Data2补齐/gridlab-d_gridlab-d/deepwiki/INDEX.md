@@ -1,0 +1,30 @@
+# DeepWiki 索引 — gridlab-d/gridlab-d
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-22
+> 结构 25 页 · 全文 382520 字符
+
+- [1 GridLAB-D Overview](1-gridlab-d-overview.md)
+  - [1.1 Build System](1.1-build-system.md)
+  - [1.2 Module Architecture](1.2-module-architecture.md)
+- [2 Power Flow Module](2-power-flow-module.md)
+  - [2.1 Network Model](2.1-network-model.md)
+  - [2.2 Power Flow Solvers](2.2-power-flow-solvers.md)
+  - [2.3 Voltage Control](2.3-voltage-control.md)
+- [3 Residential Module](3-residential-module.md)
+  - [3.1 House Model](3.1-house-model.md)
+  - [3.2 Appliance Models](3.2-appliance-models.md)
+- [4 Generators Module](4-generators-module.md)
+  - [4.1 Inverter Models](4.1-inverter-models.md)
+  - [4.2 Synchronization Control](4.2-synchronization-control.md)
+- [5 Market Module](5-market-module.md)
+  - [5.1 Auction Mechanism](5.1-auction-mechanism.md)
+  - [5.2 Controllers](5.2-controllers.md)
+- [6 Data I/O and Integration](6-data-i-o-and-integration.md)
+  - [6.1 Tape Module](6.1-tape-module.md)
+  - [6.2 Co-Simulation](6.2-co-simulation.md)
+  - [6.3 Database Integration](6.3-database-integration.md)
+- [7 Testing and Validation](7-testing-and-validation.md)
+  - [7.1 Assertion Framework](7.1-assertion-framework.md)
+  - [7.2 Validation Scripts](7.2-validation-scripts.md)
+- [8 Climate Module](8-climate-module.md)
+- [9 Commercial Module](9-commercial-module.md)

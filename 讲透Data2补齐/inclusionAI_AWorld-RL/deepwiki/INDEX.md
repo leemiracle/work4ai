@@ -1,0 +1,30 @@
+# DeepWiki 索引 — inclusionAI/AWorld-RL
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-22
+> 结构 25 页 · 全文 171870 字符
+
+- [1 AWorld-RL Overview](1-aworld-rl-overview.md)
+  - [1.1 Repository Structure and Getting Started](1.1-repository-structure-and-getting-started.md)
+  - [1.2 Core Concepts and Shared Terminology](1.2-core-concepts-and-shared-terminology.md)
+- [2 FunReason-MT: Multi-Turn Tool-Use Data Synthesis](2-funreason-mt-multi-turn-tool-use-data-synthesis.md)
+  - [2.1 FunReason-MT Pipeline Phases](2.1-funreason-mt-pipeline-phases.md)
+  - [2.2 FunReason Baseline and HardGen Extension](2.2-funreason-baseline-and-hardgen-extension.md)
+- [3 EnvTuning: Environment-Based RL Training for Tool Use](3-envtuning-environment-based-rl-training-for-tool-use.md)
+  - [3.1 BFCL Simulated Environment and API Simulators](3.1-bfcl-simulated-environment-and-api-simulators.md)
+  - [3.2 Interaction Engine and Reward System](3.2-interaction-engine-and-reward-system.md)
+  - [3.3 Training Scripts and Configuration (Four-Stage Curriculum)](3.3-training-scripts-and-configuration-four-stage-curriculum.md)
+  - [3.4 EnvTuning Evaluation and Results](3.4-envtuning-evaluation-and-results.md)
+- [4 RAG-R1: Reasoning-Incentivized Deep Search](4-rag-r1-reasoning-incentivized-deep-search.md)
+  - [4.1 Retrieval System: KILT Corpus, FAISS Index, and Search Server](4.1-retrieval-system-kilt-corpus-faiss-index-and-search-server.md)
+  - [4.2 LLM Agent Generation Loop and Multi-Query Parallelism](4.2-llm-agent-generation-loop-and-multi-query-parallelism.md)
+  - [4.3 RAG-R1 Training Pipeline: SFT and PPO](4.3-rag-r1-training-pipeline-sft-and-ppo.md)
+  - [4.4 RAG-R1 Evaluation](4.4-rag-r1-evaluation.md)
+- [5 V2P: Visual GUI Grounding (Valley-to-Peak)](5-v2p-visual-gui-grounding-valley-to-peak.md)
+  - [5.1 V2P Model Architecture](5.1-v2p-model-architecture.md)
+  - [5.2 V2P Training Pipeline](5.2-v2p-training-pipeline.md)
+  - [5.3 V2P Inference Engine and Grounding Pipeline](5.3-v2p-inference-engine-and-grounding-pipeline.md)
+  - [5.4 V2P Evaluation: ScreenSpot Benchmarks](5.4-v2p-evaluation-screenspot-benchmarks.md)
+- [6 StressWeb: Web Agent Stress-Testing Benchmark](6-stressweb-web-agent-stress-testing-benchmark.md)
+  - [6.1 Perturbation Injection System](6.1-perturbation-injection-system.md)
+  - [6.2 Test Runner and Evaluation Framework](6.2-test-runner-and-evaluation-framework.md)
+- [7 Glossary](7-glossary.md)

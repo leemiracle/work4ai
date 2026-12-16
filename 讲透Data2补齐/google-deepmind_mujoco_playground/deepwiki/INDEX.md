@@ -1,0 +1,41 @@
+# DeepWiki 索引 — google-deepmind/mujoco_playground
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-22
+> 结构 32 页 · 全文 271891 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Package Structure](1.2-package-structure.md)
+- [2 REAF Simulation Framework (reaf-sim)](2-reaf-simulation-framework-reaf-sim.md)
+  - [2.1 Environment and Task Layer Core](2.1-environment-and-task-layer-core.md)
+  - [2.2 Device Layer](2.2-device-layer.md)
+  - [2.3 Observations, Noise, Rewards and Metrics](2.3-observations-noise-rewards-and-metrics.md)
+  - [2.4 Scene Building, Simulator and Randomization](2.4-scene-building-simulator-and-randomization.md)
+  - [2.5 MuJoCo Studio Viewer Integration](2.5-mujoco-studio-viewer-integration.md)
+- [3 Robots and Hardware Integration](3-robots-and-hardware-integration.md)
+  - [3.1 Simulated Robot Definitions](3.1-simulated-robot-definitions.md)
+  - [3.2 Real Hardware Drivers and Calibration](3.2-real-hardware-drivers-and-calibration.md)
+  - [3.3 Episode Logging and Rerun Visualization](3.3-episode-logging-and-rerun-visualization.md)
+- [4 Task Suite](4-task-suite.md)
+  - [4.1 Manipulation: Pick Cube](4.1-manipulation-pick-cube.md)
+  - [4.2 Whole-Body Motion Tracking](4.2-whole-body-motion-tracking.md)
+  - [4.3 Agentic Tabletop Manipulation](4.3-agentic-tabletop-manipulation.md)
+  - [4.4 Teleoperation](4.4-teleoperation.md)
+  - [4.5 System Identification](4.5-system-identification.md)
+- [5 Reinforcement Learning and Deployment](5-reinforcement-learning-and-deployment.md)
+  - [5.1 RSL-RL Training and Playback](5.1-rsl-rl-training-and-playback.md)
+  - [5.2 Environment Registry and Wrappers](5.2-environment-registry-and-wrappers.md)
+  - [5.3 Training Configuration System](5.3-training-configuration-system.md)
+  - [5.4 Sim-to-Real Deployment](5.4-sim-to-real-deployment.md)
+- [6 Legacy RSS2025 MJX Playground](6-legacy-rss2025-mjx-playground.md)
+  - [6.1 Legacy Environment Collections](6.1-legacy-environment-collections.md)
+  - [6.2 Legacy JAX/Brax Training and Notebooks](6.2-legacy-jax-brax-training-and-notebooks.md)
+- [7 Development and Infrastructure](7-development-and-infrastructure.md)
+  - [7.1 Build, Dependencies and Tooling](7.1-build-dependencies-and-tooling.md)
+  - [7.2 CI/CD, Testing and Releases](7.2-ci-cd-testing-and-releases.md)
+  - [7.3 Documentation and Profiling](7.3-documentation-and-profiling.md)
+- [8 Glossary](8-glossary.md)
+
+## 附：结构清单外的页
+- [Actuators and Torch/MuJoCo Bindings](x1-actuators-and-torch-mujoco-bindings.md)
+- [Sensor and Body Devices](x2-sensor-and-body-devices.md)
