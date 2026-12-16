@@ -1,0 +1,30 @@
+# DeepWiki 索引 — QwenLM/AutoIF
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-18
+> 结构 25 页 · 全文 196615 字符
+
+- [1 AutoIF Overview](1-autoif-overview.md)
+- [2 System Architecture](2-system-architecture.md)
+- [3 Instruction Augmentation Pipeline](3-instruction-augmentation-pipeline.md)
+  - [3.1 Instruction Generation (RFT)](3.1-instruction-generation-rft.md)
+  - [3.2 Verification Function Generation](3.2-verification-function-generation.md)
+  - [3.3 Cross-Validation](3.3-cross-validation.md)
+  - [3.4 Back-Translation](3.4-back-translation.md)
+  - [3.5 Consistency Filtering](3.5-consistency-filtering.md)
+- [4 Query Processing Pipeline](4-query-processing-pipeline.md)
+  - [4.1 ShareGPT Query Concatenation](4.1-sharegpt-query-concatenation.md)
+  - [4.2 Query Verification](4.2-query-verification.md)
+  - [4.3 Score-Based Filtering](4.3-score-based-filtering.md)
+  - [4.4 SFT Data Construction](4.4-sft-data-construction.md)
+- [5 DPO Data Construction](5-dpo-data-construction.md)
+  - [5.1 Response Evaluation and Washing](5.1-response-evaluation-and-washing.md)
+  - [5.2 DPO Pair Construction](5.2-dpo-pair-construction.md)
+- [6 Training Integration](6-training-integration.md)
+- [7 Data Formats and Examples](7-data-formats-and-examples.md)
+  - [7.1 Input Data Formats](7.1-input-data-formats.md)
+  - [7.2 Intermediate Data Formats](7.2-intermediate-data-formats.md)
+  - [7.3 Output Data Formats](7.3-output-data-formats.md)
+- [8 Development Setup](8-development-setup.md)
+  - [8.1 Dependencies and Requirements](8.1-dependencies-and-requirements.md)
+  - [8.2 Development Environment](8.2-development-environment.md)
+  - [8.3 License](8.3-license.md)

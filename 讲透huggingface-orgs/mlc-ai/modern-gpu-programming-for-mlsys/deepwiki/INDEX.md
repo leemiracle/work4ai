@@ -1,0 +1,32 @@
+# DeepWiki 索引 — mlc-ai/modern-gpu-programming-for-mlsys
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-18
+> 结构 27 页 · 全文 210679 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started: Setup and Build](1.1-getting-started-setup-and-build.md)
+  - [1.2 Book Structure and Navigation](1.2-book-structure-and-navigation.md)
+- [2 Part I: Understanding the GPU](2-part-i-understanding-the-gpu.md)
+  - [2.1 GPU Execution and Memory Model](2.1-gpu-execution-and-memory-model.md)
+  - [2.2 Performance Model: Roofline and Optimization Ladder](2.2-performance-model-roofline-and-optimization-ladder.md)
+  - [2.3 Data Layout: Shape-Stride Model and Swizzling](2.3-data-layout-shape-stride-model-and-swizzling.md)
+  - [2.4 Layout Generations: Ampere, Hopper, and Blackwell](2.4-layout-generations-ampere-hopper-and-blackwell.md)
+  - [2.5 TMA: Tensor Memory Accelerator](2.5-tma-tensor-memory-accelerator.md)
+  - [2.6 Tensor Cores and TMEM](2.6-tensor-cores-and-tmem.md)
+  - [2.7 Asynchronous Barriers and CLC Scheduling](2.7-asynchronous-barriers-and-clc-scheduling.md)
+- [3 Part II: TIRx Programming Model](3-part-ii-tirx-programming-model.md)
+  - [3.1 TIRx Primer: Scope, Layout, and Dispatch](3.1-tirx-primer-scope-layout-and-dispatch.md)
+  - [3.2 TIRx Layout API: TileLayout, SwizzleLayout, and ComposeLayout](3.2-tirx-layout-api-tilelayout-swizzlelayout-and-composelayout.md)
+  - [3.3 TIRx Language Reference](3.3-tirx-language-reference.md)
+  - [3.4 TIRx Compiler Internals: Lowering Pipeline](3.4-tirx-compiler-internals-lowering-pipeline.md)
+- [4 Part III: GEMM — Tiled to SOTA](4-part-iii-gemm-tiled-to-sota.md)
+  - [4.1 GEMM Basics: hgemm_v1, v2, v3](4.1-gemm-basics-hgemm-v1-v2-v3.md)
+  - [4.2 Async GEMM: hgemm_v4, v5, v6](4.2-async-gemm-hgemm-v4-v5-v6.md)
+  - [4.3 Advanced GEMM: Warp Specialization, CTA Clusters, Multi-Consumer](4.3-advanced-gemm-warp-specialization-cta-clusters-multi-consumer.md)
+- [5 Part IV: Flash Attention 4](5-part-iv-flash-attention-4.md)
+  - [5.1 FA4 Architecture: Pipeline, TMEM Aliasing, and Synchronization](5.1-fa4-architecture-pipeline-tmem-aliasing-and-synchronization.md)
+  - [5.2 FA4 Features: Online Softmax, Causal Masking, GQA, and Scheduling](5.2-fa4-features-online-softmax-causal-masking-gqa-and-scheduling.md)
+- [6 Reference: TIRx API and Debugging](6-reference-tirx-api-and-debugging.md)
+  - [6.1 Debugging Warp-Specialized Kernels](6.1-debugging-warp-specialized-kernels.md)
+  - [6.2 Diagram Generation Scripts](6.2-diagram-generation-scripts.md)
+- [7 Glossary](7-glossary.md)

@@ -1,0 +1,43 @@
+# DeepWiki 索引 — ethanplusai/sellbird
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 34 页 · 全文 310762 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started and Setup Wizard](1.1-getting-started-and-setup-wizard.md)
+  - [1.2 Configuration System](1.2-configuration-system.md)
+  - [1.3 Harvey Legacy Migration](1.3-harvey-legacy-migration.md)
+- [2 Core Pipeline and Agents](2-core-pipeline-and-agents.md)
+  - [2.1 Discovery and Profiling (Scout)](2.1-discovery-and-profiling-scout.md)
+  - [2.2 Writer Agent](2.2-writer-agent.md)
+  - [2.3 Sender Agent and Outbox](2.3-sender-agent-and-outbox.md)
+  - [2.4 Handler Agent and Replies](2.4-handler-agent-and-replies.md)
+  - [2.5 Brain: LLM Providers](2.5-brain-llm-providers.md)
+- [3 Email Channels and Integrations](3-email-channels-and-integrations.md)
+  - [3.1 Mail Providers (Gmail, SMTP, Microsoft 365, Instantly)](3.1-mail-providers-gmail-smtp-microsoft-365-instantly.md)
+  - [3.2 Multi-Inbox Management](3.2-multi-inbox-management.md)
+  - [3.3 Deliverability and Warmup (TrulyInbox)](3.3-deliverability-and-warmup-trulyinbox.md)
+- [4 Compliance and Safety](4-compliance-and-safety.md)
+  - [4.1 Precleared Compliance Checks](4.1-precleared-compliance-checks.md)
+  - [4.2 Opt-Outs, Do-Not-Contact and Send Gates](4.2-opt-outs-do-not-contact-and-send-gates.md)
+  - [4.3 Agent Policy, Secrets and Log Safety](4.3-agent-policy-secrets-and-log-safety.md)
+- [5 Web Dashboard](5-web-dashboard.md)
+  - [5.1 Dashboard API Server](5.1-dashboard-api-server.md)
+  - [5.2 Frontend SPA](5.2-frontend-spa.md)
+  - [5.3 Dashboard Authentication](5.3-dashboard-authentication.md)
+- [6 CLI, Extensions and Desktop](6-cli-extensions-and-desktop.md)
+  - [6.1 Command Line Interface](6.1-command-line-interface.md)
+  - [6.2 Extensions and MCP Server](6.2-extensions-and-mcp-server.md)
+  - [6.3 Desktop Tray and Login Item](6.3-desktop-tray-and-login-item.md)
+- [7 Prompts, Skills and Knowledge Base](7-prompts-skills-and-knowledge-base.md)
+  - [7.1 Skills Library](7.1-skills-library.md)
+  - [7.2 Prompt Templates and Trainer](7.2-prompt-templates-and-trainer.md)
+- [8 Development and Operations](8-development-and-operations.md)
+  - [8.1 Testing Strategy](8.1-testing-strategy.md)
+  - [8.2 Packaging, Docker and CI](8.2-packaging-docker-and-ci.md)
+  - [8.3 Contributing and Project Docs](8.3-contributing-and-project-docs.md)
+- [9 Glossary](9-glossary.md)
+
+## 附：结构清单外的页
+- [Email Discovery and Verification](x1-email-discovery-and-verification.md)
+- [Signals, Fit Scoring and Cohorts](x2-signals-fit-scoring-and-cohorts.md)

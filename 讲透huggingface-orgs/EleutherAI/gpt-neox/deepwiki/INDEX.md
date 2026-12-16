@@ -1,0 +1,33 @@
+# DeepWiki 索引 — EleutherAI/gpt-neox
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-18
+> 结构 28 页 · 全文 380292 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Requirements](1.1-installation-and-requirements.md)
+  - [1.2 Key Components](1.2-key-components.md)
+- [2 Configuration System](2-configuration-system.md)
+  - [2.1 Configuration Parameters](2.1-configuration-parameters.md)
+  - [2.2 YAML Configuration Files](2.2-yaml-configuration-files.md)
+- [3 Model Architecture](3-model-architecture.md)
+  - [3.1 Transformer Layer](3.1-transformer-layer.md)
+  - [3.2 Positional Embeddings](3.2-positional-embeddings.md)
+  - [3.3 Alternative Architectures](3.3-alternative-architectures.md)
+- [4 Training System](4-training-system.md)
+  - [4.1 Training Loop](4.1-training-loop.md)
+  - [4.2 Optimization](4.2-optimization.md)
+  - [4.3 Checkpointing](4.3-checkpointing.md)
+- [5 Parallelism and Distributed Training](5-parallelism-and-distributed-training.md)
+  - [5.1 Model Parallelism](5.1-model-parallelism.md)
+  - [5.2 Pipeline Parallelism](5.2-pipeline-parallelism.md)
+  - [5.3 DeepSpeed Integration](5.3-deepspeed-integration.md)
+- [6 Data Processing](6-data-processing.md)
+  - [6.1 Dataset Preparation](6.1-dataset-preparation.md)
+  - [6.2 Data Loading](6.2-data-loading.md)
+  - [6.3 Tokenization](6.3-tokenization.md)
+- [7 Text Generation](7-text-generation.md)
+  - [7.1 Sampling Strategies](7.1-sampling-strategies.md)
+  - [7.2 Interactive Generation](7.2-interactive-generation.md)
+- [8 Development and Testing](8-development-and-testing.md)
+  - [8.1 Testing Framework](8.1-testing-framework.md)
+  - [8.2 Evaluation](8.2-evaluation.md)

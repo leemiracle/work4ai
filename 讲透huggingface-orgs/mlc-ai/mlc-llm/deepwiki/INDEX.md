@@ -1,0 +1,33 @@
+# DeepWiki 索引 — mlc-ai/mlc-llm
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-18
+> 结构 28 页 · 全文 348665 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 System Architecture](3-system-architecture.md)
+- [4 Compilation System](4-compilation-system.md)
+  - [4.1 Model Configuration and Quantization](4.1-model-configuration-and-quantization.md)
+  - [4.2 Compiler Pass Pipeline](4.2-compiler-pass-pipeline.md)
+  - [4.3 KV Cache and Neural Network Operators](4.3-kv-cache-and-neural-network-operators.md)
+  - [4.4 Model Architectures](4.4-model-architectures.md)
+  - [4.5 Packaging and Distribution](4.5-packaging-and-distribution.md)
+- [5 C++ Runtime Engine](5-c-runtime-engine.md)
+  - [5.1 Engine Core Architecture](5.1-engine-core-architecture.md)
+  - [5.2 Engine Actions and Request Processing](5.2-engine-actions-and-request-processing.md)
+  - [5.3 Token Sampling and Logit Processing](5.3-token-sampling-and-logit-processing.md)
+  - [5.4 Engine State and Prefix Cache](5.4-engine-state-and-prefix-cache.md)
+  - [5.5 Multi-GPU and Distributed Execution](5.5-multi-gpu-and-distributed-execution.md)
+- [6 Python Serving Layer](6-python-serving-layer.md)
+  - [6.1 Engine Classes](6.1-engine-classes.md)
+  - [6.2 REST API Server](6.2-rest-api-server.md)
+  - [6.3 OpenAI API Protocol and Configuration](6.3-openai-api-protocol-and-configuration.md)
+  - [6.4 Microserving and Disaggregated Serving](6.4-microserving-and-disaggregated-serving.md)
+- [7 Deployment Guide](7-deployment-guide.md)
+  - [7.1 Command-Line Tools](7.1-command-line-tools.md)
+  - [7.2 Server Deployment](7.2-server-deployment.md)
+  - [7.3 Mobile Deployment](7.3-mobile-deployment.md)
+  - [7.4 Web Deployment](7.4-web-deployment.md)
+- [8 Benchmarking System](8-benchmarking-system.md)
+- [9 Build System and CI](9-build-system-and-ci.md)
+- [10 Glossary](10-glossary.md)

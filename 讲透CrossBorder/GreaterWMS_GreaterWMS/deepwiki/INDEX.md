@@ -1,0 +1,32 @@
+# DeepWiki 索引 — GreaterWMS/GreaterWMS
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 27 页 · 全文 367987 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Features and Capabilities](1.1-features-and-capabilities.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+- [2 Backend System](2-backend-system.md)
+  - [2.1 API Endpoints](2.1-api-endpoints.md)
+  - [2.2 Authentication System](2.2-authentication-system.md)
+  - [2.3 Data Models](2.3-data-models.md)
+  - [2.4 Business Logic](2.4-business-logic.md)
+- [3 Frontend System](3-frontend-system.md)
+  - [3.1 Web Interface](3.1-web-interface.md)
+  - [3.2 Mobile App](3.2-mobile-app.md)
+  - [3.3 Internationalization](3.3-internationalization.md)
+- [4 Core Functional Modules](4-core-functional-modules.md)
+  - [4.1 Inbound Management (ASN)](4.1-inbound-management-asn.md)
+  - [4.2 Outbound Management (DN)](4.2-outbound-management-dn.md)
+  - [4.3 Stock Management](4.3-stock-management.md)
+  - [4.4 Warehouse Configuration](4.4-warehouse-configuration.md)
+  - [4.5 Goods Management](4.5-goods-management.md)
+  - [4.6 User and Staff Management](4.6-user-and-staff-management.md)
+- [5 Development Guide](5-development-guide.md)
+  - [5.1 Setting Up Development Environment](5.1-setting-up-development-environment.md)
+  - [5.2 Building and Testing](5.2-building-and-testing.md)
+  - [5.3 Extending the System](5.3-extending-the-system.md)
+- [6 Deployment Guide](6-deployment-guide.md)
+  - [6.1 Docker Deployment](6.1-docker-deployment.md)
+  - [6.2 Server Configuration](6.2-server-configuration.md)
+  - [6.3 Mobile App Deployment](6.3-mobile-app-deployment.md)

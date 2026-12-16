@@ -1,0 +1,31 @@
+# DeepWiki 索引 — idurar/idurar-erp-crm
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 26 页 · 全文 354054 字符
+
+- [1 System Overview](1-system-overview.md)
+  - [1.1 Architecture Overview](1.1-architecture-overview.md)
+  - [1.2 Installation Guide](1.2-installation-guide.md)
+- [2 Frontend Architecture](2-frontend-architecture.md)
+  - [2.1 Internationalization System](2.1-internationalization-system.md)
+  - [2.2 Routing System](2.2-routing-system.md)
+  - [2.3 State Management](2.3-state-management.md)
+  - [2.4 API Communication](2.4-api-communication.md)
+- [3 Backend Architecture](3-backend-architecture.md)
+  - [3.1 Authentication System](3.1-authentication-system.md)
+  - [3.2 Email System](3.2-email-system.md)
+- [4 ERP Core Modules](4-erp-core-modules.md)
+  - [4.1 Dashboard Module](4.1-dashboard-module.md)
+  - [4.2 Invoice Management](4.2-invoice-management.md)
+  - [4.3 Quote Management](4.3-quote-management.md)
+  - [4.4 Payment Processing](4.4-payment-processing.md)
+  - [4.5 Settings and Configuration](4.5-settings-and-configuration.md)
+- [5 UI Components](5-ui-components.md)
+  - [5.1 Form Components](5.1-form-components.md)
+  - [5.2 DataTable Component](5.2-datatable-component.md)
+  - [5.3 ERP Panel Components](5.3-erp-panel-components.md)
+  - [5.4 Profile and Admin Components](5.4-profile-and-admin-components.md)
+- [6 Development Guide](6-development-guide.md)
+  - [6.1 Adding New Features](6.1-adding-new-features.md)
+  - [6.2 Customization](6.2-customization.md)
+  - [6.3 Deployment](6.3-deployment.md)

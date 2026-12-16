@@ -1,0 +1,32 @@
+# DeepWiki 索引 — QwenLM/Qwen-Drive-1.0
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-18
+> 结构 27 页 · 全文 165346 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Repository Structure](1.2-repository-structure.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 VLM Base and Model Loading](2.1-vlm-base-and-model-loading.md)
+  - [2.2 Planning Expert](2.2-planning-expert.md)
+  - [2.3 Inference Modes](2.3-inference-modes.md)
+- [3 BEV Perception Module](3-bev-perception-module.md)
+  - [3.1 Perception Architecture](3.1-perception-architecture.md)
+  - [3.2 Perception Inference and Visualization](3.2-perception-inference-and-visualization.md)
+- [4 Data Pipeline](4-data-pipeline.md)
+  - [4.1 Scene File Format and DrivingScene](4.1-scene-file-format-and-drivingscene.md)
+  - [4.2 Image Archives and Frame Packing](4.2-image-archives-and-frame-packing.md)
+  - [4.3 Trajectory Representation and Normalization](4.3-trajectory-representation-and-normalization.md)
+- [5 Evaluation and Benchmarks](5-evaluation-and-benchmarks.md)
+  - [5.1 Running Inference at Scale](5.1-running-inference-at-scale.md)
+  - [5.2 NAVSIM Benchmark](5.2-navsim-benchmark.md)
+  - [5.3 Waymo Open Dataset End-to-End Benchmark](5.3-waymo-open-dataset-end-to-end-benchmark.md)
+  - [5.4 NVIDIA PhysicalAI Benchmark](5.4-nvidia-physicalai-benchmark.md)
+- [6 Scripts Reference](6-scripts-reference.md)
+  - [6.1 Planning and VQA Scripts](6.1-planning-and-vqa-scripts.md)
+  - [6.2 Perception Scripts](6.2-perception-scripts.md)
+- [7 Demo Data Reference](7-demo-data-reference.md)
+  - [7.1 Planning Demo Scenes](7.1-planning-demo-scenes.md)
+  - [7.2 Perception Demo Frames](7.2-perception-demo-frames.md)
+- [8 License and Legal](8-license-and-legal.md)
+- [9 Glossary](9-glossary.md)

@@ -1,0 +1,33 @@
+# DeepWiki 索引 — cporter202/API-mega-list
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 28 页 · 全文 743680 字符
+
+- [1 Home](1-home.md)
+- [2 Getting Started](2-getting-started.md)
+- [3 Documentation System](3-documentation-system.md)
+  - [3.1 Data Fetching Pipeline](3.1-data-fetching-pipeline.md)
+  - [3.2 Documentation Generation](3.2-documentation-generation.md)
+- [4 Automation APIs](4-automation-apis.md)
+- [5 Lead Generation APIs](5-lead-generation-apis.md)
+- [6 Social Media APIs](6-social-media-apis.md)
+- [7 Developer Tools APIs](7-developer-tools-apis.md)
+- [8 E-commerce APIs](8-e-commerce-apis.md)
+- [9 AI & Intelligence APIs](9-ai-intelligence-apis.md)
+  - [9.1 AI APIs](9.1-ai-apis.md)
+  - [9.2 Agents APIs](9.2-agents-apis.md)
+- [10 Business Intelligence APIs](10-business-intelligence-apis.md)
+  - [10.1 Real Estate APIs](10.1-real-estate-apis.md)
+  - [10.2 SEO Tools APIs](10.2-seo-tools-apis.md)
+  - [10.3 Business APIs](10.3-business-apis.md)
+- [11 Content & Media APIs](11-content-media-apis.md)
+  - [11.1 News APIs](11.1-news-apis.md)
+- [12 Employment & Travel APIs](12-employment-travel-apis.md)
+  - [12.1 Jobs APIs](12.1-jobs-apis.md)
+  - [12.2 Travel APIs](12.2-travel-apis.md)
+- [13 Infrastructure & Integration APIs](13-infrastructure-integration-apis.md)
+  - [13.1 Integrations APIs](13.1-integrations-apis.md)
+  - [13.2 Open Source APIs](13.2-open-source-apis.md)
+  - [13.3 MCP Servers APIs](13.3-mcp-servers-apis.md)
+- [14 Other APIs](14-other-apis.md)
+- [15 Technical Architecture](15-technical-architecture.md)

@@ -1,0 +1,43 @@
+# DeepWiki 索引 — eracle/OpenOutreach
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 31 页 · 全文 315574 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation](2.1-installation.md)
+  - [2.2 Configuration](2.2-configuration.md)
+  - [2.3 Running Your First Campaign](2.3-running-your-first-campaign.md)
+- [3 Architecture](3-architecture.md)
+  - [3.1 System Overview](3.1-system-overview.md)
+  - [3.2 Daemon and Lane System](3.2-daemon-and-lane-system.md)
+  - [3.3 Profile State Machine](3.3-profile-state-machine.md)
+  - [3.4 Session Management](3.4-session-management.md)
+  - [3.5 Data Persistence](3.5-data-persistence.md)
+- [4 Core Components](4-core-components.md)
+  - [4.1 Campaign Orchestration](4.1-campaign-orchestration.md)
+  - [4.2 LinkedIn Actions](4.2-linkedin-actions.md)
+  - [4.3 Navigation & Browser Control](4.3-navigation-browser-control.md)
+  - [4.4 API Integration](4.4-api-integration.md)
+  - [4.5 Database Layer](4.5-database-layer.md)
+- [5 Machine Learning System](5-machine-learning-system.md)
+  - [5.1 Bayesian Qualification](5.1-bayesian-qualification.md)
+  - [5.2 Profile Embeddings](5.2-profile-embeddings.md)
+  - [5.3 Active Learning Strategy](5.3-active-learning-strategy.md)
+  - [5.4 Analytics Pipeline](5.4-analytics-pipeline.md)
+- [6 Message Personalization](6-message-personalization.md)
+  - [6.1 Template System](6.1-template-system.md)
+  - [6.2 AI-Powered Content Generation](6.2-ai-powered-content-generation.md)
+- [7 Development Guide](7-development-guide.md)
+  - [7.1 Project Structure](7.1-project-structure.md)
+  - [7.2 Testing](7.2-testing.md)
+  - [7.3 Dependencies](7.3-dependencies.md)
+  - [7.4 Docker Deployment](7.4-docker-deployment.md)
+- [8 Glossary](8-glossary.md)
+
+## 附：结构清单外的页
+- [Connection Requests](x1-connection-requests.md)
+- [Connection Status Detection](x2-connection-status-detection.md)
+- [Follow-up Messaging](x3-follow-up-messaging.md)
+- [Profile Scraping](x4-profile-scraping.md)
+- [Profile Search](x5-profile-search.md)

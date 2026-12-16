@@ -1,0 +1,30 @@
+# DeepWiki 索引 — Mininglamp-AI/Mano-P
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-16
+> 结构 25 页 · 全文 142273 字符
+
+- [1 Mano-P Overview](1-mano-p-overview.md)
+  - [1.1 Project Vision and Key Highlights](1.1-project-vision-and-key-highlights.md)
+  - [1.2 Main Capabilities and Use Case Demonstrations](1.2-main-capabilities-and-use-case-demonstrations.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Execution Loop and Inference Modes](2.1-execution-loop-and-inference-modes.md)
+  - [2.2 Edge Deployment and Hardware Requirements](2.2-edge-deployment-and-hardware-requirements.md)
+  - [2.3 Data Privacy and Security Model](2.3-data-privacy-and-security-model.md)
+- [3 Integration Interfaces (Skills)](3-integration-interfaces-skills.md)
+  - [3.1 mano-cua: CLI Tool](3.1-mano-cua-cli-tool.md)
+  - [3.2 mano-client: Python SDK](3.2-mano-client-python-sdk.md)
+  - [3.3 mano-skill: ClawHub / AI Agent Integration](3.3-mano-skill-clawhub-ai-agent-integration.md)
+- [4 Mano-Action Training Methodology](4-mano-action-training-methodology.md)
+  - [4.1 Bidirectional Cycle Learning and Training Pipeline](4.1-bidirectional-cycle-learning-and-training-pipeline.md)
+  - [4.2 GSPruning: Visual Token Pruning](4.2-gspruning-visual-token-pruning.md)
+- [5 Benchmark Performance](5-benchmark-performance.md)
+  - [5.1 GUI Grounding and CUA/BUA Benchmarks](5.1-gui-grounding-and-cua-bua-benchmarks.md)
+  - [5.2 Perception, Cognition, and Saliency Benchmarks](5.2-perception-cognition-and-saliency-benchmarks.md)
+  - [5.3 Context Learning Benchmark](5.3-context-learning-benchmark.md)
+- [6 Comparison with Other CUA Solutions](6-comparison-with-other-cua-solutions.md)
+  - [6.1 Mano-P vs OpenClaw and Manus](6.1-mano-p-vs-openclaw-and-manus.md)
+  - [6.2 Mano-P vs Traditional RPA](6.2-mano-p-vs-traditional-rpa.md)
+- [7 Contributing, Citation, and Licensing](7-contributing-citation-and-licensing.md)
+  - [7.1 Contributing to Mano-P](7.1-contributing-to-mano-p.md)
+  - [7.2 License and Legal](7.2-license-and-legal.md)
+- [8 Glossary](8-glossary.md)

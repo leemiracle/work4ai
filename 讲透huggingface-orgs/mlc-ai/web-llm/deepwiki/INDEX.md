@@ -1,0 +1,30 @@
+# DeepWiki 索引 — mlc-ai/web-llm
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-18
+> 结构 25 页 · 全文 301834 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Getting Started](1.2-getting-started.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 MLCEngine](2.1-mlcengine.md)
+  - [2.2 Chat System](2.2-chat-system.md)
+  - [2.3 Embedding Pipeline](2.3-embedding-pipeline.md)
+- [3 Worker Integrations](3-worker-integrations.md)
+  - [3.1 Web Worker Integration](3.1-web-worker-integration.md)
+  - [3.2 Service Worker Integration](3.2-service-worker-integration.md)
+  - [3.3 Chrome Extension Integration](3.3-chrome-extension-integration.md)
+- [4 API Reference](4-api-reference.md)
+  - [4.1 Chat Completion API](4.1-chat-completion-api.md)
+  - [4.2 Text Completion API](4.2-text-completion-api.md)
+- [5 Advanced Features](5-advanced-features.md)
+  - [5.1 Function Calling](5.1-function-calling.md)
+  - [5.2 JSON Mode and Schema](5.2-json-mode-and-schema.md)
+  - [5.3 Logit Processors](5.3-logit-processors.md)
+  - [5.4 Caching and Performance](5.4-caching-and-performance.md)
+- [6 Example Applications](6-example-applications.md)
+  - [6.1 Simple Chat Examples](6.1-simple-chat-examples.md)
+  - [6.2 Integration Examples](6.2-integration-examples.md)
+- [7 Developer Guide](7-developer-guide.md)
+  - [7.1 Building from Source](7.1-building-from-source.md)
+  - [7.2 Documentation](7.2-documentation.md)

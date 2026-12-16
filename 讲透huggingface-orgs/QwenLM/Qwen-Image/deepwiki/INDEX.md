@@ -1,0 +1,33 @@
+# DeepWiki 索引 — QwenLM/Qwen-Image
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-18
+> 结构 28 页 · 全文 362452 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+  - [1.2 Model Variants](1.2-model-variants.md)
+  - [1.3 Key Capabilities](1.3-key-capabilities.md)
+- [2 Core Usage](2-core-usage.md)
+  - [2.1 Text-to-Image Pipeline](2.1-text-to-image-pipeline.md)
+  - [2.2 Image Editing Pipelines](2.2-image-editing-pipelines.md)
+  - [2.3 Configuration and Parameters](2.3-configuration-and-parameters.md)
+- [3 Prompt Enhancement](3-prompt-enhancement.md)
+  - [3.1 Language Detection and Processing](3.1-language-detection-and-processing.md)
+  - [3.2 API Integration](3.2-api-integration.md)
+  - [3.3 Model-Specific Enhancement](3.3-model-specific-enhancement.md)
+- [4 Multi-GPU Deployment](4-multi-gpu-deployment.md)
+  - [4.1 Server Architecture](4.1-server-architecture.md)
+  - [4.2 Web Interface](4.2-web-interface.md)
+  - [4.3 Single-GPU Demo](4.3-single-gpu-demo.md)
+- [5 Platform Integration](5-platform-integration.md)
+  - [5.1 Hugging Face and ModelScope](5.1-hugging-face-and-modelscope.md)
+  - [5.2 Community Platforms](5.2-community-platforms.md)
+  - [5.3 Acceleration Tools](5.3-acceleration-tools.md)
+- [6 AI Arena Benchmarking](6-ai-arena-benchmarking.md)
+- [7 Examples and Tutorials](7-examples-and-tutorials.md)
+  - [7.1 Basic Image Generation](7.1-basic-image-generation.md)
+  - [7.2 Image Editing Demo](7.2-image-editing-demo.md)
+  - [7.3 Setting Up the Demo Server](7.3-setting-up-the-demo-server.md)
+- [8 Development and Legal](8-development-and-legal.md)
+  - [8.1 License and Usage Rights](8.1-license-and-usage-rights.md)
+  - [8.2 Project Resources](8.2-project-resources.md)

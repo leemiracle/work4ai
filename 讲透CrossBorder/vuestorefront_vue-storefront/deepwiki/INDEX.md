@@ -1,0 +1,30 @@
+# DeepWiki 索引 — vuestorefront/vue-storefront
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 25 页 · 全文 327625 字符
+
+- [1 Overview](1-overview.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Frontend Layer](2.1-frontend-layer.md)
+  - [2.2 Communication Layer (SDK)](2.2-communication-layer-sdk.md)
+  - [2.3 Server Layer (Middleware)](2.3-server-layer-middleware.md)
+  - [2.4 Backend Integrations](2.4-backend-integrations.md)
+- [3 Monorepo Structure](3-monorepo-structure.md)
+  - [3.1 Package Management](3.1-package-management.md)
+  - [3.2 Core Packages](3.2-core-packages.md)
+  - [3.3 Integration Packages](3.3-integration-packages.md)
+- [4 Build and Development System](4-build-and-development-system.md)
+  - [4.1 Build Process](4.1-build-process.md)
+  - [4.2 Testing Framework](4.2-testing-framework.md)
+  - [4.3 Versioning and Publishing](4.3-versioning-and-publishing.md)
+  - [4.4 Linting and Code Style](4.4-linting-and-code-style.md)
+- [5 SDK Deep Dive](5-sdk-deep-dive.md)
+  - [5.1 SDK Core Components](5.1-sdk-core-components.md)
+  - [5.2 SDK Extension System](5.2-sdk-extension-system.md)
+- [6 Middleware Deep Dive](6-middleware-deep-dive.md)
+  - [6.1 Middleware Core Components](6.1-middleware-core-components.md)
+  - [6.2 Middleware Extension System](6.2-middleware-extension-system.md)
+  - [6.3 Multistore Extension](6.3-multistore-extension.md)
+- [7 Documentation System](7-documentation-system.md)
+  - [7.1 API Extraction](7.1-api-extraction.md)
+  - [7.2 Changelog Management](7.2-changelog-management.md)

@@ -1,0 +1,33 @@
+# DeepWiki 索引 — Huanshere/VideoLingo
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 28 页 · 全文 219292 字符
+
+- [1 VideoLingo Overview](1-videolingo-overview.md)
+  - [1.1 Key Features and Capabilities](1.1-key-features-and-capabilities.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 System Requirements](2.1-system-requirements.md)
+  - [2.2 Installation Methods](2.2-installation-methods.md)
+  - [2.3 Configuration Setup](2.3-configuration-setup.md)
+- [3 System Architecture](3-system-architecture.md)
+  - [3.1 Core Components](3.1-core-components.md)
+  - [3.2 Data Flow and Processing Pipeline](3.2-data-flow-and-processing-pipeline.md)
+- [4 User Interface](4-user-interface.md)
+  - [4.1 Configuration Panel](4.1-configuration-panel.md)
+  - [4.2 Task Runner and Progress Management](4.2-task-runner-and-progress-management.md)
+- [5 Video Processing and Transcription](5-video-processing-and-transcription.md)
+  - [5.1 WhisperX Transcription](5.1-whisperx-transcription.md)
+  - [5.2 Sentence Segmentation](5.2-sentence-segmentation.md)
+- [6 Translation System](6-translation-system.md)
+  - [6.1 Prompt Engineering and Templates](6.1-prompt-engineering-and-templates.md)
+  - [6.2 LLM Integration and API Handling](6.2-llm-integration-and-api-handling.md)
+- [7 Subtitle Generation and Formatting](7-subtitle-generation-and-formatting.md)
+- [8 Audio Dubbing System](8-audio-dubbing-system.md)
+  - [8.1 TTS Methods and Configuration](8.1-tts-methods-and-configuration.md)
+  - [8.2 Audio Processing and Merging](8.2-audio-processing-and-merging.md)
+- [9 Advanced Configuration](9-advanced-configuration.md)
+  - [9.1 API Configurations](9.1-api-configurations.md)
+- [10 Batch Processing](10-batch-processing.md)
+- [11 Internationalization](11-internationalization.md)
+- [12 Troubleshooting and Error Handling](12-troubleshooting-and-error-handling.md)
+- [13 Glossary](13-glossary.md)

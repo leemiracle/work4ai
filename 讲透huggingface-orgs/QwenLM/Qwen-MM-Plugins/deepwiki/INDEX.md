@@ -1,0 +1,31 @@
+# DeepWiki 索引 — QwenLM/Qwen-MM-Plugins
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-18
+> 结构 26 页 · 全文 174682 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation & Configuration](1.1-installation-configuration.md)
+  - [1.2 Core Concepts: Skills, MCP Servers & Harnesses](1.2-core-concepts-skills-mcp-servers-harnesses.md)
+- [2 MCP Framework](2-mcp-framework.md)
+  - [2.1 mcp_framework.py: Tool Registry & Server Execution](2.1-mcp-framework.py-tool-registry-server-execution.md)
+  - [2.2 Shared Library (src/shared/)](2.2-shared-library-src-shared.md)
+- [3 Capabilities](3-capabilities.md)
+  - [3.1 Core Vision Capability (qwen-mm-plugins-core)](3.1-core-vision-capability-qwen-mm-plugins-core.md)
+  - [3.2 Video Memory Capability (qwen-mm-plugins-video-memory)](3.2-video-memory-capability-qwen-mm-plugins-video-memory.md)
+  - [3.3 Video Edit Capability (qwen-mm-plugins-video-edit)](3.3-video-edit-capability-qwen-mm-plugins-video-edit.md)
+  - [3.4 Blender Capability (qwen-mm-plugins-blender)](3.4-blender-capability-qwen-mm-plugins-blender.md)
+  - [3.5 FreeCAD Capability (qwen-mm-plugins-freecad)](3.5-freecad-capability-qwen-mm-plugins-freecad.md)
+  - [3.6 Edu-Agent Capability (qwen-mm-plugins-edu-agent)](3.6-edu-agent-capability-qwen-mm-plugins-edu-agent.md)
+  - [3.7 Example Capability (qwen-mm-plugins-example)](3.7-example-capability-qwen-mm-plugins-example.md)
+- [4 Developer Guide](4-developer-guide.md)
+  - [4.1 Adding a New Capability](4.1-adding-a-new-capability.md)
+  - [4.2 Local Development & Debugging](4.2-local-development-debugging.md)
+  - [4.3 Testing](4.3-testing.md)
+  - [4.4 CI/CD & Scripts](4.4-ci-cd-scripts.md)
+- [5 Cookbooks & Usage Examples](5-cookbooks-usage-examples.md)
+  - [5.1 Core & Vision Cookbook](5.1-core-vision-cookbook.md)
+  - [5.2 3D Modeling Cookbooks (Blender & FreeCAD)](5.2-3d-modeling-cookbooks-blender-freecad.md)
+- [6 Project & Community](6-project-community.md)
+  - [6.1 Contributing](6.1-contributing.md)
+  - [6.2 Security & Licensing](6.2-security-licensing.md)
+- [7 Glossary](7-glossary.md)

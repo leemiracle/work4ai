@@ -1,0 +1,31 @@
+# DeepWiki 索引 — Evil0ctal/Douyin_TikTok_Download_API
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 26 页 · 全文 287503 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+  - [1.2 Key Features](1.2-key-features.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 Requirements](2.1-requirements.md)
+  - [2.2 Installation Methods](2.2-installation-methods.md)
+  - [2.3 Configuration](2.3-configuration.md)
+- [3 API Reference](3-api-reference.md)
+  - [3.1 Hybrid API](3.1-hybrid-api.md)
+  - [3.2 Douyin Web API](3.2-douyin-web-api.md)
+  - [3.3 TikTok Web API](3.3-tiktok-web-api.md)
+  - [3.4 TikTok App API](3.4-tiktok-app-api.md)
+  - [3.5 Bilibili Web API](3.5-bilibili-web-api.md)
+  - [3.6 Download API](3.6-download-api.md)
+  - [3.7 iOS Shortcut API](3.7-ios-shortcut-api.md)
+- [4 Crawler System](4-crawler-system.md)
+  - [4.1 Hybrid Crawler](4.1-hybrid-crawler.md)
+  - [4.2 Platform-Specific Crawlers](4.2-platform-specific-crawlers.md)
+  - [4.3 Authentication and Security](4.3-authentication-and-security.md)
+- [5 Web Interface](5-web-interface.md)
+  - [5.1 Interface Features](5.1-interface-features.md)
+  - [5.2 Usage Guide](5.2-usage-guide.md)
+- [6 Deployment Options](6-deployment-options.md)
+  - [6.1 Docker Deployment](6.1-docker-deployment.md)
+  - [6.2 Linux Service Deployment](6.2-linux-service-deployment.md)
+- [7 Troubleshooting and FAQ](7-troubleshooting-and-faq.md)

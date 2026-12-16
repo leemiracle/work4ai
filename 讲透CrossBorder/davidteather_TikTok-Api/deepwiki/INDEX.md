@@ -1,0 +1,33 @@
+# DeepWiki 索引 — davidteather/TikTok-Api
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-17
+> 结构 28 页 · 全文 481682 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation & Quick Start](1.1-installation-quick-start.md)
+  - [1.2 System Architecture & Design Philosophy](1.2-system-architecture-design-philosophy.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 TikTokApi Main Class](2.1-tiktokapi-main-class.md)
+  - [2.2 Session Management & Lifecycle](2.2-session-management-lifecycle.md)
+  - [2.3 Browser Automation with Playwright](2.3-browser-automation-with-playwright.md)
+  - [2.4 Request Pipeline & X-Bogus Signing](2.4-request-pipeline-x-bogus-signing.md)
+  - [2.5 Error Handling & Recovery](2.5-error-handling-recovery.md)
+- [3 API Endpoints](3-api-endpoints.md)
+  - [3.1 User API](3.1-user-api.md)
+  - [3.2 Video API](3.2-video-api.md)
+  - [3.3 Hashtag API](3.3-hashtag-api.md)
+  - [3.4 Sound API](3.4-sound-api.md)
+  - [3.5 Trending API](3.5-trending-api.md)
+  - [3.6 Search API](3.6-search-api.md)
+  - [3.7 Comment API](3.7-comment-api.md)
+  - [3.8 Playlist API](3.8-playlist-api.md)
+- [4 Advanced Usage](4-advanced-usage.md)
+  - [4.1 Authentication with msToken](4.1-authentication-with-mstoken.md)
+  - [4.2 Proxy Configuration](4.2-proxy-configuration.md)
+  - [4.3 Asynchronous Programming Patterns](4.3-asynchronous-programming-patterns.md)
+  - [4.4 Custom Session Factories & Advanced Configuration](4.4-custom-session-factories-advanced-configuration.md)
+- [5 Development & Contribution](5-development-contribution.md)
+  - [5.1 Testing Framework](5.1-testing-framework.md)
+  - [5.2 CI/CD Pipeline](5.2-ci-cd-pipeline.md)
+  - [5.3 Documentation System](5.3-documentation-system.md)
+  - [5.4 Issue Templates & Contributing Guidelines](5.4-issue-templates-contributing-guidelines.md)

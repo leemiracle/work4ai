@@ -1,0 +1,8 @@
+# Coverage Check
+
+- repo: Mirix-AI/MIRIX
+- fetched: 2026-11-18
+- 结构清单页数: 44
+- 落盘页数: 44
+
+- 覆盖: 44/44 (100%)
