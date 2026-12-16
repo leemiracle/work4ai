@@ -1,0 +1,31 @@
+# DeepWiki 索引 — topfreegames/pitaya
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 26 页 · 全文 270332 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Key Features](1.1-key-features.md)
+  - [1.2 Dependencies and Ecosystem](1.2-dependencies-and-ecosystem.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Frontend and Backend Servers](2.1-frontend-and-backend-servers.md)
+  - [2.2 Handler System](2.2-handler-system.md)
+  - [2.3 Session Management](2.3-session-management.md)
+  - [2.4 Agent and Connection Management](2.4-agent-and-connection-management.md)
+- [3 Component System](3-component-system.md)
+  - [3.1 Handlers and Remotes](3.1-handlers-and-remotes.md)
+  - [3.2 Pipeline System](3.2-pipeline-system.md)
+- [4 Cluster Mode](4-cluster-mode.md)
+  - [4.1 Service Discovery](4.1-service-discovery.md)
+  - [4.2 RPC Communication](4.2-rpc-communication.md)
+  - [4.3 Worker System](4.3-worker-system.md)
+- [5 Group Management](5-group-management.md)
+- [6 Client Integration](6-client-integration.md)
+- [7 Configuration](7-configuration.md)
+- [8 Building and Testing](8-building-and-testing.md)
+  - [8.1 Load Testing with xk6-pitaya](8.1-load-testing-with-xk6-pitaya.md)
+  - [8.2 Monitoring and Tracing](8.2-monitoring-and-tracing.md)
+  - [8.3 Documentation System](8.3-documentation-system.md)
+- [9 Example Applications](9-example-applications.md)
+  - [9.1 Chat Example](9.1-chat-example.md)
+  - [9.2 Cluster Examples](9.2-cluster-examples.md)
+  - [9.3 Pipeline Example](9.3-pipeline-example.md)

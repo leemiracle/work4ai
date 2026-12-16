@@ -1,0 +1,30 @@
+# DeepWiki 索引 — AI4Finance-Foundation/FinRobot
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 25 页 · 全文 201970 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+  - [1.3 Agent Workflow System](1.3-agent-workflow-system.md)
+- [2 Agent Framework](2-agent-framework.md)
+  - [2.1 Single Assistant Workflows](2.1-single-assistant-workflows.md)
+  - [2.2 Multi-Assistant Workflows](2.2-multi-assistant-workflows.md)
+  - [2.3 RAG Integration](2.3-rag-integration.md)
+- [3 Financial Data Sources](3-financial-data-sources.md)
+  - [3.1 Market Data APIs](3.1-market-data-apis.md)
+  - [3.2 SEC Filings and Reports](3.2-sec-filings-and-reports.md)
+  - [3.3 Alternative Data Sources](3.3-alternative-data-sources.md)
+- [4 Financial Analysis Tools](4-financial-analysis-tools.md)
+  - [4.1 Financial Report Generation](4.1-financial-report-generation.md)
+  - [4.2 Chart Generation](4.2-chart-generation.md)
+  - [4.3 Backtesting System](4.3-backtesting-system.md)
+- [5 Use Cases and Examples](5-use-cases-and-examples.md)
+  - [5.1 Annual Report Generation](5.1-annual-report-generation.md)
+  - [5.2 Market Forecasting](5.2-market-forecasting.md)
+  - [5.3 Portfolio Optimization](5.3-portfolio-optimization.md)
+  - [5.4 Trading Strategy Development](5.4-trading-strategy-development.md)
+- [6 FinRobot Equity Web Application](6-finrobot-equity-web-application.md)
+  - [6.1 Web API and Frontend](6.1-web-api-and-frontend.md)
+  - [6.2 Database and Deployment](6.2-database-and-deployment.md)
+- [7 Glossary](7-glossary.md)

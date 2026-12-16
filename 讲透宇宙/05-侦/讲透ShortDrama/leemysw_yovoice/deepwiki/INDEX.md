@@ -1,0 +1,42 @@
+# DeepWiki 索引 — leemysw/yovoice
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 32 页 · 全文 279528 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture and Process Topology](1.1-architecture-and-process-topology.md)
+  - [1.2 Getting Started and Development Workflow](1.2-getting-started-and-development-workflow.md)
+  - [1.3 Release History and Feature Evolution](1.3-release-history-and-feature-evolution.md)
+- [2 Go Backend Service](2-go-backend-service.md)
+  - [2.1 Workbench Service Core](2.1-workbench-service-core.md)
+  - [2.2 Models, Catalog and Runtimes](2.2-models-catalog-and-runtimes.md)
+  - [2.3 AI Provider Integration](2.3-ai-provider-integration.md)
+  - [2.4 Score Engine and MIDI](2.4-score-engine-and-midi.md)
+- [3 Interfaces: CLI, HTTP API, MCP and Agent Skill](3-interfaces-cli-http-api-mcp-and-agent-skill.md)
+  - [3.1 Command Line Interface](3.1-command-line-interface.md)
+  - [3.2 Remote HTTP API and MCP Server](3.2-remote-http-api-and-mcp-server.md)
+  - [3.3 Local API and Desktop RPC Bridge](3.3-local-api-and-desktop-rpc-bridge.md)
+  - [3.4 Agent Skill](3.4-agent-skill.md)
+- [4 Web Application](4-web-application.md)
+  - [4.1 App Shell, Navigation and State Session](4.1-app-shell-navigation-and-state-session.md)
+  - [4.2 Speech Creation Studio](4.2-speech-creation-studio.md)
+  - [4.3 Media Timeline and Playback](4.3-media-timeline-and-playback.md)
+  - [4.4 Music Projects](4.4-music-projects.md)
+  - [4.5 Score Projects](4.5-score-projects.md)
+  - [4.6 Library, Projects and Characters](4.6-library-projects-and-characters.md)
+  - [4.7 Settings and AI Composer UI](4.7-settings-and-ai-composer-ui.md)
+  - [4.8 Design System, Styles and i18n](4.8-design-system-styles-and-i18n.md)
+- [5 Desktop Hosts](5-desktop-hosts.md)
+  - [5.1 macOS Host](5.1-macos-host.md)
+  - [5.2 Windows Host](5.2-windows-host.md)
+  - [5.3 Packaging, Icons and Installers](5.3-packaging-icons-and-installers.md)
+- [6 Testing and Quality](6-testing-and-quality.md)
+  - [6.1 Browser Test Suite](6.1-browser-test-suite.md)
+  - [6.2 Go Tests and CI Pipelines](6.2-go-tests-and-ci-pipelines.md)
+  - [6.3 Build and Asset Scripts](6.3-build-and-asset-scripts.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [Generation Pipeline](x1-generation-pipeline.md)
+- [Library, Media and Project Archives](x2-library-media-and-project-archives.md)
+- [Storage, Cleanup and Diagnostics](x3-storage-cleanup-and-diagnostics.md)

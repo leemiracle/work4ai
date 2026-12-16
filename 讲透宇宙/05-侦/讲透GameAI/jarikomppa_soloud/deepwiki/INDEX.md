@@ -1,0 +1,33 @@
+# DeepWiki 索引 — jarikomppa/soloud
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 28 页 · 全文 310064 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Building SoLoud](2.1-building-soloud.md)
+  - [2.2 Basic Usage Examples](2.2-basic-usage-examples.md)
+- [3 Core Engine](3-core-engine.md)
+  - [3.1 Engine Architecture](3.1-engine-architecture.md)
+  - [3.2 Voice Management](3.2-voice-management.md)
+  - [3.3 3D Audio System](3.3-3d-audio-system.md)
+  - [3.4 Bus System](3.4-bus-system.md)
+- [4 Audio Sources](4-audio-sources.md)
+  - [4.1 File-Based Audio Sources](4.1-file-based-audio-sources.md)
+  - [4.2 Synthesized Audio Sources](4.2-synthesized-audio-sources.md)
+  - [4.3 Chip Emulation Audio Sources](4.3-chip-emulation-audio-sources.md)
+  - [4.4 Speech Synthesis](4.4-speech-synthesis.md)
+- [5 Audio Processing](5-audio-processing.md)
+  - [5.1 Audio Filters](5.1-audio-filters.md)
+  - [5.2 Audio Decoders](5.2-audio-decoders.md)
+  - [5.3 Real-time Parameter Control](5.3-real-time-parameter-control.md)
+- [6 Platform Support](6-platform-support.md)
+  - [6.1 Audio Backends](6.1-audio-backends.md)
+  - [6.2 Dynamic Library Loading](6.2-dynamic-library-loading.md)
+- [7 Language Bindings](7-language-bindings.md)
+  - [7.1 C API](7.1-c-api.md)
+  - [7.2 Generated Language Bindings](7.2-generated-language-bindings.md)
+- [8 Development](8-development.md)
+  - [8.1 Build System](8.1-build-system.md)
+  - [8.2 Testing and Validation](8.2-testing-and-validation.md)
+  - [8.3 Code Generation Tools](8.3-code-generation-tools.md)

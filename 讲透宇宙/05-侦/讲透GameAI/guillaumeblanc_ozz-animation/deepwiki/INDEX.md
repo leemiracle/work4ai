@@ -1,0 +1,31 @@
+# DeepWiki 索引 — guillaumeblanc/ozz-animation
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 26 页 · 全文 354315 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Release History](1.2-release-history.md)
+- [2 Animation Pipeline](2-animation-pipeline.md)
+  - [2.1 fbx2ozz Toolchain](2.1-fbx2ozz-toolchain.md)
+  - [2.2 Animation Optimization](2.2-animation-optimization.md)
+  - [2.3 Motion Extraction](2.3-motion-extraction.md)
+- [3 Runtime Animation System](3-runtime-animation-system.md)
+  - [3.1 Skeletons and Animations](3.1-skeletons-and-animations.md)
+  - [3.2 Sampling and Playback](3.2-sampling-and-playback.md)
+  - [3.3 Animation Blending](3.3-animation-blending.md)
+  - [3.4 User Tracks and Events](3.4-user-tracks-and-events.md)
+  - [3.5 Motion Playback](3.5-motion-playback.md)
+- [4 Inverse Kinematics](4-inverse-kinematics.md)
+  - [4.1 Two-Bone IK](4.1-two-bone-ik.md)
+  - [4.2 Aim IK](4.2-aim-ik.md)
+  - [4.3 Foot IK](4.3-foot-ik.md)
+- [5 Math Library](5-math-library.md)
+  - [5.1 SIMD Math](5.1-simd-math.md)
+  - [5.2 Transforms and Matrices](5.2-transforms-and-matrices.md)
+- [6 Sample Framework](6-sample-framework.md)
+  - [6.1 Renderer](6.1-renderer.md)
+  - [6.2 Sample Applications](6.2-sample-applications.md)
+  - [6.3 Utility Functions](6.3-utility-functions.md)
+- [7 Performance Optimization](7-performance-optimization.md)
+  - [7.2 Memory Management](7.2-memory-management.md)

@@ -1,0 +1,33 @@
+# DeepWiki 索引 — nothings/stb
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 28 页 · 全文 215246 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Usage](1.1-installation-and-usage.md)
+  - [1.2 Design Philosophy](1.2-design-philosophy.md)
+- [2 Image Processing](2-image-processing.md)
+  - [2.1 Image Loading (stb_image)](2.1-image-loading-stb-image.md)
+  - [2.2 Image Writing (stb_image_write)](2.2-image-writing-stb-image-write.md)
+  - [2.3 Image Resizing (stb_image_resize)](2.3-image-resizing-stb-image-resize.md)
+  - [2.4 Texture Compression (stb_dxt)](2.4-texture-compression-stb-dxt.md)
+- [3 Text and Font Processing](3-text-and-font-processing.md)
+  - [3.1 TrueType Font Processing (stb_truetype)](3.1-truetype-font-processing-stb-truetype.md)
+  - [3.2 Text Editing (stb_textedit)](3.2-text-editing-stb-textedit.md)
+  - [3.3 Rectangle Packing (stb_rect_pack)](3.3-rectangle-packing-stb-rect-pack.md)
+- [4 Audio Processing](4-audio-processing.md)
+  - [4.1 Ogg Vorbis Decoding (stb_vorbis)](4.1-ogg-vorbis-decoding-stb-vorbis.md)
+  - [4.2 Waveform Synthesis (stb_hexwave)](4.2-waveform-synthesis-stb-hexwave.md)
+- [5 Data Structures and Utilities](5-data-structures-and-utilities.md)
+  - [5.1 Dynamic Arrays and Hash Maps (stb_ds)](5.1-dynamic-arrays-and-hash-maps-stb-ds.md)
+  - [5.2 String Formatting (stb_sprintf)](5.2-string-formatting-stb-sprintf.md)
+  - [5.3 Memory and Grid Management](5.3-memory-and-grid-management.md)
+- [6 Game Development Tools](6-game-development-tools.md)
+  - [6.1 Voxel Rendering (stb_voxel_render)](6.1-voxel-rendering-stb-voxel-render.md)
+  - [6.2 Procedural Generation (stb_perlin, stb_herringbone_wang_tile)](6.2-procedural-generation-stb-perlin-stb-herringbone-wang-tile.md)
+  - [6.3 Tilemap Editor (stb_tilemap_editor)](6.3-tilemap-editor-stb-tilemap-editor.md)
+  - [6.4 C Lexer and Include Processing (stb_c_lexer, stb_include)](6.4-c-lexer-and-include-processing-stb-c-lexer-stb-include.md)
+- [7 Testing and Quality Assurance](7-testing-and-quality-assurance.md)
+  - [7.1 Test Suite Organization](7.1-test-suite-organization.md)
+  - [7.2 Fuzzing and Security Testing](7.2-fuzzing-and-security-testing.md)
+- [8 Glossary](8-glossary.md)

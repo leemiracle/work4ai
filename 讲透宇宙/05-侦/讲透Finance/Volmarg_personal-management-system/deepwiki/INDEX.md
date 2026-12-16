@@ -1,0 +1,30 @@
+# DeepWiki 索引 — Volmarg/personal-management-system
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 25 页 · 全文 325724 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Frontend Architecture](2.1-frontend-architecture.md)
+  - [2.2 Backend Architecture](2.2-backend-architecture.md)
+  - [2.3 Navigation System](2.3-navigation-system.md)
+- [3 File Management System](3-file-management-system.md)
+  - [3.1 File Upload System](3.1-file-upload-system.md)
+  - [3.2 File Display and Management](3.2-file-display-and-management.md)
+  - [3.3 Image Gallery](3.3-image-gallery.md)
+- [4 Calendar and Scheduling](4-calendar-and-scheduling.md)
+- [5 Modules](5-modules.md)
+  - [5.1 Notes System](5.1-notes-system.md)
+  - [5.2 Issues Tracking](5.2-issues-tracking.md)
+  - [5.3 Financial Management](5.3-financial-management.md)
+  - [5.4 Password Management](5.4-password-management.md)
+- [6 UI Components](6-ui-components.md)
+  - [6.1 Dialog System](6.1-dialog-system.md)
+  - [6.2 DataTables](6.2-datatables.md)
+- [7 Security and Configuration](7-security-and-configuration.md)
+  - [7.1 System Lock](7.1-system-lock.md)
+  - [7.2 Authentication](7.2-authentication.md)
+- [8 Data Integration](8-data-integration.md)
+- [9 Deployment](9-deployment.md)
+  - [9.1 Docker Setup](9.1-docker-setup.md)
+  - [9.2 Configuration Options](9.2-configuration-options.md)

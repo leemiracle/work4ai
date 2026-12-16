@@ -1,0 +1,43 @@
+# DeepWiki 索引 — o3de/o3de
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 32 页 · 全文 974848 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started and Project Structure](1.1-getting-started-and-project-structure.md)
+  - [1.2 Legacy CrySystem and Engine Bootstrap](1.2-legacy-crysystem-and-engine-bootstrap.md)
+- [2 Editor Core Systems](2-editor-core-systems.md)
+  - [2.1 Document Property Editor](2.1-document-property-editor.md)
+  - [2.2 Asset Browser](2.2-asset-browser.md)
+  - [2.3 Prefab System](2.3-prefab-system.md)
+  - [2.4 Viewport and Editor Interaction](2.4-viewport-and-editor-interaction.md)
+  - [2.5 Editor Application Shell and Legacy Tools](2.5-editor-application-shell-and-legacy-tools.md)
+- [3 Runtime Systems](3-runtime-systems.md)
+  - [3.1 Multiplayer System](3.1-multiplayer-system.md)
+  - [3.2 Atom Rendering System](3.2-atom-rendering-system.md)
+  - [3.3 Animation System (EMotionFX)](3.3-animation-system-emotionfx.md)
+  - [3.4 ScriptCanvas Visual Scripting](3.4-scriptcanvas-visual-scripting.md)
+  - [3.5 Terrain and Environment Systems](3.5-terrain-and-environment-systems.md)
+  - [3.6 Atom Tools Framework](3.6-atom-tools-framework.md)
+  - [3.7 UI System (LyShine) and Other Runtime Gems](3.7-ui-system-lyshine-and-other-runtime-gems.md)
+- [4 Asset Pipeline](4-asset-pipeline.md)
+  - [4.1 Asset Processor Internals](4.1-asset-processor-internals.md)
+  - [4.2 Asset Builder SDK and Scene Processing](4.2-asset-builder-sdk-and-scene-processing.md)
+- [5 Development Infrastructure](5-development-infrastructure.md)
+  - [5.1 CI/CD Pipeline](5.1-ci-cd-pipeline.md)
+  - [5.2 Third Party Dependency Management](5.2-third-party-dependency-management.md)
+  - [5.3 Build System](5.3-build-system.md)
+  - [5.4 Testing Infrastructure](5.4-testing-infrastructure.md)
+- [6 Project and Gem Management](6-project-and-gem-management.md)
+  - [6.1 Project Manager](6.1-project-manager.md)
+  - [6.2 Templates and Scaffolding](6.2-templates-and-scaffolding.md)
+- [7 AzCore Framework](7-azcore-framework.md)
+  - [7.1 Entity and Component System](7.1-entity-and-component-system.md)
+  - [7.2 Memory, Debugging, and Profiling](7.2-memory-debugging-and-profiling.md)
+- [8 Glossary](8-glossary.md)
+
+## 附：结构清单外的页
+- [Materials and Shaders](x1-materials-and-shaders.md)
+- [Mesh Rendering and Feature Processors](x2-mesh-rendering-and-feature-processors.md)
+- [RHI Backends and GPU Resources](x3-rhi-backends-and-gpu-resources.md)
+- [RPI Pass System and Scene](x4-rpi-pass-system-and-scene.md)

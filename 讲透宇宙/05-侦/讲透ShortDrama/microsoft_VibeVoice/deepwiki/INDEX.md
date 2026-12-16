@@ -1,0 +1,30 @@
+# DeepWiki 索引 — microsoft/VibeVoice
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 25 页 · 全文 204600 字符
+
+- [1 Overview](1-overview.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Model Variants](2.1-model-variants.md)
+  - [2.2 Core Architecture](2.2-core-architecture.md)
+- [3 VibeVoice-ASR](3-vibevoice-asr.md)
+  - [3.1 Features and Capabilities](3.1-features-and-capabilities.md)
+  - [3.2 Python Inference](3.2-python-inference.md)
+  - [3.3 vLLM Deployment](3.3-vllm-deployment.md)
+  - [3.4 LoRA Fine-tuning](3.4-lora-fine-tuning.md)
+  - [3.5 Streaming ASR](3.5-streaming-asr.md)
+- [4 VibeVoice-Realtime TTS](4-vibevoice-realtime-tts.md)
+  - [4.1 Features and Capabilities](4.1-features-and-capabilities.md)
+  - [4.2 Streaming Web Demo](4.2-streaming-web-demo.md)
+  - [4.3 Voice Presets](4.3-voice-presets.md)
+- [5 Getting Started](5-getting-started.md)
+  - [5.1 Installation and Setup](5.1-installation-and-setup.md)
+  - [5.2 Quick Start with Colab](5.2-quick-start-with-colab.md)
+- [6 Technical Reference](6-technical-reference.md)
+  - [6.1 Model Configuration](6.1-model-configuration.md)
+  - [6.2 Audio Processing](6.2-audio-processing.md)
+  - [6.3 Diffusion Scheduling and Streaming Inference](6.3-diffusion-scheduling-and-streaming-inference.md)
+- [7 Limitations and Best Practices](7-limitations-and-best-practices.md)
+  - [7.1 Performance Optimization](7.1-performance-optimization.md)
+  - [7.2 Responsible AI Guidelines](7.2-responsible-ai-guidelines.md)
+- [8 Glossary](8-glossary.md)

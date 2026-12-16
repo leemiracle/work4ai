@@ -1,0 +1,40 @@
+# DeepWiki 索引 — fasiondog/hikyuu
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 29 页 · 全文 353209 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture Overview](1.1-architecture-overview.md)
+  - [1.2 Installation and Building](1.2-installation-and-building.md)
+  - [1.3 Getting Started](1.3-getting-started.md)
+- [2 Core Systems](2-core-systems.md)
+  - [2.1 Stock Management](2.1-stock-management.md)
+  - [2.2 Indicator System](2.2-indicator-system.md)
+  - [2.3 Data Types and Utilities](2.3-data-types-and-utilities.md)
+  - [2.4 Database Connectivity](2.4-database-connectivity.md)
+  - [2.5 Real-time Data Processing](2.5-real-time-data-processing.md)
+  - [2.6 Data Drivers and Import Pipeline](2.6-data-drivers-and-import-pipeline.md)
+- [3 Trading System](3-trading-system.md)
+  - [3.1 Portfolio Management](3.1-portfolio-management.md)
+  - [3.2 Trade Management](3.2-trade-management.md)
+  - [3.3 Strategy Framework](3.3-strategy-framework.md)
+  - [3.4 System Components](3.4-system-components.md)
+  - [3.5 Factors and Multi-Factor Models](3.5-factors-and-multi-factor-models.md)
+- [4 User Interfaces](4-user-interfaces.md)
+  - [4.1 Interactive Python Interface](4.1-interactive-python-interface.md)
+  - [4.2 Data Visualization](4.2-data-visualization.md)
+  - [4.3 GUI Data Import System](4.3-gui-data-import-system.md)
+- [5 Development](5-development.md)
+  - [5.1 Build System and Dependencies](5.1-build-system-and-dependencies.md)
+  - [5.2 CI/CD Infrastructure](5.2-ci-cd-infrastructure.md)
+  - [5.3 Threading and Performance](5.3-threading-and-performance.md)
+  - [5.4 Python Bindings](5.4-python-bindings.md)
+  - [5.5 Plugin System](5.5-plugin-system.md)
+  - [5.6 Internationalization and Docs Tooling](5.6-internationalization-and-docs-tooling.md)
+- [6 Glossary](6-glossary.md)
+
+## 附：结构清单外的页
+- [Built-in Indicator Catalog](x1-built-in-indicator-catalog.md)
+- [Indicator Engine Internals](x2-indicator-engine-internals.md)
+- [KData and K-line Buffers](x3-kdata-and-k-line-buffers.md)
+- [TA-Lib and Extended Indicators](x4-ta-lib-and-extended-indicators.md)

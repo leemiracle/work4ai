@@ -1,0 +1,33 @@
+# DeepWiki 索引 — Gnucash/gnucash
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 28 页 · 全文 511769 字符
+
+- [1 GnuCash Overview](1-gnucash-overview.md)
+  - [1.1 Project Structure and Development](1.1-project-structure-and-development.md)
+  - [1.2 Build System](1.2-build-system.md)
+- [2 Core Financial Engine](2-core-financial-engine.md)
+  - [2.1 Account System](2.1-account-system.md)
+  - [2.2 Transactions and Splits](2.2-transactions-and-splits.md)
+  - [2.3 KVP Framework](2.3-kvp-framework.md)
+  - [2.4 Business Objects and Commodities](2.4-business-objects-and-commodities.md)
+- [3 User Interface Architecture](3-user-interface-architecture.md)
+  - [3.1 Main Window and Plugin System](3.1-main-window-and-plugin-system.md)
+  - [3.2 Register Display](3.2-register-display.md)
+  - [3.3 Options and Preferences](3.3-options-and-preferences.md)
+  - [3.4 Account Tree and Business Dialogs](3.4-account-tree-and-business-dialogs.md)
+  - [3.5 Scheduled Transactions and Calendar](3.5-scheduled-transactions-and-calendar.md)
+- [4 Importing and Exporting Data](4-importing-and-exporting-data.md)
+  - [4.1 Generic Transaction Import Framework](4.1-generic-transaction-import-framework.md)
+  - [4.2 CSV Import](4.2-csv-import.md)
+  - [4.3 QIF and OFX Import](4.3-qif-and-ofx-import.md)
+  - [4.4 Data Storage Backends](4.4-data-storage-backends.md)
+- [5 Special Features](5-special-features.md)
+  - [5.1 Stock Transactions](5.1-stock-transactions.md)
+  - [5.2 Price Quotes System](5.2-price-quotes-system.md)
+  - [5.3 Reporting System](5.3-reporting-system.md)
+  - [5.4 Scripting and Bindings](5.4-scripting-and-bindings.md)
+- [6 Internationalization](6-internationalization.md)
+  - [6.1 Translation System](6.1-translation-system.md)
+  - [6.2 Glossary and Terminology](6.2-glossary-and-terminology.md)
+- [7 Glossary](7-glossary.md)

@@ -1,0 +1,30 @@
+# DeepWiki 索引 — wondertrader/wtpy
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 25 页 · 全文 344916 字符
+
+- [1 Overview](1-overview.md)
+- [2 System Architecture](2-system-architecture.md)
+- [3 Core Components](3-core-components.md)
+  - [3.1 Engine Layer](3.1-engine-layer.md)
+  - [3.2 Wrapper Layer](3.2-wrapper-layer.md)
+  - [3.3 Strategy Contexts](3.3-strategy-contexts.md)
+- [4 Strategy Development](4-strategy-development.md)
+  - [4.1 Strategy Types](4.1-strategy-types.md)
+  - [4.2 Strategy Implementation](4.2-strategy-implementation.md)
+- [5 Backtesting](5-backtesting.md)
+  - [5.1 Backtesting Engine](5.1-backtesting-engine.md)
+  - [5.2 Backtest Analysis](5.2-backtest-analysis.md)
+- [6 Monitoring System](6-monitoring-system.md)
+  - [6.1 Monitoring Server](6.1-monitoring-server.md)
+  - [6.2 Web Console](6.2-web-console.md)
+- [7 Data Management](7-data-management.md)
+  - [7.1 Data Access and Storage](7.1-data-access-and-storage.md)
+  - [7.2 Data Service](7.2-data-service.md)
+- [8 Optimization Tools](8-optimization-tools.md)
+  - [8.1 Strategy Optimizers](8.1-strategy-optimizers.md)
+  - [8.2 Hot Contract Selection](8.2-hot-contract-selection.md)
+- [9 Platform Integration](9-platform-integration.md)
+  - [9.1 Trading Platform Connectors](9.1-trading-platform-connectors.md)
+  - [9.2 Market Data Parsers](9.2-market-data-parsers.md)
+  - [9.3 Messaging System](9.3-messaging-system.md)

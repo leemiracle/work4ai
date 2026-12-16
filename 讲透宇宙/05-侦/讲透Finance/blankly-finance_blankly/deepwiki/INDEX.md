@@ -1,0 +1,31 @@
+# DeepWiki 索引 — blankly-finance/blankly
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 26 页 · 全文 348960 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 Key Concepts](1.2-key-concepts.md)
+  - [1.3 Architecture](1.3-architecture.md)
+- [2 Exchange Interfaces](2-exchange-interfaces.md)
+  - [2.1 Abstract Exchange Interface](2.1-abstract-exchange-interface.md)
+  - [2.2 Spot Exchange Interfaces](2.2-spot-exchange-interfaces.md)
+  - [2.3 Futures Exchange Interfaces](2.3-futures-exchange-interfaces.md)
+  - [2.4 Interface Homogeneity](2.4-interface-homogeneity.md)
+- [3 Strategy Development](3-strategy-development.md)
+  - [3.1 Strategy Framework](3.1-strategy-framework.md)
+  - [3.2 Creating a Strategy](3.2-creating-a-strategy.md)
+  - [3.3 Example Strategies](3.3-example-strategies.md)
+- [4 Backtesting System](4-backtesting-system.md)
+  - [4.1 Backtesting Controller](4.1-backtesting-controller.md)
+  - [4.2 Paper Trading](4.2-paper-trading.md)
+  - [4.3 Working with Historical Data](4.3-working-with-historical-data.md)
+  - [4.4 Analyzing Backtest Results](4.4-analyzing-backtest-results.md)
+- [5 Deployment](5-deployment.md)
+  - [5.1 CLI Commands](5.1-cli-commands.md)
+  - [5.2 Deployment Process](5.2-deployment-process.md)
+  - [5.3 Reporting and Monitoring](5.3-reporting-and-monitoring.md)
+- [6 Utilities and Helpers](6-utilities-and-helpers.md)
+  - [6.1 Data Management](6.1-data-management.md)
+  - [6.2 Websocket Managers](6.2-websocket-managers.md)
+  - [6.3 Common Utility Functions](6.3-common-utility-functions.md)

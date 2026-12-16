@@ -1,0 +1,32 @@
+# DeepWiki 索引 — Open-Trader/opentrader
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 27 页 · 全文 356669 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Project Structure](1.1-project-structure.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+  - [1.3 Getting Started](1.3-getting-started.md)
+- [2 Trading Engine](2-trading-engine.md)
+  - [2.1 Bot Management](2.1-bot-management.md)
+  - [2.2 Trading Strategies](2.2-trading-strategies.md)
+  - [2.3 Trade Execution](2.3-trade-execution.md)
+- [3 Exchange Integration](3-exchange-integration.md)
+  - [3.1 Exchange Interface](3.1-exchange-interface.md)
+  - [3.2 Exchange Provider](3.2-exchange-provider.md)
+  - [3.3 Account Management](3.3-account-management.md)
+- [4 Market Data Pipeline](4-market-data-pipeline.md)
+  - [4.1 Candles and Price Data](4.1-candles-and-price-data.md)
+  - [4.2 Data Streams](4.2-data-streams.md)
+- [5 API and Server](5-api-and-server.md)
+  - [5.1 Daemon and Server](5.1-daemon-and-server.md)
+  - [5.2 API Endpoints](5.2-api-endpoints.md)
+- [6 Database Schema](6-database-schema.md)
+  - [6.1 Core Schema](6.1-core-schema.md)
+  - [6.2 Model Extensions](6.2-model-extensions.md)
+- [7 Deployment and Configuration](7-deployment-and-configuration.md)
+  - [7.1 Docker Deployment](7.1-docker-deployment.md)
+  - [7.2 Build Pipeline](7.2-build-pipeline.md)
+- [8 Development Guide](8-development-guide.md)
+  - [8.1 Development Environment](8.1-development-environment.md)
+  - [8.2 TypeScript Configuration](8.2-typescript-configuration.md)

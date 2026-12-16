@@ -1,0 +1,32 @@
+# DeepWiki 索引 — Perfare/Il2CppDumper
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 27 页 · 全文 283755 字符
+
+- [1 Introduction to Il2CppDumper](1-introduction-to-il2cppdumper.md)
+  - [1.1 Installation and Requirements](1.1-installation-and-requirements.md)
+  - [1.2 Basic Usage](1.2-basic-usage.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Program Flow](2.1-program-flow.md)
+  - [2.2 Configuration System](2.2-configuration-system.md)
+- [3 Executable Format Support](3-executable-format-support.md)
+  - [3.1 ELF Format Handling](3.1-elf-format-handling.md)
+  - [3.2 Mach-O Format Handling](3.2-mach-o-format-handling.md)
+  - [3.3 PE Format Handling](3.3-pe-format-handling.md)
+  - [3.4 NSO Format Handling](3.4-nso-format-handling.md)
+- [4 Metadata Processing](4-metadata-processing.md)
+  - [4.1 Metadata Parsing](4.1-metadata-parsing.md)
+  - [4.2 Section Helper System](4.2-section-helper-system.md)
+  - [4.3 Binary I/O System](4.3-binary-i-o-system.md)
+- [5 Output Generation](5-output-generation.md)
+  - [5.1 C Structure Generation](5.1-c-structure-generation.md)
+  - [5.2 Script Generation](5.2-script-generation.md)
+  - [5.3 Dummy DLL Generation](5.3-dummy-dll-generation.md)
+  - [5.4 C# Decompilation](5.4-c-decompilation.md)
+- [6 Integration with Disassemblers](6-integration-with-disassemblers.md)
+  - [6.1 IDA Pro Integration](6.1-ida-pro-integration.md)
+  - [6.2 Ghidra Integration](6.2-ghidra-integration.md)
+  - [6.3 Binary Ninja Integration](6.3-binary-ninja-integration.md)
+- [7 Advanced Usage](7-advanced-usage.md)
+  - [7.1 Troubleshooting](7.1-troubleshooting.md)
+  - [7.2 Working with Protected Binaries](7.2-working-with-protected-binaries.md)

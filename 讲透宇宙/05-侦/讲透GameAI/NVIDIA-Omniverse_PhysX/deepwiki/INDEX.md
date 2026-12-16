@@ -1,0 +1,32 @@
+# DeepWiki 索引 — NVIDIA-Omniverse/PhysX
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 27 页 · 全文 287133 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Repository Structure](1.1-repository-structure.md)
+  - [1.2 Contributing to PhysX](1.2-contributing-to-physx.md)
+  - [1.3 Licensing](1.3-licensing.md)
+- [2 Getting Started with Blast SDK](2-getting-started-with-blast-sdk.md)
+  - [2.1 Building Blast SDK](2.1-building-blast-sdk.md)
+  - [2.2 Development Environment Setup](2.2-development-environment-setup.md)
+  - [2.3 Dependency Management](2.3-dependency-management.md)
+- [3 Blast SDK Architecture](3-blast-sdk-architecture.md)
+  - [3.1 Core Concepts](3.1-core-concepts.md)
+  - [3.2 Changelog and Version History](3.2-changelog-and-version-history.md)
+  - [3.3 Stress and Damage Systems](3.3-stress-and-damage-systems.md)
+  - [3.4 Serialization](3.4-serialization.md)
+- [4 Asset Authoring](4-asset-authoring.md)
+  - [4.1 Mesh Processing](4.1-mesh-processing.md)
+  - [4.2 Fracture Methods](4.2-fracture-methods.md)
+  - [4.3 Bond Generation](4.3-bond-generation.md)
+  - [4.4 Collision Geometry](4.4-collision-geometry.md)
+  - [4.5 Spatial Acceleration](4.5-spatial-acceleration.md)
+- [5 Blast Extensions API](5-blast-extensions-api.md)
+  - [5.1 NvBlastExtAssetUtils](5.1-nvblastextassetutils.md)
+  - [5.2 NvBlastExtAuthoring](5.2-nvblastextauthoring.md)
+  - [5.3 NvBlastExtAuthoringBondGenerator](5.3-nvblastextauthoringbondgenerator.md)
+  - [5.4 NvBlastExtAuthoringBooleanTool](5.4-nvblastextauthoringbooleantool.md)
+  - [5.5 NvBlastExtAuthoringCutout](5.5-nvblastextauthoringcutout.md)
+- [6 Additional Resources](6-additional-resources.md)
+- [7 Glossary](7-glossary.md)

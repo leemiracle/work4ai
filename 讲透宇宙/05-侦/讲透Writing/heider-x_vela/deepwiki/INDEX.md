@@ -1,0 +1,30 @@
+# DeepWiki 索引 — heider-x/vela
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 25 页 · 全文 170618 字符
+
+- [1 Vela Overview](1-vela-overview.md)
+  - [1.1 Getting Started & Project Setup](1.1-getting-started-project-setup.md)
+  - [1.2 Application Layout & UI Shell](1.2-application-layout-ui-shell.md)
+- [2 Electron Main Process](2-electron-main-process.md)
+  - [2.1 IPC Architecture & Controllers](2.1-ipc-architecture-controllers.md)
+  - [2.2 Database Layer (SQLite + Repositories)](2.2-database-layer-sqlite-repositories.md)
+  - [2.3 LLM Provider System](2.3-llm-provider-system.md)
+  - [2.4 Knowledge Base & RAG Pipeline](2.4-knowledge-base-rag-pipeline.md)
+  - [2.5 MCP (Model Context Protocol) Integration](2.5-mcp-model-context-protocol-integration.md)
+- [3 Frontend State Management (Zustand Stores)](3-frontend-state-management-zustand-stores.md)
+  - [3.1 Project & Editor Stores](3.1-project-editor-stores.md)
+  - [3.2 LLM, Workflow & Agent Stores](3.2-llm-workflow-agent-stores.md)
+  - [3.3 Character, Draft & Theme Stores](3.3-character-draft-theme-stores.md)
+- [4 AI Writing Workflows & Agent System](4-ai-writing-workflows-agent-system.md)
+  - [4.1 Workflow Engine & Writing Pipeline](4.1-workflow-engine-writing-pipeline.md)
+  - [4.2 Agent Engine & Tool System](4.2-agent-engine-tool-system.md)
+  - [4.3 Prompt System & Context Builder](4.3-prompt-system-context-builder.md)
+- [5 Editor Components & UI](5-editor-components-ui.md)
+  - [5.1 Editor Panels & Specialized Editors](5.1-editor-panels-specialized-editors.md)
+  - [5.2 Sidebar, Panels & Dialogs](5.2-sidebar-panels-dialogs.md)
+  - [5.3 Design System & Theming](5.3-design-system-theming.md)
+- [6 Infrastructure & Tooling](6-infrastructure-tooling.md)
+  - [6.1 Build Pipeline & Electron Packaging](6.1-build-pipeline-electron-packaging.md)
+  - [6.2 Code Quality, Storybook & Testing](6.2-code-quality-storybook-testing.md)
+- [7 Glossary](7-glossary.md)

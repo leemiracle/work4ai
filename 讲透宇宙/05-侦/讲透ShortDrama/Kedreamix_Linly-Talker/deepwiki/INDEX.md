@@ -1,0 +1,30 @@
+# DeepWiki 索引 — Kedreamix/Linly-Talker
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 25 页 · 全文 305883 字符
+
+- [1 Overview](1-overview.md)
+- [2 System Architecture](2-system-architecture.md)
+  - [2.1 Core Components Overview](2.1-core-components-overview.md)
+- [3 WebUI and User Interface](3-webui-and-user-interface.md)
+  - [3.1 Application Variants](3.1-application-variants.md)
+- [4 Large Language Models (LLM)](4-large-language-models-llm.md)
+  - [4.1 Supported LLM Models](4.1-supported-llm-models.md)
+- [5 Automatic Speech Recognition (ASR)](5-automatic-speech-recognition-asr.md)
+- [6 Text-to-Speech (TTS)](6-text-to-speech-tts.md)
+  - [6.1 Voice Cloning with VITS](6.1-voice-cloning-with-vits.md)
+- [7 Talking Face Generation (TFG)](7-talking-face-generation-tfg.md)
+  - [7.1 SadTalker Implementation](7.1-sadtalker-implementation.md)
+  - [7.2 Wav2Lip and Wav2Lipv2](7.2-wav2lip-and-wav2lipv2.md)
+  - [7.3 NeRF-based Face Animation](7.3-nerf-based-face-animation.md)
+- [8 API Reference](8-api-reference.md)
+  - [8.1 LLM API](8.1-llm-api.md)
+  - [8.2 TTS API](8.2-tts-api.md)
+  - [8.3 Talker API](8.3-talker-api.md)
+- [9 Installation and Setup](9-installation-and-setup.md)
+  - [9.1 Model Downloads](9.1-model-downloads.md)
+  - [9.2 Configuration Options](9.2-configuration-options.md)
+- [10 Advanced Usage](10-advanced-usage.md)
+  - [10.1 Multi-turn Dialogue](10.1-multi-turn-dialogue.md)
+  - [10.2 Customizing Digital Humans](10.2-customizing-digital-humans.md)
+  - [10.3 Face Detection and Processing](10.3-face-detection-and-processing.md)

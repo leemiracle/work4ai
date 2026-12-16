@@ -1,0 +1,31 @@
+# DeepWiki 索引 — ananthakumaran/paisa
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 26 页 · 全文 216692 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Key Features](1.1-key-features.md)
+  - [1.2 Architecture Overview](1.2-architecture-overview.md)
+- [2 Backend System](2-backend-system.md)
+  - [2.1 Ledger Processing](2.1-ledger-processing.md)
+  - [2.2 Configuration System](2.2-configuration-system.md)
+  - [2.3 Data Model](2.3-data-model.md)
+  - [2.4 Price and Market Data](2.4-price-and-market-data.md)
+  - [2.5 Financial Analysis](2.5-financial-analysis.md)
+- [3 Frontend System](3-frontend-system.md)
+  - [3.1 Core Components](3.1-core-components.md)
+  - [3.2 Data Visualization](3.2-data-visualization.md)
+  - [3.3 Editor System](3.3-editor-system.md)
+  - [3.4 Data Import](3.4-data-import.md)
+  - [3.5 Goals and Planning](3.5-goals-and-planning.md)
+- [4 Development Guide](4-development-guide.md)
+  - [4.1 Build System](4.1-build-system.md)
+  - [4.2 Release Process](4.2-release-process.md)
+  - [4.3 Testing](4.3-testing.md)
+- [5 Deployment Guide](5-deployment-guide.md)
+  - [5.1 Docker Deployment](5.1-docker-deployment.md)
+  - [5.2 Desktop Application](5.2-desktop-application.md)
+- [6 Documentation System](6-documentation-system.md)
+  - [6.1 User Documentation](6.1-user-documentation.md)
+  - [6.2 Documentation Build Pipeline](6.2-documentation-build-pipeline.md)
+- [7 Glossary](7-glossary.md)

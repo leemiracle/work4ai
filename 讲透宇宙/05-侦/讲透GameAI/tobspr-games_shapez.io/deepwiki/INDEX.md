@@ -1,0 +1,30 @@
+# DeepWiki 索引 — tobspr-games/shapez.io
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 25 页 · 全文 324072 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Game Structure](1.2-game-structure.md)
+- [2 Core Systems](2-core-systems.md)
+  - [2.1 Camera & Input System](2.1-camera-input-system.md)
+  - [2.2 Save/Load System](2.2-save-load-system.md)
+  - [2.3 Settings and Configuration](2.3-settings-and-configuration.md)
+- [3 Game Mechanics](3-game-mechanics.md)
+  - [3.1 Building System](3.1-building-system.md)
+  - [3.2 Belt & Item Transportation](3.2-belt-item-transportation.md)
+  - [3.3 Shape Processing](3.3-shape-processing.md)
+  - [3.4 Hub Goals & Progression](3.4-hub-goals-progression.md)
+- [4 User Interface](4-user-interface.md)
+  - [4.1 HUD Components](4.1-hud-components.md)
+  - [4.2 Building Placement UI](4.2-building-placement-ui.md)
+  - [4.3 Tutorials & Hints](4.3-tutorials-hints.md)
+- [5 Rendering System](5-rendering-system.md)
+  - [5.1 Map & Chunk Rendering](5.1-map-chunk-rendering.md)
+  - [5.2 Themes & Visual Styling](5.2-themes-visual-styling.md)
+- [6 Build Pipeline](6-build-pipeline.md)
+  - [6.1 Asset Pipeline](6.1-asset-pipeline.md)
+  - [6.2 Standalone Builds](6.2-standalone-builds.md)
+- [7 Internationalization](7-internationalization.md)
+  - [7.1 Translation System](7.1-translation-system.md)
+  - [7.2 Adding New Languages](7.2-adding-new-languages.md)

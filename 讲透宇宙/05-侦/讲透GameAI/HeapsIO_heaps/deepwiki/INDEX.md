@@ -1,0 +1,31 @@
+# DeepWiki 索引 — HeapsIO/heaps
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 26 页 · 全文 331021 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Rendering Engine](2.1-rendering-engine.md)
+  - [2.2 Driver Abstraction](2.2-driver-abstraction.md)
+  - [2.3 Memory Management](2.3-memory-management.md)
+- [3 Shader System](3-shader-system.md)
+  - [3.1 Shader Compilation](3.1-shader-compilation.md)
+  - [3.2 Code Generation](3.2-code-generation.md)
+- [4 2D Framework](4-2d-framework.md)
+  - [4.1 Scene and Rendering](4.1-scene-and-rendering.md)
+  - [4.2 Tile System](4.2-tile-system.md)
+  - [4.3 UI Components](4.3-ui-components.md)
+  - [4.4 Text Rendering](4.4-text-rendering.md)
+  - [4.5 Interactive Elements](4.5-interactive-elements.md)
+- [5 3D Framework](5-3d-framework.md)
+  - [5.1 Scene Management](5.1-scene-management.md)
+  - [5.2 Object Hierarchy](5.2-object-hierarchy.md)
+  - [5.3 Skeletal Animation](5.3-skeletal-animation.md)
+  - [5.4 PBR Rendering](5.4-pbr-rendering.md)
+  - [5.5 Instanced Rendering](5.5-instanced-rendering.md)
+- [6 Resource Management](6-resource-management.md)
+  - [6.1 Asset Pipeline](6.1-asset-pipeline.md)
+  - [6.2 Image Loading](6.2-image-loading.md)
+  - [6.3 Model Processing](6.3-model-processing.md)
+  - [6.4 HMD Format](6.4-hmd-format.md)
+- [7 Glossary](7-glossary.md)

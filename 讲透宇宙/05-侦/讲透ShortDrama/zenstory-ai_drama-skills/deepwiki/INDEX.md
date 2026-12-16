@@ -1,0 +1,32 @@
+# DeepWiki 索引 — zenstory-ai/drama-skills
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 27 页 · 全文 235617 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 The Five Creator Documents](1.2-the-five-creator-documents.md)
+- [2 Production Pipeline Architecture](2-production-pipeline-architecture.md)
+  - [2.1 Novel Analysis & Story Development](2.1-novel-analysis-story-development.md)
+  - [2.2 Scriptwriting](2.2-scriptwriting.md)
+  - [2.3 Visual Assets & Continuity](2.3-visual-assets-continuity.md)
+  - [2.4 Storyboarding & Shot Composition](2.4-storyboarding-shot-composition.md)
+  - [2.5 Image & Video Prompt Generation](2.5-image-video-prompt-generation.md)
+- [3 Media Production & Delivery](3-media-production-delivery.md)
+  - [3.1 Production Tool & Job Lifecycle](3.1-production-tool-job-lifecycle.md)
+  - [3.2 Provider Adapters](3.2-provider-adapters.md)
+  - [3.3 Project Lifecycle Management](3.3-project-lifecycle-management.md)
+- [4 Dashboard & Creator Workspace](4-dashboard-creator-workspace.md)
+  - [4.1 Dashboard Server (Backend)](4.1-dashboard-server-backend.md)
+  - [4.2 Dashboard Frontend (SPA)](4.2-dashboard-frontend-spa.md)
+- [5 Review & Quality Assurance](5-review-quality-assurance.md)
+  - [5.1 Review Skill ($short-drama-review)](5.1-review-skill-short-drama-review.md)
+  - [5.2 Structural Validators](5.2-structural-validators.md)
+  - [5.3 Content Quality Gate](5.3-content-quality-gate.md)
+- [6 Testing Infrastructure](6-testing-infrastructure.md)
+  - [6.1 Test Suite Anatomy & Shipping Boundaries](6.1-test-suite-anatomy-shipping-boundaries.md)
+  - [6.2 Golden Project & Reference Fixtures](6.2-golden-project-reference-fixtures.md)
+- [7 Maintainer Guide](7-maintainer-guide.md)
+  - [7.1 Contributing & Release Process](7.1-contributing-release-process.md)
+  - [7.2 Know-How Learning & Promotion Pipeline](7.2-know-how-learning-promotion-pipeline.md)
+- [8 Glossary](8-glossary.md)

@@ -1,0 +1,41 @@
+# DeepWiki 索引 — t59688/arboris-novel
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 22 页 · 全文 425576 字符
+
+- [1 Overview](1-overview.md)
+- [2 Getting Started](2-getting-started.md)
+  - [2.1 Installation and Dependencies](2.1-installation-and-dependencies.md)
+  - [2.2 Configuration Guide](2.2-configuration-guide.md)
+  - [2.3 Deployment Options](2.3-deployment-options.md)
+- [3 Architecture](3-architecture.md)
+  - [3.1 System Overview](3.1-system-overview.md)
+  - [3.2 Backend Architecture](3.2-backend-architecture.md)
+  - [3.3 Database Design](3.3-database-design.md)
+  - [3.4 External Integrations](3.4-external-integrations.md)
+- [4 Backend Components](4-backend-components.md)
+  - [4.1 Core Modules](4.1-core-modules.md)
+  - [4.2 Database Layer](4.2-database-layer.md)
+  - [4.3 API Routers](4.3-api-routers.md)
+- [5 Development Guide](5-development-guide.md)
+  - [5.1 Development Environment Setup](5.1-development-environment-setup.md)
+  - [5.2 Project Structure](5.2-project-structure.md)
+  - [5.3 Docker and Containerization](5.3-docker-and-containerization.md)
+- [6 Deployment](6-deployment.md)
+  - [6.1 Docker Compose Deployment](6.1-docker-compose-deployment.md)
+  - [6.2 Environment Configuration for Production](6.2-environment-configuration-for-production.md)
+  - [6.3 Database Configuration and Migration](6.3-database-configuration-and-migration.md)
+
+## 附：结构清单外的页
+- [Admin API](x1-admin-api.md)
+- [Authentication API](x2-authentication-api.md)
+- [Configuration Management](x3-configuration-management.md)
+- [Database Initialization](x4-database-initialization.md)
+- [Database Models](x5-database-models.md)
+- [Dependency Injection](x6-dependency-injection.md)
+- [LLM Configuration API](x7-llm-configuration-api.md)
+- [Novel Management API](x8-novel-management-api.md)
+- [Security and Authentication](x9-security-and-authentication.md)
+- [Session Management](x10-session-management.md)
+- [Updates API](x11-updates-api.md)
+- [Writer API](x12-writer-api.md)

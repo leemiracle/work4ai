@@ -1,0 +1,31 @@
+# DeepWiki 索引 — olivierkes/manuskript
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 26 页 · 全文 406457 字符
+
+- [1 Overview](1-overview.md)
+- [2 Architecture Overview](2-architecture-overview.md)
+- [3 Core Application](3-core-application.md)
+  - [3.1 Application Startup](3.1-application-startup.md)
+  - [3.2 Main Window](3.2-main-window.md)
+  - [3.3 Settings and Configuration](3.3-settings-and-configuration.md)
+- [4 Data Models](4-data-models.md)
+  - [4.1 Outline Model](4.1-outline-model.md)
+  - [4.2 Character Model](4.2-character-model.md)
+  - [4.3 Plot and World Models](4.3-plot-and-world-models.md)
+  - [4.4 References System](4.4-references-system.md)
+- [5 User Interface](5-user-interface.md)
+  - [5.1 Main Editor](5.1-main-editor.md)
+  - [5.2 Full Screen Editor](5.2-full-screen-editor.md)
+  - [5.3 Text Editing and Markdown Highlighting](5.3-text-editing-and-markdown-highlighting.md)
+  - [5.4 Views and Delegates](5.4-views-and-delegates.md)
+- [6 Project Persistence](6-project-persistence.md)
+- [7 Importing Content](7-importing-content.md)
+- [8 Exporting Content](8-exporting-content.md)
+  - [8.1 Built-in Exporters](8.1-built-in-exporters.md)
+  - [8.2 Pandoc Exporters](8.2-pandoc-exporters.md)
+- [9 Spellchecking](9-spellchecking.md)
+- [10 Localization](10-localization.md)
+- [11 Development](11-development.md)
+  - [11.1 Building and Packaging](11.1-building-and-packaging.md)
+  - [11.2 Testing](11.2-testing.md)

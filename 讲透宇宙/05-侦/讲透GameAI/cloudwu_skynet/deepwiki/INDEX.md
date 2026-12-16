@@ -1,0 +1,31 @@
+# DeepWiki 索引 — cloudwu/skynet
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 26 页 · 全文 286962 字符
+
+- [1 Introduction to Skynet](1-introduction-to-skynet.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Service Management](2.1-service-management.md)
+  - [2.2 Message Passing System](2.2-message-passing-system.md)
+  - [2.3 Initialization and Configuration](2.3-initialization-and-configuration.md)
+- [3 Network System](3-network-system.md)
+  - [3.1 Socket Implementation](3.1-socket-implementation.md)
+  - [3.2 Socket Lua API](3.2-socket-lua-api.md)
+  - [3.3 HTTP and WebSocket](3.3-http-and-websocket.md)
+  - [3.4 Gate Server](3.4-gate-server.md)
+- [4 Distributed Computing](4-distributed-computing.md)
+  - [4.1 Cluster System](4.1-cluster-system.md)
+  - [4.2 Harbor Communication](4.2-harbor-communication.md)
+- [5 Database Integration](5-database-integration.md)
+  - [5.1 MongoDB Client](5.1-mongodb-client.md)
+  - [5.2 MySQL Client](5.2-mysql-client.md)
+  - [5.3 Redis Client](5.3-redis-client.md)
+- [6 Memory Management](6-memory-management.md)
+  - [6.1 Memory Allocation](6.1-memory-allocation.md)
+  - [6.2 Shared Tables](6.2-shared-tables.md)
+  - [6.3 Garbage Collection](6.3-garbage-collection.md)
+- [7 Debug and Development Tools](7-debug-and-development-tools.md)
+  - [7.1 Debug Console](7.1-debug-console.md)
+- [8 Data Serialization](8-data-serialization.md)
+  - [8.1 BSON Format](8.1-bson-format.md)
+  - [8.2 Sproto Protocol](8.2-sproto-protocol.md)

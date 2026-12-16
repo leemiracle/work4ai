@@ -1,0 +1,30 @@
+# DeepWiki 索引 — recastnavigation/recastnavigation
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 25 页 · 全文 515409 字符
+
+- [1 Overview](1-overview.md)
+- [2 Recast: Navigation Mesh Generation](2-recast-navigation-mesh-generation.md)
+  - [2.1 Heightfields and Voxelization](2.1-heightfields-and-voxelization.md)
+  - [2.2 Region Building and Filtering](2.2-region-building-and-filtering.md)
+  - [2.3 Contours and Polygon Meshes](2.3-contours-and-polygon-meshes.md)
+  - [2.4 Detail Mesh Refinement](2.4-detail-mesh-refinement.md)
+- [3 Detour: Pathfinding and Navigation](3-detour-pathfinding-and-navigation.md)
+  - [3.1 Navigation Mesh Structure](3.1-navigation-mesh-structure.md)
+  - [3.2 Pathfinding and Query Operations](3.2-pathfinding-and-query-operations.md)
+  - [3.3 Navigation Mesh Building](3.3-navigation-mesh-building.md)
+- [4 DetourCrowd: Agent Management and Simulation](4-detourcrowd-agent-management-and-simulation.md)
+  - [4.1 Crowd Manager and Agent Lifecycle](4.1-crowd-manager-and-agent-lifecycle.md)
+  - [4.2 Path Corridors and Local Steering](4.2-path-corridors-and-local-steering.md)
+  - [4.3 Velocity Planning and Collision Avoidance](4.3-velocity-planning-and-collision-avoidance.md)
+- [5 DetourTileCache: Dynamic Tile Management](5-detourtilecache-dynamic-tile-management.md)
+  - [5.1 Tile Compression and Streaming](5.1-tile-compression-and-streaming.md)
+  - [5.2 Dynamic Obstacles](5.2-dynamic-obstacles.md)
+- [6 RecastDemo Application](6-recastdemo-application.md)
+  - [6.1 Application Architecture](6.1-application-architecture.md)
+  - [6.2 Sample Implementations](6.2-sample-implementations.md)
+  - [6.3 Interactive Tools](6.3-interactive-tools.md)
+- [7 Building and Integration](7-building-and-integration.md)
+  - [7.1 Build System Configuration](7.1-build-system-configuration.md)
+  - [7.2 Integration Patterns](7.2-integration-patterns.md)
+  - [7.3 Testing and Validation](7.3-testing-and-validation.md)

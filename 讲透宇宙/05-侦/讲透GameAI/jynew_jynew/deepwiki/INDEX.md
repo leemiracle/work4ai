@@ -1,0 +1,33 @@
+# DeepWiki 索引 — jynew/jynew
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 28 页 · 全文 387754 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Game Systems](2-core-game-systems.md)
+  - [2.1 Lua-C# Bridge](2.1-lua-c-bridge.md)
+  - [2.2 Game State Management](2.2-game-state-management.md)
+  - [2.3 Character System](2.3-character-system.md)
+- [3 User Interface](3-user-interface.md)
+  - [3.1 Main Menu System](3.1-main-menu-system.md)
+  - [3.2 Character Selection Panel](3.2-character-selection-panel.md)
+  - [3.3 Battle UI](3.3-battle-ui.md)
+  - [3.4 Input System](3.4-input-system.md)
+- [4 Mod System](4-mod-system.md)
+  - [4.1 Mod Management](4.1-mod-management.md)
+  - [4.2 Mod Configuration](4.2-mod-configuration.md)
+  - [4.3 Asset Loading System](4.3-asset-loading-system.md)
+- [5 Battle System](5-battle-system.md)
+  - [5.1 Battle Grid Management](5.1-battle-grid-management.md)
+  - [5.2 AI and Decision Making](5.2-ai-and-decision-making.md)
+  - [5.3 Skills and Effects](5.3-skills-and-effects.md)
+- [6 World and Maps](6-world-and-maps.md)
+  - [6.1 Player Character](6.1-player-character.md)
+  - [6.2 Terrain System](6.2-terrain-system.md)
+  - [6.3 Navigation and Pathfinding](6.3-navigation-and-pathfinding.md)
+- [7 Development Tools](7-development-tools.md)
+  - [7.1 Editor Extensions](7.1-editor-extensions.md)
+  - [7.2 Skill Editor](7.2-skill-editor.md)
+- [8 Sample Mods](8-sample-mods.md)
+  - [8.1 SAMPLE Mod](8.1-sample-mod.md)
+  - [8.2 Roguelike Mod](8.2-roguelike-mod.md)

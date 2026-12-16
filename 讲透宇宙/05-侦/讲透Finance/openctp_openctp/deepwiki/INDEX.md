@@ -1,0 +1,32 @@
+# DeepWiki 索引 — openctp/openctp
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 27 页 · 全文 533370 字符
+
+- [1 OpenCTP Overview](1-openctp-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 CTPAPI Standard Interface](2.1-ctpapi-standard-interface.md)
+  - [2.2 Broker Adapters and Compatibility Layer](2.2-broker-adapters-and-compatibility-layer.md)
+  - [2.3 Simulation Environments](2.3-simulation-environments.md)
+- [3 Language Bindings](3-language-bindings.md)
+  - [3.1 Python Bindings](3.1-python-bindings.md)
+  - [3.2 Build System and Compilation](3.2-build-system-and-compilation.md)
+  - [3.3 Other Language Bindings](3.3-other-language-bindings.md)
+- [4 Client Applications](4-client-applications.md)
+  - [4.1 TickTrader GUI Client](4.1-ticktrader-gui-client.md)
+  - [4.2 ViTrader Command-Line Client](4.2-vitrader-command-line-client.md)
+  - [4.3 TickTraderMini](4.3-ticktradermini.md)
+- [5 Development Tools](5-development-tools.md)
+  - [5.1 Interactive CLI Tools](5.1-interactive-cli-tools.md)
+  - [5.2 Market Data and Connection Tools](5.2-market-data-and-connection-tools.md)
+  - [5.3 Data Processing and Analysis Tools](5.3-data-processing-and-analysis-tools.md)
+- [6 Protocol Definition and Code Generation](6-protocol-definition-and-code-generation.md)
+  - [6.1 FTD Protocol and XML Structure](6.1-ftd-protocol-and-xml-structure.md)
+  - [6.2 Code Generation System](6.2-code-generation-system.md)
+- [7 Trading Operations Reference](7-trading-operations-reference.md)
+  - [7.1 Authentication and Connection](7.1-authentication-and-connection.md)
+  - [7.2 Order Management](7.2-order-management.md)
+  - [7.3 Query Operations](7.3-query-operations.md)
+  - [7.4 Bank-Futures Transfer Operations](7.4-bank-futures-transfer-operations.md)
+- [8 Examples and Demo Applications](8-examples-and-demo-applications.md)
+  - [8.1 Settlement Parser Demo](8.1-settlement-parser-demo.md)

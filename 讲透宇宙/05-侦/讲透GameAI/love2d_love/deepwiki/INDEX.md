@@ -1,0 +1,32 @@
+# DeepWiki 索引 — love2d/love
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 27 页 · 全文 392554 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture](1.1-architecture.md)
+  - [1.2 Module System](1.2-module-system.md)
+- [2 Graphics System](2-graphics-system.md)
+  - [2.1 Graphics Core Architecture](2.1-graphics-core-architecture.md)
+  - [2.2 OpenGL Backend](2.2-opengl-backend.md)
+  - [2.3 Vulkan Backend](2.3-vulkan-backend.md)
+  - [2.4 Metal Backend](2.4-metal-backend.md)
+  - [2.5 Shader System](2.5-shader-system.md)
+  - [2.6 Textures and Canvas](2.6-textures-and-canvas.md)
+  - [2.7 Mesh and Primitive Rendering](2.7-mesh-and-primitive-rendering.md)
+  - [2.8 Vertex and Buffer System](2.8-vertex-and-buffer-system.md)
+- [3 Physics System](3-physics-system.md)
+  - [3.1 World and Body](3.1-world-and-body.md)
+  - [3.2 Joints and Shapes](3.2-joints-and-shapes.md)
+- [4 Audio System](4-audio-system.md)
+  - [4.1 Audio Sources and Playback](4.1-audio-sources-and-playback.md)
+- [5 Filesystem](5-filesystem.md)
+  - [5.1 File Operations](5.1-file-operations.md)
+- [6 Platform Integration](6-platform-integration.md)
+  - [6.1 Window and Event System](6.1-window-and-event-system.md)
+- [7 Build System](7-build-system.md)
+  - [7.1 Cross-Platform Building](7.1-cross-platform-building.md)
+- [8 Lua Integration](8-lua-integration.md)
+  - [8.1 Type System and Object Management](8.1-type-system-and-object-management.md)
+- [9 Testing and CI](9-testing-and-ci.md)
+  - [9.1 Test Suite](9.1-test-suite.md)

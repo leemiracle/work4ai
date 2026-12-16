@@ -1,0 +1,31 @@
+# DeepWiki 索引 — babysor/MockingBird
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 26 页 · 全文 281467 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+  - [1.2 Installation Guide](1.2-installation-guide.md)
+- [2 Core Components](2-core-components.md)
+  - [2.1 Encoder](2.1-encoder.md)
+  - [2.2 Synthesizer](2.2-synthesizer.md)
+  - [2.3 Vocoder](2.3-vocoder.md)
+- [3 Data Processing](3-data-processing.md)
+  - [3.1 Dataset Acquisition](3.1-dataset-acquisition.md)
+  - [3.2 Audio Preprocessing](3.2-audio-preprocessing.md)
+  - [3.3 Embeddings and Features](3.3-embeddings-and-features.md)
+- [4 Model Training](4-model-training.md)
+  - [4.1 Training the Encoder](4.1-training-the-encoder.md)
+  - [4.2 Training the Synthesizer](4.2-training-the-synthesizer.md)
+  - [4.3 Training the Vocoder](4.3-training-the-vocoder.md)
+  - [4.4 VITS Training](4.4-vits-training.md)
+- [5 Voice Generation](5-voice-generation.md)
+  - [5.1 Text-to-Speech](5.1-text-to-speech.md)
+  - [5.2 Voice Conversion](5.2-voice-conversion.md)
+- [6 User Interfaces](6-user-interfaces.md)
+  - [6.1 Command Line Interface](6.1-command-line-interface.md)
+  - [6.2 Web Interface](6.2-web-interface.md)
+  - [6.3 Toolbox](6.3-toolbox.md)
+- [7 Development](7-development.md)
+  - [7.1 Docker Environment](7.1-docker-environment.md)
+  - [7.2 Debugging](7.2-debugging.md)

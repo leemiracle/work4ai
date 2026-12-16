@@ -1,0 +1,328 @@
+<!-- source: DeepWiki mcp.deepwiki.com · repo Haehnchen/crypto-trading-bot · page 8 Web Interface · fetched 2026-11-12 -->
+
+# Web Interface
+
+<details>
+<summary>Relevant source files</summary>
+
+The following files were used as context for generating this wiki page:
+
+- [templates/base.html.twig](templates/base.html.twig)
+- [templates/candle_stick_export.html.twig](templates/candle_stick_export.html.twig)
+- [templates/layout.html.twig](templates/layout.html.twig)
+- [templates/logs.html.twig](templates/logs.html.twig)
+- [templates/signals.html.twig](templates/signals.html.twig)
+- [web/static/favicon.ico](web/static/favicon.ico)
+
+</details>
+
+
+
+The Web Interface subsystem provides a browser-based user interface for monitoring and controlling the crypto trading bot. It allows users to view market data, manage trading pairs, track orders and positions, analyze signals, and perform backtesting without requiring command-line interaction. This page documents the architecture, components, and functionality of the web interface.
+
+## Architecture Overview
+
+The web interface is built using a server-side rendering approach with Twig templates. The system uses a simple HTTP server to expose various views that display data from the bot's core components. The interface follows a consistent layout pattern across all views.
+
+### Web Interface Architecture Diagram
+
+```mermaid
+graph TD
+    subgraph "HTTP Server"
+        httpModule["HTTP Module<br>modules/http.js"]
+        twig["Twig Template Engine"]
+        staticAssets["Static Assets<br>/web/static"]
+    end
+    
+    subgraph "Templates"
+        layoutTemplate["Layout Template<br>layout.html.twig"]
+        baseTemplate["Dashboard Template<br>base.html.twig"]
+        tradesTemplate["Trades Template"]
+        pairsTemplate["Pairs Template"]
+        ordersTemplate["Orders Template"]
+        signalsTemplate["Signals Template<br>signals.html.twig"]
+        candlesTemplate["Candles Template<br>candle_stick_export.html.twig"]
+        backtestTemplate["Backtest Template"]
+        logsTemplate["Logs Template<br>logs.html.twig"]
+    end
+    
+    subgraph "Data Sources"
+        tickerRepo["Ticker Repository"]
+        candleRepo["Candlestick Repository"]
+        signalRepo["Signal Repository"]
+        orderRepo["Order Repository"]
+        positionRepo["Position Repository"]
+        logRepo["Log Repository"]
+    end
+    
+    httpModule --> twig
+    twig --> layoutTemplate
+    
+    layoutTemplate --> baseTemplate
+    layoutTemplate --> tradesTemplate
+    layoutTemplate --> pairsTemplate
+    layoutTemplate --> ordersTemplate
+    layoutTemplate --> signalsTemplate
+    layoutTemplate --> candlesTemplate
+    layoutTemplate --> backtestTemplate
+    layoutTemplate --> logsTemplate
+    
+    tickerRepo --> baseTemplate
+    candleRepo --> baseTemplate
+    candleRepo --> candlesTemplate
+    candleRepo --> backtestTemplate
+    
+    signalRepo --> signalsTemplate
+    orderRepo --> tradesTemplate
+    orderRepo --> ordersTemplate
+    positionRepo --> tradesTemplate
+    logRepo --> logsTemplate
+    
+    httpModule --> staticAssets
+```
+
+Sources: [templates/layout.html.twig:1-133](), [templates/base.html.twig:1-139]()
+
+## Navigation and Layout
+
+All views in the web interface share a common layout defined in the layout.html.twig template. This provides a consistent header with navigation links, a content area, and a footer with version information.
+
+### Main Navigation Structure
+
+```mermaid
+graph LR
+    subgraph "Top Navigation"
+        dashboard["Dashboard"]
+        trades["Trades"]
+        pairs["Pairs"]
+        orders["Orders"]
+        signals["Signals"]
+        candles["Candles"]
+        backtest["Backtest"]
+        logs["Logs"]
+        desks["Desks▼"]
+    end
+    
+    subgraph "Desks Dropdown"
+        desk1["Desk 1"]
+        desk2["Desk 2"]
+        desk1FS["Desk 1 Fullscreen"]
+        desk2FS["Desk 2 Fullscreen"]
+    end
+    
+    desks --> desk1
+    desks --> desk2
+    desks --> desk1FS
+    desks --> desk2FS
+```
+
+Sources: [templates/layout.html.twig:33-93]()
+
+## Available Views
+
+The web interface provides several specialized views for different aspects of the trading bot.
+
+### Dashboard View
+
+The dashboard is the main view of the web interface, displaying a comprehensive table of trading pairs with their current prices, 24-hour changes, and various technical indicators across different time periods.
+
+Key features:
+- Symbol list with links to TradingView charts
+- Current price and 24-hour percentage change
+- Technical indicators for multiple time periods including:
+  - Trend direction (EMA 55/200)
+  - SMA (200/50)
+  - EMA (200/55)
+  - RSI
+  - CCI
+  - Stochastic RSI
+  - Awesome Oscillator
+  - MACD
+  - MFI
+  - Bollinger Bands percentage
+
+The dashboard provides visual indicators (up/down arrows, color-coded values) to quickly identify market conditions for each pair.
+
+Sources: [templates/base.html.twig:1-139]()
+
+### Signals View
+
+The signals view shows a table of trading signals generated by various strategies, including:
+- Exchange
+- Symbol (with links to TradingView charts)
+- Signal side (long/short/close)
+- Strategy name
+- Signal timestamp
+- Current state
+- Additional options
+
+This view allows traders to monitor which strategies are generating signals for particular pairs.
+
+Sources: [templates/signals.html.twig:1-81]()
+
+### Logs View
+
+The logs view displays system logs with filtering capabilities:
+- Displays logs with different levels (debug, info, error)
+- Provides filters to exclude specific log levels
+- Shows timestamp and formatted message content
+
+This view is useful for troubleshooting and monitoring system activity.
+
+Sources: [templates/logs.html.twig:1-92]()
+
+### Candles Tool
+
+The candles tool provides functionality for exporting and importing candlestick data:
+- Export form with options for:
+  - Pair selection
+  - Candle period (1m, 5m, 15m, 1h, 4h)
+  - Including/excluding metadata
+  - Time range selection
+- Import form for JSON data
+- Preview of exported candles in both JSON and tabular format
+
+This tool is particularly useful for backtesting and data analysis purposes.
+
+Sources: [templates/candle_stick_export.html.twig:1-168]()
+
+### Other Views
+
+Additional views available in the navigation but not shown in the provided files include:
+- Trades view (for monitoring open and historical trades)
+- Pairs management (for configuring which pairs to trade)
+- Orders view (for tracking current and past orders)
+- Backtesting interface (for testing strategies against historical data)
+- Desks view (for customized monitoring dashboards)
+
+## Integration with Core Components
+
+The web interface interacts with various core components of the trading bot, as shown in the following diagram:
+
+```mermaid
+flowchart TD
+    subgraph "Web Interface"
+        httpServer["HTTP Server<br>modules/http.js"]
+        dashboardView["Dashboard View"]
+        tradesView["Trades View"]
+        pairsView["Pairs Management"]
+        signalsView["Signals View"]
+        backtestView["Backtesting"]
+    end
+    
+    subgraph "Core Systems"
+        tickerService["Ticker Service"]
+        candleService["Candlestick Service"]
+        strategyManager["Strategy Manager"]
+        orderExecutor["Order Executor"]
+        exchangeManager["Exchange Manager"]
+        signalRepository["Signal Repository"]
+        logRepository["Log Repository"]
+    end
+    
+    tickerService --> dashboardView
+    candleService --> dashboardView
+    candleService --> backtestView
+    
+    strategyManager --> signalsView
+    signalRepository --> signalsView
+    
+    orderExecutor --> tradesView
+    exchangeManager --> tradesView
+    
+    dashboardView --> orderExecutor
+    pairsView --> strategyManager
+    backtestView --> strategyManager
+    
+    logRepository --> httpServer
+```
+
+Sources: [templates/base.html.twig:57-117](), [templates/signals.html.twig:48-67]()
+
+## Technical Implementation
+
+The web interface is implemented using the following technologies:
+
+1. **Server-side**:
+   - Node.js HTTP server
+   - Twig template engine for server-side rendering
+   - Service locator pattern for accessing bot components
+
+2. **Front-end**:
+   - AdminLTE Bootstrap-based UI framework
+   - jQuery for DOM manipulation
+   - Font Awesome icons
+   - Various JavaScript libraries (Chosen for select boxes, etc.)
+
+3. **Static Assets**:
+   - CSS stylesheets in /web/static/css/
+   - JavaScript files in /web/static/js/
+   - Images including favicon in /web/static/img/
+
+### HTTP Routes
+
+The interface exposes several routes that map to the different views:
+
+| Route | View | Purpose |
+|-------|------|---------|
+| / | Dashboard | Main dashboard with technical indicators |
+| /trades | Trades | View and manage trades |
+| /pairs | Pairs | Configure trading pairs |
+| /orders | Orders | Monitor and manage orders |
+| /signals | Signals | View trading signals |
+| /tools/candles | Candles | Export/import candlestick data |
+| /backtest | Backtest | Run strategy backtests |
+| /logs | Logs | View system logs |
+| /desks/{id} | Desk | Custom monitoring dashboards |
+| /desks/{id}/fullscreen | Desk Fullscreen | Fullscreen desk view |
+| /tradingview/{exchange}:{symbol} | TradingView | TradingView chart integration |
+
+Sources: [templates/layout.html.twig:44-70]()
+
+## User Interaction Flow
+
+The typical user interaction flow through the web interface is illustrated in the following diagram:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Dashboard
+    Dashboard --> TradingView: View Chart
+    Dashboard --> Pairs: Configure Pairs
+    Pairs --> Dashboard: After Configuration
+    Dashboard --> Signals: View Signals
+    Signals --> TradingView: Check Signal on Chart
+    Dashboard --> Trades: Monitor Positions
+    Trades --> Orders: View Related Orders
+    Dashboard --> Backtest: Test Strategy
+    Backtest --> Candles: Export/Import Data
+    Backtest --> Dashboard: After Testing
+    Dashboard --> Logs: Troubleshoot Issues
+    Logs --> Dashboard: After Resolution
+```
+
+## Customization
+
+The web interface can be customized in several ways:
+
+1. **Desk Views**: Create custom monitoring dashboards for specific use cases
+2. **Timeframes**: Change the periods shown in the dashboard (defaults to standard intervals)
+3. **Style**: Modify the CSS to customize the appearance
+
+## Technical Notes
+
+- The interface updates data by page refreshes; there is no real-time WebSocket update functionality in the current implementation
+- TradingView chart integration provides more detailed technical analysis capabilities
+- The system automatically displays Node.js version, memory usage, and uptime in the footer
+
+Sources: [templates/layout.html.twig:105-107]()
+
+## Related Pages
+
+For more information about the backend systems that provide data to the web interface, see:
+- [Technical Analysis System](#5)
+- [Trading Strategies](#6)
+- [Order Management](#7)
+- [Exchange Integrations](#4)
+
+---
+

@@ -1,0 +1,32 @@
+# DeepWiki 索引 — DrewThomasson/ebook2audiobook
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 27 页 · 全文 595171 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Installation](1.1-installation.md)
+  - [1.2 Quick Start Guide](1.2-quick-start-guide.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Application Entry Points and Execution Modes](2.1-application-entry-points-and-execution-modes.md)
+  - [2.2 Configuration System](2.2-configuration-system.md)
+  - [2.3 Session Management](2.3-session-management.md)
+  - [2.4 Text-to-Speech Engines](2.4-text-to-speech-engines.md)
+  - [2.5 eBook Processing Pipeline](2.5-ebook-processing-pipeline.md)
+  - [2.6 Audio Generation and Processing](2.6-audio-generation-and-processing.md)
+- [3 User Interfaces](3-user-interfaces.md)
+  - [3.1 Command-Line Interface](3.1-command-line-interface.md)
+  - [3.2 Web Interface (Gradio)](3.2-web-interface-gradio.md)
+- [4 Voice Customization](4-voice-customization.md)
+  - [4.1 Voice Cloning and Extraction](4.1-voice-cloning-and-extraction.md)
+  - [4.2 Fine-Tuned Models and Custom Models](4.2-fine-tuned-models-and-custom-models.md)
+  - [4.3 Built-in Voice Library](4.3-built-in-voice-library.md)
+- [5 Deployment Options](5-deployment-options.md)
+  - [5.1 Hardware Detection and Device Support](5.1-hardware-detection-and-device-support.md)
+  - [5.2 Native Installation](5.2-native-installation.md)
+  - [5.3 Docker Deployment](5.3-docker-deployment.md)
+  - [5.4 Cloud Deployment (HuggingFace Spaces)](5.4-cloud-deployment-huggingface-spaces.md)
+- [6 Development Guide](6-development-guide.md)
+  - [6.1 Project Structure and Dependencies](6.1-project-structure-and-dependencies.md)
+  - [6.2 CI/CD and Testing](6.2-ci-cd-and-testing.md)
+  - [6.3 Utility Classes and Helpers](6.3-utility-classes-and-helpers.md)
+  - [6.4 Uninstallation and Cleanup](6.4-uninstallation-and-cleanup.md)

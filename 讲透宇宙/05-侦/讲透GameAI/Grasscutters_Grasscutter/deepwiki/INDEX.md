@@ -1,0 +1,30 @@
+# DeepWiki 索引 — Grasscutters/Grasscutter
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 25 页 · 全文 316658 字符
+
+- [1 Grasscutter Overview](1-grasscutter-overview.md)
+  - [1.1 Installation and Setup](1.1-installation-and-setup.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+- [2 Server Systems](2-server-systems.md)
+  - [2.1 Database System](2.1-database-system.md)
+  - [2.2 Command System](2.2-command-system.md)
+  - [2.3 Network and HTTP Layer](2.3-network-and-http-layer.md)
+- [3 World System](3-world-system.md)
+  - [3.1 Scene Management](3.1-scene-management.md)
+  - [3.2 Housing System](3.2-housing-system.md)
+- [4 Player Systems](4-player-systems.md)
+  - [4.1 Team Management](4.1-team-management.md)
+  - [4.2 Inventory System](4.2-inventory-system.md)
+  - [4.3 Quest System](4.3-quest-system.md)
+  - [4.4 Mail System](4.4-mail-system.md)
+  - [4.5 Gacha System](4.5-gacha-system.md)
+- [5 Game Mechanics](5-game-mechanics.md)
+  - [5.1 Ability System](5.1-ability-system.md)
+  - [5.2 Dungeon and Challenge System](5.2-dungeon-and-challenge-system.md)
+  - [5.3 Common Commands](5.3-common-commands.md)
+- [6 Development Guide](6-development-guide.md)
+  - [6.1 Localization System](6.1-localization-system.md)
+  - [6.2 Build System](6.2-build-system.md)
+  - [6.3 Plugin System](6.3-plugin-system.md)
+- [7 Glossary](7-glossary.md)

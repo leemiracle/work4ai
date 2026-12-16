@@ -1,0 +1,41 @@
+# DeepWiki 索引 — klembot/twinejs
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 31 页 · 全文 308475 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Repository Layout](1.1-repository-layout.md)
+  - [1.2 Project Documentation and Release History](1.2-project-documentation-and-release-history.md)
+- [2 Architecture](2-architecture.md)
+  - [2.1 Web Application](2.1-web-application.md)
+  - [2.2 Desktop Application](2.2-desktop-application.md)
+  - [2.3 Data Flow](2.3-data-flow.md)
+  - [2.4 State Management](2.4-state-management.md)
+- [3 Story System](3-story-system.md)
+  - [3.1 Story Management](3.1-story-management.md)
+  - [3.2 Passage System](3.2-passage-system.md)
+  - [3.3 Story Formats](3.3-story-formats.md)
+  - [3.4 Import and Export](3.4-import-and-export.md)
+  - [3.5 Play, Test, and Proof Routes](3.5-play-test-and-proof-routes.md)
+- [4 User Interface](4-user-interface.md)
+  - [4.1 Story Editor](4.1-story-editor.md)
+  - [4.2 Passage Cards](4.2-passage-cards.md)
+  - [4.3 Passage Editor](4.3-passage-editor.md)
+  - [4.4 Dialogs and Toolbars](4.4-dialogs-and-toolbars.md)
+  - [4.5 Shared Component Library](4.5-shared-component-library.md)
+- [5 Configuration and Preferences](5-configuration-and-preferences.md)
+  - [5.1 Preferences System](5.1-preferences-system.md)
+  - [5.2 Internationalization](5.2-internationalization.md)
+- [6 Build and Deployment](6-build-and-deployment.md)
+  - [6.1 Build Process](6.1-build-process.md)
+  - [6.2 CI/CD Pipeline](6.2-ci-cd-pipeline.md)
+- [7 Development Guide](7-development-guide.md)
+  - [7.1 Setting Up Development Environment](7.1-setting-up-development-environment.md)
+  - [7.2 Testing](7.2-testing.md)
+  - [7.3 Extending Twine](7.3-extending-twine.md)
+- [8 Glossary](8-glossary.md)
+
+## 附：结构清单外的页
+- [Persistence Layer](x1-persistence-layer.md)
+- [Stories Store: Actions, Reducers, Getters](x2-stories-store-actions-reducers-getters.md)
+- [Undo/Redo System](x3-undo-redo-system.md)

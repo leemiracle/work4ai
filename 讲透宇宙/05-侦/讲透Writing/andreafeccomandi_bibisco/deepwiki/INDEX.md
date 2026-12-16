@@ -1,0 +1,31 @@
+# DeepWiki 索引 — andreafeccomandi/bibisco
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 26 页 · 全文 361687 字符
+
+- [1 Overview](1-overview.md)
+- [2 Core Architecture](2-core-architecture.md)
+  - [2.1 Application Bootstrap](2.1-application-bootstrap.md)
+  - [2.2 Data Model and Storage](2.2-data-model-and-storage.md)
+  - [2.3 Inter-Process Communication](2.3-inter-process-communication.md)
+- [3 User Interface Components](3-user-interface-components.md)
+  - [3.1 Rich Text Editor](3.1-rich-text-editor.md)
+  - [3.2 Navigation and Menu System](3.2-navigation-and-menu-system.md)
+  - [3.3 Common UI Elements](3.3-common-ui-elements.md)
+- [4 Novel Management Features](4-novel-management-features.md)
+  - [4.1 Chapter and Scene Management](4.1-chapter-and-scene-management.md)
+  - [4.2 Character Development Tools](4.2-character-development-tools.md)
+  - [4.3 Locations and Objects](4.3-locations-and-objects.md)
+  - [4.4 Narrative Structure](4.4-narrative-structure.md)
+- [5 Advanced Features](5-advanced-features.md)
+  - [5.1 Search and Replace](5.1-search-and-replace.md)
+  - [5.2 Timeline View](5.2-timeline-view.md)
+  - [5.3 Analysis Tools](5.3-analysis-tools.md)
+  - [5.4 Export Functionality](5.4-export-functionality.md)
+- [6 Internationalization System](6-internationalization-system.md)
+- [7 Project Management](7-project-management.md)
+  - [7.1 Project Creation and Opening](7.1-project-creation-and-opening.md)
+  - [7.2 Import and Export](7.2-import-and-export.md)
+  - [7.3 Settings Management](7.3-settings-management.md)
+- [8 Error Handling and Logging](8-error-handling-and-logging.md)
+- [9 Supporter Edition Features](9-supporter-edition-features.md)

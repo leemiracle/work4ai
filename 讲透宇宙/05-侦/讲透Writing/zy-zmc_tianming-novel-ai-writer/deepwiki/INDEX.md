@@ -1,0 +1,30 @@
+# DeepWiki 索引 — zy-zmc/tianming-novel-ai-writer
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 25 页 · 全文 173828 字符
+
+- [1 Project Overview](1-project-overview.md)
+  - [1.1 Getting Started & Local Deployment](1.1-getting-started-local-deployment.md)
+  - [1.2 Repository Structure & Build System](1.2-repository-structure-build-system.md)
+- [2 Application Core & Startup](2-application-core-startup.md)
+  - [2.1 Bootstrapping & Dependency Injection](2.1-bootstrapping-dependency-injection.md)
+  - [2.2 Main Window & UI Shell](2.2-main-window-ui-shell.md)
+- [3 Framework Layer](3-framework-layer.md)
+  - [3.1 Appearance: Themes, Animations & Fonts](3.1-appearance-themes-animations-fonts.md)
+  - [3.2 Common Controls, Converters & Helpers](3.2-common-controls-converters-helpers.md)
+  - [3.4 UI Workspace: Panels & Editor](3.4-ui-workspace-panels-editor.md)
+  - [3.5 Notifications System](3.5-notifications-system.md)
+  - [3.6 System Settings](3.6-system-settings.md)
+  - [3.7 User Account & Security](3.7-user-account-security.md)
+- [4 Services Layer](4-services-layer.md)
+  - [4.1 AI Engine & Semantic Kernel Integration](4.1-ai-engine-semantic-kernel-integration.md)
+  - [4.2 Project Data Services](4.2-project-data-services.md)
+- [5 Feature Modules](5-feature-modules.md)
+  - [5.1 AI Assistant Module](5.1-ai-assistant-module.md)
+  - [5.2 Design Module](5.2-design-module.md)
+  - [5.3 Generate Module](5.3-generate-module.md)
+  - [5.4 Validate Module](5.4-validate-module.md)
+- [6 Data Storage & Persistence](6-data-storage-persistence.md)
+  - [6.1 Storage Architecture & Strategies](6.1-storage-architecture-strategies.md)
+  - [6.2 Storage Layout & Data Files](6.2-storage-layout-data-files.md)
+- [8 Glossary](8-glossary.md)

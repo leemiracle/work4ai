@@ -1,0 +1,31 @@
+# DeepWiki 索引 — fishaudio/fish-speech
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 26 页 · 全文 245239 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 System Architecture](1.1-system-architecture.md)
+- [2 Installation and Setup](2-installation-and-setup.md)
+  - [2.1 Environment Setup](2.1-environment-setup.md)
+  - [2.2 Docker Deployment](2.2-docker-deployment.md)
+- [3 Core Components](3-core-components.md)
+  - [3.1 Text-to-Semantic Models](3.1-text-to-semantic-models.md)
+  - [3.2 Audio Codec (DAC/VQGAN)](3.2-audio-codec-dac-vqgan.md)
+  - [3.3 Text Processing and Tokenization](3.3-text-processing-and-tokenization.md)
+- [4 Usage Guide](4-usage-guide.md)
+  - [4.1 Running Inference](4.1-running-inference.md)
+  - [4.2 Training and Fine-tuning](4.2-training-and-fine-tuning.md)
+  - [4.3 Data Preparation](4.3-data-preparation.md)
+- [5 User Interfaces](5-user-interfaces.md)
+  - [5.1 Command Line Tools](5.1-command-line-tools.md)
+  - [5.2 Web UI (Gradio and React)](5.2-web-ui-gradio-and-react.md)
+  - [5.3 API Server](5.3-api-server.md)
+- [6 Advanced Topics](6-advanced-topics.md)
+  - [6.1 Model Quantization and Optimization](6.1-model-quantization-and-optimization.md)
+  - [6.2 Internationalization](6.2-internationalization.md)
+  - [6.3 Voice Control and Reference Audio](6.3-voice-control-and-reference-audio.md)
+- [7 Development Guide](7-development-guide.md)
+  - [7.1 Project Structure](7.1-project-structure.md)
+  - [7.2 CI/CD and GitHub Workflows](7.2-ci-cd-and-github-workflows.md)
+  - [7.3 Development Tools and Workflow](7.3-development-tools-and-workflow.md)
+- [8 Glossary](8-glossary.md)

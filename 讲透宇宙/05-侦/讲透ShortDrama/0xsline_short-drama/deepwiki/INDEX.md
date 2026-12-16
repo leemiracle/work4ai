@@ -1,0 +1,30 @@
+# DeepWiki 索引 — 0xsline/short-drama
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 25 页 · 全文 162886 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Getting Started & Project Setup](1.1-getting-started-project-setup.md)
+  - [1.2 Licensing & Contributing](1.2-licensing-contributing.md)
+- [2 Command Reference & Workflow](2-command-reference-workflow.md)
+  - [2.1 Project Initialization: /start and /plan](2.1-project-initialization-start-and-plan.md)
+  - [2.2 Character & Outline Generation: /characters and /outline](2.2-character-outline-generation-characters-and-outline.md)
+  - [2.3 Episode Drafting: /episode](2.3-episode-drafting-episode.md)
+  - [2.4 Quality Assurance: /review and /compliance](2.4-quality-assurance-review-and-compliance.md)
+  - [2.5 Finalization & Export: /export and /overseas](2.5-finalization-export-export-and-overseas.md)
+- [3 State Management & File Architecture](3-state-management-file-architecture.md)
+  - [3.1 .drama-state.json Schema](3.1-.drama-state.json-schema.md)
+  - [3.2 Project Directory Structure & File Roles](3.2-project-directory-structure-file-roles.md)
+- [4 Reference Knowledge Base](4-reference-knowledge-base.md)
+  - [4.1 Genre Guide (genre-guide.md)](4.1-genre-guide-genre-guide.md.md)
+  - [4.2 Hook Design (hook-design.md)](4.2-hook-design-hook-design.md.md)
+  - [4.3 Rhythm Curve (rhythm-curve.md)](4.3-rhythm-curve-rhythm-curve.md.md)
+  - [4.4 Satisfaction Matrix (satisfaction-matrix.md)](4.4-satisfaction-matrix-satisfaction-matrix.md.md)
+  - [4.5 Villain Design (villain-design.md)](4.5-villain-design-villain-design.md.md)
+  - [4.6 Paywall Design (paywall-design.md)](4.6-paywall-design-paywall-design.md.md)
+  - [4.7 Opening Rules (opening-rules.md)](4.7-opening-rules-opening-rules.md.md)
+  - [4.8 Compliance Checklist (compliance-checklist.md)](4.8-compliance-checklist-compliance-checklist.md.md)
+- [5 Domestic vs. Overseas Production Modes](5-domestic-vs.-overseas-production-modes.md)
+  - [5.1 Domestic Mode (Chinese Standard)](5.1-domestic-mode-chinese-standard.md)
+  - [5.2 Overseas Mode (Hollywood Standard)](5.2-overseas-mode-hollywood-standard.md)
+- [6 Glossary](6-glossary.md)

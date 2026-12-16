@@ -1,0 +1,41 @@
+# DeepWiki 索引 — freqtrade/freqtrade
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 33 页 · 全文 407074 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Architecture Overview](1.1-architecture-overview.md)
+  - [1.2 Installation and Setup](1.2-installation-and-setup.md)
+  - [1.3 Dependencies and Requirements](1.3-dependencies-and-requirements.md)
+  - [1.4 Configuration System](1.4-configuration-system.md)
+- [2 Core Trading System](2-core-trading-system.md)
+  - [2.1 FreqtradeBot Core](2.1-freqtradebot-core.md)
+  - [2.2 Exchange Integration](2.2-exchange-integration.md)
+  - [2.3 Strategy Interface and Development](2.3-strategy-interface-and-development.md)
+  - [2.4 Data Provider and Market Data](2.4-data-provider-and-market-data.md)
+  - [2.5 Persistence Layer](2.5-persistence-layer.md)
+  - [2.6 Order Execution and Pricing](2.6-order-execution-and-pricing.md)
+- [3 Testing and Optimization](3-testing-and-optimization.md)
+  - [3.1 Backtesting System](3.1-backtesting-system.md)
+  - [3.2 Hyperparameter Optimization](3.2-hyperparameter-optimization.md)
+- [4 User Interfaces and Control](4-user-interfaces-and-control.md)
+  - [4.1 Command Line Interface](4.1-command-line-interface.md)
+  - [4.2 RPC System Architecture](4.2-rpc-system-architecture.md)
+  - [4.3 Telegram Bot Interface](4.3-telegram-bot-interface.md)
+  - [4.4 REST API and WebSocket](4.4-rest-api-and-websocket.md)
+- [5 Advanced Features](5-advanced-features.md)
+  - [5.1 FreqAI Machine Learning System](5.1-freqai-machine-learning-system.md)
+  - [5.2 Strategy Callbacks and Customization](5.2-strategy-callbacks-and-customization.md)
+  - [5.3 Position Adjustment and DCA](5.3-position-adjustment-and-dca.md)
+  - [5.4 Futures and Margin Trading](5.4-futures-and-margin-trading.md)
+  - [5.5 Pair List Management](5.5-pair-list-management.md)
+  - [5.6 Protection Mechanisms](5.6-protection-mechanisms.md)
+  - [5.7 Plotting and Data Analysis](5.7-plotting-and-data-analysis.md)
+- [6 Development and Deployment](6-development-and-deployment.md)
+  - [6.1 Development Environment Setup](6.1-development-environment-setup.md)
+  - [6.2 Testing Infrastructure](6.2-testing-infrastructure.md)
+  - [6.3 Code Quality and CI/CD](6.3-code-quality-and-ci-cd.md)
+- [7 Glossary](7-glossary.md)
+
+## 附：结构清单外的页
+- [FreqAI Reinforcement Learning](x1-freqai-reinforcement-learning.md)

@@ -1,0 +1,32 @@
+# DeepWiki 索引 — googleforgames/open-match
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 27 页 · 全文 380078 字符
+
+- [1 Overview](1-overview.md)
+  - [1.1 Core Concepts](1.1-core-concepts.md)
+  - [1.2 System Architecture](1.2-system-architecture.md)
+- [2 Components](2-components.md)
+  - [2.1 Frontend Service](2.1-frontend-service.md)
+  - [2.2 Backend Service](2.2-backend-service.md)
+  - [2.3 Synchronizer Service](2.3-synchronizer-service.md)
+  - [2.4 Match Functions and Evaluator](2.4-match-functions-and-evaluator.md)
+  - [2.5 State Storage](2.5-state-storage.md)
+- [3 API Reference](3-api-reference.md)
+  - [3.1 Protocol Buffer Definitions](3.1-protocol-buffer-definitions.md)
+  - [3.2 gRPC and HTTP Interfaces](3.2-grpc-and-http-interfaces.md)
+- [4 Deployment](4-deployment.md)
+  - [4.1 Helm Chart Configuration](4.1-helm-chart-configuration.md)
+  - [4.2 Kubernetes Resources](4.2-kubernetes-resources.md)
+  - [4.3 Scaling Open Match](4.3-scaling-open-match.md)
+  - [4.4 Release Process](4.4-release-process.md)
+- [5 Development](5-development.md)
+  - [5.1 Build System](5.1-build-system.md)
+  - [5.2 Testing Framework](5.2-testing-framework.md)
+  - [5.3 Code Organization](5.3-code-organization.md)
+- [6 Tutorials](6-tutorials.md)
+  - [6.1 Getting Started](6.1-getting-started.md)
+  - [6.2 Custom Evaluator Tutorial](6.2-custom-evaluator-tutorial.md)
+  - [6.3 Default Evaluator Tutorial](6.3-default-evaluator-tutorial.md)
+  - [6.4 Redis Enterprise Cloud](6.4-redis-enterprise-cloud.md)
+  - [6.5 Scale Testing](6.5-scale-testing.md)

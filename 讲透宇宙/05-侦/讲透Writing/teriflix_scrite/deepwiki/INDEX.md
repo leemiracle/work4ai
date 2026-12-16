@@ -1,0 +1,33 @@
+# DeepWiki 索引 — teriflix/scrite
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 28 页 · 全文 323965 字符
+
+- [1 Overview](1-overview.md)
+- [2 Application Architecture](2-application-architecture.md)
+  - [2.1 Core Application Services](2.1-core-application-services.md)
+  - [2.2 Runtime System](2.2-runtime-system.md)
+- [3 User Interface](3-user-interface.md)
+  - [3.1 Main UI Components](3.1-main-ui-components.md)
+  - [3.2 Specialized Views](3.2-specialized-views.md)
+  - [3.3 Text Input Components](3.3-text-input-components.md)
+- [4 Document System](4-document-system.md)
+  - [4.1 Document Model](4.1-document-model.md)
+  - [4.2 File System](4.2-file-system.md)
+  - [4.3 Attachments](4.3-attachments.md)
+  - [4.4 Notes and Notebook](4.4-notes-and-notebook.md)
+- [5 Text Processing & Formatting](5-text-processing-formatting.md)
+  - [5.1 Formatting System](5.1-formatting-system.md)
+  - [5.2 Text Document Generation](5.2-text-document-generation.md)
+  - [5.3 Spell Checking](5.3-spell-checking.md)
+- [6 Import/Export System](6-import-export-system.md)
+  - [6.1 Import/Export Framework](6.1-import-export-framework.md)
+  - [6.2 Format Handlers](6.2-format-handlers.md)
+  - [6.3 Report Generation](6.3-report-generation.md)
+  - [6.4 Library Service](6.4-library-service.md)
+- [7 Network & User Management](7-network-user-management.md)
+  - [7.1 User Authentication](7.1-user-authentication.md)
+  - [7.2 Feature Management](7.2-feature-management.md)
+- [8 Third-Party Dependencies](8-third-party-dependencies.md)
+  - [8.1 Licensing](8.1-licensing.md)
+  - [8.2 Spell Checking Backend](8.2-spell-checking-backend.md)

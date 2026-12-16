@@ -1,0 +1,43 @@
+# DeepWiki 索引 — firefly-iii/firefly-iii
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 35 页 · 全文 388730 字符
+
+- [1 Introduction to Firefly III](1-introduction-to-firefly-iii.md)
+  - [1.1 Application Bootstrap and Service Providers](1.1-application-bootstrap-and-service-providers.md)
+  - [1.2 Routing and Localization](1.2-routing-and-localization.md)
+- [2 Core Financial System](2-core-financial-system.md)
+  - [2.1 Accounts and Their Types](2.1-accounts-and-their-types.md)
+  - [2.2 Transactions and Journals](2.2-transactions-and-journals.md)
+  - [2.3 Budgets, Categories, and Tags](2.3-budgets-categories-and-tags.md)
+  - [2.4 Currencies, Exchange Rates and Amount Handling](2.4-currencies-exchange-rates-and-amount-handling.md)
+- [3 User Interface and Navigation](3-user-interface-and-navigation.md)
+  - [3.1 Dashboard and Reports](3.1-dashboard-and-reports.md)
+  - [3.2 Account Management](3.2-account-management.md)
+  - [3.3 Transaction Management](3.3-transaction-management.md)
+  - [3.4 Forms, View Components and Front-end Assets](3.4-forms-view-components-and-front-end-assets.md)
+- [4 Advanced Features](4-advanced-features.md)
+  - [4.1 Search System](4.1-search-system.md)
+  - [4.2 Rules and Automation](4.2-rules-and-automation.md)
+  - [4.3 Recurring Transactions and Bills](4.3-recurring-transactions-and-bills.md)
+  - [4.4 Piggy Banks and Savings Goals](4.4-piggy-banks-and-savings-goals.md)
+  - [4.5 Webhooks and Notifications](4.5-webhooks-and-notifications.md)
+  - [4.6 Attachments and File Storage](4.6-attachments-and-file-storage.md)
+- [5 API and Integration](5-api-and-integration.md)
+  - [5.1 REST API Endpoints](5.1-rest-api-endpoints.md)
+  - [5.2 API Authentication and OAuth](5.2-api-authentication-and-oauth.md)
+  - [5.3 Data Export and Import](5.3-data-export-and-import.md)
+- [6 Configuration and Installation](6-configuration-and-installation.md)
+  - [6.1 Environment Configuration](6.1-environment-configuration.md)
+  - [6.2 Authentication Options](6.2-authentication-options.md)
+  - [6.3 Database Schema and Migrations](6.3-database-schema-and-migrations.md)
+  - [6.4 Installer and Upgrade Flow](6.4-installer-and-upgrade-flow.md)
+- [7 Error Handling and Logging](7-error-handling-and-logging.md)
+- [8 Development and Contribution](8-development-and-contribution.md)
+  - [8.1 Testing Infrastructure](8.1-testing-infrastructure.md)
+  - [8.2 Console Commands and Maintenance](8.2-console-commands-and-maintenance.md)
+  - [8.3 CI, Code Quality and Release Pipeline](8.3-ci-code-quality-and-release-pipeline.md)
+- [9 Glossary](9-glossary.md)
+
+## 附：结构清单外的页
+- [Transformers and Enrichments](x1-transformers-and-enrichments.md)

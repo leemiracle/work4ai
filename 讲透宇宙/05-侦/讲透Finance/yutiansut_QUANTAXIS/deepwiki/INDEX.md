@@ -1,0 +1,31 @@
+# DeepWiki 索引 — yutiansut/QUANTAXIS
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 26 页 · 全文 216718 字符
+
+- [1 QUANTAXIS Overview](1-quantaxis-overview.md)
+- [2 Core Framework](2-core-framework.md)
+  - [2.1 Utility Functions](2.1-utility-functions.md)
+  - [2.2 Parameter System](2.2-parameter-system.md)
+- [3 Account and Portfolio Management](3-account-and-portfolio-management.md)
+  - [3.1 Position Management](3.1-position-management.md)
+  - [3.2 QIFI Protocol](3.2-qifi-protocol.md)
+- [4 Market and Trading System](4-market-and-trading-system.md)
+  - [4.1 Order System](4.1-order-system.md)
+  - [4.2 Thread Engine](4.2-thread-engine.md)
+  - [4.3 Strategy Framework and Web Server](4.3-strategy-framework-and-web-server.md)
+- [5 Data System](5-data-system.md)
+  - [5.1 Data Fetching](5.1-data-fetching.md)
+  - [5.2 Cryptocurrency Support](5.2-cryptocurrency-support.md)
+  - [5.3 Financial Data Processing](5.3-financial-data-processing.md)
+- [6 Analysis and Backtesting](6-analysis-and-backtesting.md)
+  - [6.1 Technical Indicators](6.1-technical-indicators.md)
+  - [6.2 Backtest Analysis](6.2-backtest-analysis.md)
+- [7 Deployment](7-deployment.md)
+  - [7.1 Docker Setup](7.1-docker-setup.md)
+  - [7.2 Service Architecture](7.2-service-architecture.md)
+  - [7.3 Environment Configuration](7.3-environment-configuration.md)
+- [8 Rust Implementation](8-rust-implementation.md)
+  - [8.1 Rust Data Connectors](8.1-rust-data-connectors.md)
+  - [8.2 Factor Analysis in Rust](8.2-factor-analysis-in-rust.md)
+- [9 Glossary](9-glossary.md)

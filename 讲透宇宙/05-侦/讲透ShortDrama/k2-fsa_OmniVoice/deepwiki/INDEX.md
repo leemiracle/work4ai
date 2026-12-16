@@ -1,0 +1,30 @@
+# DeepWiki 索引 — k2-fsa/OmniVoice
+
+> 通道 mcp.deepwiki.com API（网页端被 Vercel 盾，MCP 直连可用）· 抓取 2026-11-12
+> 结构 25 页 · 全文 170811 字符
+
+- [1 OmniVoice Overview](1-omnivoice-overview.md)
+  - [1.1 Getting Started](1.1-getting-started.md)
+  - [1.2 Supported Languages](1.2-supported-languages.md)
+- [2 Core Model Architecture](2-core-model-architecture.md)
+  - [2.1 Generation Pipeline](2.1-generation-pipeline.md)
+  - [2.2 Generation Configuration Reference](2.2-generation-configuration-reference.md)
+  - [2.3 Voice Modes](2.3-voice-modes.md)
+  - [2.4 Duration Estimation and Text Utilities](2.4-duration-estimation-and-text-utilities.md)
+- [3 Command-Line Interfaces](3-command-line-interfaces.md)
+  - [3.1 omnivoice-infer (Single Inference)](3.1-omnivoice-infer-single-inference.md)
+  - [3.2 omnivoice-infer-batch (Batch Inference)](3.2-omnivoice-infer-batch-batch-inference.md)
+  - [3.3 omnivoice-demo (Gradio Web UI)](3.3-omnivoice-demo-gradio-web-ui.md)
+- [4 Data Pipeline](4-data-pipeline.md)
+  - [4.1 Standard Data Preparation](4.1-standard-data-preparation.md)
+  - [4.2 Advanced Data Preparation (Denoising & Noise Augmentation)](4.2-advanced-data-preparation-denoising-noise-augmentation.md)
+  - [4.3 Dataset and DataLoader Internals](4.3-dataset-and-dataloader-internals.md)
+- [5 Training](5-training.md)
+  - [5.1 Training Configuration](5.1-training-configuration.md)
+  - [5.2 Training Loop and Checkpointing](5.2-training-loop-and-checkpointing.md)
+  - [5.3 Training Examples and Scripts](5.3-training-examples-and-scripts.md)
+- [6 Evaluation Framework](6-evaluation-framework.md)
+  - [6.1 Word Error Rate (WER/CER) Evaluation](6.1-word-error-rate-wer-cer-evaluation.md)
+  - [6.2 Speaker Similarity (SIM-o) Evaluation](6.2-speaker-similarity-sim-o-evaluation.md)
+  - [6.3 UTMOS (Naturalness / MOS) Evaluation](6.3-utmos-naturalness-mos-evaluation.md)
+- [7 Glossary](7-glossary.md)
