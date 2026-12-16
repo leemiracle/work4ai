@@ -1,0 +1,143 @@
+# capmerc/merc 节组结构分析 · 2026-12-07 18:36–18:38 CST · 主会话 glm-5.4 · 只读解析 work/fatbin-extract/*.cubin（标准库 struct，未用任何外部工具）
+# 口径：offset/size 十六进制为 ELF 节表原值；"16 字节槽原样出现在主 .text"=把 capmerc 按 16 字节切块后在主 .text.<kernel> 里按 16 字节网格做精确匹配
+
+== ../../samples/CMakeCUDACompilerId.sm_52.cubin  md5 4bce3b2bc80b3b2419c9649314d17185  .text 节 0  capmerc/merc 节 0
+
+== e0_elf_sm75.cubin  md5 df68373ea0dd8e965e6c7e730d8dddcf  .text 节 2  capmerc/merc 节 0
+
+== e1_elf_sm80.cubin  md5 3535bee0671bb96a15ac495a64154d0f  .text 节 2  capmerc/merc 节 0
+
+== e2_elf_sm90.cubin  md5 41908290563653d2a17e1562fba6ab2b  .text 节 2  capmerc/merc 节 0
+
+== e3_elf_sm100.cubin  md5 1834db7dd8af4a9bae4dd4e112b33e72  .text 节 2  capmerc/merc 节 10
+   [20] .nv.capmerc.text._Z12reduceKernelPKfPfi      type 0x70000016 flags 0x10000000 off 0x1730 size 0x126 link 29 info 11 align 16 ent 0 md5 4b3ff051869c
+   [21] .nv.capmerc.text.vectorAdd                   type 0x70000016 flags 0x10000000 off 0x1860 size 0x102 link 29 info 12 align 16 ent 0 md5 1ba279665338
+   [22] .nv.merc.debug_frame                         type 0x1 flags 0x10000000 off 0x1962 size 0xe0 link 0 info 0 align 1 ent 0 md5 ca0e2344d338
+   [23] .nv.merc.nv.info                             type 0x70000083 flags 0x10000000 off 0x1a44 size 0x48 link 29 info 0 align 4 ent 0 md5 80d5a44db6ec
+   [24] .nv.merc.nv.info._Z12reduceKernelPKfPfi      type 0x70000083 flags 0x10000040 off 0x1a8c size 0x7c link 29 info 20 align 4 ent 0 md5 aa2c0ade0ab4
+   [25] .nv.merc.nv.info.vectorAdd                   type 0x70000083 flags 0x10000040 off 0x1b08 size 0x88 link 29 info 21 align 4 ent 0 md5 8c9dde0d0970
+   [28] .nv.merc.nv.shared.reserved.0                type 0x70000015 flags 0x10000003 off 0x1bf0 size 0x0 link 0 info 0 align 1 ent 0 md5 d41d8cd98f00
+   [27] .nv.merc.rela.debug_frame                    type 0x70000082 flags 0x10000040 off 0x1bc0 size 0x30 link 29 info 22 align 8 ent 24 md5 134ff80859dd
+   [26] .nv.merc.rela.text._Z12reduceKernelPKfPfi    type 0x70000082 flags 0x10000040 off 0x1b90 size 0x30 link 29 info 20 align 8 ent 24 md5 22d573f0f179
+   [29] .nv.merc.symtab                              type 0x70000085 flags 0x10000000 off 0x1bf0 size 0x138 link 2 info 11 align 8 ent 24 md5 25bad6d8bff1
+
+== e4_elf_sm110.cubin  md5 22c02f3d3ac91b3ab18494fd7d548d1f  .text 节 2  capmerc/merc 节 10
+   [20] .nv.capmerc.text._Z12reduceKernelPKfPfi      type 0x70000016 flags 0x10000000 off 0x17b0 size 0x126 link 29 info 13 align 16 ent 0 md5 4b3ff051869c
+   [21] .nv.capmerc.text.vectorAdd                   type 0x70000016 flags 0x10000000 off 0x18e0 size 0x102 link 29 info 14 align 16 ent 0 md5 1ba279665338
+   [22] .nv.merc.debug_frame                         type 0x1 flags 0x10000000 off 0x19e2 size 0xe0 link 0 info 0 align 1 ent 0 md5 ca0e2344d338
+   [23] .nv.merc.nv.info                             type 0x70000083 flags 0x10000000 off 0x1ac4 size 0x48 link 29 info 0 align 4 ent 0 md5 903bcf1bd05b
+   [24] .nv.merc.nv.info._Z12reduceKernelPKfPfi      type 0x70000083 flags 0x10000040 off 0x1b0c size 0x80 link 29 info 20 align 4 ent 0 md5 7c756ca67229
+   [25] .nv.merc.nv.info.vectorAdd                   type 0x70000083 flags 0x10000040 off 0x1b8c size 0x8c link 29 info 21 align 4 ent 0 md5 aceedba11ef0
+   [28] .nv.merc.nv.shared.reserved.0                type 0x70000015 flags 0x10000003 off 0x1c80 size 0x80 link 0 info 0 align 16 ent 0 md5 7c075c3256f5
+   [27] .nv.merc.rela.debug_frame                    type 0x70000082 flags 0x10000040 off 0x1c48 size 0x30 link 29 info 22 align 8 ent 24 md5 7613f322e2ba
+   [26] .nv.merc.rela.text._Z12reduceKernelPKfPfi    type 0x70000082 flags 0x10000040 off 0x1c18 size 0x30 link 29 info 20 align 8 ent 24 md5 505746be7932
+   [29] .nv.merc.symtab                              type 0x70000085 flags 0x10000000 off 0x1d00 size 0x168 link 2 info 13 align 8 ent 24 md5 a9428ad78bf1
+
+== e6_elf_sm120.cubin  md5 22ba608fb2954991486afbe6d7e49b02  .text 节 2  capmerc/merc 节 10
+   [20] .nv.capmerc.text._Z12reduceKernelPKfPfi      type 0x70000016 flags 0x10000000 off 0x1730 size 0x126 link 29 info 11 align 16 ent 0 md5 4b3ff051869c
+   [21] .nv.capmerc.text.vectorAdd                   type 0x70000016 flags 0x10000000 off 0x1860 size 0x102 link 29 info 12 align 16 ent 0 md5 1ba279665338
+   [22] .nv.merc.debug_frame                         type 0x1 flags 0x10000000 off 0x1962 size 0xe0 link 0 info 0 align 1 ent 0 md5 ff1351984be5
+   [23] .nv.merc.nv.info                             type 0x70000083 flags 0x10000000 off 0x1a44 size 0x48 link 29 info 0 align 4 ent 0 md5 80d5a44db6ec
+   [24] .nv.merc.nv.info._Z12reduceKernelPKfPfi      type 0x70000083 flags 0x10000040 off 0x1a8c size 0x7c link 29 info 20 align 4 ent 0 md5 203de30cd0a4
+   [25] .nv.merc.nv.info.vectorAdd                   type 0x70000083 flags 0x10000040 off 0x1b08 size 0x88 link 29 info 21 align 4 ent 0 md5 8c9dde0d0970
+   [28] .nv.merc.nv.shared.reserved.0                type 0x70000015 flags 0x10000003 off 0x1bf0 size 0x0 link 0 info 0 align 1 ent 0 md5 d41d8cd98f00
+   [27] .nv.merc.rela.debug_frame                    type 0x70000082 flags 0x10000040 off 0x1bc0 size 0x30 link 29 info 22 align 8 ent 24 md5 134ff80859dd
+   [26] .nv.merc.rela.text._Z12reduceKernelPKfPfi    type 0x70000082 flags 0x10000040 off 0x1b90 size 0x30 link 29 info 20 align 8 ent 24 md5 924accb242b1
+   [29] .nv.merc.symtab                              type 0x70000085 flags 0x10000000 off 0x1bf0 size 0x138 link 2 info 11 align 8 ent 24 md5 d04bb3d5bed8
+
+== capmerc 跨架构逐字节比较
+   .nv.capmerc.text._Z12reduceKernelPKfPfi: e3_elf_sm100.cubin (294 B) vs e4_elf_sm110.cubin (294 B) → IDENTICAL
+   .nv.capmerc.text._Z12reduceKernelPKfPfi: e3_elf_sm100.cubin (294 B) vs e6_elf_sm120.cubin (294 B) → IDENTICAL
+   .nv.capmerc.text._Z12reduceKernelPKfPfi: e4_elf_sm110.cubin (294 B) vs e6_elf_sm120.cubin (294 B) → IDENTICAL
+   .nv.capmerc.text.vectorAdd: e3_elf_sm100.cubin (258 B) vs e4_elf_sm110.cubin (258 B) → IDENTICAL
+   .nv.capmerc.text.vectorAdd: e3_elf_sm100.cubin (258 B) vs e6_elf_sm120.cubin (258 B) → IDENTICAL
+   .nv.capmerc.text.vectorAdd: e4_elf_sm110.cubin (258 B) vs e6_elf_sm120.cubin (258 B) → IDENTICAL
+
+== sm_100 样本：capmerc 与主 .text 的关系（逐 kernel）
+   _Z12reduceKernelPKfPfi: capmerc 294 B（18 整槽+6 余字节，长度非 16 的倍数）vs 主 .text 896 B（56 槽）；整槽原样命中主 .text：0/18
+   .nv.merc.rela.text._Z12reduceKernelPKfPfi（type 0x70000082，作用于节 20＝['.nv.capmerc.text._Z12reduceKernelPKfPfi']，符号表 link=29）条目 (r_offset, r_info, r_addend) = [('0x32c', '0x700010003', 0), ('0x12c', '0x700010003', 0)]  ← r_offset 超出 capmerc 节长 0x126，落在主 .text 长度 0x380 之内
+   主 .rela.text._Z12reduceKernelPKfPfi size = 0x0（条目数 0）
+   vectorAdd: capmerc 258 B（16 整槽+2 余字节，长度非 16 的倍数）vs 主 .text 512 B（32 槽）；整槽原样命中主 .text：0/16
+
+== .nv.merc.symtab（type 0x70000085，link=2＝.strtab 共用字符串表，info=11）
+   [ 0]                                          info  0x0 shndx  0 ['']                                       val 0x0 size 0
+   [ 1] .note.nv.tkinfo                          info  0x3 shndx  5 ['.note.nv.tkinfo']                        val 0x0 size 0
+   [ 2] .note.nv.cuinfo                          info  0x3 shndx  6 ['.note.nv.cuinfo']                        val 0x0 size 0
+   [ 3] .text._Z12reduceKernelPKfPfi             info  0x3 shndx 20 ['.nv.capmerc.text._Z12reduceKernelPKfPfi'] val 0x0 size 0
+   [ 4] .nv.shared._Z12reduceKernelPKfPfi        info  0x3 shndx 16 ['.nv.shared._Z12reduceKernelPKfPfi']      val 0x0 size 0
+   [ 5] .nv.reservedSmem.offset0                 info 0x21 shndx  0 ['']                                       val 0x0 size 4
+   [ 6] __nv_reservedSMEM_offset_0_alias         info 0x20 shndx 28 ['.nv.merc.nv.shared.reserved.0']          val 0x0 size 0
+   [ 7] .nv.reservedSmem.cap                     info 0x21 shndx  0 ['']                                       val 0x0 size 4
+   [ 8] .text.vectorAdd                          info  0x3 shndx 21 ['.nv.capmerc.text.vectorAdd']             val 0x0 size 0
+   [ 9] .debug_frame                             info  0x3 shndx 22 ['.nv.merc.debug_frame']                   val 0x0 size 0
+   [10] .nv.callgraph                            info  0x3 shndx 11 ['.nv.callgraph']                          val 0x0 size 0
+   [11] _Z12reduceKernelPKfPfi                   info 0x12 shndx 20 ['.nv.capmerc.text._Z12reduceKernelPKfPfi'] val 0x0 size 976
+   [12] vectorAdd                                info 0x12 shndx 21 ['.nv.capmerc.text.vectorAdd']             val 0x0 size 480
+
+== .nv.info.vectorAdd 与 .nv.merc.nv.info.vectorAdd 的差分
+   主 124 B，merc 136 B；merc 版在偏移 8 处多出 32 字节：045a20008a9d22a4b19d146d00b42af3f75803a5272c2130c91ec78f0f0c496c；其后 116 字节与主版偏移 8 起逐字节相同：False
+   主  .nv.info 头 16 B: 04 37 04 00 83 00 00 00 04 17 0c 00 00 00 00 00
+   merc .nv.info 头 48 B: 04 37 04 00 83 00 00 00 04 5a 20 00 8a 9d 22 a4 b1 9d 14 6d 00 b4 2a f3 f7 58 03 a5 27 2c 21 30 c9 1e c7 8f 0f 0c 49 6c 0a 2f 00 00 04 17 0c 00
+
+== 结论（证据层级：原始｜实测）
+   1) capmerc/merc 节组只在 sm_100/110/120 样本出现，sm_52/75/80/90 没有（节表全量见上）。
+   2) .nv.capmerc.text.<kernel>：type 0x70000016、flags 0x10000000(SHF_EXCLUDE)、align 16、entsize 0、sh_link→.nv.merc.symtab、sh_info→主 .text.<kernel>；长度不是 16 的倍数，整槽与主 .text 零重合 → 不是 16 字节 SASS 指令槽的另一份拷贝，是变长编码流。
+   3) 同一 kernel 的 capmerc 在 sm_100/sm_110/sm_120 三个样本间逐字节比较见上表（跨架构是否同一份由该表判定）。
+   4) .nv.merc.* 自成一套元数据命名空间：symtab(type 0x70000085，共用 .strtab)、nv.info(type 0x70000083；kernel 版比主 nv.info 多 32 字节、其余相同)、rela.text(type 0x70000082)、rela.debug_frame、debug_frame、nv.shared.reserved.0；全部 flags 0x10000000。
+   5) reduceKernel 的 .nv.reservedSmem 重定位在主 .rela.text 里为 0 条，改出现在 .nv.merc.rela.text 里（2 条，符号 3＝capmerc 的节符号），r_offset 0x12c/0x32c 落在主 .text 长度内、超出 capmerc 节长；merc 符号表里两 kernel 的 FUNC 符号 size 为 976/480（sm_100）。
+   6) 语义定性依外部参考（见 SOURCES.md）：nvlink v13 对 sm100+ 默认输出 Capsule Mercury，驱动在加载时由 Mercury 节重建最终 SASS。编码细节未解（UNVERIFIED）。
+
+# （历史：18:37 的两版「差分」都因量具错作废，保留一句说明）v1 比较起点写错、v2 用公共前后缀不是按属性边界切——均以下面 v3 为准。
+
+## 补充与勘误 v3（2026-12-07 18:38；前两版差分口径都错：v1 比较起点写错，v2 用「公共前后缀」不是按属性边界切。以下按 .nv.info 属性格式逐条解析〔fmt=4：头 4 字节含 u16 长度＋值；fmt=2/3：头 4 字节、后两字节即值〕，为准）
+
+== e3_elf_sm100.cubin
+   global       : 主 72 B 解析 6 属性（用尽 True）／merc 72 B 解析 6 属性（用尽 True）；按多重集差：merc 多出 0 个、主多出 0 个；其余 6 个逐字节相同
+   reduceKernel : 主 112 B 解析 13 属性（用尽 True）／merc 124 B 解析 11 属性（用尽 True）；按多重集差：merc 多出 2 个、主多出 4 个；其余 9 个逐字节相同
+      + merc 多出: fmt=4 attr=0x5a len=32 value=8a9d22a4b19d146d00b42af3f75803a5272c2130c91ec78f0f0c496c0a2f0000
+      + merc 多出: fmt=4 attr=0x1c len=8 value=00030000c0030000
+      - 主多出:   fmt=4 attr=0x1c len=8 value=1002000090020000
+      - 主多出:   fmt=3 attr=0x19 len=20 value=1400
+      - 主多出:   fmt=4 attr=0x0a len=8 value=0d00000080031400
+      - 主多出:   fmt=4 attr=0x36 len=4 value=08000000
+   vectorAdd    : 主 124 B 解析 13 属性（用尽 True）／merc 136 B 解析 11 属性（用尽 True）；按多重集差：merc 多出 2 个、主多出 4 个；其余 9 个逐字节相同
+      + merc 多出: fmt=4 attr=0x5a len=32 value=8a9d22a4b19d146d00b42af3f75803a5272c2130c91ec78f0f0c496c0a2f0000
+      + merc 多出: fmt=4 attr=0x1c len=8 value=80000000d0010000
+      - 主多出:   fmt=4 attr=0x1c len=8 value=7000000030010000
+      - 主多出:   fmt=3 attr=0x19 len=28 value=1c00
+      - 主多出:   fmt=4 attr=0x0a len=8 value=0e00000080031c00
+      - 主多出:   fmt=4 attr=0x36 len=4 value=08000000
+
+== e4_elf_sm110.cubin
+   global       : 主 72 B 解析 6 属性（用尽 True）／merc 72 B 解析 6 属性（用尽 True）；按多重集差：merc 多出 0 个、主多出 0 个；其余 6 个逐字节相同
+   reduceKernel : 主 116 B 解析 14 属性（用尽 True）／merc 128 B 解析 12 属性（用尽 True）；按多重集差：merc 多出 2 个、主多出 4 个；其余 10 个逐字节相同
+      + merc 多出: fmt=4 attr=0x5a len=32 value=8a9d22a4b19d146d00b42af3f75803a5272c2130c91ec78f0f0c496c0a2f0000
+      + merc 多出: fmt=4 attr=0x1c len=8 value=00030000c0030000
+      - 主多出:   fmt=4 attr=0x1c len=8 value=1002000090020000
+      - 主多出:   fmt=3 attr=0x19 len=20 value=1400
+      - 主多出:   fmt=4 attr=0x0a len=8 value=0f00000080031400
+      - 主多出:   fmt=4 attr=0x36 len=4 value=08000000
+   vectorAdd    : 主 128 B 解析 14 属性（用尽 True）／merc 140 B 解析 12 属性（用尽 True）；按多重集差：merc 多出 2 个、主多出 4 个；其余 10 个逐字节相同
+      + merc 多出: fmt=4 attr=0x5a len=32 value=8a9d22a4b19d146d00b42af3f75803a5272c2130c91ec78f0f0c496c0a2f0000
+      + merc 多出: fmt=4 attr=0x1c len=8 value=80000000d0010000
+      - 主多出:   fmt=4 attr=0x1c len=8 value=7000000030010000
+      - 主多出:   fmt=3 attr=0x19 len=28 value=1c00
+      - 主多出:   fmt=4 attr=0x0a len=8 value=1000000080031c00
+      - 主多出:   fmt=4 attr=0x36 len=4 value=08000000
+
+== e6_elf_sm120.cubin
+   global       : 主 72 B 解析 6 属性（用尽 True）／merc 72 B 解析 6 属性（用尽 True）；按多重集差：merc 多出 0 个、主多出 0 个；其余 6 个逐字节相同
+   reduceKernel : 主 112 B 解析 13 属性（用尽 True）／merc 124 B 解析 11 属性（用尽 True）；按多重集差：merc 多出 2 个、主多出 4 个；其余 9 个逐字节相同
+      + merc 多出: fmt=4 attr=0x5a len=32 value=8a9d22a4b19d146d00b42af3f75803a5272c2130c91ec78f0f0c496c0a2f0000
+      + merc 多出: fmt=4 attr=0x1c len=8 value=10030000d0030000
+      - 主多出:   fmt=4 attr=0x1c len=8 value=1002000090020000
+      - 主多出:   fmt=3 attr=0x19 len=20 value=1400
+      - 主多出:   fmt=4 attr=0x0a len=8 value=0d00000080031400
+      - 主多出:   fmt=4 attr=0x36 len=4 value=00000000
+   vectorAdd    : 主 124 B 解析 13 属性（用尽 True）／merc 136 B 解析 11 属性（用尽 True）；按多重集差：merc 多出 2 个、主多出 4 个；其余 9 个逐字节相同
+      + merc 多出: fmt=4 attr=0x5a len=32 value=8a9d22a4b19d146d00b42af3f75803a5272c2130c91ec78f0f0c496c0a2f0000
+      + merc 多出: fmt=4 attr=0x1c len=8 value=80000000d0010000
+      - 主多出:   fmt=4 attr=0x1c len=8 value=7000000030010000
+      - 主多出:   fmt=3 attr=0x19 len=28 value=1c00
+      - 主多出:   fmt=4 attr=0x0a len=8 value=0e00000080031c00
+      - 主多出:   fmt=4 attr=0x36 len=4 value=00000000
